@@ -517,6 +517,78 @@
                 <h3 class="text-lg sm:text-xl font-black text-white mb-2.5 sm:mb-3" data-i18n="rule_team_title">Soutěž týmů (Pravidla podle Tour de France)</h3>
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n-html="rule_team_desc">Týmová soutěž v seriálu se řídí tradičními pravidly Tour de France. V každém závodě se pro hodnocení týmu sčítají bodové zisky <strong>3 nejlepších jezdců daného týmu</strong> v celkovém pořadí (ze Žlutého dresu). Týmová klasifikace tak oceňuje vyrovnanost a šířku celé stáje, nikoliv pouze jednoho silného jednotlivce.</p>
             </div>
+
+            <!-- Rules for Virtual Series (ROUVY) -->
+            <div class="bg-[#111827] border border-sky-400/40 p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl shadow-2xl space-y-4 sm:space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-vr-cardboard text-sky-400 shrink-0"></i>
+                        <span>Pravidla bodování virtuální série ROUVY (Žebříčky Virtual)</span>
+                    </h3>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-400/40 px-3 py-1 rounded-xl w-fit">
+                        <i class="fa-solid fa-bicycle"></i> Oddělený virtuální žebříček
+                    </span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Virtuální závody na platformě <strong class="text-sky-400">ROUVY</strong> (v Kalendáři 2027 označené modrým rámečkem) mají samostatný bodovací systém a započítávají se výhradně do sekce <strong>Žebříčky (Virtual)</strong>. Do klasického žebříčku <strong>Žebříčky (Tours)</strong> se virtuální body nepřičítají. Celkové skóre jezdce tvoří součet bodů ze <strong>všech odjetých virtuálních etap</strong> plus případný sériový bonus.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <!-- Virtual Finish Points -->
+                    <div class="bg-amber-400/10 p-4 sm:p-5 rounded-2xl border border-amber-400/30 space-y-2">
+                        <h4 class="font-bold text-amber-300 text-sm sm:text-base flex items-center gap-2">
+                            <i class="fa-solid fa-flag-checkered text-amber-400"></i>
+                            <span>Body za pořadí v cíli etapy</span>
+                        </h4>
+                        <ul class="text-xs text-slate-300 space-y-1.5 leading-relaxed list-disc list-inside">
+                            <li><strong>1.–10. místo:</strong> 1. = <strong>100 b.</strong>, 2. = <strong>85 b.</strong>, 3. = <strong>75 b.</strong>, 4. = <strong>68 b.</strong>, 5. = <strong>62 b.</strong>, 6. = <strong>57 b.</strong>, 7. = <strong>52 b.</strong>, 8. = <strong>48 b.</strong>, 9. = <strong>44 b.</strong>, 10. = <strong>40 b.</strong></li>
+                            <li><strong>11.–20. místo:</strong> pokles po 2 bodech (11. = <strong>38 b.</strong>, 12. = <strong>36 b.</strong>, … 20. = <strong>20 b.</strong>).</li>
+                            <li><strong>21. místo a horší</strong> (při dokončení etapy): <strong>15 b.</strong></li>
+                            <li><strong>Nedokončení etapy (DNF):</strong> <strong>0 b.</strong></li>
+                        </ul>
+                    </div>
+
+                    <!-- Virtual Sprint & KOM -->
+                    <div class="bg-emerald-500/10 p-4 sm:p-5 rounded-2xl border border-emerald-500/30 space-y-2">
+                        <h4 class="font-bold text-emerald-400 text-sm sm:text-base flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-emerald-400"></i>
+                            <span>Sprinterská a horská prémie (KOM)</span>
+                        </h4>
+                        <ul class="text-xs text-slate-300 space-y-1.5 leading-relaxed list-disc list-inside">
+                            <li><strong class="text-emerald-300">Sprinterská prémie (Zelený dres):</strong> 1. místo = <strong>+10 b.</strong>, 2. místo = <strong>+6 b.</strong>, 3. místo = <strong>+3 b.</strong> (ostatní 0 b.).</li>
+                            <li><strong class="text-red-300">Horská prémie / KOM (Horský dres):</strong> 1. místo = <strong>+15 b.</strong>, 2. místo = <strong>+10 b.</strong>, 3. místo = <strong>+5 b.</strong> (ostatní 0 b.).</li>
+                            <li>Body z prémií se započítávají do příslušného dresu i do celkového skóre etapy.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Virtual Finish Bonus & Winter Finisher -->
+                    <div class="bg-sky-500/10 p-4 sm:p-5 rounded-2xl border border-sky-400/30 space-y-2">
+                        <h4 class="font-bold text-sky-300 text-sm sm:text-base flex items-center gap-2">
+                            <i class="fa-solid fa-medal text-sky-400"></i>
+                            <span>Bonus za dojetí &amp; „Winter Finisher“</span>
+                        </h4>
+                        <ul class="text-xs text-slate-300 space-y-1.5 leading-relaxed list-disc list-inside">
+                            <li><strong>Bonus za dojetí etapy:</strong> Každý jezdec, který etapu dokončí, získá automaticky <strong>+5 b.</strong> za účast a dojetí (při DNF 0 b.).</li>
+                            <li><strong>Sériový bonus „Winter Finisher“:</strong> Pokud jezdec dokončí <strong>všechny etapy virtuální série</strong> bez DNF (např. 4/4 nebo 10/10), přičte se mu k celkovému skóre jednorázový bonus <strong>+25 b.</strong></li>
+                            <li><strong>Tovární a týmová klasifikace:</strong> Růžový dres aplikuje koeficient motoru na celkové virtuální skóre a týmová soutěž sčítá Top 3 jezdce týmu.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Virtual Tie-breaker -->
+                    <div class="bg-purple-500/10 p-4 sm:p-5 rounded-2xl border border-purple-400/30 space-y-2">
+                        <h4 class="font-bold text-purple-300 text-sm sm:text-base flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced text-purple-400"></i>
+                            <span>Rozhodování při rovnosti bodů (Tie-breaker)</span>
+                        </h4>
+                        <ol class="text-xs text-slate-300 space-y-1.5 leading-relaxed list-decimal list-inside">
+                            <li>Vyšší počet <strong>1. míst v etapách</strong> (při shodě rozhoduje vyšší počet 2., 3. a dalších nejlepších umístění).</li>
+                            <li>Vyšší celkový součet bodů získaných na <strong>prémiích (Sprint + KOM dohromady)</strong>.</li>
+                            <li>Lepší umístění v <strong>poslední chronologicky odjeté etapě</strong> série.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- VIEW: PUBLIC -->
@@ -1253,36 +1325,107 @@
                     </button>
                 </div>
 
-                <!-- Admin Sub-Content: Results Entry -->
+                <!-- Admin Sub-Content: Results Entry (Classic Tours) -->
                 <div id="admin-sub-results" class="admin-sub-content bg-[#111827] p-5 sm:p-7 rounded-3xl shadow-2xl border border-slate-800 space-y-6">
-                    <h3 class="text-base sm:text-lg font-black text-white"><i class="fa-solid fa-trophy mr-2 text-amber-400"></i> <span data-i18n="admin_res_title">Zápis umístění a prémií pro závod</span></h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 bg-[#0f172a] p-5 rounded-2xl border border-slate-800">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div>
-                            <label class="block text-xs uppercase font-black text-slate-400 mb-1.5" data-i18n="admin_select_race">Závod / Etapa</label>
-                            <select id="admin-result-race-select" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold"></select>
+                            <h3 class="text-base sm:text-lg font-black text-white">
+                                <i class="fa-solid fa-trophy mr-2 text-amber-400"></i>
+                                <span data-i18n="admin_res_title">Zápis umístění a prémií pro závod</span>
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1">
+                                Zapisujte výsledky klasických závodů série <strong>Central Europe e-MTB Tour 2027</strong>. Body se započítávají do divácké sekce <strong>Žebříčky (Tours)</strong>.
+                            </p>
                         </div>
-                        <div>
-                            <label class="block text-xs uppercase font-black text-slate-400 mb-1.5" data-i18n="admin_select_rider">Jezdec</label>
-                            <input type="text" id="admin-result-rider-search" oninput="filterAdminResultRiderSelect()" class="w-full bg-slate-900/90 border border-slate-700 text-slate-200 placeholder-slate-500 rounded-xl px-3 py-2 text-xs font-semibold mb-1.5 outline-none focus:border-amber-400" placeholder="🔍 Hledat jezdce v databázi...">
-                            <select id="admin-result-rider-select" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold"></select>
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase font-black text-slate-400 mb-1.5" data-i18n="admin_pos_finish">Cíl (1-30)</label>
-                            <input type="number" id="admin-input-pos" min="1" max="30" value="1" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase font-black text-slate-400 mb-1.5" data-i18n="admin_pos_sprint">Sprint (1-10)</label>
-                            <input type="number" id="admin-input-sprint" min="0" max="10" value="0" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase font-black text-slate-400 mb-1.5" data-i18n="admin_pos_kom">KOM (1-5)</label>
-                            <input type="number" id="admin-input-kom" min="0" max="5" value="0" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold">
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <span id="admin-classic-rounds-summary" class="text-[11px] font-black px-3 py-1.5 rounded-xl bg-amber-400/15 text-amber-300 border border-amber-400/35 whitespace-nowrap">Odehrané závody: 0 / 0</span>
+                            <span id="admin-classic-riders-summary" class="text-[11px] font-black px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 whitespace-nowrap">Zapsaných jezdců v závodě: 0</span>
                         </div>
                     </div>
-                    <div>
-                        <button onclick="saveRiderResult()" class="w-full sm:w-auto px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition">
-                            <span data-i18n="btn_save_result">Uložit výsledky jezdce</span>
-                        </button>
+
+                    <!-- Classic Scoring Rules Quick Reference -->
+                    <div class="bg-amber-400/5 border border-amber-400/25 rounded-2xl p-3.5 text-[11px] text-slate-300 flex flex-wrap gap-x-4 gap-y-1.5 leading-relaxed">
+                        <span><strong class="text-amber-300">Cíl (1.–28. m.):</strong> 1.=100, 2.=90, 3.=80, 4.=70, 5.=60, 6.=50, 7.=45, 8.=40, 9.=36, 10.=32, 11.=29, 12.=26, 13.=24, 14.=22, 15.=20, 16.–20.=18–10, 21.–28.=8–1 b. (<strong class="text-amber-200">Žlutý dres = TOP 7 závodů</strong>)</span>
+                        <span><strong class="text-emerald-300">Sprint (1.–10. m.):</strong> 25, 20, 16, 13, 11, 10, 8, 6, 4, 2 b.</span>
+                        <span><strong class="text-red-300">KOM (1.–5. m.):</strong> 15, 12, 9, 6, 3 b.</span>
+                        <span><strong class="text-pink-300">Tovární (Růžový dres):</strong> (Cíl + Sprint + KOM) × Fair-Play koeficient motoru</span>
+                    </div>
+
+                    <!-- Classic Race Selector & Single Rider Entry -->
+                    <div class="bg-[#0f172a] p-5 rounded-2xl border border-slate-800 space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                            <div class="flex-1">
+                                <label for="admin-result-race-select" class="block text-xs uppercase font-black text-amber-400 mb-1.5">
+                                    <i class="fa-solid fa-flag-checkered mr-1"></i> <span data-i18n="admin_select_race">Vyberte klasický závod / etapu</span>
+                                </label>
+                                <select id="admin-result-race-select" onchange="renderAdminClassicResultsTable()" class="w-full bg-slate-800 border border-amber-400/40 text-white rounded-xl p-3 text-sm font-black outline-none focus:border-amber-400"></select>
+                            </div>
+                            <button type="button" onclick="clearClassicRaceResults()" class="px-4 py-3 bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 rounded-xl text-xs font-bold transition whitespace-nowrap shrink-0">
+                                <i class="fa-solid fa-trash-can mr-1.5"></i> Vymazat výsledky tohoto závodu
+                            </button>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-800 space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <h4 class="text-xs uppercase tracking-wider font-black text-amber-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-user-check"></i> Ruční zápis výsledku jezdce do závodu
+                                </h4>
+                                <span id="admin-classic-live-pts-preview" class="text-xs font-black text-amber-300 bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-xl">Náhled bodů: 100 b.</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                                <div class="lg:col-span-2">
+                                    <label class="block text-xs uppercase font-black text-slate-400 mb-1.5" data-i18n="admin_select_rider">Jezdec</label>
+                                    <input type="text" id="admin-result-rider-search" oninput="filterAdminResultRiderSelect(); updateClassicSinglePointsPreview();" class="w-full bg-slate-900/90 border border-slate-700 text-slate-200 placeholder-slate-500 rounded-xl px-3 py-2 text-xs font-semibold mb-1.5 outline-none focus:border-amber-400" placeholder="🔍 Hledat jezdce v databázi...">
+                                    <select id="admin-result-rider-select" onchange="updateClassicSinglePointsPreview()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-xs font-bold outline-none focus:border-amber-400"></select>
+                                </div>
+                                <div>
+                                    <label for="admin-input-pos" class="block text-xs uppercase font-black text-amber-300 mb-1.5" data-i18n="admin_pos_finish">Cíl (1-28)</label>
+                                    <input type="number" id="admin-input-pos" min="0" max="50" value="1" oninput="updateClassicSinglePointsPreview()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-black outline-none focus:border-amber-400">
+                                    <div class="text-[10px] text-slate-500 mt-1">0 = bez bodů v cíli</div>
+                                </div>
+                                <div>
+                                    <label for="admin-input-sprint" class="block text-xs uppercase font-black text-emerald-400 mb-1.5" data-i18n="admin_pos_sprint">Sprint (1-10)</label>
+                                    <input type="number" id="admin-input-sprint" min="0" max="10" value="0" oninput="updateClassicSinglePointsPreview()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-black outline-none focus:border-emerald-400">
+                                    <div class="text-[10px] text-slate-500 mt-1">0 = bez sprint prémie</div>
+                                </div>
+                                <div>
+                                    <label for="admin-input-kom" class="block text-xs uppercase font-black text-red-400 mb-1.5" data-i18n="admin_pos_kom">KOM (1-5)</label>
+                                    <input type="number" id="admin-input-kom" min="0" max="5" value="0" oninput="updateClassicSinglePointsPreview()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-black outline-none focus:border-red-400">
+                                    <div class="text-[10px] text-slate-500 mt-1">0 = bez KOM prémie</div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button type="button" onclick="saveRiderResult()" class="w-full sm:w-auto px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition">
+                                    <i class="fa-solid fa-floppy-disk mr-1.5"></i> <span data-i18n="btn_save_result">Uložit výsledky jezdce</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Classic Race Saved Results Breakdown Table -->
+                    <div class="space-y-2.5">
+                        <h4 class="text-xs uppercase tracking-wider font-black text-slate-300 flex items-center gap-2">
+                            <i class="fa-solid fa-table-list text-amber-400"></i> Zapsané výsledky vybraného klasického závodu
+                        </h4>
+                        <div class="overflow-x-auto rounded-2xl border border-slate-800">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-900/90 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-800">
+                                        <th class="p-3 w-16">Poř.</th>
+                                        <th class="p-3">Jezdec &amp; Tým / E-Bike</th>
+                                        <th class="p-3 text-center">Cíl b.</th>
+                                        <th class="p-3 text-center">Sprint</th>
+                                        <th class="p-3 text-center">KOM</th>
+                                        <th class="p-3 text-right">Celkem z kola</th>
+                                        <th class="p-3 text-right">Tovární (koef.)</th>
+                                        <th class="p-3 text-right">Akce</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-classic-stage-tbody" class="divide-y divide-slate-800 bg-[#0f172a]"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
 
@@ -4051,6 +4194,7 @@
                         const container = document.getElementById(containerId);
                         return !!(container && activeEl && container.contains(activeEl) && (activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'INPUT' || activeEl.tagName === 'SELECT'));
                     };
+                    if (!isEditingIn('admin-sub-results')) renderAdminClassicResultsTable();
                     if (!isEditingIn('admin-sub-virtual-lb')) renderAdminVirtualStageTable();
                     if (!isEditingIn('admin-riders-tbody')) renderAdminRidersTable();
                     if (!isEditingIn('admin-sub-riders-db')) renderAdminRidersDbTable();
@@ -4301,6 +4445,8 @@
                 setActiveMainBtn('btn-tab-admin');
                 populateCategorySelects();
                 populateAdminSelects();
+                renderAdminClassicResultsTable();
+                updateClassicSinglePointsPreview();
                 renderAdminVirtualStageTable();
                 renderAdminRidersTable();
                 renderAdminRidersDbTable();
@@ -4424,6 +4570,11 @@
             });
             const targetEl = document.getElementById(`admin-sub-${sub}`);
             if (targetEl) targetEl.classList.remove('hidden');
+            if (sub === 'results') {
+                populateAdminSelects();
+                renderAdminClassicResultsTable();
+                updateClassicSinglePointsPreview();
+            }
             if (sub === 'virtual-lb') {
                 populateAdminSelects();
                 renderAdminVirtualStageTable();
@@ -4919,8 +5070,10 @@
         }
 
         function calculateVirtualRiderTotals() {
+            const scheduledVirtualRaces = getVirtualCalendarRacesChronological();
             const playedRaceIds = getPlayedVirtualRaceIds();
             const playedCount = playedRaceIds.length;
+            const totalSeriesRounds = Math.max(scheduledVirtualRaces.length, playedCount);
             const lastPlayedRaceId = playedCount > 0 ? playedRaceIds[playedCount - 1] : null;
 
             const stats = {};
@@ -4972,13 +5125,13 @@
             for (let riderId in stats) {
                 const st = stats[riderId];
                 const baseTotal = st.totalRankPts + st.totalGreen + st.totalPolka + st.totalFinishBonus;
-                st.winterFinisherBonus = (playedCount > 0 && st.finishedStages === playedCount) ? 25 : 0;
+                st.winterFinisherBonus = (totalSeriesRounds > 0 && st.finishedStages === totalSeriesRounds) ? 25 : 0;
                 st.totalYellow = baseTotal + st.winterFinisherBonus;
                 const handicap = motorHandicaps[st.rider.motor] || 1.0;
                 st.totalPink = Math.round(st.totalYellow * handicap);
             }
 
-            return { stats, playedRaceIds, playedCount, lastPlayedRaceId };
+            return { stats, playedRaceIds, playedCount, totalSeriesRounds, lastPlayedRaceId };
         }
 
         function renderPublicVirtualLeaderboards() {
@@ -4986,11 +5139,11 @@
             const catFilter = catFilterEl ? catFilterEl.value : 'all';
             const roundsBadge = document.getElementById('virtual-series-rounds-badge');
 
-            const { stats: statsObj, playedCount } = calculateVirtualRiderTotals();
+            const { stats: statsObj, playedCount, totalSeriesRounds } = calculateVirtualRiderTotals();
 
             if (roundsBadge) {
-                const roundWord = playedCount === 1 ? 'odehrané kolo' : (playedCount >= 2 && playedCount <= 4 ? 'odehraná kola' : 'odehraných kol');
-                roundsBadge.textContent = `ROUVY Série • ${playedCount} ${roundWord}`;
+                const totalWord = totalSeriesRounds === 1 ? 'kolo' : (totalSeriesRounds >= 2 && totalSeriesRounds <= 4 ? 'kola' : 'kol');
+                roundsBadge.textContent = `ROUVY Série • Odehráno ${playedCount} / ${totalSeriesRounds} ${totalWord}`;
             }
 
             // Show riders who have any virtual result OR have a ROUVY profile & are active
@@ -5084,7 +5237,7 @@
                         </td>
                         <td class="p-4 text-slate-300 font-medium">${item.rider.team ? escapeHtml(item.rider.team) : '<span class="text-slate-500 italic">Individuální</span>'}</td>
                         <td class="p-4 text-slate-200 font-bold">${escapeHtml(item.rider.ebike)}</td>
-                        <td class="p-4 text-center text-xs font-black ${item.winterFinisherBonus > 0 ? 'text-sky-300' : 'text-slate-300'} tabular-nums whitespace-nowrap">${item.finishedStages} / ${playedCount}</td>
+                        <td class="p-4 text-center text-xs font-black ${item.winterFinisherBonus > 0 ? 'text-sky-300' : 'text-slate-300'} tabular-nums whitespace-nowrap">${item.finishedStages} / ${totalSeriesRounds}</td>
                         <td class="p-4 text-right font-black text-amber-400 text-base tabular-nums">${item.totalYellow} b.</td>
                     `;
                     tbody.appendChild(tr);
@@ -6225,6 +6378,7 @@
 
             if (!raceResults[raceId]) raceResults[raceId] = {};
             raceResults[raceId][riderId] = { finish, sprint, kom };
+            renderAdminClassicResultsTable();
             renderPublicLeaderboards();
             renderPublicRaceResults();
             renderAdminRidersDbTable();
@@ -6238,6 +6392,207 @@
             } else {
                 showModal("Chyba databáze Firebase", `Výsledek jezdce se neuložil (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
             }
+        }
+
+        // ============================================================
+        // ADMIN CLASSIC TOURS RESULTS PREVIEW & BREAKDOWN TABLE
+        // ============================================================
+        function updateClassicSinglePointsPreview() {
+            const previewEl = document.getElementById('admin-classic-live-pts-preview');
+            if (!previewEl) return;
+            const posEl = document.getElementById('admin-input-pos');
+            const spEl = document.getElementById('admin-input-sprint');
+            const komEl = document.getElementById('admin-input-kom');
+            const riderEl = document.getElementById('admin-result-rider-select');
+
+            const finish = posEl ? (parseInt(posEl.value, 10) || 0) : 0;
+            const sprint = spEl ? (parseInt(spEl.value, 10) || 0) : 0;
+            const kom = komEl ? (parseInt(komEl.value, 10) || 0) : 0;
+
+            const fPts = getFinishPoints(finish);
+            const sPts = getSprintPoints(sprint);
+            const kPts = getKomPoints(kom);
+            const total = fPts + sPts + kPts;
+
+            const riderId = riderEl ? riderEl.value : '';
+            const riderObj = riders.find(r => r.id === riderId);
+            const handicap = (riderObj && motorHandicaps[riderObj.motor]) ? motorHandicaps[riderObj.motor] : 1.0;
+            const pinkPts = Math.round(total * handicap);
+
+            previewEl.textContent = `Náhled bodů: ${total} b. (Cíl ${fPts} + Sprint ${sPts} + KOM ${kPts} • Tovární ${pinkPts} b.)`;
+        }
+
+        function editClassicRaceRiderResult(raceId, riderId) {
+            if (!raceId || !riderId || !raceResults[raceId] || !raceResults[raceId][riderId]) return;
+            const data = raceResults[raceId][riderId];
+            const searchEl = document.getElementById('admin-result-rider-search');
+            if (searchEl) searchEl.value = '';
+            filterAdminResultRiderSelect();
+
+            const raceSel = document.getElementById('admin-result-race-select');
+            const riderSel = document.getElementById('admin-result-rider-select');
+            const posEl = document.getElementById('admin-input-pos');
+            const spEl = document.getElementById('admin-input-sprint');
+            const komEl = document.getElementById('admin-input-kom');
+
+            if (raceSel) raceSel.value = raceId;
+            if (riderSel) riderSel.value = riderId;
+            if (posEl) posEl.value = parseInt(data.finish, 10) || 0;
+            if (spEl) spEl.value = parseInt(data.sprint, 10) || 0;
+            if (komEl) komEl.value = parseInt(data.kom, 10) || 0;
+
+            updateClassicSinglePointsPreview();
+            if (posEl && typeof posEl.focus === 'function') posEl.focus();
+        }
+
+        async function deleteClassicRaceRiderResult(raceId, riderId) {
+            if (!raceId || !riderId || !raceResults[raceId] || !raceResults[raceId][riderId]) return;
+            const riderObj = riders.find(r => r.id === riderId);
+            if (!confirm(`Opravdu chcete smazat zapsaný výsledek jezdce "${riderObj ? riderObj.name : riderId}" z tohoto závodu?`)) return;
+
+            delete raceResults[raceId][riderId];
+            if (Object.keys(raceResults[raceId]).length === 0) {
+                delete raceResults[raceId];
+            }
+            renderAdminClassicResultsTable();
+            renderPublicLeaderboards();
+            renderPublicRaceResults();
+            renderAdminRidersDbTable();
+            const res = await saveData();
+            if (!res.ok) {
+                showModal("Chyba databáze Firebase", `Smazání výsledku se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function clearClassicRaceResults() {
+            const raceEl = document.getElementById('admin-result-race-select');
+            const raceId = raceEl ? raceEl.value : '';
+            if (!raceId) {
+                showModal("Chyba", "Není vybrán žádný klasický závod.");
+                return;
+            }
+            const existingCount = raceResults[raceId] ? Object.keys(raceResults[raceId]).length : 0;
+            if (existingCount === 0) {
+                showModal("Info", "Vybraný závod zatím neobsahuje žádné zapsané výsledky.");
+                return;
+            }
+            const raceObj = calendar.find(c => c.id === raceId);
+            if (!confirm(`Opravdu chcete vymazat všech ${existingCount} zapsaných výsledků závodu "${raceObj ? raceObj.name : raceId}"?`)) return;
+
+            delete raceResults[raceId];
+            renderAdminClassicResultsTable();
+            renderPublicLeaderboards();
+            renderPublicRaceResults();
+            renderAdminRidersDbTable();
+            const res = await saveData();
+            if (res.ok) {
+                showModal("Hotovo", "Výsledky vybraného závodu byly vymazány.");
+            } else {
+                showModal("Chyba databáze Firebase", `Vymazání se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        function renderAdminClassicResultsTable() {
+            const tbody = document.getElementById('admin-classic-stage-tbody');
+            const roundsEl = document.getElementById('admin-classic-rounds-summary');
+            const ridersCountEl = document.getElementById('admin-classic-riders-summary');
+
+            const classicRaces = (Array.isArray(calendar) ? calendar : []).filter(c => !c.isVirtual);
+            const playedClassicCount = classicRaces.filter(c => raceResults[c.id] && Object.keys(raceResults[c.id]).length > 0).length;
+            if (roundsEl) roundsEl.textContent = `Odehrané závody: ${playedClassicCount} / ${classicRaces.length}`;
+
+            const raceEl = document.getElementById('admin-result-race-select');
+            const raceId = raceEl ? raceEl.value : '';
+
+            if (!raceId) {
+                if (ridersCountEl) ridersCountEl.textContent = 'Zapsaných jezdců v závodě: 0';
+                if (tbody) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-500 italic">V kalendáři zatím není vybrán žádný klasický závod.</td></tr>`;
+                }
+                return;
+            }
+
+            const raceMap = raceResults[raceId] || {};
+            const rows = [];
+            for (let riderId in raceMap) {
+                const riderObj = riders.find(r => r.id === riderId);
+                const data = raceMap[riderId] || {};
+                const finish = parseInt(data.finish, 10) || 0;
+                const sprint = parseInt(data.sprint, 10) || 0;
+                const kom = parseInt(data.kom, 10) || 0;
+                const fPts = getFinishPoints(finish);
+                const sPts = getSprintPoints(sprint);
+                const kPts = getKomPoints(kom);
+                const total = fPts + sPts + kPts;
+                const handicap = (riderObj && motorHandicaps[riderObj.motor]) ? motorHandicaps[riderObj.motor] : 1.0;
+                const pinkPts = Math.round(total * handicap);
+                rows.push({
+                    riderId,
+                    rider: riderObj,
+                    finish,
+                    sprint,
+                    kom,
+                    fPts,
+                    sPts,
+                    kPts,
+                    total,
+                    handicap,
+                    pinkPts
+                });
+            }
+
+            if (ridersCountEl) ridersCountEl.textContent = `Zapsaných jezdců v závodě: ${rows.length}`;
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            rows.sort((a, b) => {
+                const posA = a.finish > 0 ? a.finish : 9999;
+                const posB = b.finish > 0 ? b.finish : 9999;
+                if (posA !== posB) return posA - posB;
+                return b.total - a.total;
+            });
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-500 italic">Pro tento klasický závod zatím nejsou zapsány žádné výsledky.</td></tr>`;
+                return;
+            }
+
+            rows.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-800/50 transition border-b border-slate-800";
+                const riderName = row.rider ? escapeHtml(row.rider.name) : `<span class="text-slate-400 italic">${escapeHtml(row.riderId)}</span>`;
+                const flagHtml = row.rider ? getFlagIcon(row.rider.country) : '';
+                const hiddenBadge = (row.rider && !isRiderActiveInLeaderboard(row.rider))
+                    ? `<span class="text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700 px-1.5 py-0.5 rounded-md">Skrytý v žebříčku</span>`
+                    : '';
+                const subMeta = row.rider
+                    ? `${escapeHtml(row.rider.team || 'Individuální')} • ${escapeHtml(row.rider.ebike || '-')} (${escapeHtml(row.rider.motor || '-')})`
+                    : 'Jezdec mimo databázi';
+                const sprintText = row.sprint > 0 ? `${row.sprint}. (+${row.sPts} b.)` : '—';
+                const komText = row.kom > 0 ? `${row.kom}. (+${row.kPts} b.)` : '—';
+
+                tr.innerHTML = `
+                    <td class="p-3 font-black ${row.finish > 0 ? 'text-amber-400' : 'text-slate-500'}">${row.finish > 0 ? row.finish + '.' : '—'}</td>
+                    <td class="p-3">
+                        <div class="font-bold text-white flex items-center gap-2 flex-wrap">${flagHtml}<span>${riderName}</span>${hiddenBadge}</div>
+                        <div class="text-[11px] text-slate-400">${subMeta}</div>
+                    </td>
+                    <td class="p-3 text-center font-bold text-slate-200 tabular-nums">${row.fPts} b.</td>
+                    <td class="p-3 text-center text-xs font-bold ${row.sPts > 0 ? 'text-emerald-400' : 'text-slate-500'} tabular-nums">${sprintText}</td>
+                    <td class="p-3 text-center text-xs font-bold ${row.kPts > 0 ? 'text-red-400' : 'text-slate-500'} tabular-nums">${komText}</td>
+                    <td class="p-3 text-right font-black text-amber-400 tabular-nums">${row.total} b.</td>
+                    <td class="p-3 text-right text-xs font-bold text-pink-300 tabular-nums whitespace-nowrap">${row.pinkPts} b. <span class="text-slate-500 font-normal">(×${row.handicap})</span></td>
+                    <td class="p-3 text-right whitespace-nowrap">
+                        <button type="button" onclick="editClassicRaceRiderResult('${escapeHtml(raceId)}', '${escapeHtml(row.riderId)}')" class="bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-slate-950 px-2.5 py-1.5 rounded-lg text-xs font-bold transition mr-1" title="Načíst do formuláře k úpravě">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button type="button" onclick="deleteClassicRaceRiderResult('${escapeHtml(raceId)}', '${escapeHtml(row.riderId)}')" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition" title="Smazat výsledek ze závodu">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
         }
 
         // ============================================================
@@ -6653,9 +7008,9 @@
             const roundsEl = document.getElementById('admin-virtual-rounds-summary');
             const finishersEl = document.getElementById('admin-virtual-finishers-summary');
 
-            const { stats: vStats, playedCount } = calculateVirtualRiderTotals();
+            const { stats: vStats, playedCount, totalSeriesRounds } = calculateVirtualRiderTotals();
             const wfCount = Object.values(vStats).filter(st => st.winterFinisherBonus > 0).length;
-            if (roundsEl) roundsEl.textContent = `Odehraná kola: ${playedCount}`;
+            if (roundsEl) roundsEl.textContent = `Odehraná kola: ${playedCount} / ${totalSeriesRounds}`;
             if (finishersEl) finishersEl.textContent = `Winter Finisher (+25 b.): ${wfCount}`;
 
             if (!tbody) return;
@@ -8850,6 +9205,7 @@
             populateAdminSelects();
             populatePublicRaceResultsSelect();
             renderAdminCalendarTable();
+            renderAdminClassicResultsTable();
             renderAdminVirtualStageTable();
             renderCalendar();
             renderPublicLeaderboards();
@@ -8861,6 +9217,7 @@
                 populateAdminSelects();
                 populatePublicRaceResultsSelect();
                 renderAdminCalendarTable();
+                renderAdminClassicResultsTable();
                 renderAdminVirtualStageTable();
                 renderCalendar();
                 renderPublicLeaderboards();
@@ -8975,6 +9332,7 @@
                 populateAdminSelects();
                 populatePublicRaceResultsSelect();
                 renderAdminCalendarTable();
+                renderAdminClassicResultsTable();
                 renderAdminVirtualStageTable();
                 renderCalendar();
                 renderPublicLeaderboards();
@@ -8993,6 +9351,7 @@
                 populateAdminSelects();
                 populatePublicRaceResultsSelect();
                 renderAdminCalendarTable();
+                renderAdminClassicResultsTable();
                 renderAdminVirtualStageTable();
                 renderCalendar();
                 renderPublicVirtualLeaderboards();
@@ -9071,6 +9430,7 @@
                 populateAdminSelects();
                 populatePublicRaceResultsSelect();
                 renderAdminCalendarTable();
+                renderAdminClassicResultsTable();
                 renderAdminVirtualStageTable();
                 renderCalendar();
                 renderPublicLeaderboards();
@@ -10922,6 +11282,7 @@
                     renderAdminMotorsTable();
                     renderAdminBrandFlagsTable();
                     renderAdminCalendarTable();
+                    renderAdminClassicResultsTable();
                     renderAdminVirtualStageTable();
                     renderAdminRidersTable();
                     renderAdminRidersDbTable();
@@ -10940,6 +11301,8 @@
                     renderSiteBackground();
                     renderHeader();
                     renderFooter();
+                    updateClassicSinglePointsPreview();
+                    updateVirtualSinglePointsPreview();
                     showModal("Úspěch", "Data byla úspěšně obnovena ze zálohy!");
                 } catch(err) {
                     showModal("Chyba", "Neplatný formát JSON souboru.");
@@ -10979,6 +11342,8 @@
                 renderHeader();
                 renderFooter();
                 filterMotorReferenceCatalog();
+                renderAdminClassicResultsTable();
+                updateClassicSinglePointsPreview();
                 updateVirtualSinglePointsPreview();
             }, 300);
         };
