@@ -110,46 +110,25 @@
             pointer-events: auto;
         }
         .news-header-caption {
-            max-height: 140px;
+            max-height: 180px;
             opacity: 1;
+            margin-bottom: 1.25rem;
             transform: translateY(0);
             overflow: hidden;
-            transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.35s ease, transform 0.3s ease;
+            transition: max-height 0.35s ease, opacity 0.3s ease, margin-bottom 0.35s ease, transform 0.3s ease;
         }
         .news-hover-caption .news-header-caption {
             max-height: 0;
             opacity: 0;
-            margin-top: 0 !important;
+            margin-bottom: 0;
             transform: translateY(-6px);
             pointer-events: none;
         }
-        .news-hover-caption .news-header-wrap:hover .news-header-caption,
-        .news-hover-caption .news-header-wrap:focus-within .news-header-caption {
-            max-height: 140px;
+        .news-hover-caption:hover .news-header-caption,
+        .news-hover-caption:focus-within .news-header-caption {
+            max-height: 180px;
             opacity: 1;
-            margin-top: 0.25rem !important;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-        .news-card-desc {
-            max-height: 360px;
-            opacity: 1;
-            transform: translateY(0);
-            overflow: hidden;
-            transition: max-height 0.35s ease, opacity 0.28s ease, margin-top 0.3s ease, transform 0.28s ease;
-        }
-        .news-hover-caption .news-card-item .news-card-desc {
-            max-height: 0;
-            opacity: 0;
-            margin-top: 0 !important;
-            transform: translateY(-5px);
-            pointer-events: none;
-        }
-        .news-hover-caption .news-card-item:hover .news-card-desc,
-        .news-hover-caption .news-card-item:focus-within .news-card-desc {
-            max-height: 360px;
-            opacity: 1;
-            margin-top: 0.625rem !important;
+            margin-bottom: 1.25rem;
             transform: translateY(0);
             pointer-events: auto;
         }
@@ -280,6 +259,7 @@
                 transform: translateX(0);
             }
             .partner-slider-caption,
+            .news-header-caption,
             .sponsor-badges-reveal,
             .team-extra-riders-reveal,
             .team-more-riders-chevron {
@@ -1252,56 +1232,56 @@
 
             <!-- Public News Subview (Events, Race YouTube Videos & E-Bike World News) -->
             <div id="subview-news" class="hidden space-y-4 sm:space-y-6">
-                <div class="bg-[#111827] border border-slate-800 p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl shadow-2xl space-y-5">
-                    <div class="news-header-wrap flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-                        <div>
-                            <h3 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2.5 sm:gap-3">
-                                <i class="fa-solid fa-newspaper text-amber-400 shrink-0"></i>
-                                <span data-i18n="news_page_title">News – Události, Videa ze závodů &amp; Svět e-biků</span>
-                            </h3>
-                            <p class="news-header-caption text-xs sm:text-sm text-slate-400 mt-1">
-                                Sledujte nadcházející události, sestřihy a YouTube videa z virtuálních (ROUVY) i klasických závodů a čerstvé novinky ze světa elektrokol.
-                            </p>
-                        </div>
+                <div class="bg-[#111827] border border-slate-800 p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl shadow-2xl">
+                    <div class="news-header-caption">
+                        <h3 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2.5 sm:gap-3">
+                            <i class="fa-solid fa-newspaper text-amber-400 shrink-0"></i>
+                            <span data-i18n="news_page_title">News – Události, Videa ze závodů &amp; Svět e-biků</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            Sledujte nadcházející události, sestřihy a YouTube videa z virtuálních (ROUVY) i klasických závodů a čerstvé novinky ze světa elektrokol.
+                        </p>
                     </div>
 
-                    <!-- Filter Tabs & Search Bar -->
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
-                        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto sm:flex-wrap pb-1 sm:pb-0 scrollbar-none">
-                            <button type="button" id="news-filter-btn-all" onclick="switchPublicNewsFilter('all')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-lg transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                                <i class="fa-solid fa-layer-group"></i> Vše
-                            </button>
-                            <button type="button" id="news-filter-btn-event" onclick="switchPublicNewsFilter('event')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                                <i class="fa-solid fa-bullhorn text-amber-400"></i> Nadcházející události
-                            </button>
-                            <button type="button" id="news-filter-btn-video" onclick="switchPublicNewsFilter('video')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                                <i class="fa-brands fa-youtube text-red-400"></i> Videa ze závodů
-                            </button>
-                            <button type="button" id="news-filter-btn-video_virtual" onclick="switchPublicNewsFilter('video_virtual')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                                <i class="fa-solid fa-vr-cardboard text-sky-400"></i> Virtual (ROUVY)
-                            </button>
-                            <button type="button" id="news-filter-btn-video_classic" onclick="switchPublicNewsFilter('video_classic')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                                <i class="fa-solid fa-trophy text-amber-400"></i> Klasika (Tours)
-                            </button>
-                            <button type="button" id="news-filter-btn-ebike" onclick="switchPublicNewsFilter('ebike')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                                <i class="fa-solid fa-bolt text-emerald-400"></i> Svět e-biků
-                            </button>
+                    <div class="space-y-5">
+                        <!-- Filter Tabs & Search Bar -->
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto sm:flex-wrap pb-1 sm:pb-0 scrollbar-none">
+                                <button type="button" id="news-filter-btn-all" onclick="switchPublicNewsFilter('all')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-lg transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                    <i class="fa-solid fa-layer-group"></i> Vše
+                                </button>
+                                <button type="button" id="news-filter-btn-event" onclick="switchPublicNewsFilter('event')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                    <i class="fa-solid fa-bullhorn text-amber-400"></i> Nadcházející události
+                                </button>
+                                <button type="button" id="news-filter-btn-video" onclick="switchPublicNewsFilter('video')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                    <i class="fa-brands fa-youtube text-red-400"></i> Videa ze závodů
+                                </button>
+                                <button type="button" id="news-filter-btn-video_virtual" onclick="switchPublicNewsFilter('video_virtual')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                    <i class="fa-solid fa-vr-cardboard text-sky-400"></i> Virtual (ROUVY)
+                                </button>
+                                <button type="button" id="news-filter-btn-video_classic" onclick="switchPublicNewsFilter('video_classic')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                    <i class="fa-solid fa-trophy text-amber-400"></i> Klasika (Tours)
+                                </button>
+                                <button type="button" id="news-filter-btn-ebike" onclick="switchPublicNewsFilter('ebike')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                    <i class="fa-solid fa-bolt text-emerald-400"></i> Svět e-biků
+                                </button>
+                            </div>
+                            <div class="w-full lg:w-64 shrink-0">
+                                <input type="text" id="public-news-search" oninput="renderPublicNews()" class="w-full bg-slate-900/90 border border-slate-700 text-slate-200 placeholder-slate-500 rounded-xl px-3.5 py-2 text-xs font-semibold outline-none focus:border-amber-400" placeholder="🔍 Hledat v novinkách a videích...">
+                            </div>
                         </div>
-                        <div class="w-full lg:w-64 shrink-0">
-                            <input type="text" id="public-news-search" oninput="renderPublicNews()" class="w-full bg-slate-900/90 border border-slate-700 text-slate-200 placeholder-slate-500 rounded-xl px-3.5 py-2 text-xs font-semibold outline-none focus:border-amber-400" placeholder="🔍 Hledat v novinkách a videích...">
-                        </div>
-                    </div>
 
-                    <!-- Pinned / Featured News Container -->
-                    <div id="public-news-featured-wrap" class="hidden space-y-3">
-                        <div class="text-xs uppercase tracking-wider font-black text-amber-300 flex items-center gap-2">
-                            <i class="fa-solid fa-thumbtack"></i> Hlavní a připnuté novinky
+                        <!-- Pinned / Featured News Container -->
+                        <div id="public-news-featured-wrap" class="hidden space-y-3">
+                            <div class="text-xs uppercase tracking-wider font-black text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-thumbtack"></i> Hlavní a připnuté novinky
+                            </div>
+                            <div id="public-news-featured-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5"></div>
                         </div>
-                        <div id="public-news-featured-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5"></div>
-                    </div>
 
-                    <!-- Main News Cards Grid -->
-                    <div id="public-news-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
+                        <!-- Main News Cards Grid -->
+                        <div id="public-news-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
+                    </div>
                 </div>
             </div>
 
@@ -3316,7 +3296,7 @@
                                 </span>
                             </div>
                             <p class="text-xs text-slate-400 leading-relaxed">
-                                Při aktivaci jsou divákům v sekci News bez najetí myší viditelné <strong class="text-slate-200">pouze nadpisy, náhledy videí/obrázků a štítky</strong>. Textové popisky se automaticky skryjí a plynule se objeví až po najetí šipkou myši (stejně jako u slideru partnerů).
+                                Při aktivaci se divákům bez najetí myší skryje <strong class="text-slate-200">pouze hlavní úvodní popisek sekce News</strong> (symbol, nadpis <em>„News – Události, Videa ze závodů &amp; Svět e-biků“</em> a podtitulek) a plynule se zobrazí až po najetí šipkou myši (stejně jako u slideru partnerů). <strong class="text-slate-200">Texty u jednotlivých příspěvků zůstávají vždy viditelné.</strong>
                             </p>
                         </div>
                         <button type="button" id="btn-toggle-news-hover-mode" onclick="toggleNewsHoverCaptionMode()" class="w-full md:w-auto shrink-0 px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow">
@@ -12306,7 +12286,7 @@
             const previewText = isLongText ? rawText.slice(0, isFeatured ? 255 : 180).trim() + '…' : rawText;
 
             const card = document.createElement('article');
-            card.className = `news-card-item rounded-2xl bg-gradient-to-br from-[#131c31] via-[#0f172a] to-[#0b1220] border-2 ${meta.borderClass} shadow-xl overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5`;
+            card.className = `rounded-2xl bg-gradient-to-br from-[#131c31] via-[#0f172a] to-[#0b1220] border-2 ${meta.borderClass} shadow-xl overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5`;
 
             let mediaBlock = '';
             if (ytId) {
@@ -12348,7 +12328,7 @@
                             ${escapeHtml(item.title || '')}
                         </h4>
                         ${item.location ? `<div class="text-[11px] font-bold text-sky-300/90 flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-sky-400 shrink-0"></i><span class="truncate">${escapeHtml(item.location)}</span></div>` : ''}
-                        <p class="news-card-desc text-xs text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(previewText)}</p>
+                        <p class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(previewText)}</p>
                     </div>
                 </div>
                 <div class="px-4 sm:px-5 pb-4 pt-2 border-t border-slate-800/70 flex items-center justify-between gap-2 flex-wrap">
@@ -12745,8 +12725,8 @@
                 showModal(
                     "Nastavení News uloženo",
                     newsHideCaptionUntilHover
-                        ? "Speciální funkce byla AKTIVOVÁNA. Divákům se textový popisek v News skryje a zobrazí se až po najetí šipkou myši."
-                        : "Speciální funkce byla DEAKTIVOVÁNA. Textové popisky v News jsou opět trvale viditelné."
+                        ? "Speciální funkce byla AKTIVOVÁNA. Hlavní popisek sekce News (symbol, nadpis a podtitulek) se bez myši skryje a zobrazí se až po najetí šipkou myši. Texty u příspěvků zůstávají trvale viditelné."
+                        : "Speciální funkce byla DEAKTIVOVÁNA. Hlavní popisek sekce News je opět trvale viditelný."
                 );
             } else {
                 newsHideCaptionUntilHover = prevState;
