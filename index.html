@@ -386,17 +386,17 @@
     <header id="site-header" class="bg-[#0f172a] text-white shadow-xl border-b border-slate-800 relative z-40">
         <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-3 sm:py-4 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 lg:gap-4">
             <div class="flex items-center space-x-2.5 sm:space-x-3 w-full lg:w-auto min-w-0">
-                <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
-                    <div id="site-header-logo-wrap" class="shrink-0">
+                <a id="site-header-home-link" href="#home" onclick="return handleHeaderHomeClick(event)" title="Přejít na hlavní stránku webu" aria-label="Hlavní stránka webu" class="group flex items-center space-x-2.5 sm:space-x-3 min-w-0 cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 transition hover:opacity-95">
+                    <div id="site-header-logo-wrap" class="shrink-0 transition-transform duration-200 group-hover:scale-[1.03]">
                         <div class="bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 p-2 sm:p-3 rounded-xl sm:rounded-2xl font-black text-base sm:text-2xl shadow-lg flex items-center justify-center transform -rotate-2">
                             <i class="fa-solid fa-bolt"></i>
                         </div>
                     </div>
                     <div class="min-w-0">
-                        <h1 id="site-header-brand" class="text-base sm:text-xl lg:text-2xl font-black tracking-wider uppercase text-white leading-tight break-words">Central Europe <span class="text-amber-400">e-MTB Tour</span> <span class="text-[10px] sm:text-xs bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full font-bold ml-1 align-middle">2027</span></h1>
+                        <h1 id="site-header-brand" class="text-base sm:text-xl lg:text-2xl font-black tracking-wider uppercase text-white leading-tight break-words group-hover:text-amber-50 transition-colors">Central Europe <span class="text-amber-400">e-MTB Tour</span> <span class="text-[10px] sm:text-xs bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full font-bold ml-1 align-middle">2027</span></h1>
                         <p id="site-header-subtitle" class="text-[10px] sm:text-xs text-slate-400 font-semibold tracking-wide truncate sm:whitespace-normal">CZ • SK • PL • DE • AT • HU | Official Pro Series</p>
                     </div>
-                </div>
+                </a>
             </div>
             
             <div class="flex items-center justify-between lg:justify-end w-full lg:w-auto gap-2 sm:gap-3 flex-wrap">
@@ -431,7 +431,7 @@
                     <button onclick="switchMainTab('rules')" id="btn-tab-rules" class="text-[11px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition flex items-center gap-1.5 sm:gap-2 text-slate-200 shadow-sm whitespace-nowrap">
                         <i class="fa-solid fa-book-open text-amber-400"></i> <span data-i18n="nav_rules">Pravidla bodování</span>
                     </button>
-                    <button onclick="switchMainTab('public')" id="btn-tab-public" class="text-[11px] sm:text-xs font-black px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 transition flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-amber-400/20 whitespace-nowrap">
+                    <button onclick="switchMainTab('public')" id="btn-tab-public" class="hidden text-[11px] sm:text-xs font-black px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 transition flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-amber-400/20 whitespace-nowrap">
                         <i class="fa-solid fa-globe text-slate-950"></i> <span data-i18n="nav_public">Veřejný web</span>
                     </button>
                     <button onclick="handleAdminNavClick()" id="btn-tab-admin" class="text-[11px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition flex items-center gap-1.5 sm:gap-2 text-slate-200 shadow-sm whitespace-nowrap">
@@ -2678,6 +2678,28 @@
                             </div>
                         </div>
 
+                        <div class="pt-4 border-t border-slate-800 space-y-3">
+                            <h4 class="text-xs uppercase tracking-wider font-black text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-house"></i> Navigace v horní liště (odkaz na hlavní stránku webu)
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/40 cursor-pointer transition select-none">
+                                    <input type="checkbox" id="header-edit-hide-public-btn" checked onchange="previewHeaderLive()" class="mt-0.5 w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                                    <div class="space-y-0.5">
+                                        <div class="text-xs font-black text-white">Skrýt tlačítko „Veřejný web“</div>
+                                        <div class="text-[11px] text-slate-400 leading-relaxed">Tlačítko <strong>Veřejný web</strong> zmizí z horní navigační lišty pro čistší vzhled hlavičky.</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-400/40 cursor-pointer transition select-none">
+                                    <input type="checkbox" id="header-edit-logo-home-link" checked onchange="previewHeaderLive()" class="mt-0.5 w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                                    <div class="space-y-0.5">
+                                        <div class="text-xs font-black text-white">Klikací Logo a Hlavní název (Domů)</div>
+                                        <div class="text-[11px] text-slate-400 leading-relaxed">Kliknutí na logo nebo hlavní název webu v hlavičce přepne diváka rovnou na hlavní stránku webu.</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
                         <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-3">
                             <button type="button" onclick="saveHeaderConfig()" class="w-full sm:w-auto px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition">
                                 <i class="fa-solid fa-floppy-disk mr-1.5"></i> Uložit Top Header
@@ -3875,7 +3897,9 @@
             logoType: 'icon',
             logoUrl: '',
             logoHeight: 48,
-            logoBgStyle: 'none'
+            logoBgStyle: 'none',
+            hidePublicNavButton: true,
+            logoHomeLinkEnabled: true
         };
         let headerConfig = JSON.parse(JSON.stringify(defaultHeaderConfig));
 
@@ -4462,6 +4486,9 @@
                 renderAdminFooterEditor();
                 renderAdminBackgroundEditor();
                 switchAdminSubTab(currentAdminSubTab);
+            }
+            if (typeof applyHeaderNavVisibility === 'function') {
+                applyHeaderNavVisibility(headerConfig);
             }
         }
 
@@ -10251,6 +10278,45 @@
             return `<div class="bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 p-2.5 sm:p-3 rounded-2xl font-black text-lg sm:text-2xl shadow-lg flex items-center justify-center transform -rotate-2"><i class="fa-solid fa-bolt"></i></div>`;
         }
 
+        function handleHeaderHomeClick(event) {
+            if (event) event.preventDefault();
+            const isEnabled = !headerConfig || headerConfig.logoHomeLinkEnabled !== false;
+            if (!isEnabled) return false;
+            switchMainTab('public');
+            switchPublicSubTab('leaderboards');
+            if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            return false;
+        }
+
+        function applyHeaderNavVisibility(cfg) {
+            const targetCfg = cfg || headerConfig || defaultHeaderConfig;
+            const hidePublicBtn = targetCfg.hidePublicNavButton !== false;
+            const logoHomeEnabled = targetCfg.logoHomeLinkEnabled !== false;
+
+            const publicBtn = document.getElementById('btn-tab-public');
+            if (publicBtn) {
+                publicBtn.classList.toggle('hidden', hidePublicBtn);
+            }
+
+            const homeLink = document.getElementById('site-header-home-link');
+            if (homeLink) {
+                homeLink.classList.toggle('cursor-pointer', logoHomeEnabled);
+                homeLink.classList.toggle('cursor-default', !logoHomeEnabled);
+                homeLink.classList.toggle('hover:opacity-95', logoHomeEnabled);
+                if (logoHomeEnabled) {
+                    homeLink.setAttribute('href', '#home');
+                    homeLink.setAttribute('title', 'Přejít na hlavní stránku webu');
+                    homeLink.setAttribute('aria-label', 'Hlavní stránka webu');
+                } else {
+                    homeLink.removeAttribute('href');
+                    homeLink.removeAttribute('title');
+                    homeLink.removeAttribute('aria-label');
+                }
+            }
+        }
+
         function renderHeader(overrideCfg) {
             const cfg = overrideCfg ? { ...headerConfig, ...overrideCfg } : headerConfig;
             const logoWrapEl = document.getElementById('site-header-logo-wrap');
@@ -10272,6 +10338,7 @@
                 subEl.textContent = cfg.subtitle || '';
                 subEl.classList.toggle('hidden', !String(cfg.subtitle || '').trim());
             }
+            applyHeaderNavVisibility(cfg);
             const nextTitle = String(cfg.pageTitle || '').trim() || defaultHeaderConfig.pageTitle;
             if (document.title !== nextTitle) {
                 document.title = nextTitle;
@@ -10300,6 +10367,8 @@
 
         function getHeaderEditorDraft() {
             const heightRaw = Number(document.getElementById('header-edit-logo-height')?.value);
+            const hidePublicEl = document.getElementById('header-edit-hide-public-btn');
+            const logoHomeEl = document.getElementById('header-edit-logo-home-link');
             return {
                 brandTitle: document.getElementById('header-edit-brand-title')?.value ?? headerConfig.brandTitle,
                 brandAccent: document.getElementById('header-edit-brand-accent')?.value ?? headerConfig.brandAccent,
@@ -10309,7 +10378,9 @@
                 logoType: document.getElementById('header-edit-logo-type')?.value === 'image' ? 'image' : 'icon',
                 logoUrl: document.getElementById('header-edit-logo-url')?.value ?? headerConfig.logoUrl,
                 logoHeight: Number.isFinite(heightRaw) ? Math.min(80, Math.max(28, heightRaw)) : (headerConfig.logoHeight || 48),
-                logoBgStyle: document.getElementById('header-edit-logo-bg')?.value || headerConfig.logoBgStyle || 'none'
+                logoBgStyle: document.getElementById('header-edit-logo-bg')?.value || headerConfig.logoBgStyle || 'none',
+                hidePublicNavButton: hidePublicEl ? !!hidePublicEl.checked : (headerConfig.hidePublicNavButton !== false),
+                logoHomeLinkEnabled: logoHomeEl ? !!logoHomeEl.checked : (headerConfig.logoHomeLinkEnabled !== false)
             };
         }
 
@@ -10415,7 +10486,9 @@
                 logoType: draft.logoType === 'image' ? 'image' : 'icon',
                 logoUrl: normalizedUrl,
                 logoHeight: Math.min(80, Math.max(28, Number(draft.logoHeight) || 48)),
-                logoBgStyle: draft.logoBgStyle === 'light' || draft.logoBgStyle === 'dark' ? draft.logoBgStyle : 'none'
+                logoBgStyle: draft.logoBgStyle === 'light' || draft.logoBgStyle === 'dark' ? draft.logoBgStyle : 'none',
+                hidePublicNavButton: draft.hidePublicNavButton !== false,
+                logoHomeLinkEnabled: draft.logoHomeLinkEnabled !== false
             };
 
             const estimatedBytes = JSON.stringify({ teams, riders, calendar, ageCategories, webPartners, headerConfig, footerConfig, raceResults }).length;
@@ -10475,6 +10548,10 @@
             setInputSafe('header-edit-logo-url', headerConfig.logoUrl || '');
             setInputSafe('header-edit-logo-height', Math.min(80, Math.max(28, Number(headerConfig.logoHeight) || 48)));
             setInputSafe('header-edit-logo-bg', headerConfig.logoBgStyle || 'none');
+            const hidePublicEl = document.getElementById('header-edit-hide-public-btn');
+            if (hidePublicEl) hidePublicEl.checked = headerConfig.hidePublicNavButton !== false;
+            const logoHomeEl = document.getElementById('header-edit-logo-home-link');
+            if (logoHomeEl) logoHomeEl.checked = headerConfig.logoHomeLinkEnabled !== false;
             toggleHeaderLogoTypeInputs();
             updateHeaderLogoPreview(headerConfig);
         }
