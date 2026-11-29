@@ -109,6 +109,50 @@
             transform: translateY(0);
             pointer-events: auto;
         }
+        .news-header-caption {
+            max-height: 140px;
+            opacity: 1;
+            transform: translateY(0);
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.35s ease, transform 0.3s ease;
+        }
+        .news-hover-caption .news-header-caption {
+            max-height: 0;
+            opacity: 0;
+            margin-top: 0 !important;
+            transform: translateY(-6px);
+            pointer-events: none;
+        }
+        .news-hover-caption .news-header-wrap:hover .news-header-caption,
+        .news-hover-caption .news-header-wrap:focus-within .news-header-caption {
+            max-height: 140px;
+            opacity: 1;
+            margin-top: 0.25rem !important;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .news-card-desc {
+            max-height: 360px;
+            opacity: 1;
+            transform: translateY(0);
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.28s ease, margin-top 0.3s ease, transform 0.28s ease;
+        }
+        .news-hover-caption .news-card-item .news-card-desc {
+            max-height: 0;
+            opacity: 0;
+            margin-top: 0 !important;
+            transform: translateY(-5px);
+            pointer-events: none;
+        }
+        .news-hover-caption .news-card-item:hover .news-card-desc,
+        .news-hover-caption .news-card-item:focus-within .news-card-desc {
+            max-height: 360px;
+            opacity: 1;
+            margin-top: 0.625rem !important;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
         .sponsor-badges-reveal {
             max-height: 260px;
             opacity: 1;
@@ -1209,17 +1253,16 @@
             <!-- Public News Subview (Events, Race YouTube Videos & E-Bike World News) -->
             <div id="subview-news" class="hidden space-y-4 sm:space-y-6">
                 <div class="bg-[#111827] border border-slate-800 p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl shadow-2xl space-y-5">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                    <div class="news-header-wrap flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
                         <div>
                             <h3 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2.5 sm:gap-3">
                                 <i class="fa-solid fa-newspaper text-amber-400 shrink-0"></i>
                                 <span data-i18n="news_page_title">News – Události, Videa ze závodů &amp; Svět e-biků</span>
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            <p class="news-header-caption text-xs sm:text-sm text-slate-400 mt-1">
                                 Sledujte nadcházející události, sestřihy a YouTube videa z virtuálních (ROUVY) i klasických závodů a čerstvé novinky ze světa elektrokol.
                             </p>
                         </div>
-                        <span id="public-news-count" class="text-xs font-black text-amber-300 bg-amber-400/10 border border-amber-400/30 px-3.5 py-1.5 rounded-xl whitespace-nowrap w-fit">Celkem příspěvků: 0</span>
                     </div>
 
                     <!-- Filter Tabs & Search Bar -->
@@ -3260,6 +3303,27 @@
                         <span id="admin-news-count" class="text-xs font-black text-amber-300 bg-amber-400/10 border border-amber-400/30 px-3.5 py-1.5 rounded-xl whitespace-nowrap w-fit">Celkem příspěvků: 0</span>
                     </div>
 
+                    <!-- Special News Mode Toggle: Hide Text Descriptions Until Hover -->
+                    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <h4 class="text-sm font-black text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                                    Speciální funkce News: Skrytý textový popisek bez myši
+                                </h4>
+                                <span id="news-hover-mode-status" class="text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+                                    Neaktivní
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Při aktivaci jsou divákům v sekci News bez najetí myší viditelné <strong class="text-slate-200">pouze nadpisy, náhledy videí/obrázků a štítky</strong>. Textové popisky se automaticky skryjí a plynule se objeví až po najetí šipkou myši (stejně jako u slideru partnerů).
+                            </p>
+                        </div>
+                        <button type="button" id="btn-toggle-news-hover-mode" onclick="toggleNewsHoverCaptionMode()" class="w-full md:w-auto shrink-0 px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow">
+                            <i class="fa-solid fa-eye-slash"></i> Aktivovat skrytí popisku
+                        </button>
+                    </div>
+
                     <!-- Add / Edit News Post Form -->
                     <div class="bg-[#0f172a] p-5 rounded-2xl border border-slate-800 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -4271,6 +4335,7 @@
             }
         ];
         let newsItems = JSON.parse(JSON.stringify(defaultNewsItems));
+        let newsHideCaptionUntilHover = false;
         let teams = defaultTeams;
         let riders = defaultRiders;
         let calendar = defaultCalendar;
@@ -4614,6 +4679,9 @@
                     if (Array.isArray(data.newsItems)) {
                         newsItems = data.newsItems;
                     }
+                    if (typeof data.newsHideCaptionUntilHover === 'boolean') {
+                        newsHideCaptionUntilHover = data.newsHideCaptionUntilHover;
+                    }
                 } else if (window.auth && window.auth.currentUser) {
                     saveData();
                 }
@@ -4629,6 +4697,7 @@
                 renderCalendar();
                 renderTeamsAndRidersView();
                 renderPublicNews();
+                updateNewsHoverCaptionUI();
                 renderWebPartnersSlider();
                 renderSiteBackground();
                 renderHeader();
@@ -4680,6 +4749,7 @@
             raceResults = {};
             virtualRaceResults = {};
             newsItems = JSON.parse(JSON.stringify(defaultNewsItems));
+            newsHideCaptionUntilHover = false;
             youtubeVideoId = 'dQw4w9WgXcQ';
             isHeroVideoEnabled = true;
             footerConfig = JSON.parse(JSON.stringify(defaultFooterConfig));
@@ -4695,6 +4765,7 @@
             renderPublicRaceResults();
             renderCalendar();
             renderPublicNews();
+            updateNewsHoverCaptionUI();
             renderWebPartnersSlider();
             renderSiteBackground();
             renderHeader();
@@ -4722,6 +4793,7 @@
                     raceResults,
                     virtualRaceResults,
                     newsItems,
+                    newsHideCaptionUntilHover,
                     availableBrands,
                     brandFlags,
                     availableMotors,
@@ -12234,7 +12306,7 @@
             const previewText = isLongText ? rawText.slice(0, isFeatured ? 255 : 180).trim() + '…' : rawText;
 
             const card = document.createElement('article');
-            card.className = `rounded-2xl bg-gradient-to-br from-[#131c31] via-[#0f172a] to-[#0b1220] border-2 ${meta.borderClass} shadow-xl overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5`;
+            card.className = `news-card-item rounded-2xl bg-gradient-to-br from-[#131c31] via-[#0f172a] to-[#0b1220] border-2 ${meta.borderClass} shadow-xl overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5`;
 
             let mediaBlock = '';
             if (ytId) {
@@ -12276,7 +12348,7 @@
                             ${escapeHtml(item.title || '')}
                         </h4>
                         ${item.location ? `<div class="text-[11px] font-bold text-sky-300/90 flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-sky-400 shrink-0"></i><span class="truncate">${escapeHtml(item.location)}</span></div>` : ''}
-                        <p class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(previewText)}</p>
+                        <p class="news-card-desc text-xs text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(previewText)}</p>
                     </div>
                 </div>
                 <div class="px-4 sm:px-5 pb-4 pt-2 border-t border-slate-800/70 flex items-center justify-between gap-2 flex-wrap">
@@ -12291,17 +12363,18 @@
         }
 
         function renderPublicNews() {
-            const countEl = document.getElementById('public-news-count');
             const featuredWrap = document.getElementById('public-news-featured-wrap');
             const featuredGrid = document.getElementById('public-news-featured-grid');
             const grid = document.getElementById('public-news-grid');
             const searchEl = document.getElementById('public-news-search');
+            updateNewsHoverCaptionUI();
             if (!grid) return;
 
             const q = normalizeImportText(searchEl ? searchEl.value : '');
             const allPublished = (Array.isArray(newsItems) ? newsItems : []).filter(item => item && item.published !== false);
 
-            let filtered = allPublished.filter(item => {
+            // Preserve manual order managed in Admin -> News
+            const filtered = allPublished.filter(item => {
                 if (currentPublicNewsFilter === 'video') {
                     if (item.category !== 'video_virtual' && item.category !== 'video_classic' && !extractYouTubeVideoId(item.youtubeUrl)) return false;
                 } else if (currentPublicNewsFilter !== 'all') {
@@ -12313,18 +12386,6 @@
                 }
                 return true;
             });
-
-            filtered.sort((a, b) => {
-                if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
-                const dA = getNewsSortTimestamp(a);
-                const dB = getNewsSortTimestamp(b);
-                if (dB !== dA) return dB - dA;
-                return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
-            });
-
-            if (countEl) {
-                countEl.textContent = `Celkem příspěvků: ${filtered.length}`;
-            }
 
             if (featuredGrid) featuredGrid.innerHTML = '';
             grid.innerHTML = '';
@@ -12647,32 +12708,111 @@
             }
         }
 
+        function updateNewsHoverCaptionUI() {
+            const subviewEl = document.getElementById('subview-news');
+            const statusEl = document.getElementById('news-hover-mode-status');
+            const btnEl = document.getElementById('btn-toggle-news-hover-mode');
+
+            if (subviewEl) {
+                subviewEl.classList.toggle('news-hover-caption', !!newsHideCaptionUntilHover);
+            }
+            if (statusEl) {
+                if (newsHideCaptionUntilHover) {
+                    statusEl.textContent = 'Aktivní';
+                    statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                } else {
+                    statusEl.textContent = 'Neaktivní';
+                    statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+                }
+            }
+            if (btnEl) {
+                if (newsHideCaptionUntilHover) {
+                    btnEl.className = 'w-full md:w-auto shrink-0 px-5 py-3 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow';
+                    btnEl.innerHTML = '<i class="fa-solid fa-eye"></i> Deaktivovat skrytí popisku';
+                } else {
+                    btnEl.className = 'w-full md:w-auto shrink-0 px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow';
+                    btnEl.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Aktivovat skrytí popisku';
+                }
+            }
+        }
+
+        async function toggleNewsHoverCaptionMode() {
+            const prevState = newsHideCaptionUntilHover;
+            newsHideCaptionUntilHover = !newsHideCaptionUntilHover;
+            updateNewsHoverCaptionUI();
+            const res = await saveData();
+            if (res.ok) {
+                showModal(
+                    "Nastavení News uloženo",
+                    newsHideCaptionUntilHover
+                        ? "Speciální funkce byla AKTIVOVÁNA. Divákům se textový popisek v News skryje a zobrazí se až po najetí šipkou myši."
+                        : "Speciální funkce byla DEAKTIVOVÁNA. Textové popisky v News jsou opět trvale viditelné."
+                );
+            } else {
+                newsHideCaptionUntilHover = prevState;
+                updateNewsHoverCaptionUI();
+                showModal("Chyba databáze Firebase", `Změna nastavení News se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function moveNewsItem(id, direction) {
+            if (!Array.isArray(newsItems) || newsItems.length < 2) return;
+            const filterEl = document.getElementById('admin-news-filter');
+            const filter = filterEl ? filterEl.value : 'all';
+
+            // Find visible items matching the active admin filter so arrows always swap with the visual neighbor
+            const visibleIndices = [];
+            newsItems.forEach((item, idx) => {
+                if (filter === 'all' || item.category === filter) {
+                    visibleIndices.push(idx);
+                }
+            });
+
+            const visPos = visibleIndices.findIndex(idx => newsItems[idx] && newsItems[idx].id === id);
+            if (visPos === -1) return;
+            const targetVisPos = visPos + direction;
+            if (targetVisPos < 0 || targetVisPos >= visibleIndices.length) return;
+
+            const idxA = visibleIndices[visPos];
+            const idxB = visibleIndices[targetVisPos];
+            const prevItems = JSON.parse(JSON.stringify(newsItems));
+
+            const tmp = newsItems[idxA];
+            newsItems[idxA] = newsItems[idxB];
+            newsItems[idxB] = tmp;
+
+            renderPublicNews();
+            renderAdminNewsList();
+            const res = await saveData();
+            if (!res.ok) {
+                newsItems = prevItems;
+                renderPublicNews();
+                renderAdminNewsList();
+                showModal("Chyba databáze Firebase", `Změna pořadí příspěvků News se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
         function renderAdminNewsList() {
             const listEl = document.getElementById('admin-news-list');
             const countEl = document.getElementById('admin-news-count');
             const filterEl = document.getElementById('admin-news-filter');
             const filter = filterEl ? filterEl.value : 'all';
 
+            updateNewsHoverCaptionUI();
             const all = Array.isArray(newsItems) ? newsItems : [];
             if (countEl) countEl.textContent = `Celkem příspěvků: ${all.length}`;
             if (!listEl) return;
             listEl.innerHTML = '';
 
-            let filtered = all.filter(item => filter === 'all' || item.category === filter);
-            filtered.sort((a, b) => {
-                if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
-                const dA = getNewsSortTimestamp(a);
-                const dB = getNewsSortTimestamp(b);
-                if (dB !== dA) return dB - dA;
-                return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
-            });
+            // Preserve manual order of newsItems
+            const filtered = all.filter(item => filter === 'all' || item.category === filter);
 
             if (filtered.length === 0) {
                 listEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 italic">V této kategorii zatím nejsou žádné příspěvky News. Přidejte první příspěvek výše.</div>';
                 return;
             }
 
-            filtered.forEach(item => {
+            filtered.forEach((item, idx) => {
                 const meta = getNewsCategoryMeta(item.category);
                 const ytId = extractYouTubeVideoId(item.youtubeUrl);
                 const isPub = item.published !== false;
@@ -12682,6 +12822,7 @@
                 row.innerHTML = `
                     <div class="min-w-0 space-y-1">
                         <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-black text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-lg">#${idx + 1}</span>
                             <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 rounded-lg border ${meta.badgeClass}">
                                 <i class="fa-solid ${meta.icon}"></i> ${escapeHtml(meta.shortLabel)}
                             </span>
@@ -12694,6 +12835,12 @@
                         <div class="text-xs text-slate-400 truncate max-w-2xl">${escapeHtml(item.content || '')}</div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                        <button type="button" onclick="moveNewsItem('${escapeHtml(item.id)}', -1)" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 disabled:opacity-35 disabled:cursor-not-allowed transition" title="Posunout nahoru">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </button>
+                        <button type="button" onclick="moveNewsItem('${escapeHtml(item.id)}', 1)" ${idx === filtered.length - 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 disabled:opacity-35 disabled:cursor-not-allowed transition" title="Posunout dolů">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </button>
                         <button type="button" onclick="toggleNewsPinned('${escapeHtml(item.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${item.pinned ? 'bg-amber-400/20 text-amber-300 border-amber-400/50' : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-amber-300'}" title="${item.pinned ? 'Odepnout' : 'Připnout nahoru'}">
                             <i class="fa-solid fa-thumbtack"></i>
                         </button>
@@ -12713,7 +12860,7 @@
         }
 
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems };
+            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -12785,6 +12932,9 @@
                     if (Array.isArray(data.newsItems)) {
                         newsItems = data.newsItems;
                     }
+                    if (typeof data.newsHideCaptionUntilHover === 'boolean') {
+                        newsHideCaptionUntilHover = data.newsHideCaptionUntilHover;
+                    }
                     saveData();
                     updateHeroVideoPlayer();
                     updateSponsorsHoverModeUI();
@@ -12812,6 +12962,7 @@
                     renderPublicRaceResults();
                     renderTeamsAndRidersView();
                     renderPublicNews();
+                    updateNewsHoverCaptionUI();
                     renderWebPartnersSlider();
                     renderSiteBackground();
                     renderHeader();
@@ -12853,6 +13004,7 @@
                 populatePublicRaceResultsSelect();
                 renderCalendar();
                 renderPublicNews();
+                updateNewsHoverCaptionUI();
                 renderWebPartnersSlider();
                 renderSiteBackground();
                 renderHeader();
