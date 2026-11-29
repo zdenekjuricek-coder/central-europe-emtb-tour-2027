@@ -426,17 +426,23 @@
                     </div>
                 </div>
 
-                <!-- Navigation Action Buttons -->
+                <!-- Navigation Action Buttons & Hamburger Main Menu -->
                 <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
-                    <button onclick="switchMainTab('rules')" id="btn-tab-rules" class="text-[11px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition flex items-center gap-1.5 sm:gap-2 text-slate-200 shadow-sm whitespace-nowrap">
-                        <i class="fa-solid fa-book-open text-amber-400"></i> <span data-i18n="nav_rules">Pravidla bodování</span>
-                    </button>
                     <button onclick="switchMainTab('public')" id="btn-tab-public" class="hidden text-[11px] sm:text-xs font-black px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 transition flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-amber-400/20 whitespace-nowrap">
                         <i class="fa-solid fa-globe text-slate-950"></i> <span data-i18n="nav_public">Veřejný web</span>
                     </button>
-                    <button onclick="handleAdminNavClick()" id="btn-tab-admin" class="text-[11px] sm:text-xs font-bold px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition flex items-center gap-1.5 sm:gap-2 text-slate-200 shadow-sm whitespace-nowrap">
-                        <i class="fa-solid fa-lock text-amber-400"></i> <span data-i18n="nav_admin">Administrace</span>
-                    </button>
+
+                    <!-- Main Menu Dropdown (Hamburger ☰) -->
+                    <div class="relative shrink-0">
+                        <button type="button" onclick="toggleMainMenuDropdown()" id="main-menu-dropdown-btn" aria-haspopup="true" aria-expanded="false" class="bg-slate-800/90 hover:bg-slate-800 text-slate-100 border border-slate-700 hover:border-amber-400/60 text-[11px] sm:text-xs rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 focus:outline-none focus:border-amber-400 font-black flex items-center gap-2 transition shadow-sm whitespace-nowrap">
+                            <i class="fa-solid fa-bars text-amber-400 text-sm"></i>
+                            <span data-i18n="nav_main_menu">Hlavní menu</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] ml-0.5 text-slate-400"></i>
+                        </button>
+                        <div id="main-menu-dropdown-menu" class="hidden absolute right-0 mt-2 w-64 bg-slate-900/98 border border-slate-700 rounded-2xl shadow-2xl z-50 overflow-hidden py-1.5 backdrop-blur-md">
+                            <div id="main-menu-dropdown-list" class="divide-y divide-slate-800/60"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2706,6 +2712,97 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- Top Header Main Menu (☰) Items Editor -->
+                    <div class="bg-[#0f172a] p-5 rounded-2xl border border-slate-800 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-xs uppercase tracking-wider font-black text-amber-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-bars"></i> Hlavní menu (položky rozevíracího seznamu ☰)
+                                </h4>
+                                <p class="text-[11px] text-slate-400 mt-1">
+                                    Spravujte položky zobrazené pod tlačítkem se symbolem tří čárek (<strong>☰ Hlavní menu</strong>) v horní hlavičce. Ve výchozím stavu obsahuje <strong>Pravidla bodování</strong> a <strong>Administraci</strong> a můžete přidávat libovolné další sekce webu nebo externí odkazy.
+                                </p>
+                            </div>
+                            <span id="admin-header-menu-count" class="text-xs font-bold text-amber-300 bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-xl whitespace-nowrap shrink-0">Celkem položek: 2</span>
+                        </div>
+
+                        <!-- Add / Edit Main Menu Item Form -->
+                        <div class="bg-slate-900/75 p-4 rounded-2xl border border-slate-800 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-black text-white uppercase tracking-wider">Přidat / upravit položku Hlavního menu</span>
+                                <span id="header-menu-edit-badge" class="hidden text-[11px] font-black text-amber-300 bg-amber-400/15 border border-amber-400/35 px-2.5 py-0.5 rounded-lg">Režim úprav položky</span>
+                            </div>
+                            <input type="hidden" id="edit-header-menu-id" value="">
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                                <div>
+                                    <label for="new-header-menu-label" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Název položky v menu</label>
+                                    <input type="text" id="new-header-menu-label" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. Registrace, Kalendář, Kontakt">
+                                </div>
+                                <div>
+                                    <label for="new-header-menu-type" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Typ odkazu</label>
+                                    <select id="new-header-menu-type" onchange="toggleHeaderMenuTypeInputs()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                        <option value="internal">Sekce tohoto webu</option>
+                                        <option value="external">Externí URL / E-mail / Telefon</option>
+                                    </select>
+                                </div>
+                                <div id="header-menu-internal-wrap">
+                                    <label for="new-header-menu-internal" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Cílová sekce webu</label>
+                                    <select id="new-header-menu-internal" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                        <option value="rules">Pravidla bodování</option>
+                                        <option value="admin">Administrace</option>
+                                        <option value="leaderboards">Žebříčky (Tours)</option>
+                                        <option value="virtual_leaderboards">Žebříčky (Virtual)</option>
+                                        <option value="race_results">Výsledky dle závodů</option>
+                                        <option value="calendar">Kalendář 2027</option>
+                                        <option value="teams">Týmy a Jezdci</option>
+                                        <option value="video">Prezentační video</option>
+                                    </select>
+                                </div>
+                                <div id="header-menu-url-wrap" class="hidden">
+                                    <label for="new-header-menu-url" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Cílová URL / E-mail / Tel.</label>
+                                    <input type="text" id="new-header-menu-url" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-medium focus:border-amber-400 outline-none" placeholder="https://... nebo info@web.cz">
+                                </div>
+                                <div>
+                                    <label for="new-header-menu-icon" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Ikona položky</label>
+                                    <select id="new-header-menu-icon" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                        <option value="fa-book-open">📖 Kniha (Pravidla)</option>
+                                        <option value="fa-lock">🔒 Zámek (Administrace)</option>
+                                        <option value="fa-trophy">🏆 Trofej (Žebříčky)</option>
+                                        <option value="fa-vr-cardboard">🥽 Virtuální závody</option>
+                                        <option value="fa-list-check">📋 Výsledky závodů</option>
+                                        <option value="fa-calendar-days">📅 Kalendář</option>
+                                        <option value="fa-users">👥 Týmy a jezdci</option>
+                                        <option value="fa-play">▶️ Video</option>
+                                        <option value="fa-arrow-up-right-from-square">↗️ Externí odkaz</option>
+                                        <option value="fa-link">🔗 Odkaz / Web</option>
+                                        <option value="fa-envelope">✉️ E-mail / Kontakt</option>
+                                        <option value="fa-phone">📞 Telefon</option>
+                                        <option value="fa-camera">📷 Fotogalerie</option>
+                                        <option value="fa-pen-to-square">📝 Registrace</option>
+                                        <option value="fa-circle-info">ℹ️ Informace</option>
+                                        <option value="fa-star">⭐ Speciální / Novinka</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <button type="button" id="btn-save-header-menu-item" onclick="saveHeaderMenuItem()" class="w-full sm:w-auto px-5 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition">
+                                    <i class="fa-solid fa-plus mr-1.5"></i> Přidat položku do Hlavního menu
+                                </button>
+                                <button type="button" id="btn-cancel-edit-header-menu" onclick="cancelEditHeaderMenuItem()" class="hidden px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold rounded-xl text-xs transition">
+                                    Zrušit úpravu
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Existing Main Menu Items List -->
+                        <div class="space-y-2">
+                            <div class="text-xs uppercase tracking-wider font-black text-slate-400">Aktuální položky v Hlavním menu (pořadí shora dolů)</div>
+                            <div id="admin-header-menu-list" class="divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-slate-900/50 overflow-hidden"></div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Admin Sub-Content: Manufacturer Brand Flags -->
@@ -3151,6 +3248,7 @@
                 nav_rules: "Pravidla bodování",
                 nav_public: "Veřejný web",
                 nav_admin: "Administrace",
+                nav_main_menu: "Hlavní menu",
                 sub_leaderboards: "Žebříčky (Tours)",
                 sub_race_results: "Výsledky dle závodů",
                 sub_calendar: "Kalendář 2027",
@@ -3236,6 +3334,7 @@
                 nav_rules: "Pravidlá bodovania",
                 nav_public: "Verejný web",
                 nav_admin: "Administrácia",
+                nav_main_menu: "Hlavné menu",
                 sub_leaderboards: "Rebríčky (Tours)",
                 sub_race_results: "Výsledky podľa pretekov",
                 sub_calendar: "Kalendár 2027",
@@ -3321,6 +3420,7 @@
                 nav_rules: "Zasady punktacji",
                 nav_public: "Portal publiczny",
                 nav_admin: "Administracja",
+                nav_main_menu: "Menu główne",
                 sub_leaderboards: "Rankingi (Tours)",
                 sub_race_results: "Wyniki wg wyścigów",
                 sub_calendar: "Kalendarz 2027",
@@ -3406,6 +3506,7 @@
                 nav_rules: "Reglement",
                 nav_public: "Öffentliches Portal",
                 nav_admin: "Administration",
+                nav_main_menu: "Hauptmenü",
                 sub_leaderboards: "Ranglisten",
                 sub_race_results: "Ergebnisse nach Rennen",
                 sub_calendar: "Kalender 2027",
@@ -3491,6 +3592,7 @@
                 nav_rules: "Scoring Rules",
                 nav_public: "Public Portal",
                 nav_admin: "Administration",
+                nav_main_menu: "Main Menu",
                 sub_leaderboards: "Leaderboards",
                 sub_race_results: "Results per Race",
                 sub_calendar: "2027 Calendar",
@@ -3577,8 +3679,27 @@
         let currentLang = 'cs';
 
         function toggleLangDropdown() {
+            closeMainMenuDropdown();
             const menu = document.getElementById('lang-dropdown-menu');
-            menu.classList.toggle('hidden');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function closeMainMenuDropdown() {
+            const menu = document.getElementById('main-menu-dropdown-menu');
+            const btn = document.getElementById('main-menu-dropdown-btn');
+            if (menu) menu.classList.add('hidden');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleMainMenuDropdown() {
+            const langMenu = document.getElementById('lang-dropdown-menu');
+            if (langMenu) langMenu.classList.add('hidden');
+            const menu = document.getElementById('main-menu-dropdown-menu');
+            const btn = document.getElementById('main-menu-dropdown-btn');
+            if (!menu) return;
+            const willOpen = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !willOpen);
+            if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         }
 
         function selectLanguage(lang, label, countryCode) {
@@ -3610,6 +3731,11 @@
             const menu = document.getElementById('lang-dropdown-menu');
             if (btn && menu && !btn.contains(e.target) && !menu.contains(e.target)) {
                 menu.classList.add('hidden');
+            }
+            const mmBtn = document.getElementById('main-menu-dropdown-btn');
+            const mmMenu = document.getElementById('main-menu-dropdown-menu');
+            if (mmBtn && mmMenu && !mmBtn.contains(e.target) && !mmMenu.contains(e.target)) {
+                closeMainMenuDropdown();
             }
         });
 
@@ -3899,7 +4025,11 @@
             logoHeight: 48,
             logoBgStyle: 'none',
             hidePublicNavButton: true,
-            logoHomeLinkEnabled: true
+            logoHomeLinkEnabled: true,
+            menuItems: [
+                { id: 'hm_rules', label: 'Pravidla bodování', type: 'internal', target: 'rules', icon: 'fa-book-open' },
+                { id: 'hm_admin', label: 'Administrace', type: 'internal', target: 'admin', icon: 'fa-lock' }
+            ]
         };
         let headerConfig = JSON.parse(JSON.stringify(defaultHeaderConfig));
 
@@ -4185,7 +4315,10 @@
                     if (data.headerConfig && typeof data.headerConfig === 'object') {
                         headerConfig = {
                             ...JSON.parse(JSON.stringify(defaultHeaderConfig)),
-                            ...data.headerConfig
+                            ...data.headerConfig,
+                            menuItems: Array.isArray(data.headerConfig.menuItems)
+                                ? data.headerConfig.menuItems
+                                : JSON.parse(JSON.stringify(defaultHeaderConfig.menuItems))
                         };
                     }
                     if (data.backgroundConfig && typeof data.backgroundConfig === 'object') {
@@ -4489,6 +4622,12 @@
             }
             if (typeof applyHeaderNavVisibility === 'function') {
                 applyHeaderNavVisibility(headerConfig);
+            }
+            if (typeof renderHeaderMainMenu === 'function') {
+                renderHeaderMainMenu(headerConfig);
+            }
+            if (typeof closeMainMenuDropdown === 'function') {
+                closeMainMenuDropdown();
             }
         }
 
@@ -10317,6 +10456,95 @@
             }
         }
 
+        function sanitizeHeaderMenuIcon(rawIcon, fallbackTarget) {
+            const cleaned = String(rawIcon || '').trim();
+            if (/^fa-[a-z0-9-]+$/i.test(cleaned)) return cleaned;
+            const defaultsByTarget = {
+                rules: 'fa-book-open',
+                admin: 'fa-lock',
+                leaderboards: 'fa-trophy',
+                virtual_leaderboards: 'fa-vr-cardboard',
+                race_results: 'fa-list-check',
+                calendar: 'fa-calendar-days',
+                teams: 'fa-users',
+                video: 'fa-play'
+            };
+            return defaultsByTarget[fallbackTarget] || 'fa-link';
+        }
+
+        function handleHeaderMenuItemClick(target) {
+            closeMainMenuDropdown();
+            handleFooterInternalLink(target);
+        }
+
+        function renderHeaderMainMenu(overrideCfg) {
+            const cfg = overrideCfg || headerConfig || defaultHeaderConfig;
+            const listEl = document.getElementById('main-menu-dropdown-list');
+            const btnEl = document.getElementById('main-menu-dropdown-btn');
+            const items = Array.isArray(cfg.menuItems) ? cfg.menuItems : defaultHeaderConfig.menuItems;
+
+            if (btnEl) {
+                const isMenuSectionActive = (currentMainTab === 'rules' || currentMainTab === 'admin');
+                btnEl.className = isMenuSectionActive
+                    ? "bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-300 text-[11px] sm:text-xs rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 focus:outline-none font-black flex items-center gap-2 transition shadow-lg shadow-amber-400/20 whitespace-nowrap"
+                    : "bg-slate-800/90 hover:bg-slate-800 text-slate-100 border border-slate-700 hover:border-amber-400/60 text-[11px] sm:text-xs rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 focus:outline-none focus:border-amber-400 font-black flex items-center gap-2 transition shadow-sm whitespace-nowrap";
+                const barsIcon = btnEl.querySelector('i.fa-bars');
+                if (barsIcon) {
+                    barsIcon.classList.toggle('text-slate-950', isMenuSectionActive);
+                    barsIcon.classList.toggle('text-amber-400', !isMenuSectionActive);
+                }
+                const chevronIcon = btnEl.querySelector('i.fa-chevron-down');
+                if (chevronIcon) {
+                    chevronIcon.classList.toggle('text-slate-950', isMenuSectionActive);
+                    chevronIcon.classList.toggle('text-slate-400', !isMenuSectionActive);
+                }
+            }
+
+            if (!listEl) return;
+            listEl.innerHTML = '';
+
+            if (items.length === 0) {
+                listEl.innerHTML = `<div class="px-4 py-3 text-xs text-slate-500 italic text-center">Menu neobsahuje žádné položky</div>`;
+                return;
+            }
+
+            items.forEach(item => {
+                if (!item || !String(item.label || '').trim()) return;
+                const isInternal = item.type === 'internal';
+                const iconClass = sanitizeHeaderMenuIcon(item.icon, isInternal ? item.target : '');
+
+                if (isInternal) {
+                    const safeTarget = footerInternalTargetLabels[item.target] ? item.target : 'rules';
+                    const isActive =
+                        (safeTarget === 'rules' && currentMainTab === 'rules') ||
+                        (safeTarget === 'admin' && currentMainTab === 'admin') ||
+                        (currentMainTab === 'public' && currentPublicSubTab === safeTarget);
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = isActive
+                        ? "w-full text-left px-4 py-3 text-xs font-black bg-amber-400/15 text-amber-300 flex items-center gap-3 transition"
+                        : "w-full text-left px-4 py-3 text-xs font-bold text-slate-200 hover:bg-slate-800 hover:text-amber-400 flex items-center gap-3 transition";
+                    btn.setAttribute('onclick', `handleHeaderMenuItemClick('${escapeHtml(safeTarget)}')`);
+                    btn.innerHTML = `<i class="fa-solid ${escapeHtml(iconClass)} w-4 text-center ${isActive ? 'text-amber-400' : 'text-amber-400/90'}"></i><span class="truncate">${escapeHtml(item.label)}</span>`;
+                    listEl.appendChild(btn);
+                } else {
+                    const safeHref = normalizeFooterExternalUrl(item.target);
+                    if (!safeHref) return;
+                    const a = document.createElement('a');
+                    a.href = safeHref;
+                    if (/^https?:\/\//i.test(safeHref)) {
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                    }
+                    a.setAttribute('onclick', 'closeMainMenuDropdown()');
+                    a.className = "w-full text-left px-4 py-3 text-xs font-bold text-slate-200 hover:bg-slate-800 hover:text-amber-400 flex items-center justify-between gap-2 transition";
+                    a.innerHTML = `<span class="flex items-center gap-3 min-w-0"><i class="fa-solid ${escapeHtml(iconClass)} w-4 text-center text-amber-400/90 shrink-0"></i><span class="truncate">${escapeHtml(item.label)}</span></span><i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-500 shrink-0"></i>`;
+                    listEl.appendChild(a);
+                }
+            });
+        }
+
         function renderHeader(overrideCfg) {
             const cfg = overrideCfg ? { ...headerConfig, ...overrideCfg } : headerConfig;
             const logoWrapEl = document.getElementById('site-header-logo-wrap');
@@ -10339,6 +10567,7 @@
                 subEl.classList.toggle('hidden', !String(cfg.subtitle || '').trim());
             }
             applyHeaderNavVisibility(cfg);
+            renderHeaderMainMenu(cfg);
             const nextTitle = String(cfg.pageTitle || '').trim() || defaultHeaderConfig.pageTitle;
             if (document.title !== nextTitle) {
                 document.title = nextTitle;
@@ -10488,7 +10717,10 @@
                 logoHeight: Math.min(80, Math.max(28, Number(draft.logoHeight) || 48)),
                 logoBgStyle: draft.logoBgStyle === 'light' || draft.logoBgStyle === 'dark' ? draft.logoBgStyle : 'none',
                 hidePublicNavButton: draft.hidePublicNavButton !== false,
-                logoHomeLinkEnabled: draft.logoHomeLinkEnabled !== false
+                logoHomeLinkEnabled: draft.logoHomeLinkEnabled !== false,
+                menuItems: Array.isArray(headerConfig.menuItems)
+                    ? headerConfig.menuItems
+                    : JSON.parse(JSON.stringify(defaultHeaderConfig.menuItems))
             };
 
             const estimatedBytes = JSON.stringify({ teams, riders, calendar, ageCategories, webPartners, headerConfig, footerConfig, raceResults }).length;
@@ -10514,11 +10746,12 @@
         }
 
         async function resetHeaderToDefault() {
-            if (!confirm("Opravdu chcete obnovit všechny texty a logo v horní hlavičce (Top Header) do výchozího nastavení?")) return;
+            if (!confirm("Opravdu chcete obnovit všechny texty, logo i položky Hlavního menu v horní hlavičce (Top Header) do výchozího nastavení?")) return;
             const prevHeaderConfig = JSON.parse(JSON.stringify(headerConfig));
             headerConfig = JSON.parse(JSON.stringify(defaultHeaderConfig));
             const infoEl = document.getElementById('header-edit-logo-file-info');
             if (infoEl) infoEl.textContent = '';
+            cancelEditHeaderMenuItem();
             renderHeader();
             renderAdminHeaderEditor();
             const res = await saveData();
@@ -10530,6 +10763,236 @@
                 renderAdminHeaderEditor();
                 showModal("Chyba databáze Firebase", `Obnovení horní hlavičky se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
             }
+        }
+
+        function toggleHeaderMenuTypeInputs() {
+            const typeEl = document.getElementById('new-header-menu-type');
+            const internalWrap = document.getElementById('header-menu-internal-wrap');
+            const urlWrap = document.getElementById('header-menu-url-wrap');
+            const isInternal = !typeEl || typeEl.value === 'internal';
+            if (internalWrap) internalWrap.classList.toggle('hidden', !isInternal);
+            if (urlWrap) urlWrap.classList.toggle('hidden', isInternal);
+        }
+
+        async function saveHeaderMenuItem() {
+            const editId = document.getElementById('edit-header-menu-id')?.value.trim() || '';
+            const label = document.getElementById('new-header-menu-label')?.value.trim() || '';
+            const type = document.getElementById('new-header-menu-type')?.value === 'external' ? 'external' : 'internal';
+            const internalTarget = document.getElementById('new-header-menu-internal')?.value || 'rules';
+            const rawUrl = document.getElementById('new-header-menu-url')?.value.trim() || '';
+            const icon = sanitizeHeaderMenuIcon(document.getElementById('new-header-menu-icon')?.value, internalTarget);
+
+            if (!label) {
+                showModal("Chyba", "Zadejte prosím název položky v Hlavním menu!");
+                return;
+            }
+
+            let target = internalTarget;
+            if (type === 'external') {
+                target = normalizeFooterExternalUrl(rawUrl);
+                if (!target) {
+                    showModal("Chyba", "Zadejte prosím platnou URL adresu, e-mail nebo telefonní číslo!");
+                    return;
+                }
+            }
+
+            if (!Array.isArray(headerConfig.menuItems)) {
+                headerConfig.menuItems = JSON.parse(JSON.stringify(defaultHeaderConfig.menuItems));
+            }
+
+            const prevItems = JSON.parse(JSON.stringify(headerConfig.menuItems));
+
+            if (editId) {
+                const existing = headerConfig.menuItems.find(item => item.id === editId);
+                if (existing) {
+                    existing.label = label;
+                    existing.type = type;
+                    existing.target = target;
+                    existing.icon = icon;
+                }
+            } else {
+                headerConfig.menuItems.push({
+                    id: 'hm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    label,
+                    type,
+                    target,
+                    icon
+                });
+            }
+
+            cancelEditHeaderMenuItem();
+            renderHeader();
+            renderAdminHeaderMenuList();
+            const res = await saveData();
+            if (res.ok) {
+                showModal("Úspěch", editId ? `Položka "${label}" v Hlavním menu byla upravena a uložena do Firebase!` : `Položka "${label}" byla přidána do Hlavního menu a uložena do Firebase!`);
+            } else {
+                headerConfig.menuItems = prevItems;
+                renderHeader();
+                renderAdminHeaderMenuList();
+                showModal("Chyba databáze Firebase", `Změna Hlavního menu se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        function editHeaderMenuItem(id) {
+            const items = Array.isArray(headerConfig.menuItems) ? headerConfig.menuItems : [];
+            const item = items.find(x => x.id === id);
+            if (!item) return;
+
+            const editIdEl = document.getElementById('edit-header-menu-id');
+            const labelEl = document.getElementById('new-header-menu-label');
+            const typeEl = document.getElementById('new-header-menu-type');
+            const intEl = document.getElementById('new-header-menu-internal');
+            const urlEl = document.getElementById('new-header-menu-url');
+            const iconEl = document.getElementById('new-header-menu-icon');
+
+            if (editIdEl) editIdEl.value = item.id;
+            if (labelEl) labelEl.value = item.label || '';
+            if (typeEl) typeEl.value = item.type === 'external' ? 'external' : 'internal';
+            toggleHeaderMenuTypeInputs();
+            if (item.type === 'external') {
+                if (urlEl) urlEl.value = item.target || '';
+            } else {
+                if (intEl) intEl.value = item.target || 'rules';
+                if (urlEl) urlEl.value = '';
+            }
+            if (iconEl) iconEl.value = sanitizeHeaderMenuIcon(item.icon, item.target);
+
+            const btnSave = document.getElementById('btn-save-header-menu-item');
+            const btnCancel = document.getElementById('btn-cancel-edit-header-menu');
+            const badge = document.getElementById('header-menu-edit-badge');
+            if (btnSave) btnSave.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1.5"></i> Uložit změny položky';
+            if (btnCancel) btnCancel.classList.remove('hidden');
+            if (badge) badge.classList.remove('hidden');
+            if (labelEl && typeof labelEl.focus === 'function') labelEl.focus();
+        }
+
+        function cancelEditHeaderMenuItem() {
+            const editIdEl = document.getElementById('edit-header-menu-id');
+            const labelEl = document.getElementById('new-header-menu-label');
+            const typeEl = document.getElementById('new-header-menu-type');
+            const intEl = document.getElementById('new-header-menu-internal');
+            const urlEl = document.getElementById('new-header-menu-url');
+            const iconEl = document.getElementById('new-header-menu-icon');
+            const btnSave = document.getElementById('btn-save-header-menu-item');
+            const btnCancel = document.getElementById('btn-cancel-edit-header-menu');
+            const badge = document.getElementById('header-menu-edit-badge');
+
+            if (editIdEl) editIdEl.value = '';
+            if (labelEl) labelEl.value = '';
+            if (typeEl) typeEl.value = 'internal';
+            if (intEl) intEl.value = 'rules';
+            if (urlEl) urlEl.value = '';
+            if (iconEl) iconEl.value = 'fa-book-open';
+            toggleHeaderMenuTypeInputs();
+            if (btnSave) btnSave.innerHTML = '<i class="fa-solid fa-plus mr-1.5"></i> Přidat položku do Hlavního menu';
+            if (btnCancel) btnCancel.classList.add('hidden');
+            if (badge) badge.classList.add('hidden');
+        }
+
+        async function moveHeaderMenuItem(id, direction) {
+            if (!Array.isArray(headerConfig.menuItems)) return;
+            const idx = headerConfig.menuItems.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            const targetIdx = idx + direction;
+            if (targetIdx < 0 || targetIdx >= headerConfig.menuItems.length) return;
+
+            const prevItems = JSON.parse(JSON.stringify(headerConfig.menuItems));
+            const tmp = headerConfig.menuItems[idx];
+            headerConfig.menuItems[idx] = headerConfig.menuItems[targetIdx];
+            headerConfig.menuItems[targetIdx] = tmp;
+
+            renderHeader();
+            renderAdminHeaderMenuList();
+            const res = await saveData();
+            if (!res.ok) {
+                headerConfig.menuItems = prevItems;
+                renderHeader();
+                renderAdminHeaderMenuList();
+                showModal("Chyba databáze Firebase", `Změna pořadí v Hlavním menu se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function deleteHeaderMenuItem(id) {
+            const items = Array.isArray(headerConfig.menuItems) ? headerConfig.menuItems : [];
+            const item = items.find(x => x.id === id);
+            if (!item) return;
+
+            const remainingAdminCount = items.filter(x => x.id !== id && x.type === 'internal' && x.target === 'admin').length;
+            const confirmMsg = (item.type === 'internal' && item.target === 'admin' && remainingAdminCount === 0)
+                ? `Pozor: odstraňujete poslední odkaz na „Administraci“ z Hlavního menu (do administrace se pak dostanete pouze přes Footer). Opravdu chcete položku "${item.label}" smazat?`
+                : `Opravdu chcete odstranit položku "${item.label}" z Hlavního menu?`;
+
+            if (!confirm(confirmMsg)) return;
+
+            const prevItems = JSON.parse(JSON.stringify(headerConfig.menuItems));
+            if (document.getElementById('edit-header-menu-id')?.value === id) {
+                cancelEditHeaderMenuItem();
+            }
+            headerConfig.menuItems = items.filter(x => x.id !== id);
+            renderHeader();
+            renderAdminHeaderMenuList();
+            const res = await saveData();
+            if (!res.ok) {
+                headerConfig.menuItems = prevItems;
+                renderHeader();
+                renderAdminHeaderMenuList();
+                showModal("Chyba databáze Firebase", `Smazání položky Hlavního menu se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        function renderAdminHeaderMenuList() {
+            const listEl = document.getElementById('admin-header-menu-list');
+            const countEl = document.getElementById('admin-header-menu-count');
+            const items = Array.isArray(headerConfig.menuItems) ? headerConfig.menuItems : [];
+
+            if (countEl) countEl.textContent = `Celkem položek: ${items.length}`;
+            if (!listEl) return;
+            listEl.innerHTML = '';
+
+            if (items.length === 0) {
+                listEl.innerHTML = '<div class="p-5 text-center text-xs text-slate-500 italic">V Hlavním menu zatím nejsou žádné položky. Přidejte první položku výše.</div>';
+                return;
+            }
+
+            items.forEach((item, idx) => {
+                const isInternal = item.type === 'internal';
+                const iconClass = sanitizeHeaderMenuIcon(item.icon, isInternal ? item.target : '');
+                const targetDisplay = isInternal
+                    ? `Sekce webu: ${footerInternalTargetLabels[item.target] || item.target}`
+                    : item.target;
+
+                const row = document.createElement('div');
+                row.className = "flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 hover:bg-slate-800/50 transition";
+                row.innerHTML = `
+                    <div class="min-w-0 space-y-0.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-black text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-lg">#${idx + 1}</span>
+                            <i class="fa-solid ${escapeHtml(iconClass)} text-amber-400 text-xs w-4 text-center"></i>
+                            <span class="text-sm font-black text-white">${escapeHtml(item.label)}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg border ${isInternal ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}">
+                                ${isInternal ? 'Sekce webu' : 'Externí / Kontakt'}
+                            </span>
+                        </div>
+                        <div class="text-xs text-slate-400 truncate">${escapeHtml(targetDisplay)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="moveHeaderMenuItem('${escapeHtml(item.id)}', -1)" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 disabled:opacity-35 disabled:cursor-not-allowed transition" title="Posunout nahoru">
+                            <i class="fa-solid fa-arrow-up"></i>
+                        </button>
+                        <button type="button" onclick="moveHeaderMenuItem('${escapeHtml(item.id)}', 1)" ${idx === items.length - 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 disabled:opacity-35 disabled:cursor-not-allowed transition" title="Posunout dolů">
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </button>
+                        <button type="button" onclick="editHeaderMenuItem('${escapeHtml(item.id)}')" class="bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-slate-950 px-2.5 py-1.5 rounded-lg text-xs font-bold transition" title="Upravit položku">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button type="button" onclick="deleteHeaderMenuItem('${escapeHtml(item.id)}')" class="bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white px-2.5 py-1.5 rounded-lg text-xs font-bold transition" title="Smazat položku">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
         }
 
         function renderAdminHeaderEditor() {
@@ -10554,6 +11017,8 @@
             if (logoHomeEl) logoHomeEl.checked = headerConfig.logoHomeLinkEnabled !== false;
             toggleHeaderLogoTypeInputs();
             updateHeaderLogoPreview(headerConfig);
+            toggleHeaderMenuTypeInputs();
+            renderAdminHeaderMenuList();
         }
 
         function populateBrandFlagCountrySelect() {
@@ -11320,7 +11785,10 @@
                     if (data.headerConfig && typeof data.headerConfig === 'object') {
                         headerConfig = {
                             ...JSON.parse(JSON.stringify(defaultHeaderConfig)),
-                            ...data.headerConfig
+                            ...data.headerConfig,
+                            menuItems: Array.isArray(data.headerConfig.menuItems)
+                                ? data.headerConfig.menuItems
+                                : JSON.parse(JSON.stringify(defaultHeaderConfig.menuItems))
                         };
                     }
                     if (data.footerConfig && typeof data.footerConfig === 'object') {
