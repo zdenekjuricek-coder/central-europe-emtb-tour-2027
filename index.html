@@ -3326,7 +3326,7 @@
                                     </span>
                                 </div>
                                 <p class="text-xs text-slate-400 leading-relaxed">
-                                    Prohledává internet v reálném čase (svět e-biků, pohony a motory, <strong class="text-slate-200">čínské novinky DJI Avinox, Bafang, Ananda, Mivice, Truckrun</strong> a <strong class="text-slate-200">slevy u výrobců</strong>) a připraví hotové české návrhy článků pro diváky do sekce <strong class="text-violet-300">AI News</strong>.
+                                    Prohledává internet i <strong class="text-red-300">YouTube videa</strong> v reálném čase (svět e-biků, pohony a motory, <strong class="text-slate-200">čínské novinky DJI Avinox, Bafang, Ananda, Mivice, Truckrun</strong> a <strong class="text-slate-200">slevy u výrobců</strong>) a připraví hotové české návrhy článků včetně přehratelných videí do sekce <strong class="text-violet-300">AI News</strong>.
                                 </p>
                             </div>
                             <button type="button" id="btn-toggle-ai-radar-body" onclick="toggleAiNewsRadarPanel()" class="w-full lg:w-auto shrink-0 px-4 py-2.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs transition flex items-center justify-center gap-2">
@@ -3356,13 +3356,22 @@
                                             </button>
                                         </div>
                                     </div>
-                                    <div class="lg:col-span-3">
-                                        <label for="ai-news-model" class="block text-[11px] uppercase font-black text-slate-400 mb-1">AI model Gemini</label>
-                                        <select id="ai-news-model" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-xs font-bold focus:border-violet-400 outline-none">
-                                            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Doporučeno)</option>
-                                            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Detailní analýza)</option>
-                                            <option value="gemini-2.0-flash">Gemini 2.0 Flash (Záložní)</option>
-                                        </select>
+                                    <div class="lg:col-span-3 space-y-1.5">
+                                        <label for="ai-news-model" class="block text-[11px] uppercase font-black text-slate-400">AI model Gemini</label>
+                                        <div class="flex gap-1.5">
+                                            <select id="ai-news-model" onchange="handleAiNewsModelSelectChange()" class="flex-1 min-w-0 bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-xs font-bold focus:border-violet-400 outline-none">
+                                                <option value="gemini-3.8-flash" selected>Gemini 3.8 Flash (Doporučeno)</option>
+                                                <option value="gemini-3.8-pro">Gemini 3.8 Pro (Detailní analýza)</option>
+                                                <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
+                                                <option value="gemini-2.5-flash">Gemini 2.5 Flash (Starší účty)</option>
+                                                <option value="gemini-2.5-pro">Gemini 2.5 Pro (Starší účty)</option>
+                                                <option value="__custom__">Vlastní název modelu…</option>
+                                            </select>
+                                            <button type="button" onclick="fetchAvailableGeminiModels()" class="px-2.5 py-2 bg-slate-800 hover:bg-slate-700 text-violet-300 border border-slate-700 rounded-xl text-xs shrink-0" title="Načíst dostupné modely pro můj API klíč">
+                                                <i class="fa-solid fa-arrows-rotate" id="ai-news-models-refresh-icon"></i>
+                                            </button>
+                                        </div>
+                                        <input type="text" id="ai-news-custom-model" class="hidden w-full bg-slate-800 border border-violet-500/50 text-white rounded-xl px-3 py-2 text-xs font-mono focus:border-violet-400 outline-none" placeholder="např. gemini-3.8-flash">
                                     </div>
                                     <div class="lg:col-span-4 flex flex-wrap gap-2">
                                         <button type="button" onclick="saveAiNewsApiKey()" class="flex-1 px-3.5 py-2.5 bg-violet-500/25 hover:bg-violet-500/35 text-violet-200 border border-violet-400/40 font-black rounded-xl text-xs transition whitespace-nowrap">
@@ -3384,7 +3393,7 @@
                                 <div class="text-xs uppercase tracking-wider font-black text-amber-300 flex items-center gap-2">
                                     <i class="fa-solid fa-satellite-dish"></i> Sledované oblasti &amp; parametry skenu
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-2.5">
                                     <label class="flex items-start gap-2.5 cursor-pointer select-none bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 rounded-xl p-3 transition">
                                         <input type="checkbox" id="ai-news-topic-ebike" checked class="w-4 h-4 mt-0.5 accent-emerald-400 rounded cursor-pointer shrink-0">
                                         <span class="text-xs">
@@ -3413,6 +3422,13 @@
                                             <span class="text-[11px] text-slate-400">Výprodeje, akční ceny a slevy u výrobců a e-shopů</span>
                                         </span>
                                     </label>
+                                    <label class="flex items-start gap-2.5 cursor-pointer select-none bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-red-500/45 rounded-xl p-3 transition">
+                                        <input type="checkbox" id="ai-news-topic-youtube" checked class="w-4 h-4 mt-0.5 accent-red-500 rounded cursor-pointer shrink-0">
+                                        <span class="text-xs">
+                                            <strong class="text-red-300 block"><i class="fa-brands fa-youtube text-red-500 mr-1"></i>YouTube videa</strong>
+                                            <span class="text-[11px] text-slate-400">Novinky a recenze e-biků &amp; motorů přímo s YouTube videem</span>
+                                        </span>
+                                    </label>
                                 </div>
 
                                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
@@ -3431,7 +3447,8 @@
                                         <label for="ai-news-count" class="block text-[11px] uppercase font-black text-slate-400 mb-1">Počet článků na 1 sken</label>
                                         <select id="ai-news-count" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-xs font-bold focus:border-violet-400 outline-none">
                                             <option value="3">3 články</option>
-                                            <option value="4" selected>4 články (1 za každý okruh)</option>
+                                            <option value="4">4 články</option>
+                                            <option value="5" selected>5 článků (1 za každý okruh vč. YouTube)</option>
                                             <option value="6">6 článků</option>
                                             <option value="8">8 článků</option>
                                         </select>
@@ -4509,16 +4526,17 @@
         let newsHideCaptionUntilHover = false;
         const AI_NEWS_LOCAL_KEY_STORAGE = 'ce_emtb_ai_news_gemini_key';
         const defaultAiNewsConfig = {
-            model: 'gemini-2.5-flash',
+            model: 'gemini-3.8-flash',
             topics: {
                 ebike_world: true,
                 motors: true,
                 china: true,
-                deals: true
+                deals: true,
+                youtube_videos: true
             },
             brands: 'Bosch, Shimano, SRAM, Brose, Yamaha, TQ, Fazua, DJI Avinox, Amflow, Bafang, Ananda, Mivice, Truckrun, Shengyi, Specialized, Canyon, Cube, Trek, Orbea, Giant, Scott, Haibike, Mondraker',
             customQuery: '',
-            articleCount: 4,
+            articleCount: 5,
             timeframe: '30d',
             style: 'magazine',
             lastScanAt: 0,
@@ -12402,6 +12420,11 @@
                 label: 'Slevy & akce',
                 icon: 'fa-tags',
                 badgeClass: 'bg-amber-400/15 text-amber-300 border-amber-400/40'
+            },
+            youtube_videos: {
+                label: 'YouTube video',
+                icon: 'fa-play',
+                badgeClass: 'bg-red-500/15 text-red-300 border-red-400/40'
             }
         };
 
@@ -13215,6 +13238,111 @@
             if (lblEl) lblEl.textContent = willHide ? 'Rozbalit AI Radar' : 'Sbalit AI Radar';
         }
 
+        function handleAiNewsModelSelectChange() {
+            const sel = document.getElementById('ai-news-model');
+            const customInput = document.getElementById('ai-news-custom-model');
+            if (!sel || !customInput) return;
+            const isCustom = sel.value === '__custom__';
+            customInput.classList.toggle('hidden', !isCustom);
+            if (isCustom && typeof customInput.focus === 'function') customInput.focus();
+        }
+
+        function setAiNewsModelSelectValue(modelName) {
+            const sel = document.getElementById('ai-news-model');
+            const customInput = document.getElementById('ai-news-custom-model');
+            const cleanModel = String(modelName || 'gemini-3.8-flash').replace(/^models\//i, '').trim() || 'gemini-3.8-flash';
+            if (!sel) return;
+            const hasOption = Array.from(sel.options || []).some(opt => opt.value === cleanModel);
+            if (hasOption) {
+                sel.value = cleanModel;
+                if (customInput) customInput.classList.add('hidden');
+            } else {
+                sel.value = '__custom__';
+                if (customInput) {
+                    customInput.value = cleanModel;
+                    customInput.classList.remove('hidden');
+                }
+            }
+        }
+
+        async function fetchAvailableGeminiModels() {
+            const apiKey = getAiNewsApiKey() || String(document.getElementById('ai-news-api-key')?.value || '').trim();
+            if (!apiKey) {
+                setAiNewsScanStatus('<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Nejprve vložte Gemini API klíč pro načtení dostupných modelů.', 'warn');
+                return;
+            }
+            const icon = document.getElementById('ai-news-models-refresh-icon');
+            if (icon) icon.classList.add('fa-spin');
+            try {
+                const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok) {
+                    throw new Error(data && data.error && data.error.message ? data.error.message : `HTTP ${resp.status}`);
+                }
+                const models = (Array.isArray(data.models) ? data.models : [])
+                    .filter(m => m && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                    .map(m => ({
+                        id: String(m.name || '').replace(/^models\//i, '').trim(),
+                        displayName: String(m.displayName || '').trim()
+                    }))
+                    .filter(m => m.id && /^gemini/i.test(m.id));
+
+                if (models.length === 0) {
+                    setAiNewsScanStatus('<i class="fa-solid fa-circle-info mr-1.5"></i> API nevrátilo žádné modely Gemini. Ponechán výchozí výběr (Gemini 3.8 Flash).', 'warn');
+                    return;
+                }
+
+                // Prioritize newest Flash models (e.g. 3.8-flash) at the top
+                models.sort((a, b) => {
+                    const score = (id) => {
+                        let s = 0;
+                        if (/3\.8-flash/i.test(id)) s += 100;
+                        else if (/flash/i.test(id)) s += 50;
+                        if (/preview|exp/i.test(id)) s -= 10;
+                        if (/lite/i.test(id)) s -= 5;
+                        return s;
+                    };
+                    return score(b.id) - score(a.id) || b.id.localeCompare(a.id);
+                });
+
+                const sel = document.getElementById('ai-news-model');
+                if (sel) {
+                    const prevVal = getSelectedAiNewsModel();
+                    sel.innerHTML = '';
+                    models.forEach(m => {
+                        const opt = document.createElement('option');
+                        opt.value = m.id;
+                        opt.textContent = m.displayName && m.displayName.toLowerCase() !== m.id.toLowerCase()
+                            ? `${m.displayName} (${m.id})`
+                            : m.id;
+                        sel.appendChild(opt);
+                    });
+                    const customOpt = document.createElement('option');
+                    customOpt.value = '__custom__';
+                    customOpt.textContent = 'Vlastní název modelu…';
+                    sel.appendChild(customOpt);
+
+                    const preferred = models.some(m => m.id === prevVal) ? prevVal : models[0].id;
+                    setAiNewsModelSelectValue(preferred);
+                }
+                setAiNewsScanStatus(`<i class="fa-solid fa-circle-check mr-1.5"></i> Načteno <strong>${models.length} dostupných modelů Gemini</strong> pro váš API klíč. Vybrán: <strong>${escapeHtml(getSelectedAiNewsModel())}</strong>.`, 'ok');
+            } catch (err) {
+                setAiNewsScanStatus(`<i class="fa-solid fa-circle-xmark mr-1.5"></i> Nepodařilo se načíst seznam modelů: ${escapeHtml(err && err.message ? err.message : 'neznámá chyba')}.`, 'error');
+            } finally {
+                if (icon) icon.classList.remove('fa-spin');
+            }
+        }
+
+        function getSelectedAiNewsModel() {
+            const sel = document.getElementById('ai-news-model');
+            const customInput = document.getElementById('ai-news-custom-model');
+            if (!sel) return 'gemini-3.8-flash';
+            if (sel.value === '__custom__') {
+                return String(customInput ? customInput.value : '').replace(/^models\//i, '').trim() || 'gemini-3.8-flash';
+            }
+            return String(sel.value || 'gemini-3.8-flash').replace(/^models\//i, '').trim() || 'gemini-3.8-flash';
+        }
+
         function populateAiNewsConfigForm() {
             const cfg = {
                 ...JSON.parse(JSON.stringify(defaultAiNewsConfig)),
@@ -13226,14 +13354,18 @@
             };
             const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val ?? ''; };
             const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = !!val; };
-            setVal('ai-news-model', cfg.model || 'gemini-2.5-flash');
+            const effectiveModel = (!cfg.model || cfg.model === 'gemini-2.5-flash' || cfg.model === 'gemini-2.0-flash') && !cfg.modelPinned
+                ? 'gemini-3.8-flash'
+                : cfg.model;
+            setAiNewsModelSelectValue(effectiveModel);
             setChk('ai-news-topic-ebike', cfg.topics.ebike_world !== false);
             setChk('ai-news-topic-motors', cfg.topics.motors !== false);
             setChk('ai-news-topic-china', cfg.topics.china !== false);
             setChk('ai-news-topic-deals', cfg.topics.deals !== false);
+            setChk('ai-news-topic-youtube', cfg.topics.youtube_videos !== false);
             setVal('ai-news-brands', cfg.brands || defaultAiNewsConfig.brands);
             setVal('ai-news-custom-query', cfg.customQuery || '');
-            setVal('ai-news-count', String(cfg.articleCount || 4));
+            setVal('ai-news-count', String(cfg.articleCount || 5));
             setVal('ai-news-timeframe', cfg.timeframe || '30d');
             setVal('ai-news-style', cfg.style || 'magazine');
             updateAiNewsKeyStatusUI();
@@ -13243,16 +13375,18 @@
             const getVal = (id, fb) => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : fb; };
             const getChk = (id, fb) => { const el = document.getElementById(id); return el ? !!el.checked : fb; };
             return {
-                model: getVal('ai-news-model', 'gemini-2.5-flash') || 'gemini-2.5-flash',
+                model: getSelectedAiNewsModel(),
+                modelPinned: true,
                 topics: {
                     ebike_world: getChk('ai-news-topic-ebike', true),
                     motors: getChk('ai-news-topic-motors', true),
                     china: getChk('ai-news-topic-china', true),
-                    deals: getChk('ai-news-topic-deals', true)
+                    deals: getChk('ai-news-topic-deals', true),
+                    youtube_videos: getChk('ai-news-topic-youtube', true)
                 },
                 brands: getVal('ai-news-brands', defaultAiNewsConfig.brands) || defaultAiNewsConfig.brands,
                 customQuery: getVal('ai-news-custom-query', ''),
-                articleCount: Math.max(2, Math.min(8, parseInt(getVal('ai-news-count', '4'), 10) || 4)),
+                articleCount: Math.max(2, Math.min(8, parseInt(getVal('ai-news-count', '5'), 10) || 5)),
                 timeframe: getVal('ai-news-timeframe', '30d') || '30d',
                 style: getVal('ai-news-style', 'magazine') || 'magazine',
                 lastScanAt: Number(aiNewsConfig && aiNewsConfig.lastScanAt) || 0,
@@ -13327,10 +13461,12 @@
 
         function normalizeAiTopicKey(rawTopic, combinedText) {
             const t = String(rawTopic || '').toLowerCase().trim();
+            if (t === 'youtube_videos' || t === 'youtube' || t === 'video') return 'youtube_videos';
             if (t === 'china' || t === 'chinese' || t.includes('čín') || t.includes('cin')) return 'china';
             if (t === 'deals' || t === 'sale' || t === 'discount' || t.includes('slev') || t.includes('akc')) return 'deals';
             if (t === 'motors' || t === 'motor' || t === 'drive' || t.includes('motor') || t.includes('pohon')) return 'motors';
             const hay = String(combinedText || '').toLowerCase();
+            if (/(youtube\.com\/watch|youtu\.be\/|youtube\.com\/shorts)/.test(hay)) return 'youtube_videos';
             if (/(dji|avinox|amflow|bafang|ananda|mivice|truckrun|shengyi|vinka|china|chinese|číns|cins)/.test(hay)) return 'china';
             if (/(slev|výprodej|vyprodej|akce|discount|sale|deal|off|eur|kč|€|\$|cena)/.test(hay)) return 'deals';
             if (/(motor|pohon|bosch|shimano|brose|yamaha|fazua|tq |powertrain|nm |watt|bateri|battery)/.test(hay)) return 'motors';
@@ -13378,6 +13514,7 @@
             if (cfg.topics.motors) enabledTopics.push('- "motors": Novinky ze světa motorů a pohonů pro elektrokola (Bosch Performance Line CX/SX, Shimano EP801, Brose, SRAM Eagle Powertrain, Yamaha, TQ, Fazua, nové generace, točivý moment, firmware).');
             if (cfg.topics.china) enabledTopics.push('- "china": Čínské novinky ve světě motorů a elektrokol (DJI Avinox, Amflow, Bafang M820/M560/M600, Ananda, Mivice, Truckrun, Shengyi, Vinka, čínské inovace baterií a nové značky – najdi i čínské/mezinárodní zdroje a vše srozumitelně shrň v češtině).');
             if (cfg.topics.deals) enabledTopics.push('- "deals": Aktuální slevy, výprodeje a akční nabídky na koupi e-biků / e-MTB u výrobců a významných prodejců (uveď konkrétní značku, model a výši slevy nebo akční cenu, pokud je v nalezeném zdroji uvedena).');
+            if (cfg.topics.youtube_videos) enabledTopics.push('- "youtube_videos": Aktuální YouTube videa (site:youtube.com) o novinkách e-biků, testech a srovnáních motorů (Bosch CX, DJI Avinox, Bafang, Shimano, SRAM, nové e-MTB modely). Vyhledej reálná existující YouTube videa, vlož jejich přesnou URL do pole "youtubeUrl" (např. https://www.youtube.com/watch?v=...) a v češtině shrň, co je ve videu nejzajímavější.');
 
             const tfMap = {
                 '7d': 'posledních 7 dní (nejčerstvější aktuální zprávy)',
@@ -13397,7 +13534,7 @@
                 .filter(Boolean);
 
             return `Jsi odborný redaktor portálu Central Europe e-MTB Tour 2027. Dnešní datum je ${today}.
-Použij nástroj Google Search a projdi aktuální internetové zdroje (mezinárodní, evropské, české i čínské novinky o e-bicích a motorech).
+Použij nástroj Google Search a projdi aktuální internetové zdroje i YouTube videa (mezinárodní, evropské, české i čínské novinky o e-bicích a motorech).
 
 ÚKOL:
 Vyhledej a napiš přesně ${cfg.articleCount} originálních, fakticky podložených článků v ČEŠTINĚ pro sekci "AI News" pro diváky a jezdce e-MTB.
@@ -13412,26 +13549,28 @@ ${cfg.customQuery ? `\nSPECIÁLNÍ ZAMĚŘENÍ TOHOTO SKENU:\n${cfg.customQuery}
 STYL ČLÁNKU: ${styleMap[cfg.style] || styleMap.magazine}
 ${existingTitles.length ? `\nNEOPAKUJ TYTO JIŽ EXISTUJÍCÍ NADPISY:\n- ${existingTitles.join('\n- ')}\n` : ''}
 PRAVIDLA:
-1. Piš výhradně přirozenou, kvalitní češtinou (i když je původní zdroj v angličtině, němčině nebo čínštině).
-2. Vymýšlení neexistujících slev nebo falešných parametrů je zakázáno – vycházej jen z toho, co reálně najdeš přes Google Search.
-3. U každého článku uveď skutečnou URL zdroje (pokud ji znáš z vyhledávání; jinak prázdný řetězec "").
+1. Piš výhradně přirozenou, kvalitní češtinou (i když je původní zdroj nebo YouTube video v angličtině, němčině nebo čínštině).
+2. Vymýšlení neexistujících slev, falešných parametrů nebo neexistujících YouTube ID je zakázáno – používej pouze skutečné URL a YouTube videa nalezená přes Google Search.
+3. U každého článku uveď skutečnou URL zdroje v "linkUrl" a pokud k tématu (nebo u tématu "youtube_videos") najdeš reálné YouTube video, vlož jeho přesnou URL do "youtubeUrl" (jinak "").
 4. Vrať VÝHRADNĚ platné JSON pole objektů bez dalšího komentáře kolem (může být v bloku \`\`\`json ... \`\`\`), kde každý objekt má přesně tato pole:
 [
   {
-    "title": "Atraktivní český nadpis článku",
-    "topic": "ebike_world | motors | china | deals",
+    "title": "Atraktivní český nadpis článku nebo videa",
+    "topic": "ebike_world | motors | china | deals | youtube_videos",
     "date": "YYYY-MM-DD",
-    "location": "Krátký štítek (např. Čína • DJI Avinox, Německo • Bosch CX, Slevy • Canyon)",
-    "content": "Celý text článku v češtině (odstavce odděl pomocí \\n\\n).",
-    "sourceName": "Název zdroje / webu / výrobce",
+    "location": "Krátký štítek (např. YouTube • EMBN, Čína • DJI Avinox, Německo • Bosch CX, Slevy • Canyon)",
+    "content": "Celý text článku / shrnutí videa v češtině (odstavce odděl pomocí \\n\\n).",
+    "sourceName": "Název zdroje / YouTube kanálu / výrobce",
+    "youtubeUrl": "https://www.youtube.com/watch?v=... (nebo prázdný řetězec)",
     "linkUrl": "https://...",
-    "linkLabel": "Číst zdroj (nebo Zobrazit slevu)"
+    "linkLabel": "Číst zdroj (nebo Zobrazit slevu / Otevřít video)"
   }
 ]`;
         }
 
-        async function callGeminiWithGoogleSearch(apiKey, model, promptText) {
-            const safeModel = encodeURIComponent(model || 'gemini-2.5-flash');
+        async function callGeminiWithGoogleSearch(apiKey, model, promptText, _retryDepth = 0) {
+            const cleanModel = String(model || 'gemini-3.8-flash').replace(/^models\//i, '').trim() || 'gemini-3.8-flash';
+            const safeModel = encodeURIComponent(cleanModel);
             const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${safeModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
             const body = {
                 contents: [{ role: 'user', parts: [{ text: promptText }] }],
@@ -13449,6 +13588,19 @@ PRAVIDLA:
             const data = await response.json().catch(() => ({}));
             if (!response.ok) {
                 const apiErrMsg = data && data.error && data.error.message ? data.error.message : `HTTP ${response.status}`;
+                // Auto-upgrade retry if Google API explicitly suggests a newer replacement model (e.g. "use models/gemini-3.8-flash")
+                if (_retryDepth < 1) {
+                    const suggestedMatch = apiErrMsg.match(/use\s+models\/([a-zA-Z0-9._-]+)/i);
+                    if (suggestedMatch && suggestedMatch[1] && suggestedMatch[1] !== cleanModel) {
+                        const suggestedModel = suggestedMatch[1];
+                        setAiNewsModelSelectValue(suggestedModel);
+                        setAiNewsScanStatus(
+                            `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Model <strong>${escapeHtml(cleanModel)}</strong> již není pro účet dostupný — automaticky přepínám na doporučený model <strong>${escapeHtml(suggestedModel)}</strong> a prohledávám internet…`,
+                            'loading'
+                        );
+                        return callGeminiWithGoogleSearch(apiKey, suggestedModel, promptText, _retryDepth + 1);
+                    }
+                }
                 throw new Error(apiErrMsg);
             }
             const candidate = data && Array.isArray(data.candidates) ? data.candidates[0] : null;
@@ -13462,7 +13614,7 @@ PRAVIDLA:
                     }))
                     .filter(ch => /^https?:\/\//i.test(ch.uri))
                 : [];
-            return { fullText, groundingChunks };
+            return { fullText, groundingChunks, usedModel: cleanModel };
         }
 
         async function runGeminiAiNewsScan(cfg) {
@@ -13476,16 +13628,17 @@ PRAVIDLA:
             }
 
             setAiNewsScanStatus(
-                `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> AI model <strong>${escapeHtml(cfg.model)}</strong> právě prohledává internet přes Google Search (svět e-biků, motory, čínské novinky, slevy výrobců) a píše články v češtině…`,
+                `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> AI model <strong>${escapeHtml(cfg.model)}</strong> právě prohledává internet i YouTube videa přes Google Search (svět e-biků, motory, čínské novinky, slevy výrobců) a píše články v češtině…`,
                 'loading'
             );
 
             const promptText = buildGeminiAiNewsPrompt(cfg);
-            const { fullText, groundingChunks } = await callGeminiWithGoogleSearch(apiKey, cfg.model, promptText);
+            const { fullText, groundingChunks, usedModel } = await callGeminiWithGoogleSearch(apiKey, cfg.model, promptText);
+            if (usedModel) cfg.model = usedModel;
             const parsed = extractJsonArrayFromAiText(fullText);
 
             if (!Array.isArray(parsed) || parsed.length === 0) {
-                throw new Error('Model vrátil odpověď bez rozpoznatelného seznamu článků. Zkuste sken spustit znovu nebo přepnout model na Gemini 2.5 Flash.');
+                throw new Error('Model vrátil odpověď bez rozpoznatelného seznamu článků. Zkuste sken spustit znovu nebo přepnout model na Gemini 3.8 Flash.');
             }
 
             const today = getTodayIsoDate();
@@ -13495,6 +13648,8 @@ PRAVIDLA:
                     .map(x => normalizeImportText(x && x.title || ''))
                     .filter(Boolean)
             );
+            const groundedYtChunks = groundingChunks.filter(ch => !!extractYouTubeVideoId(ch.uri));
+            let groundedYtCursor = 0;
 
             const newDrafts = [];
             parsed.slice(0, cfg.articleCount).forEach((raw, idx) => {
@@ -13505,10 +13660,30 @@ PRAVIDLA:
                 if (existingTitleKeys.has(titleKey)) return;
                 existingTitleKeys.add(titleKey);
 
-                const aiTopic = normalizeAiTopicKey(raw.topic, `${title} ${raw.location || ''} ${content}`);
+                // Extract & validate YouTube video URL if present (from raw.youtubeUrl, raw.linkUrl, or grounded YouTube chunks)
+                let youtubeUrl = '';
+                const rawYtCandidate = String(raw.youtubeUrl || '').trim();
+                if (rawYtCandidate && extractYouTubeVideoId(rawYtCandidate)) {
+                    youtubeUrl = normalizeYouTubeWatchUrl(rawYtCandidate);
+                } else if (raw.linkUrl && extractYouTubeVideoId(raw.linkUrl)) {
+                    youtubeUrl = normalizeYouTubeWatchUrl(raw.linkUrl);
+                }
+
+                const aiTopic = normalizeAiTopicKey(raw.topic, `${title} ${raw.location || ''} ${youtubeUrl} ${content}`);
                 const topicInfo = getAiNewsTopicMeta(aiTopic);
                 let linkUrl = normalizeFooterExternalUrl(raw.linkUrl || '');
                 let sourceName = String(raw.sourceName || '').trim();
+
+                // If topic is youtube_videos and model omitted youtubeUrl, attach grounded YouTube URL when available
+                if (!youtubeUrl && aiTopic === 'youtube_videos' && groundedYtChunks.length > 0) {
+                    const ytChunk = groundedYtChunks[groundedYtCursor % groundedYtChunks.length];
+                    groundedYtCursor++;
+                    if (ytChunk && ytChunk.uri) {
+                        youtubeUrl = normalizeYouTubeWatchUrl(ytChunk.uri);
+                        if (!linkUrl) linkUrl = youtubeUrl;
+                        if (!sourceName && ytChunk.title) sourceName = ytChunk.title;
+                    }
+                }
 
                 // Fallback to grounded real URL from Google Search metadata if model omitted linkUrl
                 if (!linkUrl && groundingChunks.length > 0) {
@@ -13518,10 +13693,13 @@ PRAVIDLA:
                         if (!sourceName && chunk.title) sourceName = chunk.title;
                     }
                 }
+                if (!linkUrl && youtubeUrl) linkUrl = youtubeUrl;
 
                 const rawDate = String(raw.date || '').trim();
                 const validDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : today;
-                const defaultLabel = aiTopic === 'deals' ? 'Zobrazit nabídku' : (sourceName ? `Zdroj: ${sourceName.slice(0, 22)}` : 'Otevřít zdroj');
+                const defaultLabel = youtubeUrl
+                    ? 'Otevřít na YouTube'
+                    : (aiTopic === 'deals' ? 'Zobrazit nabídku' : (sourceName ? `Zdroj: ${sourceName.slice(0, 22)}` : 'Otevřít zdroj'));
 
                 newDrafts.push({
                     id: 'aidraft_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5),
@@ -13530,7 +13708,8 @@ PRAVIDLA:
                     date: validDate,
                     location: String(raw.location || '').trim() || `AI News • ${topicInfo ? topicInfo.label : 'Svět e-biků'}`,
                     content,
-                    sourceName: sourceName || 'Google Search',
+                    sourceName: sourceName || (youtubeUrl ? 'YouTube' : 'Google Search'),
+                    youtubeUrl,
                     linkUrl,
                     linkLabel: String(raw.linkLabel || '').trim() || defaultLabel,
                     engine: 'gemini',
@@ -13546,11 +13725,13 @@ PRAVIDLA:
             const results = [];
             const raw = String(xmlText || '');
             if (!raw) return results;
-            const itemMatches = [...raw.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
             const extractTag = (block, tag) => {
                 const m = block.match(new RegExp(`<${tag}[^>]*>(?:<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>|([\\s\\S]*?))</${tag}>`, 'i'));
                 return m ? String(m[1] !== undefined ? m[1] : m[2] || '').trim() : '';
             };
+
+            // 1. Standard RSS <item> entries
+            const itemMatches = [...raw.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
             itemMatches.forEach(m => {
                 const block = m[1];
                 const title = stripHtmlTags(extractTag(block, 'title'));
@@ -13559,10 +13740,75 @@ PRAVIDLA:
                 const description = stripHtmlTags(extractTag(block, 'description'));
                 const source = stripHtmlTags(extractTag(block, 'source'));
                 if (title) {
-                    results.push({ title, link, pubDate, description, source });
+                    results.push({ title, link, pubDate, description, source, youtubeUrl: extractYouTubeVideoId(link) ? normalizeYouTubeWatchUrl(link) : '' });
                 }
             });
+
+            // 2. YouTube Atom <entry> feeds (e.g. youtube.com/feeds/videos.xml)
+            if (results.length === 0) {
+                const entryMatches = [...raw.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)];
+                entryMatches.forEach(m => {
+                    const block = m[1];
+                    const title = stripHtmlTags(extractTag(block, 'title'));
+                    const ytId = stripHtmlTags(extractTag(block, 'yt:videoId'));
+                    const linkAttr = block.match(/<link[^>]*\bhref=["']([^"']+)["']/i);
+                    const rawLink = ytId ? `https://www.youtube.com/watch?v=${ytId}` : (linkAttr ? linkAttr[1].trim() : '');
+                    const pubDate = stripHtmlTags(extractTag(block, 'published') || extractTag(block, 'updated'));
+                    const description = stripHtmlTags(extractTag(block, 'media:description') || extractTag(block, 'summary'));
+                    const authorName = stripHtmlTags(extractTag(block, 'name'));
+                    if (title) {
+                        results.push({
+                            title,
+                            link: rawLink,
+                            pubDate,
+                            description,
+                            source: authorName || 'YouTube',
+                            youtubeUrl: extractYouTubeVideoId(rawLink) ? normalizeYouTubeWatchUrl(rawLink) : ''
+                        });
+                    }
+                });
+            }
             return results;
+        }
+
+        async function fetchRssFeedItems(rssUrl, fallbackSource) {
+            // Try rss2json first (fast JSON, CORS-enabled)
+            try {
+                const r1 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
+                if (r1.ok) {
+                    const j = await r1.json();
+                    if (j && j.status === 'ok' && Array.isArray(j.items) && j.items.length > 0) {
+                        return j.items.map(it => {
+                            const link = String(it.link || '').trim();
+                            return {
+                                title: stripHtmlTags(it.title || ''),
+                                link,
+                                pubDate: String(it.pubDate || '').trim(),
+                                description: stripHtmlTags(it.description || ''),
+                                source: stripHtmlTags(it.author || fallbackSource || ''),
+                                youtubeUrl: extractYouTubeVideoId(link) ? normalizeYouTubeWatchUrl(link) : ''
+                            };
+                        }).filter(it => it.title);
+                    }
+                }
+            } catch (e) { /* try fallback */ }
+
+            // Fallback: allorigins raw XML proxy (supports both RSS <item> and YouTube Atom <entry>)
+            try {
+                const r2 = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`);
+                if (r2.ok) {
+                    const xmlText = await r2.text();
+                    const parsed = parseRssXmlItems(xmlText);
+                    if (parsed.length > 0) {
+                        return parsed.map(it => ({
+                            ...it,
+                            source: it.source || fallbackSource || ''
+                        }));
+                    }
+                }
+            } catch (e) { /* fallback failed */ }
+
+            return [];
         }
 
         async function fetchGoogleNewsRssQuery(query, langParams) {
@@ -13570,35 +13816,34 @@ PRAVIDLA:
             const gl = (langParams && langParams.gl) || 'US';
             const ceid = (langParams && langParams.ceid) || 'US:en';
             const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=${encodeURIComponent(hl)}&gl=${encodeURIComponent(gl)}&ceid=${encodeURIComponent(ceid)}`;
+            return fetchRssFeedItems(rssUrl, '');
+        }
 
-            // Try rss2json first (fast JSON, CORS-enabled)
-            try {
-                const r1 = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
-                if (r1.ok) {
-                    const j = await r1.json();
-                    if (j && j.status === 'ok' && Array.isArray(j.items) && j.items.length > 0) {
-                        return j.items.map(it => ({
-                            title: stripHtmlTags(it.title || ''),
-                            link: String(it.link || '').trim(),
-                            pubDate: String(it.pubDate || '').trim(),
-                            description: stripHtmlTags(it.description || ''),
-                            source: stripHtmlTags(it.author || '')
-                        })).filter(it => it.title);
-                    }
-                }
-            } catch (e) { /* try fallback */ }
+        async function fetchYouTubeEbikeRadarVideos(customQuery) {
+            // 1. Official YouTube Atom feed of EMBN (Electric Mountain Bike Network – e-MTB & motors)
+            const ytChannels = [
+                { id: 'UC_A--fhX5gea0i4UtpD99Gg', name: 'EMBN (YouTube)' }
+            ];
+            const channelPromises = ytChannels.map(ch =>
+                fetchRssFeedItems(`https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(ch.id)}`, ch.name)
+                    .catch(() => [])
+            );
+            // 2. Targeted Google News YouTube video search (Bosch, DJI Avinox, Bafang, e-bike motors)
+            const ytQuery = customQuery
+                ? `site:youtube.com (${customQuery}) (e-bike OR e-MTB OR motor)`
+                : `site:youtube.com (e-MTB OR "e-bike motor" OR "DJI Avinox" OR "Bosch CX" OR Bafang OR Amflow) (review OR test OR new OR 2026 OR 2027)`;
+            const searchPromise = fetchGoogleNewsRssQuery(ytQuery, { hl: 'en-US', gl: 'US', ceid: 'US:en' }).catch(() => []);
 
-            // Fallback: allorigins raw XML proxy
-            try {
-                const r2 = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`);
-                if (r2.ok) {
-                    const xmlText = await r2.text();
-                    const parsed = parseRssXmlItems(xmlText);
-                    if (parsed.length > 0) return parsed;
-                }
-            } catch (e) { /* fallback failed */ }
-
-            return [];
+            const batches = await Promise.all([...channelPromises, searchPromise]);
+            const merged = [];
+            const seen = new Set();
+            batches.flat().forEach(item => {
+                const key = normalizeImportText(item.title || '');
+                if (!key || seen.has(key)) return;
+                seen.add(key);
+                merged.push(item);
+            });
+            return merged;
         }
 
         function formatRssDateToIso(rawDate) {
@@ -13610,53 +13855,56 @@ PRAVIDLA:
 
         async function runRssAiNewsScan(cfg) {
             setAiNewsScanStatus(
-                `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> RSS / Web Radar stahuje čerstvé zprávy z internetu (e-MTB novinky, motory, čínské pohony DJI Avinox / Bafang / Ananda / Mivice a slevy e-biků)…`,
+                `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> RSS / Web Radar stahuje čerstvé zprávy i YouTube videa (e-MTB novinky, motory, čínské pohony DJI Avinox / Bafang / Ananda / Mivice a slevy e-biků)…`,
                 'loading'
             );
 
             const whenFilter = cfg.timeframe === '7d' ? ' when:7d' : (cfg.timeframe === '30d' ? ' when:30d' : '');
-            const queries = [];
+            const tasks = [];
+            if (cfg.topics.youtube_videos) {
+                tasks.push(
+                    fetchYouTubeEbikeRadarVideos(cfg.customQuery)
+                        .then(items => ({ topic: 'youtube_videos', items }))
+                        .catch(() => ({ topic: 'youtube_videos', items: [] }))
+                );
+            }
             if (cfg.topics.ebike_world) {
-                queries.push({
-                    topic: 'ebike_world',
-                    q: `(e-MTB OR "electric mountain bike" OR elektrokolo) (new OR 2026 OR 2027 OR review OR novinky)${whenFilter}`,
-                    lang: { hl: 'en-US', gl: 'US', ceid: 'US:en' }
-                });
+                tasks.push(
+                    fetchGoogleNewsRssQuery(`(e-MTB OR "electric mountain bike" OR elektrokolo) (new OR 2026 OR 2027 OR review OR novinky)${whenFilter}`, { hl: 'en-US', gl: 'US', ceid: 'US:en' })
+                        .then(items => ({ topic: 'ebike_world', items }))
+                        .catch(() => ({ topic: 'ebike_world', items: [] }))
+                );
             }
             if (cfg.topics.motors) {
-                queries.push({
-                    topic: 'motors',
-                    q: `(Bosch OR Shimano OR Brose OR SRAM OR Yamaha OR TQ OR Fazua) ("e-bike motor" OR "e-MTB" OR drive unit)${whenFilter}`,
-                    lang: { hl: 'en-US', gl: 'US', ceid: 'US:en' }
-                });
+                tasks.push(
+                    fetchGoogleNewsRssQuery(`(Bosch OR Shimano OR Brose OR SRAM OR Yamaha OR TQ OR Fazua) ("e-bike motor" OR "e-MTB" OR drive unit)${whenFilter}`, { hl: 'en-US', gl: 'US', ceid: 'US:en' })
+                        .then(items => ({ topic: 'motors', items }))
+                        .catch(() => ({ topic: 'motors', items: [] }))
+                );
             }
             if (cfg.topics.china) {
-                queries.push({
-                    topic: 'china',
-                    q: `("DJI Avinox" OR Amflow OR Bafang OR Ananda OR Mivice OR Truckrun OR Shengyi) (ebike OR e-bike OR e-MTB OR motor)${whenFilter}`,
-                    lang: { hl: 'en-US', gl: 'US', ceid: 'US:en' }
-                });
+                tasks.push(
+                    fetchGoogleNewsRssQuery(`("DJI Avinox" OR Amflow OR Bafang OR Ananda OR Mivice OR Truckrun OR Shengyi) (ebike OR e-bike OR e-MTB OR motor)${whenFilter}`, { hl: 'en-US', gl: 'US', ceid: 'US:en' })
+                        .then(items => ({ topic: 'china', items }))
+                        .catch(() => ({ topic: 'china', items: [] }))
+                );
             }
             if (cfg.topics.deals) {
-                queries.push({
-                    topic: 'deals',
-                    q: `(elektrokolo OR e-MTB OR e-bike) (sleva OR výprodej OR sale OR discount OR deal) (Specialized OR Canyon OR Cube OR Trek OR Orbea OR Giant OR Scott OR Haibike)${whenFilter}`,
-                    lang: { hl: 'cs', gl: 'CZ', ceid: 'CZ:cs' }
-                });
+                tasks.push(
+                    fetchGoogleNewsRssQuery(`(elektrokolo OR e-MTB OR e-bike) (sleva OR výprodej OR sale OR discount OR deal) (Specialized OR Canyon OR Cube OR Trek OR Orbea OR Giant OR Scott OR Haibike)${whenFilter}`, { hl: 'cs', gl: 'CZ', ceid: 'CZ:cs' })
+                        .then(items => ({ topic: 'deals', items }))
+                        .catch(() => ({ topic: 'deals', items: [] }))
+                );
             }
             if (cfg.customQuery) {
-                queries.unshift({
-                    topic: normalizeAiTopicKey('', cfg.customQuery),
-                    q: `${cfg.customQuery} e-bike OR e-MTB OR elektrokolo${whenFilter}`,
-                    lang: { hl: 'en-US', gl: 'US', ceid: 'US:en' }
-                });
+                tasks.unshift(
+                    fetchGoogleNewsRssQuery(`${cfg.customQuery} e-bike OR e-MTB OR elektrokolo${whenFilter}`, { hl: 'en-US', gl: 'US', ceid: 'US:en' })
+                        .then(items => ({ topic: normalizeAiTopicKey('', cfg.customQuery), items }))
+                        .catch(() => ({ topic: 'ebike_world', items: [] }))
+                );
             }
 
-            const settled = await Promise.all(queries.map(qObj =>
-                fetchGoogleNewsRssQuery(qObj.q, qObj.lang)
-                    .then(items => ({ topic: qObj.topic, items }))
-                    .catch(() => ({ topic: qObj.topic, items: [] }))
-            ));
+            const settled = await Promise.all(tasks);
 
             const existingTitleKeys = new Set(
                 (Array.isArray(newsItems) ? newsItems : [])
@@ -13692,13 +13940,15 @@ PRAVIDLA:
                     if (!cleanTitle || existingTitleKeys.has(key)) continue;
                     existingTitleKeys.add(key);
 
-                    const aiTopic = normalizeAiTopicKey(bucket.topic, `${cleanTitle} ${it.description || ''}`);
+                    const ytUrl = it.youtubeUrl || (extractYouTubeVideoId(it.link) ? normalizeYouTubeWatchUrl(it.link) : '');
+                    const aiTopic = normalizeAiTopicKey(bucket.topic, `${cleanTitle} ${ytUrl} ${it.description || ''}`);
                     const topicInfo = getAiNewsTopicMeta(aiTopic);
-                    const safeUrl = normalizeFooterExternalUrl(it.link);
+                    const safeUrl = normalizeFooterExternalUrl(ytUrl || it.link);
                     const cleanDesc = it.description && normalizeImportText(it.description) !== key
                         ? it.description.slice(0, 420)
                         : '';
                     const introByTopic = {
+                        youtube_videos: '🎬 Zachycené YouTube video o novinkách e-biků a motorů.',
                         china: '🇨🇳 Zachycená novinka z čínského trhu e-biků a motorů.',
                         deals: '🏷️ Zachycená akční nabídka / sleva e-biku z internetu.',
                         motors: '⚙️ Zachycená novinka ze světa motorů a pohonů pro elektrokola.',
@@ -13707,7 +13957,7 @@ PRAVIDLA:
                     const content = [
                         introByTopic[aiTopic] || introByTopic.ebike_world,
                         cleanDesc || `Zpráva: ${cleanTitle}.`,
-                        sourceName ? `Zdroj: ${sourceName}. (Tip: kliknutím na „Přepsat AI“ nebo „Upravit v editoru“ můžete text rozšířit a doladit do češtiny.)` : ''
+                        sourceName ? `Zdroj: ${sourceName}. (Tip: kliknutím na „Přepsat & přeložit AI“ nebo „Upravit v editoru“ můžete text rozšířit a přeložit do češtiny.)` : ''
                     ].filter(Boolean).join('\n\n');
 
                     newDrafts.push({
@@ -13715,13 +13965,14 @@ PRAVIDLA:
                         title: cleanTitle,
                         aiTopic,
                         date: formatRssDateToIso(it.pubDate),
-                        location: `RSS Radar • ${topicInfo ? topicInfo.label : 'Svět e-biků'}${sourceName ? ' • ' + sourceName : ''}`,
+                        location: `${ytUrl ? 'YouTube Radar' : 'RSS Radar'} • ${topicInfo ? topicInfo.label : 'Svět e-biků'}${sourceName ? ' • ' + sourceName : ''}`,
                         content,
-                        sourceName: sourceName || 'Google News RSS',
+                        sourceName: sourceName || (ytUrl ? 'YouTube' : 'Google News RSS'),
+                        youtubeUrl: ytUrl,
                         linkUrl: safeUrl,
-                        linkLabel: aiTopic === 'deals' ? 'Zobrazit nabídku' : 'Číst původní článek',
+                        linkLabel: ytUrl ? 'Otevřít na YouTube' : (aiTopic === 'deals' ? 'Zobrazit nabídku' : 'Číst původní článek'),
                         engine: 'rss',
-                        model: 'RSS / Google News',
+                        model: ytUrl ? 'YouTube / RSS Radar' : 'RSS / Google News',
                         createdAt: Date.now()
                     });
                     pickedThisRound = true;
@@ -13736,7 +13987,7 @@ PRAVIDLA:
         async function runAiNewsRadarScan(mode) {
             if (aiNewsRadarScanInProgress) return;
             const cfg = readAiNewsConfigFromUI();
-            const anyTopic = cfg.topics.ebike_world || cfg.topics.motors || cfg.topics.china || cfg.topics.deals || !!cfg.customQuery;
+            const anyTopic = cfg.topics.ebike_world || cfg.topics.motors || cfg.topics.china || cfg.topics.deals || cfg.topics.youtube_videos || !!cfg.customQuery;
             if (!anyTopic) {
                 showModal("Vyberte téma", "Zaškrtněte prosím alespoň jednu sledovanou oblast nebo zadejte vlastní klíčová slova.");
                 return;
@@ -13820,7 +14071,8 @@ Kontext: ${draft.content || ''}
 
 Vrať VÝHRADNĚ JSON pole s 1 objektem:
 [{"title":"Český nadpis","topic":"${draft.aiTopic || 'ebike_world'}","date":"${draft.date || getTodayIsoDate()}","location":"Krátký štítek","content":"Český text článku (odstavce odděl \\n\\n)","sourceName":"${draft.sourceName || 'Web'}","linkUrl":"${draft.linkUrl || ''}","linkLabel":"Číst zdroj"}]`;
-                const { fullText } = await callGeminiWithGoogleSearch(apiKey, cfg.model, prompt);
+                const { fullText, usedModel } = await callGeminiWithGoogleSearch(apiKey, cfg.model, prompt);
+                if (usedModel) cfg.model = usedModel;
                 const parsed = extractJsonArrayFromAiText(fullText);
                 if (!Array.isArray(parsed) || !parsed[0] || !parsed[0].content) {
                     throw new Error('Model nevrátil platný přepsaný článek.');
@@ -13829,7 +14081,10 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 draft.title = String(rewritten.title || draft.title).trim();
                 draft.content = String(rewritten.content || draft.content).trim();
                 draft.location = String(rewritten.location || draft.location).trim();
-                draft.aiTopic = normalizeAiTopicKey(rewritten.topic || draft.aiTopic, `${draft.title} ${draft.content}`);
+                draft.aiTopic = normalizeAiTopicKey(rewritten.topic || draft.aiTopic, `${draft.title} ${draft.youtubeUrl || ''} ${draft.content}`);
+                if (rewritten.youtubeUrl && extractYouTubeVideoId(rewritten.youtubeUrl)) {
+                    draft.youtubeUrl = normalizeYouTubeWatchUrl(rewritten.youtubeUrl);
+                }
                 if (rewritten.linkUrl) draft.linkUrl = normalizeFooterExternalUrl(rewritten.linkUrl) || draft.linkUrl;
                 draft.engine = 'gemini';
                 draft.model = cfg.model;
@@ -13853,6 +14108,10 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             const prevItems = JSON.parse(JSON.stringify(newsItems));
             const prevDrafts = JSON.parse(JSON.stringify(drafts));
 
+            const safeYt = draft.youtubeUrl && extractYouTubeVideoId(draft.youtubeUrl)
+                ? normalizeYouTubeWatchUrl(draft.youtubeUrl)
+                : '';
+
             newsItems.unshift({
                 id: 'news_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 category: 'ai_news',
@@ -13860,10 +14119,10 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 title: draft.title,
                 date: draft.date || getTodayIsoDate(),
                 location: draft.location || 'AI News',
-                youtubeUrl: '',
+                youtubeUrl: safeYt,
                 imageUrl: '',
                 linkUrl: normalizeFooterExternalUrl(draft.linkUrl || ''),
-                linkLabel: draft.linkLabel || 'Číst zdroj',
+                linkLabel: draft.linkLabel || (safeYt ? 'Otevřít na YouTube' : 'Číst zdroj'),
                 content: draft.content || '',
                 pinned: false,
                 published: true,
@@ -13897,22 +14156,27 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             const prevDrafts = JSON.parse(JSON.stringify(aiNewsDrafts));
             const nowTs = Date.now();
 
-            const createdPosts = drafts.map((draft, i) => ({
-                id: 'news_' + (nowTs + i) + '_' + Math.random().toString(36).slice(2, 6),
-                category: 'ai_news',
-                aiTopic: draft.aiTopic || 'ebike_world',
-                title: draft.title,
-                date: draft.date || getTodayIsoDate(),
-                location: draft.location || 'AI News',
-                youtubeUrl: '',
-                imageUrl: '',
-                linkUrl: normalizeFooterExternalUrl(draft.linkUrl || ''),
-                linkLabel: draft.linkLabel || 'Číst zdroj',
-                content: draft.content || '',
-                pinned: false,
-                published: true,
-                createdAt: nowTs - i
-            }));
+            const createdPosts = drafts.map((draft, i) => {
+                const safeYt = draft.youtubeUrl && extractYouTubeVideoId(draft.youtubeUrl)
+                    ? normalizeYouTubeWatchUrl(draft.youtubeUrl)
+                    : '';
+                return {
+                    id: 'news_' + (nowTs + i) + '_' + Math.random().toString(36).slice(2, 6),
+                    category: 'ai_news',
+                    aiTopic: draft.aiTopic || 'ebike_world',
+                    title: draft.title,
+                    date: draft.date || getTodayIsoDate(),
+                    location: draft.location || 'AI News',
+                    youtubeUrl: safeYt,
+                    imageUrl: '',
+                    linkUrl: normalizeFooterExternalUrl(draft.linkUrl || ''),
+                    linkLabel: draft.linkLabel || (safeYt ? 'Otevřít na YouTube' : 'Číst zdroj'),
+                    content: draft.content || '',
+                    pinned: false,
+                    published: true,
+                    createdAt: nowTs - i
+                };
+            });
 
             newsItems = [...createdPosts, ...newsItems];
             aiNewsDrafts = [];
@@ -13944,10 +14208,10 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             setVal('news-title', draft.title || '');
             setVal('news-date', draft.date || getTodayIsoDate());
             setVal('news-location', draft.location || 'AI News');
-            setVal('news-youtube', '');
+            setVal('news-youtube', draft.youtubeUrl || '');
             setVal('news-image-url', '');
             setVal('news-link-url', draft.linkUrl || '');
-            setVal('news-link-label', draft.linkLabel || 'Číst zdroj');
+            setVal('news-link-label', draft.linkLabel || (draft.youtubeUrl ? 'Otevřít na YouTube' : 'Číst zdroj'));
             setVal('news-content', draft.content || '');
             const pinEl = document.getElementById('news-pinned');
             if (pinEl) pinEl.checked = false;
@@ -14016,13 +14280,15 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 const lastInfo = (aiNewsConfig && aiNewsConfig.lastScanAt)
                     ? ` Poslední sken: ${new Date(aiNewsConfig.lastScanAt).toLocaleString('cs-CZ')} (${escapeHtml(aiNewsConfig.lastScanMode || 'Radar')}).`
                     : '';
-                listEl.innerHTML = `<div class="rounded-xl border border-dashed border-slate-700 bg-slate-900/50 p-5 text-center text-xs text-slate-400">Fronta návrhů AI News je prázdná. Klikněte výše na <strong class="text-violet-300">Spustit AI sken internetu</strong> nebo <strong class="text-sky-300">Rychlý RSS / Web Radar</strong> pro vyhledání aktuálních novinek, čínských motorů a slev e-biků.${lastInfo}</div>`;
+                listEl.innerHTML = `<div class="rounded-xl border border-dashed border-slate-700 bg-slate-900/50 p-5 text-center text-xs text-slate-400">Fronta návrhů AI News je prázdná. Klikněte výše na <strong class="text-violet-300">Spustit AI sken internetu</strong> nebo <strong class="text-sky-300">Rychlý RSS / Web Radar</strong> pro vyhledání aktuálních novinek, YouTube videí, čínských motorů a slev e-biků.${lastInfo}</div>`;
                 return;
             }
 
             drafts.forEach(draft => {
                 const topicMeta = getAiNewsTopicMeta(draft.aiTopic) || aiNewsTopicMeta.ebike_world;
                 const safeLink = normalizeFooterExternalUrl(draft.linkUrl || '');
+                const ytId = extractYouTubeVideoId(draft.youtubeUrl || '');
+                const safeYtWatch = ytId ? `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}` : '';
                 const dateText = formatNewsDateDisplay(draft.date);
                 const isRss = draft.engine === 'rss';
 
@@ -14030,11 +14296,22 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 card.className = 'rounded-2xl border border-slate-800 hover:border-violet-500/45 bg-slate-900/90 p-4 space-y-3 transition';
                 card.innerHTML = `
                     <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
+                        ${ytId ? `
+                        <a href="${escapeHtml(safeYtWatch)}" target="_blank" rel="noopener noreferrer" class="relative w-full lg:w-44 aspect-video rounded-xl overflow-hidden border border-red-500/40 bg-black shrink-0 group block" title="Přehrát video na YouTube">
+                            <img src="https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="${escapeHtml(draft.title || 'YouTube video')}" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition duration-300">
+                            <div class="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
+                                <span class="w-10 h-10 rounded-xl bg-red-600/95 text-white flex items-center justify-center shadow-lg">
+                                    <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                                </span>
+                            </div>
+                            <span class="absolute top-1.5 right-1.5 bg-slate-950/85 text-red-300 border border-red-500/40 text-[9px] font-black uppercase px-1.5 py-0.5 rounded">YouTube</span>
+                        </a>` : ''}
                         <div class="min-w-0 space-y-1.5 flex-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 rounded-lg border ${topicMeta.badgeClass}">
                                     <i class="fa-solid ${topicMeta.icon}"></i> ${escapeHtml(topicMeta.label)}
                                 </span>
+                                ${ytId ? `<span class="inline-flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 rounded-lg border bg-red-500/20 text-red-300 border-red-500/40"><i class="fa-brands fa-youtube text-red-500"></i> Přehratelné YT video</span>` : ''}
                                 <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-lg border ${isRss ? 'bg-sky-500/15 text-sky-300 border-sky-400/35' : 'bg-violet-500/15 text-violet-300 border-violet-400/35'}">
                                     <i class="fa-solid ${isRss ? 'fa-rss' : 'fa-robot'}"></i> ${escapeHtml(draft.model || (isRss ? 'RSS Radar' : 'Gemini AI'))}
                                 </span>
