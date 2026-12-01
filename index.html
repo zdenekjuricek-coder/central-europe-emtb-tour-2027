@@ -3470,6 +3470,11 @@
                                         </select>
                                     </div>
                                 </div>
+
+                                <label class="inline-flex items-center gap-2.5 cursor-pointer select-none bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/35 rounded-xl px-3.5 py-2.5 text-xs text-emerald-200 font-bold transition w-full sm:w-auto">
+                                    <input type="checkbox" id="ai-news-auto-translate" checked class="w-4 h-4 accent-emerald-400 rounded cursor-pointer shrink-0">
+                                    <span><i class="fa-solid fa-language text-emerald-400 mr-1"></i> Automaticky přeložit nalezené cizojazyčné články a YouTube videa <strong>zdarma do češtiny</strong> (bez API klíče)</span>
+                                </label>
                             </div>
 
                             <!-- Scan Action Buttons -->
@@ -3495,6 +3500,9 @@
                                         <i class="fa-solid fa-inbox"></i> Připravené návrhy AI News ke schválení
                                     </h5>
                                     <div id="ai-news-drafts-bulk-actions" class="hidden flex flex-wrap items-center gap-2">
+                                        <button type="button" onclick="translateAllAiNewsDraftsToCzech()" class="px-3.5 py-1.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 font-black rounded-lg text-[11px] transition flex items-center gap-1.5">
+                                            <i class="fa-solid fa-language"></i> Přeložit všechny do češtiny (zdarma)
+                                        </button>
                                         <button type="button" onclick="publishAllAiNewsDrafts()" class="px-3.5 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-lg text-[11px] transition flex items-center gap-1.5">
                                             <i class="fa-solid fa-check-double"></i> Publikovat všechny do AI News
                                         </button>
@@ -3583,7 +3591,12 @@
                                     </div>
                                 </div>
                                 <div class="md:col-span-2">
-                                    <label for="news-content" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Popis události / videa / text zprávy *</label>
+                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                        <label for="news-content" class="block text-xs uppercase font-black text-slate-400">Popis události / videa / text zprávy *</label>
+                                        <button type="button" id="btn-translate-news-editor" onclick="translateNewsEditorToCzech()" class="px-3 py-1 bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 font-bold rounded-lg text-[11px] transition inline-flex items-center gap-1.5">
+                                            <i class="fa-solid fa-language"></i> Přeložit nadpis &amp; text do češtiny (zdarma)
+                                        </button>
+                                    </div>
                                     <textarea id="news-content" rows="4" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3.5 text-sm font-medium focus:border-amber-400 outline-none resize-y leading-relaxed" placeholder="Napište detaily k nadcházející události, popis videa ze závodu nebo článek o novinkách ve světě e-biků..."></textarea>
                                 </div>
                             </div>
@@ -4539,6 +4552,7 @@
             articleCount: 5,
             timeframe: '30d',
             style: 'magazine',
+            autoTranslateCs: true,
             lastScanAt: 0,
             lastScanMode: ''
         };
@@ -13368,6 +13382,7 @@
             setVal('ai-news-count', String(cfg.articleCount || 5));
             setVal('ai-news-timeframe', cfg.timeframe || '30d');
             setVal('ai-news-style', cfg.style || 'magazine');
+            setChk('ai-news-auto-translate', cfg.autoTranslateCs !== false);
             updateAiNewsKeyStatusUI();
         }
 
@@ -13389,6 +13404,7 @@
                 articleCount: Math.max(2, Math.min(8, parseInt(getVal('ai-news-count', '5'), 10) || 5)),
                 timeframe: getVal('ai-news-timeframe', '30d') || '30d',
                 style: getVal('ai-news-style', 'magazine') || 'magazine',
+                autoTranslateCs: getChk('ai-news-auto-translate', true),
                 lastScanAt: Number(aiNewsConfig && aiNewsConfig.lastScanAt) || 0,
                 lastScanMode: String(aiNewsConfig && aiNewsConfig.lastScanMode || '')
             };
@@ -13954,10 +13970,11 @@ PRAVIDLA:
                         motors: '⚙️ Zachycená novinka ze světa motorů a pohonů pro elektrokola.',
                         ebike_world: '⚡ Zachycená aktuální zpráva ze světa elektrokol a e-MTB.'
                     };
+                    const bodySnippet = cleanDesc || cleanTitle;
                     const content = [
                         introByTopic[aiTopic] || introByTopic.ebike_world,
-                        cleanDesc || `Zpráva: ${cleanTitle}.`,
-                        sourceName ? `Zdroj: ${sourceName}. (Tip: kliknutím na „Přepsat & přeložit AI“ nebo „Upravit v editoru“ můžete text rozšířit a přeložit do češtiny.)` : ''
+                        bodySnippet,
+                        sourceName ? `Zdroj: ${sourceName}.` : ''
                     ].filter(Boolean).join('\n\n');
 
                     newDrafts.push({
@@ -13967,6 +13984,8 @@ PRAVIDLA:
                         date: formatRssDateToIso(it.pubDate),
                         location: `${ytUrl ? 'YouTube Radar' : 'RSS Radar'} • ${topicInfo ? topicInfo.label : 'Svět e-biků'}${sourceName ? ' • ' + sourceName : ''}`,
                         content,
+                        _rawSnippet: bodySnippet,
+                        _introLine: introByTopic[aiTopic] || introByTopic.ebike_world,
                         sourceName: sourceName || (ytUrl ? 'YouTube' : 'Google News RSS'),
                         youtubeUrl: ytUrl,
                         linkUrl: safeUrl,
@@ -13981,7 +14000,277 @@ PRAVIDLA:
                 round++;
             }
 
+            // Automatically translate all newly fetched foreign RSS / YouTube drafts to Czech for free (no API key)
+            if (cfg.autoTranslateCs !== false && newDrafts.length > 0) {
+                for (let i = 0; i < newDrafts.length; i++) {
+                    setAiNewsScanStatus(
+                        `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Automaticky překládám nalezené články a videa <strong>zdarma do češtiny</strong> (${i + 1} / ${newDrafts.length})…`,
+                        'loading'
+                    );
+                    await translateDraftObjectFreeToCzech(newDrafts[i]);
+                }
+            }
+            newDrafts.forEach(d => {
+                delete d._rawSnippet;
+                delete d._introLine;
+            });
+
             return { addedDrafts: newDrafts, sourcesCount: totalFetched };
+        }
+
+        // ============================================================
+        // FREE AUTOMATIC CZECH TRANSLATION (No API Key Required)
+        // Primary: translate.googleapis.com (GTX) | Fallback: MyMemory
+        // ============================================================
+        function isLikelyCzechText(text) {
+            const s = String(text || '').trim();
+            if (!s) return true;
+            // Chinese / CJK characters are definitely not Czech
+            if (/[\u4e00-\u9fff]/.test(s)) return false;
+            // Count Czech-specific diacritics
+            const czDiacritics = (s.match(/[ěščřžůýĚŠČŘŽŮÝ]/g) || []).length;
+            const czWords = (s.toLowerCase().match(/\b(elektrokolo|elektrokol|sleva|výprodej|novinky|závod|článek|motoru|baterie|kolo|kola|pro|který|která|jsou|byl|byla|bude|přináší|nabízí|srovnání|recenze)\b/g) || []).length;
+            if (czDiacritics >= 3 || (czDiacritics >= 1 && czWords >= 1) || czWords >= 2) return true;
+            return false;
+        }
+
+        function detectNonCzechSourceLang(text) {
+            const s = String(text || '');
+            if (/[\u4e00-\u9fff]/.test(s)) return 'zh-CN';
+            if (/[äöüßÄÖÜ]/.test(s) || /\b(und|der|die|das|mit|für|neu|fahrrad|ebike|rabatt|angebot)\b/i.test(s)) return 'de';
+            if (/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/.test(s)) return 'pl';
+            return 'en';
+        }
+
+        function splitTextForTranslation(text, maxLen = 1100) {
+            const raw = String(text || '').trim();
+            if (!raw) return [];
+            if (raw.length <= maxLen) return [raw];
+            const chunks = [];
+            const paragraphs = raw.split(/\n{2,}/);
+            let current = '';
+            paragraphs.forEach(p => {
+                if ((current ? current.length + 2 : 0) + p.length <= maxLen) {
+                    current = current ? `${current}\n\n${p}` : p;
+                } else {
+                    if (current) chunks.push(current);
+                    if (p.length <= maxLen) {
+                        current = p;
+                    } else {
+                        // Split long paragraph by sentences
+                        const sentences = p.match(/[^.!?]+[.!?]*\s*/g) || [p];
+                        let buf = '';
+                        sentences.forEach(sent => {
+                            if (buf.length + sent.length <= maxLen) {
+                                buf += sent;
+                            } else {
+                                if (buf) chunks.push(buf.trim());
+                                buf = sent.length > maxLen ? sent.slice(0, maxLen) : sent;
+                            }
+                        });
+                        current = buf.trim();
+                    }
+                }
+            });
+            if (current) chunks.push(current);
+            return chunks;
+        }
+
+        async function translateChunkGoogleFree(chunk) {
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=cs&dt=t&q=${encodeURIComponent(chunk)}`;
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            if (!Array.isArray(data) || !Array.isArray(data[0])) throw new Error('Invalid translate response');
+            const translated = data[0].map(part => (Array.isArray(part) && part[0]) ? part[0] : '').join('').trim();
+            if (!translated) throw new Error('Empty translation');
+            return translated;
+        }
+
+        async function translateChunkMyMemoryFree(chunk) {
+            const srcLang = detectNonCzechSourceLang(chunk);
+            const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk.slice(0, 480))}&langpair=${encodeURIComponent(srcLang)}|cs`;
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            const out = String(data && data.responseData && data.responseData.translatedText || '').trim();
+            if (!out || /MYMEMORY WARNING/i.test(out)) throw new Error('MyMemory limit');
+            return out;
+        }
+
+        async function translateTextFreeToCzech(rawText) {
+            const text = String(rawText || '').trim();
+            if (!text) return { text: '', translated: false };
+            if (isLikelyCzechText(text)) return { text, translated: false, alreadyCzech: true };
+
+            const chunks = splitTextForTranslation(text, 1000);
+            const outChunks = [];
+            let anyTranslated = false;
+
+            for (const chunk of chunks) {
+                if (isLikelyCzechText(chunk)) {
+                    outChunks.push(chunk);
+                    continue;
+                }
+                let result = '';
+                try {
+                    result = await translateChunkGoogleFree(chunk);
+                } catch (e1) {
+                    try {
+                        result = await translateChunkMyMemoryFree(chunk);
+                    } catch (e2) {
+                        result = chunk;
+                    }
+                }
+                if (result && result !== chunk) anyTranslated = true;
+                outChunks.push(result || chunk);
+            }
+
+            return { text: outChunks.join('\n\n'), translated: anyTranslated };
+        }
+
+        async function translateDraftObjectFreeToCzech(draft) {
+            if (!draft) return false;
+            let changed = false;
+
+            const titleRes = await translateTextFreeToCzech(draft.title || '');
+            if (titleRes.translated && titleRes.text) {
+                draft.title = titleRes.text;
+                changed = true;
+            }
+
+            // Translate either the raw snippet cleanly (for fresh RSS drafts) or paragraph-by-paragraph for existing drafts
+            if (draft._rawSnippet) {
+                const bodyRes = await translateTextFreeToCzech(draft._rawSnippet);
+                const finalBody = bodyRes.text || draft._rawSnippet;
+                if (bodyRes.translated) changed = true;
+                draft.content = [
+                    draft._introLine || '',
+                    finalBody,
+                    draft.sourceName ? `Zdroj: ${draft.sourceName}.` : ''
+                ].filter(Boolean).join('\n\n');
+            } else if (draft.content) {
+                const paragraphs = String(draft.content).split(/\n{2,}/);
+                const translatedParagraphs = [];
+                for (const p of paragraphs) {
+                    const trimmed = p.trim();
+                    if (!trimmed) continue;
+                    if (isLikelyCzechText(trimmed) || /^Zdroj:/i.test(trimmed)) {
+                        translatedParagraphs.push(trimmed);
+                    } else {
+                        const r = await translateTextFreeToCzech(trimmed);
+                        if (r.translated) changed = true;
+                        translatedParagraphs.push(r.text || trimmed);
+                    }
+                }
+                if (translatedParagraphs.length > 0) {
+                    draft.content = translatedParagraphs.join('\n\n');
+                }
+            }
+
+            if (changed) {
+                draft.translatedCs = true;
+            }
+            return changed;
+        }
+
+        async function translateAiNewsDraftToCzech(draftId) {
+            if (aiNewsRadarScanInProgress) return;
+            const draft = (Array.isArray(aiNewsDrafts) ? aiNewsDrafts : []).find(d => d && d.id === draftId);
+            if (!draft) return;
+
+            aiNewsRadarScanInProgress = true;
+            setAiNewsScanButtonsDisabled(true);
+            setAiNewsScanStatus(`<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Překládám článek „${escapeHtml(draft.title)}“ <strong>zdarma do češtiny</strong> (bez API klíče)…`, 'loading');
+            try {
+                const changed = await translateDraftObjectFreeToCzech(draft);
+                renderAiNewsDraftsList();
+                if (changed) {
+                    await saveData();
+                    setAiNewsScanStatus(`<i class="fa-solid fa-circle-check mr-1.5"></i> Článek „<strong>${escapeHtml(draft.title)}</strong>“ byl bezplatně přeložen do češtiny a uložen!`, 'ok');
+                } else {
+                    setAiNewsScanStatus(`<i class="fa-solid fa-circle-info mr-1.5"></i> Článek „<strong>${escapeHtml(draft.title)}</strong>“ už je v češtině (nebo překladová služba vrátila stejný text).`, 'warn');
+                }
+            } catch (err) {
+                setAiNewsScanStatus(`<i class="fa-solid fa-circle-xmark mr-1.5"></i> Bezplatný překlad se nezdařil: ${escapeHtml(err && err.message ? err.message : 'neznámá chyba')}.`, 'error');
+            } finally {
+                aiNewsRadarScanInProgress = false;
+                setAiNewsScanButtonsDisabled(false);
+            }
+        }
+
+        async function translateAllAiNewsDraftsToCzech() {
+            if (aiNewsRadarScanInProgress) return;
+            const drafts = Array.isArray(aiNewsDrafts) ? aiNewsDrafts.filter(Boolean) : [];
+            if (drafts.length === 0) return;
+
+            aiNewsRadarScanInProgress = true;
+            setAiNewsScanButtonsDisabled(true);
+            let translatedCount = 0;
+            try {
+                for (let i = 0; i < drafts.length; i++) {
+                    setAiNewsScanStatus(`<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Bezplatně překládám návrhy do češtiny (${i + 1} / ${drafts.length})…`, 'loading');
+                    const changed = await translateDraftObjectFreeToCzech(drafts[i]);
+                    if (changed) translatedCount++;
+                }
+                renderAiNewsDraftsList();
+                await saveData();
+                setAiNewsScanStatus(
+                    translatedCount > 0
+                        ? `<i class="fa-solid fa-circle-check mr-1.5"></i> Hotovo! Bezplatně přeloženo <strong>${translatedCount} z ${drafts.length} návrhů</strong> do češtiny (bez API klíče).`
+                        : `<i class="fa-solid fa-circle-info mr-1.5"></i> Všechny návrhy ve frontě již byly v češtině.`,
+                    translatedCount > 0 ? 'ok' : 'warn'
+                );
+            } catch (err) {
+                setAiNewsScanStatus(`<i class="fa-solid fa-circle-xmark mr-1.5"></i> Hromadný překlad se nezdařil: ${escapeHtml(err && err.message ? err.message : 'neznámá chyba')}.`, 'error');
+            } finally {
+                aiNewsRadarScanInProgress = false;
+                setAiNewsScanButtonsDisabled(false);
+            }
+        }
+
+        async function translateNewsEditorToCzech() {
+            const titleEl = document.getElementById('news-title');
+            const contentEl = document.getElementById('news-content');
+            const btnEl = document.getElementById('btn-translate-news-editor');
+            const rawTitle = String(titleEl ? titleEl.value : '').trim();
+            const rawContent = String(contentEl ? contentEl.value : '').trim();
+            if (!rawTitle && !rawContent) {
+                showModal("Prázdný text", "Vložte nejprve cizojazyčný nadpis nebo text článku, který chcete přeložit do češtiny.");
+                return;
+            }
+            const origHtml = btnEl ? btnEl.innerHTML : '';
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Překládám do češtiny…';
+            }
+            try {
+                let anyChanged = false;
+                if (rawTitle) {
+                    const tRes = await translateTextFreeToCzech(rawTitle);
+                    if (tRes.translated && tRes.text && titleEl) {
+                        titleEl.value = tRes.text;
+                        anyChanged = true;
+                    }
+                }
+                if (rawContent) {
+                    const cRes = await translateTextFreeToCzech(rawContent);
+                    if (cRes.translated && cRes.text && contentEl) {
+                        contentEl.value = cRes.text;
+                        anyChanged = true;
+                    }
+                }
+                if (!anyChanged) {
+                    showModal("Překlad do češtiny", "Text už je v češtině nebo se jej nepodařilo přeložit.");
+                }
+            } catch (err) {
+                showModal("Chyba překladu", `Bezplatný překlad se nezdařil (${err && err.message ? err.message : 'neznámá chyba'}).`);
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerHTML = origHtml || '<i class="fa-solid fa-language"></i> Přeložit nadpis &amp; text do češtiny (zdarma)';
+                }
+            }
         }
 
         async function runAiNewsRadarScan(mode) {
@@ -13996,9 +14285,29 @@ PRAVIDLA:
             aiNewsRadarScanInProgress = true;
             setAiNewsScanButtonsDisabled(true);
             try {
-                const result = mode === 'gemini'
-                    ? await runGeminiAiNewsScan(cfg)
-                    : await runRssAiNewsScan(cfg);
+                let effectiveMode = mode;
+                let fellBackFromQuota = false;
+                let result;
+                if (mode === 'gemini') {
+                    try {
+                        result = await runGeminiAiNewsScan(cfg);
+                    } catch (geminiErr) {
+                        const errMsg = String(geminiErr && geminiErr.message || '');
+                        if (/quota|429|rate.?limit|billing/i.test(errMsg)) {
+                            fellBackFromQuota = true;
+                            effectiveMode = 'rss';
+                            setAiNewsScanStatus(
+                                `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Gemini API hlásí vyčerpanou kvótu — automaticky přepínám na <strong>RSS / YouTube Radar + bezplatný překlad do češtiny</strong>…`,
+                                'loading'
+                            );
+                            result = await runRssAiNewsScan({ ...cfg, autoTranslateCs: true });
+                        } else {
+                            throw geminiErr;
+                        }
+                    }
+                } else {
+                    result = await runRssAiNewsScan(cfg);
+                }
 
                 if (result && result.handled) {
                     return;
@@ -14018,7 +14327,7 @@ PRAVIDLA:
                 aiNewsConfig = {
                     ...cfg,
                     lastScanAt: Date.now(),
-                    lastScanMode: mode === 'gemini' ? `Gemini (${cfg.model})` : 'RSS / Web Radar'
+                    lastScanMode: effectiveMode === 'gemini' ? `Gemini (${cfg.model})` : 'RSS / YouTube Radar (CZ překlad)'
                 };
 
                 renderAiNewsDraftsList();
@@ -14026,7 +14335,9 @@ PRAVIDLA:
                 const srcInfo = result.sourcesCount ? ` (projito zdrojů: ${result.sourcesCount})` : '';
                 if (saveRes.ok) {
                     setAiNewsScanStatus(
-                        `<i class="fa-solid fa-circle-check mr-1.5"></i> Hotovo! Připraveno <strong>${addedDrafts.length} nových návrhů</strong> do schvalovací fronty níže${srcInfo}. Zkontrolujte je a 1 klikem publikujte do <strong>AI News</strong>.`,
+                        fellBackFromQuota
+                            ? `<i class="fa-solid fa-circle-check mr-1.5"></i> Gemini API má vyčerpanou kvótu — automaticky staženo a <strong>zdarma přeloženo do češtiny ${addedDrafts.length} nových návrhů</strong> přes RSS / YouTube Radar${srcInfo}!`
+                            : `<i class="fa-solid fa-circle-check mr-1.5"></i> Hotovo! Připraveno <strong>${addedDrafts.length} nových návrhů</strong> do schvalovací fronty níže${srcInfo}. Zkontrolujte je a 1 klikem publikujte do <strong>AI News</strong>.`,
                         'ok'
                     );
                 } else {
@@ -14038,7 +14349,7 @@ PRAVIDLA:
             } catch (err) {
                 console.error('AI News Radar scan error:', err);
                 setAiNewsScanStatus(
-                    `<i class="fa-solid fa-circle-xmark mr-1.5"></i> <strong>Chyba skenu:</strong> ${escapeHtml(err && err.message ? err.message : 'Neznámá chyba připojení')}. Zkontrolujte API klíč / připojení k internetu, nebo vyzkoušejte <strong>RSS / Web Radar</strong>.`,
+                    `<i class="fa-solid fa-circle-xmark mr-1.5"></i> <strong>Chyba skenu:</strong> ${escapeHtml(err && err.message ? err.message : 'Neznámá chyba připojení')}. Zkontrolujte API klíč / připojení k internetu, nebo vyzkoušejte <strong>RSS / Web Radar</strong> (s bezplatným překladem do češtiny).`,
                     'error'
                 );
             } finally {
@@ -14053,8 +14364,8 @@ PRAVIDLA:
             if (!draft) return;
             const apiKey = getAiNewsApiKey() || String(document.getElementById('ai-news-api-key')?.value || '').trim();
             if (!apiKey) {
-                showModal("Chybí Gemini API klíč", "Pro automatické přepsání a překlad do českého AI článku vložte nejprve Gemini API klíč v sekci AI News Radar (nebo klikněte na „Upravit v editoru“ a přepište text ručně).");
-                return;
+                // Directly use free Czech translation if no Gemini key is configured
+                return translateAiNewsDraftToCzech(draftId);
             }
 
             const cfg = readAiNewsConfigFromUI();
@@ -14088,11 +14399,26 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 if (rewritten.linkUrl) draft.linkUrl = normalizeFooterExternalUrl(rewritten.linkUrl) || draft.linkUrl;
                 draft.engine = 'gemini';
                 draft.model = cfg.model;
+                draft.translatedCs = true;
                 renderAiNewsDraftsList();
                 await saveData();
                 setAiNewsScanStatus(`<i class="fa-solid fa-circle-check mr-1.5"></i> Návrh „<strong>${escapeHtml(draft.title)}</strong>“ byl úspěšně přeložen a rozšířen pomocí AI modelu ${escapeHtml(cfg.model)}.`, 'ok');
             } catch (err) {
-                setAiNewsScanStatus(`<i class="fa-solid fa-circle-xmark mr-1.5"></i> Přepsání pomocí AI selhalo: ${escapeHtml(err && err.message ? err.message : 'neznámá chyba')}.`, 'error');
+                const errMsg = String(err && err.message || '');
+                // Automatic fallback to free Czech translation when Gemini quota is exceeded
+                if (/quota|429|rate.?limit|billing/i.test(errMsg)) {
+                    try {
+                        const changed = await translateDraftObjectFreeToCzech(draft);
+                        renderAiNewsDraftsList();
+                        if (changed) await saveData();
+                        setAiNewsScanStatus(
+                            `<i class="fa-solid fa-circle-check mr-1.5"></i> Gemini API má vyčerpanou kvótu — návrh „<strong>${escapeHtml(draft.title)}</strong>“ byl automaticky <strong>přeložen do češtiny zdarma bez API klíče</strong>!`,
+                            'ok'
+                        );
+                        return;
+                    } catch (fallbackErr) { /* fall through */ }
+                }
+                setAiNewsScanStatus(`<i class="fa-solid fa-circle-xmark mr-1.5"></i> Přepsání pomocí AI selhalo: ${escapeHtml(errMsg || 'neznámá chyba')}.`, 'error');
             } finally {
                 aiNewsRadarScanInProgress = false;
                 setAiNewsScanButtonsDisabled(false);
@@ -14280,7 +14606,7 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 const lastInfo = (aiNewsConfig && aiNewsConfig.lastScanAt)
                     ? ` Poslední sken: ${new Date(aiNewsConfig.lastScanAt).toLocaleString('cs-CZ')} (${escapeHtml(aiNewsConfig.lastScanMode || 'Radar')}).`
                     : '';
-                listEl.innerHTML = `<div class="rounded-xl border border-dashed border-slate-700 bg-slate-900/50 p-5 text-center text-xs text-slate-400">Fronta návrhů AI News je prázdná. Klikněte výše na <strong class="text-violet-300">Spustit AI sken internetu</strong> nebo <strong class="text-sky-300">Rychlý RSS / Web Radar</strong> pro vyhledání aktuálních novinek, YouTube videí, čínských motorů a slev e-biků.${lastInfo}</div>`;
+                listEl.innerHTML = `<div class="rounded-xl border border-dashed border-slate-700 bg-slate-900/50 p-5 text-center text-xs text-slate-400">Fronta návrhů AI News je prázdná. Klikněte výše na <strong class="text-sky-300">Rychlý RSS / Web Radar (bez API klíče)</strong> pro automatický sběr a bezplatný překlad novinek, YouTube videí, čínských motorů a slev do češtiny, nebo použijte <strong class="text-violet-300">AI sken Gemini</strong>.${lastInfo}</div>`;
                 return;
             }
 
@@ -14312,6 +14638,7 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                                     <i class="fa-solid ${topicMeta.icon}"></i> ${escapeHtml(topicMeta.label)}
                                 </span>
                                 ${ytId ? `<span class="inline-flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 rounded-lg border bg-red-500/20 text-red-300 border-red-500/40"><i class="fa-brands fa-youtube text-red-500"></i> Přehratelné YT video</span>` : ''}
+                                ${draft.translatedCs ? `<span class="inline-flex items-center gap-1 text-[10px] font-black uppercase px-2 py-0.5 rounded-lg border bg-emerald-500/15 text-emerald-300 border-emerald-500/35"><i class="fa-solid fa-language"></i> Přeloženo CZ</span>` : ''}
                                 <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-lg border ${isRss ? 'bg-sky-500/15 text-sky-300 border-sky-400/35' : 'bg-violet-500/15 text-violet-300 border-violet-400/35'}">
                                     <i class="fa-solid ${isRss ? 'fa-rss' : 'fa-robot'}"></i> ${escapeHtml(draft.model || (isRss ? 'RSS Radar' : 'Gemini AI'))}
                                 </span>
@@ -14326,10 +14653,13 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                             <button type="button" onclick="publishAiNewsDraft('${escapeHtml(draft.id)}')" class="px-3.5 py-2 bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/45 font-black rounded-xl text-xs transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                                 <i class="fa-solid fa-check"></i> Publikovat do AI News
                             </button>
+                            <button type="button" onclick="translateAiNewsDraftToCzech('${escapeHtml(draft.id)}')" class="px-3.5 py-2 bg-sky-500/20 hover:bg-sky-500 text-sky-200 hover:text-slate-950 border border-sky-400/40 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                <i class="fa-solid fa-language"></i> Přeložit CZ (zdarma)
+                            </button>
                             <button type="button" onclick="loadAiNewsDraftIntoForm('${escapeHtml(draft.id)}')" class="px-3.5 py-2 bg-amber-400/15 hover:bg-amber-400 text-amber-300 hover:text-slate-950 border border-amber-400/40 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                                 <i class="fa-solid fa-pen-to-square"></i> Upravit v editoru
                             </button>
-                            ${isRss ? `<button type="button" onclick="rewriteRssDraftWithGemini('${escapeHtml(draft.id)}')" class="px-3.5 py-2 bg-violet-500/20 hover:bg-violet-500 text-violet-200 hover:text-white border border-violet-400/40 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-wand-magic-sparkles"></i> Přepsat &amp; přeložit AI</button>` : ''}
+                            ${isRss ? `<button type="button" onclick="rewriteRssDraftWithGemini('${escapeHtml(draft.id)}')" class="px-3.5 py-2 bg-violet-500/20 hover:bg-violet-500 text-violet-200 hover:text-white border border-violet-400/40 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-wand-magic-sparkles"></i> Přepsat AI (Gemini)</button>` : ''}
                             <button type="button" onclick="dismissAiNewsDraft('${escapeHtml(draft.id)}')" class="px-3.5 py-2 bg-red-500/15 hover:bg-red-500 text-red-300 hover:text-white border border-red-500/35 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                                 <i class="fa-solid fa-trash"></i> Zahodit
                             </button>
