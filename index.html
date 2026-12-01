@@ -1244,33 +1244,55 @@
                     </div>
 
                     <div class="space-y-5">
-                        <!-- Filter Tabs & Search Bar -->
-                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                            <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto sm:flex-wrap pb-1 sm:pb-0 scrollbar-none">
-                                <button type="button" id="news-filter-btn-all" onclick="switchPublicNewsFilter('all')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-lg transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                                    <i class="fa-solid fa-layer-group"></i> Vše
+                        <!-- Filter Tabs & Dedicated Search Bar Toolbar -->
+                        <div class="bg-slate-950/45 border border-slate-700/60 rounded-2xl p-3 sm:p-4 space-y-3 shadow-inner">
+                            <!-- Row 1: Category Filter Pills (Clean Single Row) -->
+                            <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none pb-0.5">
+                                <button type="button" id="news-filter-btn-all" onclick="switchPublicNewsFilter('all')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 border border-amber-300/80 shadow-md shadow-amber-400/20 transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                    <i class="fa-solid fa-layer-group text-slate-950"></i> Vše
                                 </button>
-                                <button type="button" id="news-filter-btn-event" onclick="switchPublicNewsFilter('event')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                <button type="button" id="news-filter-btn-event" onclick="switchPublicNewsFilter('event')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/90 text-slate-200 border border-slate-700/80 hover:border-slate-500/80 transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
                                     <i class="fa-solid fa-bullhorn text-amber-400"></i> Nadcházející události
                                 </button>
-                                <button type="button" id="news-filter-btn-video" onclick="switchPublicNewsFilter('video')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                <button type="button" id="news-filter-btn-video" onclick="switchPublicNewsFilter('video')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/90 text-slate-200 border border-slate-700/80 hover:border-slate-500/80 transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
                                     <i class="fa-brands fa-youtube text-red-400"></i> Videa ze závodů
                                 </button>
-                                <button type="button" id="news-filter-btn-video_virtual" onclick="switchPublicNewsFilter('video_virtual')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                <button type="button" id="news-filter-btn-video_virtual" onclick="switchPublicNewsFilter('video_virtual')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/90 text-slate-200 border border-slate-700/80 hover:border-slate-500/80 transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
                                     <i class="fa-solid fa-vr-cardboard text-sky-400"></i> Virtual (ROUVY)
                                 </button>
-                                <button type="button" id="news-filter-btn-video_classic" onclick="switchPublicNewsFilter('video_classic')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                <button type="button" id="news-filter-btn-video_classic" onclick="switchPublicNewsFilter('video_classic')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/90 text-slate-200 border border-slate-700/80 hover:border-slate-500/80 transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
                                     <i class="fa-solid fa-trophy text-amber-400"></i> Klasika (Tours)
                                 </button>
-                                <button type="button" id="news-filter-btn-ebike" onclick="switchPublicNewsFilter('ebike')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                <button type="button" id="news-filter-btn-ebike" onclick="switchPublicNewsFilter('ebike')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/90 text-slate-200 border border-slate-700/80 hover:border-slate-500/80 transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
                                     <i class="fa-solid fa-bolt text-emerald-400"></i> Svět e-biků
                                 </button>
-                                <button type="button" id="news-filter-btn-ai_news" onclick="switchPublicNewsFilter('ai_news')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                <button type="button" id="news-filter-btn-ai_news" onclick="switchPublicNewsFilter('ai_news')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/90 text-slate-200 border border-slate-700/80 hover:border-slate-500/80 transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
                                     <i class="fa-solid fa-robot text-violet-400"></i> AI News
                                 </button>
                             </div>
-                            <div class="w-full lg:w-64 shrink-0">
-                                <input type="text" id="public-news-search" oninput="renderPublicNews()" class="w-full bg-slate-900/90 border border-slate-700 text-slate-200 placeholder-slate-500 rounded-xl px-3.5 py-2 text-xs font-semibold outline-none focus:border-amber-400" placeholder="🔍 Hledat v novinkách a videích...">
+
+                            <!-- Optional Contextual Sub-Filter for AI News Topics -->
+                            <div id="public-news-ai-topic-bar" class="hidden pt-2.5 border-t border-slate-800/80 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+                                <span class="text-[10px] uppercase tracking-wider font-black text-violet-300/90 mr-1 whitespace-nowrap shrink-0">
+                                    <i class="fa-solid fa-filter mr-1"></i>Téma AI News:
+                                </span>
+                                <button type="button" id="news-ai-topic-btn-all" onclick="switchPublicAiNewsTopicFilter('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-violet-500 text-white border border-violet-400 transition whitespace-nowrap shrink-0">Vše</button>
+                                <button type="button" id="news-ai-topic-btn-ebike_world" onclick="switchPublicAiNewsTopicFilter('ebike_world')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition whitespace-nowrap shrink-0"><i class="fa-solid fa-bolt text-emerald-400 mr-1"></i>Svět e-biků</button>
+                                <button type="button" id="news-ai-topic-btn-motors" onclick="switchPublicAiNewsTopicFilter('motors')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition whitespace-nowrap shrink-0"><i class="fa-solid fa-gears text-sky-400 mr-1"></i>Motory &amp; pohony</button>
+                                <button type="button" id="news-ai-topic-btn-china" onclick="switchPublicAiNewsTopicFilter('china')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition whitespace-nowrap shrink-0"><i class="fa-solid fa-earth-asia text-rose-400 mr-1"></i>Čínské novinky</button>
+                                <button type="button" id="news-ai-topic-btn-deals" onclick="switchPublicAiNewsTopicFilter('deals')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition whitespace-nowrap shrink-0"><i class="fa-solid fa-tags text-amber-400 mr-1"></i>Slevy &amp; akce</button>
+                                <button type="button" id="news-ai-topic-btn-youtube_videos" onclick="switchPublicAiNewsTopicFilter('youtube_videos')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition whitespace-nowrap shrink-0"><i class="fa-solid fa-play text-red-400 mr-1"></i>YouTube videa</button>
+                            </div>
+
+                            <!-- Row 2: Dedicated Full-Width Search Bar -->
+                            <div class="pt-2.5 border-t border-slate-800/80">
+                                <div class="relative flex items-center w-full">
+                                    <i class="fa-solid fa-magnifying-glass text-amber-400/90 text-xs sm:text-sm absolute left-3.5 pointer-events-none"></i>
+                                    <input type="text" id="public-news-search" oninput="handlePublicNewsSearchInput()" autocomplete="off" class="w-full appearance-none bg-[#0b1222]/90 hover:bg-[#0b1222] focus:bg-[#090f1d] border border-slate-700/80 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-slate-100 placeholder-slate-400 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm font-semibold outline-none transition" placeholder="Hledat v novinkách, videích, motorech a slevách...">
+                                    <button type="button" id="public-news-search-clear" onclick="clearPublicNewsSearch()" class="hidden absolute right-2.5 w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs transition" title="Vymazat hledání" aria-label="Vymazat hledání">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
@@ -12623,6 +12645,57 @@
             return Number(item && item.createdAt) || 0;
         }
 
+        let currentPublicAiNewsTopicFilter = 'all';
+
+        function handlePublicNewsSearchInput() {
+            const searchEl = document.getElementById('public-news-search');
+            const clearBtn = document.getElementById('public-news-search-clear');
+            if (clearBtn) {
+                const hasVal = !!(searchEl && String(searchEl.value || '').trim());
+                clearBtn.classList.toggle('hidden', !hasVal);
+            }
+            renderPublicNews();
+        }
+
+        function clearPublicNewsSearch() {
+            const searchEl = document.getElementById('public-news-search');
+            const clearBtn = document.getElementById('public-news-search-clear');
+            if (searchEl) {
+                searchEl.value = '';
+                if (typeof searchEl.focus === 'function') searchEl.focus();
+            }
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderPublicNews();
+        }
+
+        function switchPublicAiNewsTopicFilter(topic) {
+            currentPublicAiNewsTopicFilter = topic || 'all';
+            const keys = ['all', 'ebike_world', 'motors', 'china', 'deals', 'youtube_videos'];
+            const iconColors = {
+                all: '',
+                ebike_world: 'text-emerald-400',
+                motors: 'text-sky-400',
+                china: 'text-rose-400',
+                deals: 'text-amber-400',
+                youtube_videos: 'text-red-400'
+            };
+            keys.forEach(k => {
+                const btn = document.getElementById(`news-ai-topic-btn-${k}`);
+                if (!btn) return;
+                const isActive = (k === currentPublicAiNewsTopicFilter);
+                btn.className = isActive
+                    ? "px-2.5 py-1 rounded-lg text-[11px] font-black bg-violet-500 text-white border border-violet-400 shadow-sm transition whitespace-nowrap shrink-0"
+                    : "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition whitespace-nowrap shrink-0";
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('text-white', 'text-emerald-400', 'text-sky-400', 'text-rose-400', 'text-amber-400', 'text-red-400');
+                    if (isActive) icon.classList.add('text-white');
+                    else if (iconColors[k]) icon.classList.add(iconColors[k]);
+                }
+            });
+            renderPublicNews();
+        }
+
         function switchPublicNewsFilter(filter) {
             currentPublicNewsFilter = filter;
             const filterKeys = ['all', 'event', 'video', 'video_virtual', 'video_classic', 'ebike', 'ai_news'];
@@ -12641,8 +12714,8 @@
                 if (!btn) return;
                 const isActive = (k === filter);
                 btn.className = isActive
-                    ? "px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-lg transition flex items-center gap-1.5 whitespace-nowrap shrink-0"
-                    : "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-1.5 whitespace-nowrap shrink-0";
+                    ? "px-3.5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 border border-amber-300/80 shadow-md shadow-amber-400/20 transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0"
+                    : "px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 hover:bg-slate-700/90 text-slate-200 border border-slate-700/80 hover:border-slate-500/80 transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shrink-0";
                 const icon = btn.querySelector('i');
                 if (icon) {
                     icon.classList.remove('text-slate-950', 'text-amber-400', 'text-red-400', 'text-sky-400', 'text-emerald-400', 'text-violet-400');
@@ -12653,6 +12726,15 @@
                     }
                 }
             });
+
+            const aiTopicBar = document.getElementById('public-news-ai-topic-bar');
+            if (aiTopicBar) {
+                aiTopicBar.classList.toggle('hidden', filter !== 'ai_news');
+            }
+            if (filter !== 'ai_news' && currentPublicAiNewsTopicFilter !== 'all') {
+                switchPublicAiNewsTopicFilter('all');
+                return;
+            }
             renderPublicNews();
         }
 
@@ -12824,6 +12906,9 @@
                     if (item.category !== 'video_virtual' && item.category !== 'video_classic' && !extractYouTubeVideoId(item.youtubeUrl)) return false;
                 } else if (currentPublicNewsFilter !== 'all') {
                     if (item.category !== currentPublicNewsFilter) return false;
+                    if (currentPublicNewsFilter === 'ai_news' && currentPublicAiNewsTopicFilter !== 'all') {
+                        if ((item.aiTopic || 'ebike_world') !== currentPublicAiNewsTopicFilter) return false;
+                    }
                 }
                 if (q) {
                     const hay = normalizeImportText(`${item.title || ''} ${item.content || ''} ${item.location || ''} ${item.date || ''}`);
