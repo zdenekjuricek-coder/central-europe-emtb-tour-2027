@@ -2361,6 +2361,37 @@
                         </button>
                     </div>
 
+                    <!-- Per-Section Top & Bottom Slider Visibility Matrix -->
+                    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <h4 class="text-sm font-black text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-sliders text-amber-400"></i>
+                                    Zapínání běžících sliderů (Nahoře &amp; Dole) podle sekcí pro diváky
+                                </h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Vyberte zvlášť pro každou diváckou sekci, zda se v ní má zobrazovat <strong class="text-slate-200">horní běžící slider (nahoře)</strong> a/nebo <strong class="text-slate-200">spodní běžící slider (dole)</strong>.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="setAllWebPartnersSlidersPosition('top', true)" class="px-2.5 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-bold rounded-lg text-[11px] transition">
+                                    <i class="fa-solid fa-angles-up mr-1"></i>Nahoře vše ZAP
+                                </button>
+                                <button type="button" onclick="setAllWebPartnersSlidersPosition('top', false)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold rounded-lg text-[11px] transition">
+                                    Nahoře vše VYP
+                                </button>
+                                <button type="button" onclick="setAllWebPartnersSlidersPosition('bottom', true)" class="px-2.5 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-bold rounded-lg text-[11px] transition">
+                                    <i class="fa-solid fa-angles-down mr-1"></i>Dole vše ZAP
+                                </button>
+                                <button type="button" onclick="setAllWebPartnersSlidersPosition('bottom', false)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold rounded-lg text-[11px] transition">
+                                    Dole vše VYP
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="admin-web-partners-section-toggles" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+                    </div>
+
                     <!-- Live Slider Preview in Admin -->
                     <div id="admin-web-partners-preview-box" class="hidden bg-[#0f172a] border border-slate-800 rounded-2xl p-4 space-y-3 overflow-hidden">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -4565,6 +4596,36 @@
         let webPartners = [];
         let webPartnersHideCaptionUntilHover = false;
         let webPartnersShowTopSlider = false;
+        const webPartnersSliderSections = [
+            { key: 'news', label: 'News', icon: 'fa-newspaper' },
+            { key: 'leaderboards', label: 'Žebříčky (Tours)', icon: 'fa-trophy' },
+            { key: 'virtual_leaderboards', label: 'Žebříčky (Virtual)', icon: 'fa-vr-cardboard' },
+            { key: 'race_results', label: 'Výsledky dle závodů', icon: 'fa-list-check' },
+            { key: 'calendar', label: 'Kalendář 2027', icon: 'fa-calendar-days' },
+            { key: 'teams', label: 'Týmy a Jezdci', icon: 'fa-users' }
+        ];
+        function createDefaultWebPartnersSliderVisibility(topEnabled = false, bottomEnabled = true) {
+            const vis = {};
+            webPartnersSliderSections.forEach(s => {
+                vis[s.key] = { top: !!topEnabled, bottom: !!bottomEnabled };
+            });
+            return vis;
+        }
+        function normalizeWebPartnersSliderVisibility(rawVis, fallbackTop = false) {
+            const base = createDefaultWebPartnersSliderVisibility(!!fallbackTop, true);
+            if (!rawVis || typeof rawVis !== 'object') return base;
+            webPartnersSliderSections.forEach(s => {
+                const entry = rawVis[s.key];
+                if (entry && typeof entry === 'object') {
+                    base[s.key] = {
+                        top: typeof entry.top === 'boolean' ? entry.top : !!fallbackTop,
+                        bottom: typeof entry.bottom === 'boolean' ? entry.bottom : true
+                    };
+                }
+            });
+            return base;
+        }
+        let webPartnersSliderVisibility = createDefaultWebPartnersSliderVisibility(false, true);
         let sponsorsHideBadgesUntilHover = false;
         let youtubeVideoId = 'dQw4w9WgXcQ';
         let isHeroVideoEnabled = true;
@@ -4858,6 +4919,12 @@
                     if (typeof data.webPartnersShowTopSlider === 'boolean') {
                         webPartnersShowTopSlider = data.webPartnersShowTopSlider;
                     }
+                    if (data.webPartnersSliderVisibility && typeof data.webPartnersSliderVisibility === 'object') {
+                        webPartnersSliderVisibility = normalizeWebPartnersSliderVisibility(data.webPartnersSliderVisibility, webPartnersShowTopSlider);
+                        webPartnersShowTopSlider = webPartnersSliderSections.some(s => !!(webPartnersSliderVisibility[s.key] && webPartnersSliderVisibility[s.key].top));
+                    } else if (typeof data.webPartnersShowTopSlider === 'boolean') {
+                        webPartnersSliderVisibility = createDefaultWebPartnersSliderVisibility(data.webPartnersShowTopSlider, true);
+                    }
                     if (typeof data.sponsorsHideBadgesUntilHover === 'boolean') {
                         sponsorsHideBadgesUntilHover = data.sponsorsHideBadgesUntilHover;
                     }
@@ -4979,6 +5046,7 @@
             webPartners = [];
             webPartnersHideCaptionUntilHover = false;
             webPartnersShowTopSlider = false;
+            webPartnersSliderVisibility = createDefaultWebPartnersSliderVisibility(false, true);
             sponsorsHideBadgesUntilHover = false;
             brandFlags = { ...defaultBrandFlags };
             availableMotors = [...defaultAvailableMotors];
@@ -5029,6 +5097,7 @@
                     webPartners,
                     webPartnersHideCaptionUntilHover,
                     webPartnersShowTopSlider,
+                    webPartnersSliderVisibility,
                     sponsorsHideBadgesUntilHover,
                     raceResults,
                     virtualRaceResults,
@@ -5303,6 +5372,9 @@
                 if (target) target.classList.remove('hidden');
                 setActivePublicSubBtn('sub-btn-news');
                 renderPublicNews();
+            }
+            if (typeof renderWebPartnersSlider === 'function') {
+                renderWebPartnersSlider();
             }
             if (typeof renderHeaderMainMenu === 'function') {
                 renderHeaderMainMenu(headerConfig);
@@ -10581,28 +10653,118 @@
             }
         }
 
+        function getWebPartnersSectionVisibility(sectionKey) {
+            const key = sectionKey || currentPublicSubTab || 'news';
+            const vis = normalizeWebPartnersSliderVisibility(webPartnersSliderVisibility, webPartnersShowTopSlider);
+            return vis[key] || { top: !!webPartnersShowTopSlider, bottom: true };
+        }
+
+        function renderAdminWebPartnersSectionToggles() {
+            const container = document.getElementById('admin-web-partners-section-toggles');
+            if (!container) return;
+            webPartnersSliderVisibility = normalizeWebPartnersSliderVisibility(webPartnersSliderVisibility, webPartnersShowTopSlider);
+            container.innerHTML = '';
+
+            webPartnersSliderSections.forEach(sec => {
+                const cfg = webPartnersSliderVisibility[sec.key] || { top: false, bottom: true };
+                const card = document.createElement('div');
+                card.className = 'rounded-xl border border-slate-800 bg-slate-900/90 p-3.5 space-y-2.5';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-black text-white flex items-center gap-2">
+                            <i class="fa-solid ${sec.icon} text-amber-400"></i> ${escapeHtml(sec.label)}
+                        </span>
+                        <span class="text-[10px] font-bold text-slate-500">
+                            ${cfg.top && cfg.bottom ? 'Nahoře + Dole' : (cfg.top ? 'Jen nahoře' : (cfg.bottom ? 'Jen dole' : 'Vypnuto'))}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btn-wp-sec-${sec.key}-top" onclick="toggleWebPartnersSectionSlider('${sec.key}', 'top')" class="px-2.5 py-2 rounded-lg text-[11px] font-black border transition flex items-center justify-center gap-1.5 ${cfg.top ? 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border-emerald-500/45' : 'bg-slate-800 hover:bg-slate-700 text-slate-400 border-slate-700'}">
+                            <i class="fa-solid fa-angles-up"></i> Nahoře: ${cfg.top ? 'ZAP' : 'VYP'}
+                        </button>
+                        <button type="button" id="btn-wp-sec-${sec.key}-bottom" onclick="toggleWebPartnersSectionSlider('${sec.key}', 'bottom')" class="px-2.5 py-2 rounded-lg text-[11px] font-black border transition flex items-center justify-center gap-1.5 ${cfg.bottom ? 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border-emerald-500/45' : 'bg-slate-800 hover:bg-slate-700 text-slate-400 border-slate-700'}">
+                            <i class="fa-solid fa-angles-down"></i> Dole: ${cfg.bottom ? 'ZAP' : 'VYP'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        async function toggleWebPartnersSectionSlider(sectionKey, position) {
+            if (position !== 'top' && position !== 'bottom') return;
+            const prevVis = JSON.parse(JSON.stringify(normalizeWebPartnersSliderVisibility(webPartnersSliderVisibility, webPartnersShowTopSlider)));
+            const prevTopGlobal = webPartnersShowTopSlider;
+
+            webPartnersSliderVisibility = normalizeWebPartnersSliderVisibility(webPartnersSliderVisibility, webPartnersShowTopSlider);
+            if (!webPartnersSliderVisibility[sectionKey]) return;
+            webPartnersSliderVisibility[sectionKey][position] = !webPartnersSliderVisibility[sectionKey][position];
+            webPartnersShowTopSlider = webPartnersSliderSections.some(s => !!(webPartnersSliderVisibility[s.key] && webPartnersSliderVisibility[s.key].top));
+
+            renderWebPartnersSlider();
+            const res = await saveData();
+            if (!res.ok) {
+                webPartnersSliderVisibility = prevVis;
+                webPartnersShowTopSlider = prevTopGlobal;
+                renderWebPartnersSlider();
+                showModal("Chyba databáze Firebase", `Změna nastavení slideru se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function setAllWebPartnersSlidersPosition(position, enabled) {
+            if (position !== 'top' && position !== 'bottom') return;
+            const prevVis = JSON.parse(JSON.stringify(normalizeWebPartnersSliderVisibility(webPartnersSliderVisibility, webPartnersShowTopSlider)));
+            const prevTopGlobal = webPartnersShowTopSlider;
+
+            webPartnersSliderVisibility = normalizeWebPartnersSliderVisibility(webPartnersSliderVisibility, webPartnersShowTopSlider);
+            webPartnersSliderSections.forEach(s => {
+                webPartnersSliderVisibility[s.key][position] = !!enabled;
+            });
+            webPartnersShowTopSlider = webPartnersSliderSections.some(s => !!(webPartnersSliderVisibility[s.key] && webPartnersSliderVisibility[s.key].top));
+
+            renderWebPartnersSlider();
+            const res = await saveData();
+            if (res.ok) {
+                const posLabel = position === 'top' ? 'Horní slider (nahoře)' : 'Spodní slider (dole)';
+                showModal("Nastavení sliderů uloženo", `${posLabel} byl ${enabled ? 'ZAPNUT' : 'VYPNUT'} pro všechny sekce diváků.`);
+            } else {
+                webPartnersSliderVisibility = prevVis;
+                webPartnersShowTopSlider = prevTopGlobal;
+                renderWebPartnersSlider();
+                showModal("Chyba databáze Firebase", `Hromadná změna sliderů se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
         function updateWebPartnersTopSliderUI() {
             const statusEl = document.getElementById('web-partners-top-slider-status');
             const btnEl = document.getElementById('btn-toggle-web-partners-top-slider');
+            webPartnersSliderVisibility = normalizeWebPartnersSliderVisibility(webPartnersSliderVisibility, webPartnersShowTopSlider);
+            const activeTopCount = webPartnersSliderSections.filter(s => !!(webPartnersSliderVisibility[s.key] && webPartnersSliderVisibility[s.key].top)).length;
+            const allTopEnabled = activeTopCount === webPartnersSliderSections.length;
+            webPartnersShowTopSlider = activeTopCount > 0;
 
             if (statusEl) {
-                if (webPartnersShowTopSlider) {
-                    statusEl.textContent = 'Aktivní';
+                if (allTopEnabled) {
+                    statusEl.textContent = `Aktivní (${activeTopCount}/${webPartnersSliderSections.length})`;
                     statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                } else if (activeTopCount > 0) {
+                    statusEl.textContent = `Částečně (${activeTopCount}/${webPartnersSliderSections.length})`;
+                    statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40';
                 } else {
                     statusEl.textContent = 'Neaktivní';
                     statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
                 }
             }
             if (btnEl) {
-                if (webPartnersShowTopSlider) {
+                if (activeTopCount > 0) {
                     btnEl.className = 'w-full md:w-auto shrink-0 px-5 py-3 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow';
-                    btnEl.innerHTML = '<i class="fa-solid fa-angles-down"></i> Deaktivovat horní slider';
+                    btnEl.innerHTML = '<i class="fa-solid fa-angles-down"></i> Deaktivovat horní slider všude';
                 } else {
                     btnEl.className = 'w-full md:w-auto shrink-0 px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow';
-                    btnEl.innerHTML = '<i class="fa-solid fa-angles-up"></i> Aktivovat horní slider';
+                    btnEl.innerHTML = '<i class="fa-solid fa-angles-up"></i> Aktivovat horní slider všude';
                 }
             }
+            renderAdminWebPartnersSectionToggles();
         }
 
         async function toggleWebPartnersHoverCaptionMode() {
@@ -10625,22 +10787,8 @@
         }
 
         async function toggleWebPartnersTopSlider() {
-            const prevState = webPartnersShowTopSlider;
-            webPartnersShowTopSlider = !webPartnersShowTopSlider;
-            renderWebPartnersSlider();
-            const res = await saveData();
-            if (res.ok) {
-                showModal(
-                    "Nastavení horního slideru uloženo",
-                    webPartnersShowTopSlider
-                        ? "Horní slider partnerů webu byl AKTIVOVÁN. Loga partnerů nyní běží zleva doprava jak v horní části webu, tak dole pod žebříčky."
-                        : "Horní slider partnerů webu byl DEAKTIVOVÁN. Slider zůstává zobrazen pouze ve spodní části webu pod žebříčky."
-                );
-            } else {
-                webPartnersShowTopSlider = prevState;
-                renderWebPartnersSlider();
-                showModal("Chyba databáze Firebase", `Změna nastavení horního slideru se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
-            }
+            const nextState = !webPartnersShowTopSlider;
+            await setAllWebPartnersSlidersPosition('top', nextState);
         }
 
         function renderWebPartnersSlider() {
@@ -10674,13 +10822,20 @@
             const fullTrackHtml = groupHtml + groupHtml;
             const durationSec = Math.max(18, Math.round(groupItems.length * 3.2));
 
+            const activeSecVis = getWebPartnersSectionVisibility(currentPublicSubTab);
+
             if (publicSection && publicTrack) {
-                publicSection.classList.remove('hidden');
-                publicTrack.style.setProperty('--marquee-duration', `${durationSec}s`);
-                publicTrack.innerHTML = fullTrackHtml;
+                if (activeSecVis.bottom) {
+                    publicSection.classList.remove('hidden');
+                    publicTrack.style.setProperty('--marquee-duration', `${durationSec}s`);
+                    publicTrack.innerHTML = fullTrackHtml;
+                } else {
+                    publicSection.classList.add('hidden');
+                    publicTrack.innerHTML = '';
+                }
             }
             if (publicTopSection && publicTopTrack) {
-                if (webPartnersShowTopSlider) {
+                if (activeSecVis.top) {
                     publicTopSection.classList.remove('hidden');
                     publicTopTrack.style.setProperty('--marquee-duration', `${durationSec}s`);
                     publicTopTrack.innerHTML = fullTrackHtml;
@@ -14676,7 +14831,7 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
         }
 
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, aiNewsConfig, aiNewsDrafts };
+            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, aiNewsConfig, aiNewsDrafts };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -14702,6 +14857,12 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                     }
                     if (typeof data.webPartnersShowTopSlider === 'boolean') {
                         webPartnersShowTopSlider = data.webPartnersShowTopSlider;
+                    }
+                    if (data.webPartnersSliderVisibility && typeof data.webPartnersSliderVisibility === 'object') {
+                        webPartnersSliderVisibility = normalizeWebPartnersSliderVisibility(data.webPartnersSliderVisibility, webPartnersShowTopSlider);
+                        webPartnersShowTopSlider = webPartnersSliderSections.some(s => !!(webPartnersSliderVisibility[s.key] && webPartnersSliderVisibility[s.key].top));
+                    } else if (typeof data.webPartnersShowTopSlider === 'boolean') {
+                        webPartnersSliderVisibility = createDefaultWebPartnersSliderVisibility(data.webPartnersShowTopSlider, true);
                     }
                     if (typeof data.sponsorsHideBadgesUntilHover === 'boolean') {
                         sponsorsHideBadgesUntilHover = data.sponsorsHideBadgesUntilHover;
