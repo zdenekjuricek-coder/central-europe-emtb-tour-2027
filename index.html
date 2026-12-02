@@ -1192,37 +1192,8 @@
                 </div>
             </div>
 
-            <!-- Teams & Riders Subview -->
+            <!-- Teams & Riders Subview (Unified Card: Teams & Rosters + Individual Riders with Filters) -->
             <div id="subview-teams" class="hidden space-y-5 sm:space-y-8">
-                <div class="bg-[#111827] border border-slate-800 p-3.5 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl shadow-2xl space-y-4 sm:space-y-5">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-400 flex items-center justify-center text-sm sm:text-base shadow-sm shrink-0">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <h3 class="text-base sm:text-xl font-black text-white leading-tight" data-i18n="teams_roster_title">Týmy seriálu a jejich soupisky</h3>
-                                <p class="text-[11px] text-slate-400 font-medium mt-0.5">Přehled závodních stájí, továrních značek a týmových lídrů pro sezónu 2027</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span id="public-teams-hover-hint" class="inline-flex text-[11px] font-bold text-amber-300/90 bg-amber-400/10 border border-amber-400/20 px-2.5 sm:px-3 py-1.5 rounded-xl items-center gap-1.5">
-                                <i class="fa-solid fa-arrow-pointer text-[10px]"></i> Najetím nebo klepnutím rozbalíte soupisku
-                            </span>
-                            <span id="public-teams-count" class="text-xs font-black text-slate-300 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl"></span>
-                        </div>
-                    </div>
-                    <div class="rounded-2xl border border-slate-800/90 bg-[#0b1120]/80 overflow-hidden shadow-inner">
-                        <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-3 bg-slate-900/95 border-b border-slate-800 text-[11px] uppercase font-black tracking-wider text-slate-400">
-                            <div class="col-span-4">Tým</div>
-                            <div class="col-span-2">Značka E-Biku</div>
-                            <div class="col-span-1 text-center">Jezdců</div>
-                            <div class="col-span-5">Leader týmu &amp; Soupiska</div>
-                        </div>
-                        <div id="teams-roster-grid" class="p-2 sm:p-3.5 lg:p-4 space-y-2.5 sm:space-y-3"></div>
-                    </div>
-                </div>
-
                 <div class="bg-[#111827] border border-slate-800 p-3.5 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl shadow-2xl space-y-4 sm:space-y-5">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -1230,8 +1201,8 @@
                                 <i class="fa-solid fa-person-biking"></i>
                             </div>
                             <div class="min-w-0">
-                                <h3 class="text-base sm:text-xl font-black text-white leading-tight" data-i18n="riders_profiles_title">Jednotliví jezdci a jejich profily</h3>
-                                <p class="text-[11px] text-slate-400 font-medium mt-0.5">Technické vybavení e-bikerů, závodní kategorie a profily dovedností</p>
+                                <h3 class="text-base sm:text-xl font-black text-white leading-tight" data-i18n="riders_profiles_title">Jednotliví jezdci, týmy seriálu &amp; jejich profily</h3>
+                                <p class="text-[11px] text-slate-400 font-medium mt-0.5">Přehled závodních týmů se soupiskami, technického vybavení e-bikerů, virtuálních jezdců a jejich dovedností</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
@@ -1242,13 +1213,23 @@
                         </div>
                     </div>
 
-                    <!-- Public Riders Filter Toolbar: Type Pills + Full-Width Name Search -->
+                    <!-- Unified Filter Toolbar: All / Teams / Individuals / Rider Types + Full-Width Search -->
                     <div class="rounded-2xl bg-[#0b1120]/90 border border-slate-800/90 p-3 sm:p-4 space-y-3 shadow-inner">
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="public-riders-filter-all" onclick="switchPublicRidersTypeFilter('all')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20 transition whitespace-nowrap">
-                                <i class="fa-solid fa-users"></i>
-                                <span>Všichni jezdci</span>
+                                <i class="fa-solid fa-users text-slate-950"></i>
+                                <span>Vše (Týmy &amp; Jezdci)</span>
                                 <span id="public-riders-count-all" class="px-1.5 py-0.5 rounded-md bg-slate-950/20 text-[10px] font-black tabular-nums">0</span>
+                            </button>
+                            <button type="button" id="public-riders-filter-teams" onclick="switchPublicRidersTypeFilter('teams')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap">
+                                <i class="fa-solid fa-shield-halved text-amber-400"></i>
+                                <span>Pouze Týmy</span>
+                                <span id="public-riders-count-teams" class="px-1.5 py-0.5 rounded-md bg-slate-950/50 text-[10px] font-black tabular-nums">0</span>
+                            </button>
+                            <button type="button" id="public-riders-filter-individuals" onclick="switchPublicRidersTypeFilter('individuals')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap">
+                                <i class="fa-solid fa-user text-violet-400"></i>
+                                <span>Pouze Jednotlivci</span>
+                                <span id="public-riders-count-individuals" class="px-1.5 py-0.5 rounded-md bg-slate-950/50 text-[10px] font-black tabular-nums">0</span>
                             </button>
                             <button type="button" id="public-riders-filter-ebiker" onclick="switchPublicRidersTypeFilter('ebiker')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap">
                                 <i class="fa-solid fa-bicycle text-amber-400"></i>
@@ -1268,20 +1249,67 @@
                         </div>
                         <div class="relative w-full">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
-                            <input type="text" id="public-riders-search" oninput="handlePublicRidersSearchInput()" class="w-full bg-slate-900/90 border border-slate-700/90 focus:border-amber-400 text-white placeholder-slate-400 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm font-semibold outline-none transition" placeholder="Hledat e-bikera nebo virtuálního jezdce podle jména, týmu, státu nebo e-biku…">
+                            <input type="text" id="public-riders-search" oninput="handlePublicRidersSearchInput()" class="w-full bg-slate-900/90 border border-slate-700/90 focus:border-amber-400 text-white placeholder-slate-400 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm font-semibold outline-none transition" placeholder="Hledat tým nebo jezdce podle jména, značky e-biku, státu…">
                             <button type="button" id="public-riders-search-clear" onclick="clearPublicRidersSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs transition" title="Vymazat hledání">
                                 <i class="fa-solid fa-xmark"></i>
                             </button>
                         </div>
                     </div>
 
-                    <div class="rounded-2xl border border-slate-800/90 bg-[#0b1120]/80 overflow-hidden shadow-inner">
-                        <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-3 bg-slate-900/95 border-b border-slate-800 text-[11px] uppercase font-black tracking-wider text-slate-400">
-                            <div class="col-span-3">Jezdec, Tým &amp; Kategorie</div>
-                            <div class="col-span-3">E-Bike, Typ &amp; Motor</div>
-                            <div class="col-span-6">Profil dovedností (1–10)</div>
+                    <!-- Inner Block 1: Týmy seriálu a jejich soupisky -->
+                    <div id="public-teams-section-wrap" class="space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-400 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </span>
+                                <h4 class="text-sm sm:text-base font-black text-white" data-i18n="teams_roster_title">Týmy seriálu a jejich soupisky</h4>
+                            </div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span id="public-teams-hover-hint" class="inline-flex text-[11px] font-bold text-amber-300/90 bg-amber-400/10 border border-amber-400/20 px-2.5 py-1 rounded-xl items-center gap-1.5">
+                                    <i class="fa-solid fa-arrow-pointer text-[10px]"></i> Najetím nebo klepnutím rozbalíte soupisku
+                                </span>
+                                <span id="public-teams-count" class="text-[11px] font-black text-slate-300 bg-slate-800/90 border border-slate-700 px-2.5 py-1 rounded-xl"></span>
+                            </div>
                         </div>
-                        <div id="riders-profiles-grid" class="p-2 sm:p-3.5 lg:p-4 space-y-2.5 sm:space-y-3"></div>
+                        <div class="rounded-2xl border border-slate-800/90 bg-[#0b1120]/80 overflow-hidden shadow-inner">
+                            <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-3 bg-slate-900/95 border-b border-slate-800 text-[11px] uppercase font-black tracking-wider text-slate-400">
+                                <div class="col-span-4">Tým</div>
+                                <div class="col-span-2">Značka E-Biku</div>
+                                <div class="col-span-1 text-center">Jezdců</div>
+                                <div class="col-span-5">Leader týmu &amp; Soupiska</div>
+                            </div>
+                            <div id="teams-roster-grid" class="p-2 sm:p-3.5 lg:p-4 space-y-2.5 sm:space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Inner Block 2: Jednotliví jezdci a jejich profily -->
+                    <div id="public-riders-section-wrap" class="space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <h4 class="text-sm sm:text-base font-black text-white">Jednotliví jezdci a jejich profily</h4>
+                            </div>
+                            <span id="public-riders-section-count" class="text-[11px] font-black text-slate-300 bg-slate-800/90 border border-slate-700 px-2.5 py-1 rounded-xl w-fit"></span>
+                        </div>
+                        <div class="rounded-2xl border border-slate-800/90 bg-[#0b1120]/80 overflow-hidden shadow-inner">
+                            <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-3 bg-slate-900/95 border-b border-slate-800 text-[11px] uppercase font-black tracking-wider text-slate-400">
+                                <div class="col-span-3">Jezdec, Tým &amp; Kategorie</div>
+                                <div class="col-span-3">E-Bike, Typ &amp; Motor</div>
+                                <div class="col-span-6">Profil dovedností (1–10)</div>
+                            </div>
+                            <div id="riders-profiles-grid" class="p-2 sm:p-3.5 lg:p-4 space-y-2.5 sm:space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Unified Empty State when searching in All mode with 0 matches -->
+                    <div id="public-teams-riders-empty" class="hidden rounded-2xl border border-slate-800 bg-[#0b1120]/80 text-center text-slate-400 p-8 space-y-3">
+                        <div class="text-sm italic">Hledanému výrazu neodpovídá žádný tým ani jezdec.</div>
+                        <button type="button" onclick="resetPublicRidersFilters()" class="px-4 py-2 bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/40 rounded-xl text-xs font-black transition">
+                            <i class="fa-solid fa-rotate-left mr-1.5"></i> Zobrazit všechny týmy a jezdce
+                        </button>
                     </div>
                 </div>
             </div>
@@ -5788,7 +5816,15 @@
         let currentPublicRiderTypeFilter = 'all';
 
         function switchPublicRidersTypeFilter(filterType) {
-            const valid = ['all', 'ebiker', 'virtual', 'both'];
+            const valid = ['all', 'teams', 'individuals', 'ebiker', 'virtual', 'both'];
+            const iconColors = {
+                all: 'text-amber-400',
+                teams: 'text-amber-400',
+                individuals: 'text-violet-400',
+                ebiker: 'text-amber-400',
+                virtual: 'text-sky-400',
+                both: 'text-emerald-400'
+            };
             currentPublicRiderTypeFilter = valid.includes(filterType) ? filterType : 'all';
             valid.forEach(k => {
                 const btn = document.getElementById(`public-riders-filter-${k}`);
@@ -5798,6 +5834,11 @@
                     btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20 transition whitespace-nowrap';
                 } else {
                     btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap';
+                }
+                const icon = btn.querySelector ? btn.querySelector('i') : null;
+                if (icon) {
+                    icon.classList.remove('text-slate-950', 'text-amber-400', 'text-violet-400', 'text-sky-400', 'text-emerald-400');
+                    icon.classList.add(isActive ? 'text-slate-950' : (iconColors[k] || 'text-slate-300'));
                 }
             });
             renderTeamsAndRidersView();
@@ -7276,15 +7317,120 @@
             updateSponsorsHoverModeUI();
 
             const riderTotals = calculateRiderTotals();
+            const teamsWrap = document.getElementById('public-teams-section-wrap');
+            const ridersWrap = document.getElementById('public-riders-section-wrap');
+            const unifiedEmptyEl = document.getElementById('public-teams-riders-empty');
             const teamsGrid = document.getElementById('teams-roster-grid');
             const teamsCountEl = document.getElementById('public-teams-count');
-            if (teamsCountEl) {
-                teamsCountEl.textContent = teams.length > 0 ? `Celkem ${teams.length} týmů` : '';
+            const ridersGrid = document.getElementById('riders-profiles-grid');
+            const ridersCountEl = document.getElementById('public-riders-count');
+            const ridersSectionCountEl = document.getElementById('public-riders-section-count');
+            const searchInputEl = document.getElementById('public-riders-search');
+            const clearBtnEl = document.getElementById('public-riders-search-clear');
+
+            const rawQuery = searchInputEl ? String(searchInputEl.value || '').trim() : '';
+            if (clearBtnEl) clearBtnEl.classList.toggle('hidden', !rawQuery);
+            const normQuery = normalizeImportText(rawQuery);
+
+            const filterMode = currentPublicRiderTypeFilter || 'all';
+            const showTeamsByMode = filterMode === 'all' || filterMode === 'teams';
+            const showRidersByMode = filterMode !== 'teams';
+
+            // Update filter pill counts
+            const typeCounts = {
+                all: teams.length + riders.length,
+                teams: teams.length,
+                individuals: riders.length,
+                ebiker: 0,
+                virtual: 0,
+                both: 0
+            };
+            riders.forEach(r => {
+                const rt = getRiderType(r);
+                if (typeCounts[rt] !== undefined) typeCounts[rt]++;
+            });
+            ['all', 'teams', 'individuals', 'ebiker', 'virtual', 'both'].forEach(k => {
+                const cEl = document.getElementById(`public-riders-count-${k}`);
+                if (cEl) cEl.textContent = String(typeCounts[k]);
+            });
+
+            // Filter teams by search query (matches team name, brand, country, sponsors, or any rider in roster)
+            const filteredTeams = teams.filter(t => {
+                if (!normQuery) return true;
+                const rosterNames = getOrderedTeamRiders(t, riderTotals).map(r => r.name || '').join(' ');
+                const countryObj = availableCountries.find(c => c.code === t.country);
+                const hay = normalizeImportText(`${t.name || ''} ${t.brand || ''} ${t.country || ''} ${countryObj ? countryObj.name : ''} ${t.sponsors || ''} ${rosterNames}`);
+                return hay.includes(normQuery);
+            });
+
+            // Filter individual riders by selected filter pill + search query
+            const filteredRiders = riders.filter(r => {
+                const rt = getRiderType(r);
+                if (filterMode === 'ebiker' || filterMode === 'virtual' || filterMode === 'both') {
+                    if (rt !== filterMode) return false;
+                }
+                if (normQuery) {
+                    const rtMeta = getRiderTypeMeta(rt);
+                    const countryObj = availableCountries.find(c => c.code === r.country);
+                    const hay = normalizeImportText(`${r.name || ''} ${r.team || ''} ${r.ebike || ''} ${r.ebikeModel || ''} ${r.motor || ''} ${r.country || ''} ${countryObj ? countryObj.name : ''} ${rtMeta.label}`);
+                    if (!hay.includes(normQuery)) return false;
+                }
+                return true;
+            });
+
+            // Decide visibility of inner Teams and Individual Riders blocks
+            const hideEmptyTeamsInAllSearch = filterMode === 'all' && normQuery && filteredTeams.length === 0 && filteredRiders.length > 0;
+            const hideEmptyRidersInAllSearch = filterMode === 'all' && normQuery && filteredRiders.length === 0 && filteredTeams.length > 0;
+            const bothEmptyInAllSearch = filterMode === 'all' && normQuery && filteredTeams.length === 0 && filteredRiders.length === 0;
+
+            const showTeamsBlock = showTeamsByMode && !hideEmptyTeamsInAllSearch && !bothEmptyInAllSearch;
+            const showRidersBlock = showRidersByMode && !hideEmptyRidersInAllSearch && !bothEmptyInAllSearch;
+
+            if (teamsWrap) teamsWrap.classList.toggle('hidden', !showTeamsBlock);
+            if (ridersWrap) ridersWrap.classList.toggle('hidden', !showRidersBlock);
+            if (unifiedEmptyEl) unifiedEmptyEl.classList.toggle('hidden', !bothEmptyInAllSearch);
+
+            // Header summary badge
+            if (ridersCountEl) {
+                if (filterMode === 'teams') {
+                    ridersCountEl.textContent = normQuery
+                        ? `Zobrazeno ${filteredTeams.length} z ${teams.length} týmů`
+                        : `Celkem ${teams.length} týmů`;
+                } else if (filterMode === 'all') {
+                    ridersCountEl.textContent = normQuery
+                        ? `Nalezeno ${filteredTeams.length} týmů • ${filteredRiders.length} jezdců`
+                        : `${teams.length} týmů • ${riders.length} jezdců`;
+                } else {
+                    ridersCountEl.textContent = filteredRiders.length !== riders.length
+                        ? `Zobrazeno ${filteredRiders.length} z ${riders.length} jezdců`
+                        : `Celkem ${riders.length} jezdců`;
+                }
             }
+            if (teamsCountEl) {
+                teamsCountEl.textContent = teams.length > 0
+                    ? (filteredTeams.length !== teams.length ? `Zobrazeno ${filteredTeams.length} z ${teams.length} týmů` : `Celkem ${teams.length} týmů`)
+                    : '';
+            }
+            if (ridersSectionCountEl) {
+                ridersSectionCountEl.textContent = riders.length > 0
+                    ? (filteredRiders.length !== riders.length ? `Zobrazeno ${filteredRiders.length} z ${riders.length} jezdců` : `Celkem ${riders.length} jezdců`)
+                    : '';
+            }
+
+            // Render Teams Block
             if (teamsGrid) {
                 teamsGrid.innerHTML = '';
                 if (teams.length === 0) {
                     teamsGrid.innerHTML = '<div class="text-center text-slate-500 italic p-8 text-sm">Zatím nejsou zaregistrovány žádné týmy.</div>';
+                } else if (filteredTeams.length === 0) {
+                    teamsGrid.innerHTML = `
+                        <div class="text-center text-slate-400 p-8 space-y-3">
+                            <div class="text-sm italic">Hledanému výrazu neodpovídá žádný tým ani soupiska.</div>
+                            <button type="button" onclick="resetPublicRidersFilters()" class="px-4 py-2 bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/40 rounded-xl text-xs font-black transition">
+                                <i class="fa-solid fa-rotate-left mr-1.5"></i> Zobrazit všechny týmy a jezdce
+                            </button>
+                        </div>
+                    `;
                 } else {
                     const renderCompactRiderChip = (r, isLeader) => {
                         const rSponsorBadges = renderSponsorBadges(r.sponsors, { variant: 'rider', compact: true });
@@ -7305,7 +7451,7 @@
                         </div>`;
                     };
 
-                    teams.forEach(t => {
+                    filteredTeams.forEach(t => {
                         const orderedRiders = getOrderedTeamRiders(t, riderTotals);
                         const leader = orderedRiders[0] || null;
                         const extraRiders = orderedRiders.slice(1);
@@ -7388,47 +7534,7 @@
                 }
             }
 
-            const ridersGrid = document.getElementById('riders-profiles-grid');
-            const ridersCountEl = document.getElementById('public-riders-count');
-            const searchInputEl = document.getElementById('public-riders-search');
-            const clearBtnEl = document.getElementById('public-riders-search-clear');
-            const rawQuery = searchInputEl ? String(searchInputEl.value || '').trim() : '';
-            if (clearBtnEl) clearBtnEl.classList.toggle('hidden', !rawQuery);
-            const normQuery = normalizeImportText(rawQuery);
-
-            const typeCounts = { all: riders.length, ebiker: 0, virtual: 0, both: 0 };
-            riders.forEach(r => {
-                const rt = getRiderType(r);
-                if (typeCounts[rt] !== undefined) typeCounts[rt]++;
-            });
-            ['all', 'ebiker', 'virtual', 'both'].forEach(k => {
-                const cEl = document.getElementById(`public-riders-count-${k}`);
-                if (cEl) cEl.textContent = String(typeCounts[k]);
-            });
-
-            const filteredRiders = riders.filter(r => {
-                const rt = getRiderType(r);
-                if (currentPublicRiderTypeFilter !== 'all' && rt !== currentPublicRiderTypeFilter) {
-                    return false;
-                }
-                if (normQuery) {
-                    const rtMeta = getRiderTypeMeta(rt);
-                    const countryObj = availableCountries.find(c => c.code === r.country);
-                    const hay = normalizeImportText(`${r.name || ''} ${r.team || ''} ${r.ebike || ''} ${r.ebikeModel || ''} ${r.motor || ''} ${r.country || ''} ${countryObj ? countryObj.name : ''} ${rtMeta.label}`);
-                    if (!hay.includes(normQuery)) return false;
-                }
-                return true;
-            });
-
-            if (ridersCountEl) {
-                if (riders.length === 0) {
-                    ridersCountEl.textContent = '';
-                } else if (filteredRiders.length !== riders.length) {
-                    ridersCountEl.textContent = `Zobrazeno ${filteredRiders.length} z ${riders.length} jezdců`;
-                } else {
-                    ridersCountEl.textContent = `Celkem ${riders.length} jezdců`;
-                }
-            }
+            // Render Individual Riders Block
             if (ridersGrid) {
                 ridersGrid.innerHTML = '';
                 if (riders.length === 0) {
@@ -7438,7 +7544,7 @@
                         <div class="text-center text-slate-400 p-8 space-y-3">
                             <div class="text-sm italic">Vybranému filtru nebo hledanému jménu neodpovídá žádný jezdec.</div>
                             <button type="button" onclick="resetPublicRidersFilters()" class="px-4 py-2 bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/40 rounded-xl text-xs font-black transition">
-                                <i class="fa-solid fa-rotate-left mr-1.5"></i> Zobrazit všechny jezdce
+                                <i class="fa-solid fa-rotate-left mr-1.5"></i> Zobrazit všechny týmy a jezdce
                             </button>
                         </div>
                     `;
