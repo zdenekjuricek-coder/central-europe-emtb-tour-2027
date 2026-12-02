@@ -3,7 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Central Europe e-MTB Tour 2027</title>
+    <title>Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol</title>
+    <meta name="description" content="Oficiální portál Central Europe e-MTB Tour 2027 a virtuální série ROUVY. Sledujte novinky ze světa e-biků, průběžné žebříčky, kalendář závodů 2027, týmy a profily jezdců v CZ, SK, PL, DE, AT a HU.">
+    <meta name="keywords" content="e-MTB, elektrokola, e-bike závody 2027, Central Europe e-MTB Tour, ROUVY virtuální závody, Bosch CX, DJI Avinox, výsledky e-MTB, žebříček elektrokol">
+    <meta name="author" content="Central Europe e-MTB Tour">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="google-site-verification" id="seo-google-verification" content="">
+    <link rel="canonical" id="seo-canonical-link" href="">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="cs_CZ">
+    <meta property="og:site_name" content="Central Europe e-MTB Tour 2027">
+    <meta property="og:title" content="Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol">
+    <meta property="og:description" content="Oficiální portál Central Europe e-MTB Tour 2027 a virtuální série ROUVY. Novinky, žebříčky, výsledky, kalendář 2027 a profily e-bikerů.">
+    <meta property="og:url" content="">
+    <meta property="og:image" content="">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol">
+    <meta name="twitter:description" content="Oficiální portál Central Europe e-MTB Tour 2027 a virtuální série ROUVY. Novinky, žebříčky, kalendář 2027 a profily e-bikerů.">
+    <script type="application/ld+json" id="seo-jsonld-script">{"@context":"https://schema.org","@type":"SportsOrganization","name":"Central Europe e-MTB Tour 2027","sport":"e-MTB"}</script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1224,6 +1241,40 @@
                             <span id="public-riders-count" class="text-xs font-black text-slate-300 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl"></span>
                         </div>
                     </div>
+
+                    <!-- Public Riders Filter Toolbar: Type Pills + Full-Width Name Search -->
+                    <div class="rounded-2xl bg-[#0b1120]/90 border border-slate-800/90 p-3 sm:p-4 space-y-3 shadow-inner">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="public-riders-filter-all" onclick="switchPublicRidersTypeFilter('all')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20 transition whitespace-nowrap">
+                                <i class="fa-solid fa-users"></i>
+                                <span>Všichni jezdci</span>
+                                <span id="public-riders-count-all" class="px-1.5 py-0.5 rounded-md bg-slate-950/20 text-[10px] font-black tabular-nums">0</span>
+                            </button>
+                            <button type="button" id="public-riders-filter-ebiker" onclick="switchPublicRidersTypeFilter('ebiker')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap">
+                                <i class="fa-solid fa-bicycle text-amber-400"></i>
+                                <span>Pouze E-Biker</span>
+                                <span id="public-riders-count-ebiker" class="px-1.5 py-0.5 rounded-md bg-slate-950/50 text-[10px] font-black tabular-nums">0</span>
+                            </button>
+                            <button type="button" id="public-riders-filter-virtual" onclick="switchPublicRidersTypeFilter('virtual')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap">
+                                <i class="fa-solid fa-vr-cardboard text-sky-400"></i>
+                                <span>Virtuální jezdec</span>
+                                <span id="public-riders-count-virtual" class="px-1.5 py-0.5 rounded-md bg-slate-950/50 text-[10px] font-black tabular-nums">0</span>
+                            </button>
+                            <button type="button" id="public-riders-filter-both" onclick="switchPublicRidersTypeFilter('both')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap">
+                                <i class="fa-solid fa-layer-group text-emerald-400"></i>
+                                <span>Obojí (E-Biker + Virtuální)</span>
+                                <span id="public-riders-count-both" class="px-1.5 py-0.5 rounded-md bg-slate-950/50 text-[10px] font-black tabular-nums">0</span>
+                            </button>
+                        </div>
+                        <div class="relative w-full">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                            <input type="text" id="public-riders-search" oninput="handlePublicRidersSearchInput()" class="w-full bg-slate-900/90 border border-slate-700/90 focus:border-amber-400 text-white placeholder-slate-400 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm font-semibold outline-none transition" placeholder="Hledat e-bikera nebo virtuálního jezdce podle jména, týmu, státu nebo e-biku…">
+                            <button type="button" id="public-riders-search-clear" onclick="clearPublicRidersSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs transition" title="Vymazat hledání">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="rounded-2xl border border-slate-800/90 bg-[#0b1120]/80 overflow-hidden shadow-inner">
                         <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-6 py-3 bg-slate-900/95 border-b border-slate-800 text-[11px] uppercase font-black tracking-wider text-slate-400">
                             <div class="col-span-3">Jezdec, Tým &amp; Kategorie</div>
@@ -1446,6 +1497,9 @@
                     </button>
                     <button onclick="switchAdminSubTab('news')" id="admin-sub-btn-news" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
                         <i class="fa-solid fa-newspaper"></i> <span data-i18n="admin_tab_news">News</span>
+                    </button>
+                    <button onclick="switchAdminSubTab('seo')" id="admin-sub-btn-seo" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> <span>SEO &amp; Doména</span>
                     </button>
                 </div>
 
@@ -1772,14 +1826,9 @@
                             <input type="text" id="new-rider-name" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. Jan Novák">
                         </div>
                         <div>
-                            <label class="block text-xs uppercase font-black text-slate-400 mb-1.5" data-i18n="admin_rider_country">Stát (Vlajka)</label>
+                            <label class="block text-xs uppercase font-black text-slate-400 mb-1.5" data-i18n="admin_rider_country">Stát (Vlajka – celý svět)</label>
                             <select id="new-rider-country" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
-                                <option value="CZ">🇨🇿 Česká republika</option>
-                                <option value="SK">🇸🇰 Slovensko</option>
-                                <option value="PL">🇵🇱 Polsko</option>
-                                <option value="DE">🇩🇪 Německo</option>
-                                <option value="AT">🇦🇹 Rakousko</option>
-                                <option value="HU">🇭🇺 Maďarsko</option>
+                                <option value="CZ">🇨🇿 Česká republika (CZ)</option>
                             </select>
                         </div>
                         <div>
@@ -1793,6 +1842,16 @@
                         <div>
                             <label class="block text-xs uppercase font-black text-slate-400 mb-1.5">Věková kategorie</label>
                             <select id="new-rider-cat" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none"></select>
+                        </div>
+                        <div>
+                            <label for="new-rider-type" class="block text-xs uppercase font-black text-emerald-400 mb-1.5">
+                                <i class="fa-solid fa-layer-group mr-1"></i> Typ jezdce
+                            </label>
+                            <select id="new-rider-type" class="w-full bg-slate-800 border border-slate-700 text-emerald-200 rounded-xl p-3 text-sm font-bold focus:border-emerald-400 outline-none">
+                                <option value="ebiker">⚡ Pouze E-Biker (klasické závody)</option>
+                                <option value="virtual">🥽 Pouze Virtuální jezdec (ROUVY)</option>
+                                <option value="both">🔥 Obojí (E-Biker + Virtuální)</option>
+                            </select>
                         </div>
                         <div>
                             <label class="block text-xs uppercase font-black text-slate-400 mb-1.5">Značka E-Biku</label>
@@ -1812,11 +1871,11 @@
                             </label>
                             <input type="text" id="new-rider-rouvy-id" class="w-full bg-slate-800 border border-slate-700 text-sky-200 placeholder-slate-500 rounded-xl p-3 text-sm font-bold focus:border-sky-400 outline-none" placeholder="např. JanNovak_CZ nebo ID profilu na Rouvy">
                         </div>
-                        <div class="sm:col-span-2 lg:col-span-2">
+                        <div class="sm:col-span-2 lg:col-span-1">
                             <label for="new-rider-strava-id" class="block text-xs uppercase font-black text-orange-400 mb-1.5">
-                                <i class="fa-brands fa-strava mr-1"></i> Strava ID / jméno profilu <span class="text-slate-500 font-semibold normal-case">(divákům se zobrazí jen oranžové STRAVA)</span>
+                                <i class="fa-brands fa-strava mr-1"></i> Strava ID / jméno profilu <span class="text-slate-500 font-semibold normal-case">(jen STRAVA)</span>
                             </label>
-                            <input type="text" id="new-rider-strava-id" class="w-full bg-slate-800 border border-slate-700 text-orange-200 placeholder-slate-500 rounded-xl p-3 text-sm font-bold focus:border-orange-400 outline-none" placeholder="např. JanNovak nebo ID profilu na Strava">
+                            <input type="text" id="new-rider-strava-id" class="w-full bg-slate-800 border border-slate-700 text-orange-200 placeholder-slate-500 rounded-xl p-3 text-sm font-bold focus:border-orange-400 outline-none" placeholder="např. JanNovak nebo ID na Strava">
                         </div>
                         <div class="sm:col-span-2 lg:col-span-4">
                             <label class="block text-xs uppercase font-black text-slate-400 mb-1.5">
@@ -1843,6 +1902,7 @@
                                     <th class="p-3">Stát</th>
                                     <th class="p-3">Tým</th>
                                     <th class="p-3">Věková kategorie</th>
+                                    <th class="p-3 text-emerald-400">Typ jezdce</th>
                                     <th class="p-3">E-Bike</th>
                                     <th class="p-3">Typ E-Biku</th>
                                     <th class="p-3">Motor</th>
@@ -3737,6 +3797,204 @@
                         <div id="admin-news-list" class="divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-[#0f172a] overflow-hidden"></div>
                     </div>
                 </div>
+
+                <!-- Admin Sub-Content: SEO, Google Search & Custom Domain + Email -->
+                <div id="admin-sub-seo" class="admin-sub-content hidden bg-[#111827] p-5 sm:p-7 rounded-3xl shadow-2xl border border-slate-800 space-y-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-white">
+                                <i class="fa-solid fa-magnifying-glass-chart mr-2 text-amber-400"></i>
+                                <span>SEO pro Google &amp; Nastavení zakoupené domény + e-mailu</span>
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1">
+                                Nastavte meta popisky, klíčová slova, strukturovaná data pro vyhledávač Google a parametry vaší zakoupené domény včetně e-mailu. Vše se automaticky propíše do webu a vygeneruje hotové DNS záznamy i soubory <code class="text-amber-300">CNAME</code>, <code class="text-amber-300">robots.txt</code> a <code class="text-amber-300">sitemap.xml</code>.
+                            </p>
+                        </div>
+                        <button type="button" onclick="saveSeoDomainConfig()" class="w-full lg:w-auto px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-floppy-disk"></i> Uložit a aktivovat SEO &amp; Doménu
+                        </button>
+                    </div>
+
+                    <!-- Section 1: SEO & Google Search -->
+                    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <h4 class="text-sm font-black text-white flex items-center gap-2">
+                                <i class="fa-brands fa-google text-sky-400"></i>
+                                1. SEO nastavení pro vyhledávač Google a sociální sítě
+                            </h4>
+                            <button type="button" onclick="fillRecommendedSeoKeywords()" class="px-3 py-1.5 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 rounded-xl text-[11px] font-bold transition">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Doplnit doporučená e-MTB klíčová slova
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="seo-site-title" class="text-xs uppercase font-black text-slate-400">SEO Název webu (Meta Title)</label>
+                                    <span id="seo-title-len" class="text-[11px] font-bold text-emerald-400">0 / 60 znaků</span>
+                                </div>
+                                <input type="text" id="seo-site-title" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol">
+                            </div>
+                            <div>
+                                <label for="seo-author" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Název organizace / značky (Author &amp; Schema)</label>
+                                <input type="text" id="seo-author" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="Central Europe e-MTB Tour">
+                            </div>
+                            <div class="lg:col-span-2">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="seo-meta-description" class="text-xs uppercase font-black text-slate-400">Meta Popis (Google Description)</label>
+                                    <span id="seo-desc-len" class="text-[11px] font-bold text-emerald-400">0 / 160 znaků</span>
+                                </div>
+                                <textarea id="seo-meta-description" rows="2" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-xs font-medium focus:border-amber-400 outline-none resize-y" placeholder="Stručný a atraktivní popis vašeho webu, který se zobrazí ve výsledcích vyhledávání Google..."></textarea>
+                            </div>
+                            <div class="lg:col-span-2">
+                                <label for="seo-keywords" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Klíčová slova (oddělená čárkou)</label>
+                                <textarea id="seo-keywords" rows="2" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-amber-200 rounded-xl p-3 text-xs font-semibold focus:border-amber-400 outline-none resize-y" placeholder="e-MTB, elektrokola, závody 2027, ROUVY, Bosch CX, DJI Avinox..."></textarea>
+                            </div>
+                            <div>
+                                <label for="seo-og-image" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Náhledový obrázek pro sdílení (OG Image URL)</label>
+                                <input type="url" id="seo-og-image" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-sky-200 rounded-xl p-3 text-xs font-bold focus:border-amber-400 outline-none" placeholder="https://vasedomena.cz/og-banner.jpg (volitelné)">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="seo-google-verification-input" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Google Search Console ověřovací kód</label>
+                                    <input type="text" id="seo-google-verification-input" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-emerald-300 rounded-xl p-3 text-xs font-mono font-bold focus:border-amber-400 outline-none" placeholder="kód content z meta tagu Google">
+                                </div>
+                                <div>
+                                    <label for="seo-ga4-id" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Google Analytics 4 ID (volitelné)</label>
+                                    <input type="text" id="seo-ga4-id" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-sky-300 rounded-xl p-3 text-xs font-mono font-bold focus:border-amber-400 outline-none" placeholder="např. G-XXXXXXXXXX">
+                                </div>
+                            </div>
+                        </div>
+
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-xs font-bold text-slate-200">
+                            <input type="checkbox" id="seo-robots-index" onchange="previewSeoDomainLive()" checked class="w-4 h-4 rounded accent-amber-400">
+                            <span>Povolit indexování vyhledávačem Google (<code class="text-emerald-300">index, follow</code>)</span>
+                        </label>
+
+                        <!-- Live Google SERP Preview -->
+                        <div class="rounded-2xl border border-slate-700/80 bg-[#0b1120] p-4 space-y-1.5">
+                            <div class="text-[10px] uppercase tracking-wider font-black text-slate-400 flex items-center gap-1.5 mb-2">
+                                <i class="fa-brands fa-google text-amber-400"></i> Živý náhled výsledku ve vyhledávači Google
+                            </div>
+                            <div id="seo-serp-url" class="text-xs text-emerald-400 font-medium truncate">https://vasedomena.cz</div>
+                            <div id="seo-serp-title" class="text-base sm:text-lg font-bold text-sky-400 leading-snug">Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol</div>
+                            <div id="seo-serp-desc" class="text-xs text-slate-300 leading-relaxed">Oficiální portál Central Europe e-MTB Tour 2027...</div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Purchased Custom Domain & Domain Email -->
+                    <div class="bg-[#0f172a] border border-amber-400/30 rounded-2xl p-4 sm:p-5 space-y-5">
+                        <div class="space-y-1">
+                            <h4 class="text-sm font-black text-white flex items-center gap-2">
+                                <i class="fa-solid fa-globe text-amber-400"></i>
+                                2. Parametry zakoupené domény &amp; firemního e-mailu
+                            </h4>
+                            <p class="text-xs text-slate-400">
+                                Zadejte svou zakoupenou doménu a e-mail. Web automaticky nastaví kanonickou URL, Google Schema, e-mail v patičce, volitelné přesměrování z GitHub Pages a vygeneruje přesné DNS záznamy + soubor <code class="text-amber-300">CNAME</code>.
+                            </p>
+                        </div>
+
+                        <div id="domain-live-status-box" class="rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3 text-xs text-slate-300"></div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label for="domain-custom-host" class="block text-xs uppercase font-black text-amber-300 mb-1.5">Zakoupená doména (bez https://)</label>
+                                <input type="text" id="domain-custom-host" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. emtb-tour.cz">
+                            </div>
+                            <div>
+                                <label for="domain-contact-email" class="block text-xs uppercase font-black text-sky-300 mb-1.5">Doménový / kontaktní e-mail</label>
+                                <input type="email" id="domain-contact-email" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-sky-200 rounded-xl p-3 text-sm font-bold focus:border-sky-400 outline-none" placeholder="např. info@emtb-tour.cz">
+                            </div>
+                            <div>
+                                <label for="domain-registrar" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Registrátor domény</label>
+                                <select id="domain-registrar" onchange="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                    <option value="wedos">WEDOS</option>
+                                    <option value="forpsi">FORPSI</option>
+                                    <option value="active24">ACTIVE 24 / Webglobe</option>
+                                    <option value="cloudflare">Cloudflare</option>
+                                    <option value="godaddy">GoDaddy / Namecheap</option>
+                                    <option value="other">Jiný registrátor</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="domain-email-provider" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Poskytovatel e-mailu (MX / SPF záznamy)</label>
+                                <select id="domain-email-provider" onchange="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                    <option value="wedos">WEDOS Mail</option>
+                                    <option value="seznam">Seznam Email Profi</option>
+                                    <option value="google">Google Workspace (Gmail na vlastní doméně)</option>
+                                    <option value="microsoft">Microsoft 365 (Outlook)</option>
+                                    <option value="forpsi">FORPSI Mail</option>
+                                    <option value="custom">Vlastní MX záznamy</option>
+                                    <option value="none">Bez e-mailových záznamů</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2 flex flex-col justify-center gap-2 bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+                                <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-200">
+                                    <input type="checkbox" id="domain-sync-email-footer" onchange="previewSeoDomainLive()" checked class="w-4 h-4 rounded accent-amber-400">
+                                    <span>Automaticky zobrazit doménový e-mail v patičce webu i v Google datech</span>
+                                </label>
+                                <div class="flex flex-wrap gap-x-5 gap-y-2">
+                                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-300">
+                                        <input type="checkbox" id="domain-prefer-www" onchange="previewSeoDomainLive()" class="w-4 h-4 rounded accent-amber-400">
+                                        <span>Preferovat variantu s <code>www.</code></span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-300">
+                                        <input type="checkbox" id="domain-force-https" onchange="previewSeoDomainLive()" checked class="w-4 h-4 rounded accent-amber-400">
+                                        <span>Vynutit HTTPS (SSL certifikát)</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-emerald-300" title="Při otevření staré adresy *.github.io návštěvníka automaticky přesměruje na zakoupenou doménu">
+                                        <input type="checkbox" id="domain-auto-redirect" onchange="previewSeoDomainLive()" class="w-4 h-4 rounded accent-emerald-400">
+                                        <span>Automaticky přesměrovat z GitHub Pages na vlastní doménu</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="domain-custom-mx-wrap" class="hidden md:col-span-2 lg:col-span-3">
+                                <label for="domain-custom-mx" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Vlastní MX záznamy (jeden na řádek, např. <code class="text-amber-300">10 mail.vasedomena.cz</code>)</label>
+                                <textarea id="domain-custom-mx" rows="2" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-sky-200 rounded-xl p-3 text-xs font-mono focus:border-amber-400 outline-none" placeholder="10 mail1.vasposkytovatel.cz&#10;20 mail2.vasposkytovatel.cz"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Generated DNS Records Table -->
+                        <div class="space-y-2">
+                            <h5 class="text-xs uppercase tracking-wider font-black text-slate-300 flex items-center gap-2">
+                                <i class="fa-solid fa-server text-amber-400"></i> Automaticky vygenerované DNS záznamy pro registrátora (Web + E-mail)
+                            </h5>
+                            <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-[#0b1120]">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead>
+                                        <tr class="bg-slate-900/95 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+                                            <th class="p-2.5">Typ</th>
+                                            <th class="p-2.5">Název / Host</th>
+                                            <th class="p-2.5">Hodnota (Cíl)</th>
+                                            <th class="p-2.5">Účel</th>
+                                            <th class="p-2.5 text-right">Akce</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="domain-dns-records-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 1-Click Files & Downloads for GitHub Pages & Google -->
+                        <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-2.5">
+                            <button type="button" onclick="downloadCustomDomainCnameFile()" class="px-4 py-2.5 bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 font-black rounded-xl text-xs transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-download"></i> Stáhnout soubor CNAME (pro GitHub)
+                            </button>
+                            <button type="button" onclick="downloadSeoRobotsTxt()" class="px-4 py-2.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-robot"></i> Stáhnout robots.txt
+                            </button>
+                            <button type="button" onclick="downloadSeoSitemapXml()" class="px-4 py-2.5 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/40 font-black rounded-xl text-xs transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-sitemap"></i> Stáhnout sitemap.xml (pro Google)
+                            </button>
+                            <button type="button" onclick="copySeoStaticHeadSnippet()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs transition inline-flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> Kopírovat SEO &lt;head&gt; kód
+                            </button>
+                            <button type="button" onclick="saveSeoDomainConfig()" class="ml-auto px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-check"></i> Uložit vše do Firebase
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -4671,6 +4929,26 @@
         };
         let aiNewsConfig = JSON.parse(JSON.stringify(defaultAiNewsConfig));
         let aiNewsDrafts = [];
+        const defaultSeoDomainConfig = {
+            siteTitle: 'Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol',
+            metaDescription: 'Oficiální portál Central Europe e-MTB Tour 2027 a virtuální série ROUVY. Sledujte novinky ze světa e-biků, průběžné žebříčky, kalendář závodů 2027, týmy a profily jezdců v CZ, SK, PL, DE, AT a HU.',
+            keywords: 'e-MTB, elektrokola, e-bike závody 2027, Central Europe e-MTB Tour, ROUVY virtuální závody, Bosch CX, DJI Avinox, výsledky e-MTB, žebříček elektrokol',
+            robotsIndex: true,
+            author: 'Central Europe e-MTB Tour',
+            ogImageUrl: '',
+            googleSiteVerification: '',
+            googleAnalyticsId: '',
+            customDomain: '',
+            preferWww: false,
+            forceHttps: true,
+            autoRedirectToCustomDomain: false,
+            contactEmail: '',
+            syncEmailToFooter: true,
+            domainRegistrar: 'wedos',
+            emailProvider: 'wedos',
+            customMxRecords: ''
+        };
+        let seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
         let teams = defaultTeams;
         let riders = defaultRiders;
         let calendar = defaultCalendar;
@@ -5069,10 +5347,17 @@
                     if (Array.isArray(data.aiNewsDrafts)) {
                         aiNewsDrafts = data.aiNewsDrafts.slice(0, 20);
                     }
+                    if (data.seoDomainConfig && typeof data.seoDomainConfig === 'object') {
+                        seoDomainConfig = {
+                            ...JSON.parse(JSON.stringify(defaultSeoDomainConfig)),
+                            ...data.seoDomainConfig
+                        };
+                    }
                 } else if (window.auth && window.auth.currentUser) {
                     saveData();
                 }
                 setFirebaseStatus('Firebase: Synchronizováno ✓', 'ok');
+                applySeoAndDomainConfig();
                 updateHeroVideoPlayer();
                 updateSponsorsHoverModeUI();
                 populateCategorySelects();
@@ -5114,6 +5399,7 @@
                         renderAdminNewsList();
                         renderAdminAiNewsPanel();
                     }
+                    if (!isEditingIn('admin-sub-seo')) renderAdminSeoDomainPanel();
                 }
             }, (error) => {
                 console.error("Firebase snapshot error:", error);
@@ -5144,11 +5430,13 @@
             newsHideHeaderCompletely = false;
             aiNewsConfig = JSON.parse(JSON.stringify(defaultAiNewsConfig));
             aiNewsDrafts = [];
+            seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
             youtubeVideoId = 'dQw4w9WgXcQ';
             isHeroVideoEnabled = true;
             footerConfig = JSON.parse(JSON.stringify(defaultFooterConfig));
             headerConfig = JSON.parse(JSON.stringify(defaultHeaderConfig));
             backgroundConfig = JSON.parse(JSON.stringify(defaultBackgroundConfig));
+            applySeoAndDomainConfig();
             updateHeroVideoPlayer();
             updateSponsorsHoverModeUI();
             populateCategorySelects();
@@ -5192,6 +5480,7 @@
                     newsHideHeaderCompletely,
                     aiNewsConfig,
                     aiNewsDrafts,
+                    seoDomainConfig,
                     availableBrands,
                     brandFlags,
                     availableMotors,
@@ -5496,10 +5785,45 @@
             renderPublicVirtualLeaderboards();
         }
 
+        let currentPublicRiderTypeFilter = 'all';
+
+        function switchPublicRidersTypeFilter(filterType) {
+            const valid = ['all', 'ebiker', 'virtual', 'both'];
+            currentPublicRiderTypeFilter = valid.includes(filterType) ? filterType : 'all';
+            valid.forEach(k => {
+                const btn = document.getElementById(`public-riders-filter-${k}`);
+                if (!btn) return;
+                const isActive = k === currentPublicRiderTypeFilter;
+                if (isActive) {
+                    btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20 transition whitespace-nowrap';
+                } else {
+                    btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap';
+                }
+            });
+            renderTeamsAndRidersView();
+        }
+
+        function handlePublicRidersSearchInput() {
+            renderTeamsAndRidersView();
+        }
+
+        function clearPublicRidersSearch() {
+            const el = document.getElementById('public-riders-search');
+            if (el) el.value = '';
+            renderTeamsAndRidersView();
+            if (el && typeof el.focus === 'function') el.focus();
+        }
+
+        function resetPublicRidersFilters() {
+            const el = document.getElementById('public-riders-search');
+            if (el) el.value = '';
+            switchPublicRidersTypeFilter('all');
+        }
+
         function switchAdminSubTab(sub) {
             currentAdminSubTab = sub;
             document.querySelectorAll('.admin-sub-content').forEach(el => el.classList.add('hidden'));
-            ['results', 'virtual-lb', 'skills', 'riders', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news'].forEach(s => {
+            ['results', 'virtual-lb', 'skills', 'riders', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news', 'seo'].forEach(s => {
                 const btn = document.getElementById(`admin-sub-btn-${s}`);
                 if (btn) {
                     if (s === sub) {
@@ -5522,6 +5846,7 @@
                 updateVirtualSinglePointsPreview();
             }
             if (sub === 'skills') loadRiderSkillsToForm();
+            if (sub === 'riders') populateRiderCountrySelect();
             if (sub === 'riders-db') renderAdminRidersDbTable();
             if (sub === 'categories') renderAdminCategoriesTable();
             if (sub === 'brand-flags') renderAdminBrandFlagsTable();
@@ -5540,6 +5865,9 @@
                 renderAdminNewsList();
                 renderAdminAiNewsPanel();
                 updateAdminNewsPreview();
+            }
+            if (sub === 'seo') {
+                renderAdminSeoDomainPanel();
             }
             if (sub === 'motors') {
                 renderAdminMotorsTable();
@@ -7062,13 +7390,58 @@
 
             const ridersGrid = document.getElementById('riders-profiles-grid');
             const ridersCountEl = document.getElementById('public-riders-count');
+            const searchInputEl = document.getElementById('public-riders-search');
+            const clearBtnEl = document.getElementById('public-riders-search-clear');
+            const rawQuery = searchInputEl ? String(searchInputEl.value || '').trim() : '';
+            if (clearBtnEl) clearBtnEl.classList.toggle('hidden', !rawQuery);
+            const normQuery = normalizeImportText(rawQuery);
+
+            const typeCounts = { all: riders.length, ebiker: 0, virtual: 0, both: 0 };
+            riders.forEach(r => {
+                const rt = getRiderType(r);
+                if (typeCounts[rt] !== undefined) typeCounts[rt]++;
+            });
+            ['all', 'ebiker', 'virtual', 'both'].forEach(k => {
+                const cEl = document.getElementById(`public-riders-count-${k}`);
+                if (cEl) cEl.textContent = String(typeCounts[k]);
+            });
+
+            const filteredRiders = riders.filter(r => {
+                const rt = getRiderType(r);
+                if (currentPublicRiderTypeFilter !== 'all' && rt !== currentPublicRiderTypeFilter) {
+                    return false;
+                }
+                if (normQuery) {
+                    const rtMeta = getRiderTypeMeta(rt);
+                    const countryObj = availableCountries.find(c => c.code === r.country);
+                    const hay = normalizeImportText(`${r.name || ''} ${r.team || ''} ${r.ebike || ''} ${r.ebikeModel || ''} ${r.motor || ''} ${r.country || ''} ${countryObj ? countryObj.name : ''} ${rtMeta.label}`);
+                    if (!hay.includes(normQuery)) return false;
+                }
+                return true;
+            });
+
             if (ridersCountEl) {
-                ridersCountEl.textContent = riders.length > 0 ? `Celkem ${riders.length} jezdců` : '';
+                if (riders.length === 0) {
+                    ridersCountEl.textContent = '';
+                } else if (filteredRiders.length !== riders.length) {
+                    ridersCountEl.textContent = `Zobrazeno ${filteredRiders.length} z ${riders.length} jezdců`;
+                } else {
+                    ridersCountEl.textContent = `Celkem ${riders.length} jezdců`;
+                }
             }
             if (ridersGrid) {
                 ridersGrid.innerHTML = '';
                 if (riders.length === 0) {
                     ridersGrid.innerHTML = '<div class="text-center text-slate-500 italic p-8 text-sm">Zatím nejsou zaregistrováni žádní jezdci.</div>';
+                } else if (filteredRiders.length === 0) {
+                    ridersGrid.innerHTML = `
+                        <div class="text-center text-slate-400 p-8 space-y-3">
+                            <div class="text-sm italic">Vybranému filtru nebo hledanému jménu neodpovídá žádný jezdec.</div>
+                            <button type="button" onclick="resetPublicRidersFilters()" class="px-4 py-2 bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/40 rounded-xl text-xs font-black transition">
+                                <i class="fa-solid fa-rotate-left mr-1.5"></i> Zobrazit všechny jezdce
+                            </button>
+                        </div>
+                    `;
                 } else {
                     const renderSkillCell = (label, val) => `
                         <div class="space-y-1 last:col-span-2 sm:last:col-span-1">
@@ -7081,7 +7454,7 @@
                             </div>
                         </div>
                     `;
-                    riders.forEach(r => {
+                    filteredRiders.forEach(r => {
                         let sk = r.skills || { cond: 8, tech: 8, battery: 8, sprint: 8, kom: 8 };
                         const personalSponsorBadges = renderSponsorBadges(r.sponsors, { variant: 'rider', compact: false });
                         const riderTeamObj = r.team ? teams.find(t => t.name === r.team) : null;
@@ -7089,6 +7462,7 @@
                         const hasAnySponsors = !!(personalSponsorBadges || teamSponsorBadges);
                         const hasRouvyProfile = !!(r.rouvyId && String(r.rouvyId).trim());
                         const hasStravaProfile = !!(r.stravaId && String(r.stravaId).trim());
+                        const rtMeta = getRiderTypeMeta(getRiderType(r));
 
                         const riderFlagIcon = r.country ? getFlagIcon(r.country) : '<i class="fa-solid fa-user text-amber-400 text-xs"></i>';
                         let row = document.createElement('div');
@@ -7103,8 +7477,9 @@
                                             ${riderFlagIcon}
                                         </span>
                                         <div class="min-w-0 space-y-1">
-                                            <div class="flex items-center gap-2 flex-wrap min-w-0">
+                                            <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                                 <h4 class="font-black text-white text-sm sm:text-base tracking-wide truncate">${escapeHtml(r.name)}</h4>
+                                                <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md border shrink-0 ${rtMeta.badgeClass}" title="${escapeHtml(rtMeta.longLabel)}"><i class="fa-solid ${rtMeta.icon} text-[9px]"></i>${escapeHtml(rtMeta.label)}</span>
                                                 ${hasRouvyProfile ? `<span class="inline-flex items-center text-[11px] font-black uppercase tracking-wider text-sky-400 bg-sky-500/15 border border-sky-400/40 px-2 py-0.5 rounded-md shadow-sm shrink-0" title="Jezdec má profil na ROUVY a jezdí na chytrém trenažéru">ROUVY</span>` : ''}
                                                 ${hasStravaProfile ? `<span class="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-orange-400 bg-orange-500/15 border border-orange-400/40 px-2 py-0.5 rounded-md shadow-sm shrink-0" title="Jezdec má profil na STRAVA"><i class="fa-brands fa-strava text-[10px]"></i>STRAVA</span>` : ''}
                                                 ${hasAnySponsors ? `<i class="fa-solid fa-handshake text-[11px] text-sky-400/80 shrink-0" title="Jezdec má uvedené sponzory / partnery"></i>` : ''}
@@ -7265,6 +7640,10 @@
                     riderSkillSelect.value = prevVal;
                 }
                 loadRiderSkillsToForm();
+            }
+
+            if (typeof populateRiderCountrySelect === 'function') {
+                populateRiderCountrySelect();
             }
 
             const newRiderTeamSelect = document.getElementById('new-rider-team');
@@ -8075,14 +8454,105 @@
                 .replace(/'/g, '&#39;');
         }
 
-        const availableCountries = [
-            { code: 'CZ', label: '🇨🇿 CZ' },
-            { code: 'SK', label: '🇸🇰 SK' },
-            { code: 'PL', label: '🇵🇱 PL' },
-            { code: 'DE', label: '🇩🇪 DE' },
-            { code: 'AT', label: '🇦🇹 AT' },
-            { code: 'HU', label: '🇭🇺 HU' }
+        function countryCodeToFlagEmoji(code) {
+            const cc = String(code || '').trim().toUpperCase();
+            if (!/^[A-Z]{2}$/.test(cc)) return '🏳️';
+            return String.fromCodePoint(127397 + cc.charCodeAt(0), 127397 + cc.charCodeAt(1));
+        }
+
+        const worldCountriesRaw = [
+            // Priority Central Europe countries at top for fast selection
+            ['CZ', 'Česká republika'], ['SK', 'Slovensko'], ['PL', 'Polsko'], ['DE', 'Německo'], ['AT', 'Rakousko'], ['HU', 'Maďarsko'],
+            // All other countries & territories of the world (sorted alphabetically in Czech)
+            ['AF', 'Afghánistán'], ['AL', 'Albánie'], ['DZ', 'Alžírsko'], ['AD', 'Andorra'], ['AO', 'Angola'], ['AG', 'Antigua a Barbuda'],
+            ['AR', 'Argentina'], ['AM', 'Arménie'], ['AU', 'Austrálie'], ['AZ', 'Ázerbájdžán'], ['BS', 'Bahamy'], ['BH', 'Bahrajn'],
+            ['BD', 'Bangladéš'], ['BB', 'Barbados'], ['BE', 'Belgie'], ['BZ', 'Belize'], ['BY', 'Bělorusko'], ['BJ', 'Benin'],
+            ['BT', 'Bhútán'], ['BO', 'Bolívie'], ['BA', 'Bosna a Hercegovina'], ['BW', 'Botswana'], ['BR', 'Brazílie'], ['BN', 'Brunej'],
+            ['BG', 'Bulharsko'], ['BF', 'Burkina Faso'], ['BI', 'Burundi'], ['TD', 'Čad'], ['ME', 'Černá Hora'], ['CL', 'Chile'],
+            ['CN', 'Čína'], ['DK', 'Dánsko'], ['CD', 'DR Kongo'], ['DM', 'Dominika'], ['DO', 'Dominikánská republika'], ['DJ', 'Džibutsko'],
+            ['EG', 'Egypt'], ['EC', 'Ekvádor'], ['ER', 'Eritrea'], ['EE', 'Estonsko'], ['SZ', 'Eswatini'], ['ET', 'Etiopie'],
+            ['FJ', 'Fidži'], ['PH', 'Filipíny'], ['FI', 'Finsko'], ['FR', 'Francie'], ['GA', 'Gabon'], ['GM', 'Gambie'],
+            ['GH', 'Ghana'], ['GD', 'Grenada'], ['GE', 'Gruzie'], ['GT', 'Guatemala'], ['GN', 'Guinea'], ['GW', 'Guinea-Bissau'],
+            ['GY', 'Guyana'], ['HT', 'Haiti'], ['HN', 'Honduras'], ['HK', 'Hongkong'], ['HR', 'Chorvatsko'], ['IN', 'Indie'],
+            ['ID', 'Indonésie'], ['IQ', 'Irák'], ['IR', 'Írán'], ['IE', 'Irsko'], ['IS', 'Island'], ['IT', 'Itálie'],
+            ['IL', 'Izrael'], ['JM', 'Jamajka'], ['JP', 'Japonsko'], ['YE', 'Jemen'], ['ZA', 'Jihoafrická republika'], ['KR', 'Jižní Korea'],
+            ['SS', 'Jižní Súdán'], ['JO', 'Jordánsko'], ['KH', 'Kambodža'], ['CM', 'Kamerun'], ['CA', 'Kanada'], ['CV', 'Kapverdy'],
+            ['QA', 'Katar'], ['KZ', 'Kazachstán'], ['KE', 'Keňa'], ['KI', 'Kiribati'], ['CO', 'Kolumbie'], ['KM', 'Komory'],
+            ['CG', 'Kongo'], ['XK', 'Kosovo'], ['CR', 'Kostarika'], ['CU', 'Kuba'], ['KW', 'Kuvajt'], ['CY', 'Kypr'],
+            ['KG', 'Kyrgyzstán'], ['LA', 'Laos'], ['LS', 'Lesotho'], ['LB', 'Libanon'], ['LR', 'Libérie'], ['LY', 'Libye'],
+            ['LI', 'Lichtenštejnsko'], ['LT', 'Litva'], ['LV', 'Lotyšsko'], ['LU', 'Lucembursko'], ['MG', 'Madagaskar'], ['MY', 'Malajsie'],
+            ['MW', 'Malawi'], ['MV', 'Maledivy'], ['ML', 'Mali'], ['MT', 'Malta'], ['MA', 'Maroko'], ['MH', 'Marshallovy ostrovy'],
+            ['MU', 'Mauricius'], ['MR', 'Mauritánie'], ['MX', 'Mexiko'], ['FM', 'Mikronésie'], ['MD', 'Moldavsko'], ['MC', 'Monako'],
+            ['MN', 'Mongolsko'], ['MZ', 'Mosambik'], ['MM', 'Myanmar'], ['NA', 'Namibie'], ['NR', 'Nauru'], ['NP', 'Nepál'],
+            ['NE', 'Niger'], ['NG', 'Nigérie'], ['NI', 'Nikaragua'], ['NL', 'Nizozemsko'], ['NO', 'Norsko'], ['NZ', 'Nový Zéland'],
+            ['OM', 'Omán'], ['PK', 'Pákistán'], ['PW', 'Palau'], ['PS', 'Palestina'], ['PA', 'Panama'], ['PG', 'Papua Nová Guinea'],
+            ['PY', 'Paraguay'], ['PE', 'Peru'], ['CI', 'Pobřeží slonoviny'], ['PR', 'Portoriko'], ['PT', 'Portugalsko'], ['GQ', 'Rovníková Guinea'],
+            ['RO', 'Rumunsko'], ['RU', 'Rusko'], ['RW', 'Rwanda'], ['GR', 'Řecko'], ['SV', 'Salvador'], ['WS', 'Samoa'],
+            ['SM', 'San Marino'], ['SA', 'Saúdská Arábie'], ['SN', 'Senegal'], ['KP', 'Severní Korea'], ['MK', 'Severní Makedonie'], ['SC', 'Seychely'],
+            ['SL', 'Sierra Leone'], ['SG', 'Singapur'], ['SI', 'Slovinsko'], ['SO', 'Somálsko'], ['AE', 'Spojené arabské emiráty'], ['US', 'Spojené státy (USA)'],
+            ['RS', 'Srbsko'], ['LK', 'Srí Lanka'], ['CF', 'Středoafrická republika'], ['SD', 'Súdán'], ['SR', 'Surinam'], ['LC', 'Svatá Lucie'],
+            ['KN', 'Svatý Kryštof a Nevis'], ['ST', 'Svatý Tomáš a Princův ostrov'], ['VC', 'Svatý Vincenc a Grenadiny'], ['SY', 'Sýrie'], ['SB', 'Šalamounovy ostrovy'], ['ES', 'Španělsko'],
+            ['SE', 'Švédsko'], ['CH', 'Švýcarsko'], ['TJ', 'Tádžikistán'], ['TZ', 'Tanzanie'], ['TH', 'Thajsko'], ['TW', 'Tchaj-wan'],
+            ['TG', 'Togo'], ['TO', 'Tonga'], ['TT', 'Trinidad a Tobago'], ['TN', 'Tunisko'], ['TR', 'Turecko'], ['TM', 'Turkmenistán'],
+            ['TV', 'Tuvalu'], ['UG', 'Uganda'], ['UA', 'Ukrajina'], ['UY', 'Uruguay'], ['UZ', 'Uzbekistán'], ['VU', 'Vanuatu'],
+            ['VA', 'Vatikán'], ['GB', 'Velká Británie'], ['VE', 'Venezuela'], ['VN', 'Vietnam'], ['TL', 'Východní Timor'], ['ZM', 'Zambie'],
+            ['ZW', 'Zimbabwe']
         ];
+
+        const availableCountries = worldCountriesRaw.map(([code, name]) => ({
+            code,
+            name,
+            emoji: countryCodeToFlagEmoji(code),
+            label: `${countryCodeToFlagEmoji(code)} ${name} (${code})`
+        }));
+
+        function populateRiderCountrySelect() {
+            const sel = document.getElementById('new-rider-country');
+            if (!sel) return;
+            const prevVal = sel.value || 'CZ';
+            sel.innerHTML = availableCountries.map(c =>
+                `<option value="${escapeHtml(c.code)}">${escapeHtml(c.label)}</option>`
+            ).join('');
+            sel.value = availableCountries.some(c => c.code === prevVal) ? prevVal : 'CZ';
+        }
+
+        function getRiderType(r) {
+            if (r && (r.riderType === 'ebiker' || r.riderType === 'virtual' || r.riderType === 'both')) {
+                return r.riderType;
+            }
+            if (r && r.rouvyId && String(r.rouvyId).trim()) {
+                return 'both';
+            }
+            return 'ebiker';
+        }
+
+        function getRiderTypeMeta(type) {
+            const t = (type === 'virtual' || type === 'both') ? type : 'ebiker';
+            const map = {
+                ebiker: {
+                    key: 'ebiker',
+                    label: 'E-Biker',
+                    longLabel: 'Pouze E-Biker (klasické závody)',
+                    badgeClass: 'bg-amber-400/15 text-amber-300 border-amber-400/40',
+                    icon: 'fa-bicycle'
+                },
+                virtual: {
+                    key: 'virtual',
+                    label: 'Virtuální',
+                    longLabel: 'Pouze Virtuální jezdec (ROUVY)',
+                    badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-400/40',
+                    icon: 'fa-vr-cardboard'
+                },
+                both: {
+                    key: 'both',
+                    label: 'E-Biker + Virtuální',
+                    longLabel: 'Obojí (E-Biker + Virtuální)',
+                    badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40',
+                    icon: 'fa-layer-group'
+                }
+            };
+            return map[t];
+        }
 
         async function addNewRider() {
             const editIdEl = document.getElementById('edit-rider-id');
@@ -8092,6 +8562,7 @@
             const birthYearEl = document.getElementById('new-rider-birthyear');
             const ageHintEl = document.getElementById('new-rider-age-hint');
             const catEl = document.getElementById('new-rider-cat');
+            const riderTypeEl = document.getElementById('new-rider-type');
             const ebikeEl = document.getElementById('new-rider-ebike');
             const ebikeModelEl = document.getElementById('new-rider-ebike-model');
             const motorEl = document.getElementById('new-rider-motor');
@@ -8107,6 +8578,7 @@
             const birthYearRaw = birthYearEl ? birthYearEl.value.trim() : '';
             const birthYear = birthYearRaw ? parseInt(birthYearRaw, 10) : null;
             const category = catEl && catEl.value ? catEl.value : (ageCategories[0] ? ageCategories[0].id : 'Elite');
+            const riderType = riderTypeEl && ['ebiker', 'virtual', 'both'].includes(riderTypeEl.value) ? riderTypeEl.value : 'ebiker';
             const ebike = ebikeEl ? ebikeEl.value : 'Crussis';
             const ebikeModel = ebikeModelEl ? ebikeModelEl.value.trim() : '';
             const motor = motorEl ? motorEl.value : 'Bosch CX Race';
@@ -8126,6 +8598,7 @@
                     existing.country = country;
                     existing.team = team;
                     existing.category = category;
+                    existing.riderType = riderType;
                     existing.ebike = ebike;
                     existing.ebikeModel = ebikeModel;
                     existing.motor = motor;
@@ -8165,6 +8638,7 @@
                 country: country,
                 team: team,
                 category: category,
+                riderType: riderType,
                 ebike: ebike,
                 ebikeModel: ebikeModel,
                 motor: motor,
@@ -8182,6 +8656,7 @@
             if (nameEl) nameEl.value = '';
             if (birthYearEl) birthYearEl.value = '';
             if (ageHintEl) ageHintEl.textContent = '';
+            if (riderTypeEl) riderTypeEl.value = 'ebiker';
             if (ebikeModelEl) ebikeModelEl.value = '';
             if (rouvyIdEl) rouvyIdEl.value = '';
             if (stravaIdEl) stravaIdEl.value = '';
@@ -8210,6 +8685,7 @@
             if (!r) return;
 
             populateCategorySelects();
+            populateRiderCountrySelect();
             populateAdminSelects();
 
             const ensureSelectValue = (selectEl, val) => {
@@ -8235,6 +8711,7 @@
             }
             const matchedCat = getCategoryByIdOrName(r.category);
             ensureSelectValue(document.getElementById('new-rider-cat'), matchedCat ? matchedCat.id : (r.category || ''));
+            ensureSelectValue(document.getElementById('new-rider-type'), getRiderType(r));
             ensureSelectValue(document.getElementById('new-rider-ebike'), r.ebike || '');
             const ebikeModelEl = document.getElementById('new-rider-ebike-model');
             if (ebikeModelEl) ebikeModelEl.value = r.ebikeModel || '';
@@ -8260,6 +8737,7 @@
             const nameEl = document.getElementById('new-rider-name');
             const birthYearEl = document.getElementById('new-rider-birthyear');
             const ageHintEl = document.getElementById('new-rider-age-hint');
+            const riderTypeEl = document.getElementById('new-rider-type');
             const ebikeModelEl = document.getElementById('new-rider-ebike-model');
             const rouvyIdEl = document.getElementById('new-rider-rouvy-id');
             const stravaIdEl = document.getElementById('new-rider-strava-id');
@@ -8273,6 +8751,7 @@
             if (nameEl) nameEl.value = '';
             if (birthYearEl) birthYearEl.value = '';
             if (ageHintEl) ageHintEl.textContent = '';
+            if (riderTypeEl) riderTypeEl.value = 'ebiker';
             if (ebikeModelEl) ebikeModelEl.value = '';
             if (rouvyIdEl) rouvyIdEl.value = '';
             if (stravaIdEl) stravaIdEl.value = '';
@@ -8347,11 +8826,18 @@
 
                 const countryHasMatch = availableCountries.some(c => c.code === r.country);
                 const countryOptions = availableCountries.map(c =>
-                    `<option value="${escapeHtml(c.code)}" ${r.country === c.code ? 'selected' : ''}>${c.label}</option>`
+                    `<option value="${escapeHtml(c.code)}" ${r.country === c.code ? 'selected' : ''}>${escapeHtml(c.label)}</option>`
                 ).join('');
                 const extraCountryOption = !countryHasMatch && r.country
                     ? `<option value="${escapeHtml(r.country)}" selected>${escapeHtml(r.country)}</option>`
                     : '';
+
+                const riderTypeVal = getRiderType(r);
+                const riderTypeOptions = `
+                    <option value="ebiker" ${riderTypeVal === 'ebiker' ? 'selected' : ''}>⚡ Pouze E-Biker</option>
+                    <option value="virtual" ${riderTypeVal === 'virtual' ? 'selected' : ''}>🥽 Virtuální jezdec</option>
+                    <option value="both" ${riderTypeVal === 'both' ? 'selected' : ''}>🔥 Obojí (E-Biker + Virtual)</option>
+                `;
 
                 const teamHasMatch = !r.team || teams.some(t => t.name === r.team);
                 const teamOptions = `<option value="" ${!r.team ? 'selected' : ''}>-- Bez týmu --</option>` + teams.map(t =>
@@ -8396,7 +8882,7 @@
                         </div>
                     </td>
                     <td class="p-3">
-                        <select onchange="updateRiderField('${escapeHtml(r.id)}', 'country', this.value)" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg p-2 font-bold outline-none focus:border-amber-400">
+                        <select onchange="updateRiderField('${escapeHtml(r.id)}', 'country', this.value)" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg p-2 font-bold outline-none focus:border-amber-400 max-w-[160px]">
                             ${extraCountryOption}${countryOptions}
                         </select>
                     </td>
@@ -8408,6 +8894,11 @@
                     <td class="p-3">
                         <select onchange="updateRiderField('${escapeHtml(r.id)}', 'category', this.value)" class="bg-slate-800 border border-slate-700 text-amber-300 text-xs rounded-lg p-2 font-bold outline-none focus:border-amber-400">
                             ${extraCatOption}${catOptions}
+                        </select>
+                    </td>
+                    <td class="p-3 min-w-[165px]">
+                        <select onchange="updateRiderField('${escapeHtml(r.id)}', 'riderType', this.value)" class="w-full bg-slate-800 border border-slate-700 text-emerald-300 text-xs rounded-lg p-2 font-bold outline-none focus:border-emerald-400">
+                            ${riderTypeOptions}
                         </select>
                     </td>
                     <td class="p-3">
@@ -8470,6 +8961,10 @@
                 'gb': 'GB', 'uk': 'GB', 'usa': 'US', 'us': 'US'
             };
             if (map[clean]) return map[clean];
+            if (Array.isArray(availableCountries)) {
+                const byName = availableCountries.find(c => normalizeImportText(c.name || '') === clean);
+                if (byName) return byName.code;
+            }
             const rawUpper = String(raw || '').trim().toUpperCase();
             if (/^[A-Z]{2}$/.test(rawUpper)) return rawUpper;
             return 'CZ';
@@ -8581,6 +9076,7 @@
                 const rawTeam = String(pickField(row, ['tym', 'team', 'klub', 'club', 'staj', 'oddil']) || '').trim();
                 const rawBirth = pickField(row, ['rocnik', 'rok narozeni', 'narozeni', 'birth year', 'birthyear', 'year', 'rok']);
                 const rawCat = pickField(row, ['kategorie', 'vekova kategorie', 'cat', 'category', 'trida']);
+                const rawRiderType = pickField(row, ['typ jezdce', 'rider type', 'ridertype', 'disciplina', 'rezim jezdce']);
                 const rawEbike = String(pickField(row, ['e bike', 'ebike', 'znacka', 'znacka e biku', 'znacka ebiku', 'vyrobce', 'brand', 'kolo', 'bike']) || '').trim();
                 const rawModel = String(pickField(row, ['typ e biku', 'typ ebiku', 'nazev typu ebiku', 'nazev ebiku', 'model', 'model e biku', 'model ebiku', 'typ', 'typ kola', 'ebike model', 'ebikemodel']) || '').trim();
                 const rawMotor = String(pickField(row, ['motor', 'pohon', 'motor / pohon', 'drive', 'engine', 'system']) || '').trim();
@@ -8595,6 +9091,17 @@
                 const ebike = rawEbike || (availableBrands[0] || 'Crussis');
                 const motor = rawMotor || (availableMotors[0] || 'Bosch CX Race');
                 const showInLeaderboard = parseBooleanActiveFromImport(rawActive);
+                const normRt = normalizeImportText(rawRiderType);
+                let riderType = '';
+                if (normRt) {
+                    if (normRt.includes('oboj') || normRt.includes('both') || (normRt.includes('ebik') && normRt.includes('virt'))) {
+                        riderType = 'both';
+                    } else if (normRt.includes('virt') || normRt.includes('rouvy')) {
+                        riderType = 'virtual';
+                    } else if (normRt.includes('ebik') || normRt.includes('e bik') || normRt.includes('klasik')) {
+                        riderType = 'ebiker';
+                    }
+                }
 
                 parsed.push({
                     name: fullName,
@@ -8602,6 +9109,7 @@
                     team: rawTeam,
                     birthYear,
                     category,
+                    riderType,
                     ebike,
                     ebikeModel: rawModel,
                     motor,
@@ -8787,6 +9295,7 @@
                         if (item.team !== '') existing.team = item.team;
                         if (item.birthYear) existing.birthYear = item.birthYear;
                         if (item.category) existing.category = item.category;
+                        if (item.riderType) existing.riderType = item.riderType;
                         if (item.ebike) existing.ebike = item.ebike;
                         if (item.ebikeModel !== '') existing.ebikeModel = item.ebikeModel;
                         if (item.motor) existing.motor = item.motor;
@@ -8804,6 +9313,7 @@
                         country: item.country,
                         team: item.team,
                         category: item.category,
+                        riderType: item.riderType || (item.rouvyId ? 'both' : 'ebiker'),
                         ebike: item.ebike,
                         ebikeModel: item.ebikeModel,
                         motor: item.motor,
@@ -8875,6 +9385,7 @@
                     'Tým': 'Crussis Factory Racing',
                     'Ročník': 1991,
                     'Kategorie': 'Elite',
+                    'Typ jezdce': 'Obojí',
                     'E-Bike': 'Crussis',
                     'Typ E-Biku': 'e-Full PRO X',
                     'Motor': 'DJI Avinox',
@@ -8888,6 +9399,7 @@
                     'Tým': 'Kellys e-MTB Squad',
                     'Ročník': 1984,
                     'Kategorie': 'Masters',
+                    'Typ jezdce': 'E-Biker',
                     'E-Bike': 'Kellys',
                     'Typ E-Biku': 'Theos F100',
                     'Motor': 'Bosch CX Gen 5',
@@ -8898,7 +9410,7 @@
             ];
             const ws = XLSX.utils.json_to_sheet(sampleRows);
             ws['!cols'] = [
-                { wch: 24 }, { wch: 8 }, { wch: 26 }, { wch: 10 }, { wch: 14 },
+                { wch: 24 }, { wch: 8 }, { wch: 26 }, { wch: 10 }, { wch: 14 }, { wch: 18 },
                 { wch: 16 }, { wch: 22 }, { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 24 }
             ];
             const wb = XLSX.utils.book_new();
@@ -8920,6 +9432,7 @@
                     'Tým': r.team || '',
                     'Ročník': r.birthYear || '',
                     'Kategorie': getCategoryLabelById(r.category),
+                    'Typ jezdce': getRiderTypeMeta(getRiderType(r)).label,
                     'E-Bike': r.ebike || '',
                     'Typ E-Biku': r.ebikeModel || '',
                     'Motor': r.motor || '',
@@ -9086,7 +9599,8 @@
                 if (filterMode === 'scored-inactive' && !(hasPoints && !isActive)) return false;
 
                 if (searchQuery) {
-                    const hay = normalizeImportText(`${r.name || ''} ${r.team || ''} ${r.country || ''} ${r.ebike || ''} ${r.ebikeModel || ''} ${r.motor || ''} ${r.rouvyId || ''} ${r.stravaId || ''} ${getCategoryLabelById(r.category)}`);
+                    const rtMeta = getRiderTypeMeta(getRiderType(r));
+                    const hay = normalizeImportText(`${r.name || ''} ${r.team || ''} ${r.country || ''} ${r.ebike || ''} ${r.ebikeModel || ''} ${r.motor || ''} ${r.rouvyId || ''} ${r.stravaId || ''} ${rtMeta.label} ${getCategoryLabelById(r.category)}`);
                     if (!hay.includes(searchQuery)) return false;
                 }
                 return true;
@@ -9103,6 +9617,7 @@
                 const st = statsObj[r.id] || { totalYellow: 0, totalGreen: 0, totalPolka: 0, totalPink: 0 };
                 const totalAllPts = st.totalYellow + st.totalGreen + st.totalPolka + st.totalPink;
                 const hasPoints = totalAllPts > 0;
+                const rtMeta = getRiderTypeMeta(getRiderType(r));
 
                 const pointsHtml = hasPoints
                     ? `<div class="inline-flex flex-col items-center gap-0.5">
@@ -9134,6 +9649,7 @@
                             ${r.stravaId && String(r.stravaId).trim() ? `<span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-orange-400 bg-orange-500/15 border border-orange-400/40 px-1.5 py-0.5 rounded-md" title="Strava ID: ${escapeHtml(String(r.stravaId).trim())}"><i class="fa-brands fa-strava text-[9px]"></i>STRAVA</span>` : ''}
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap mt-1 text-[11px]">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border font-bold text-[10px] ${rtMeta.badgeClass}"><i class="fa-solid ${rtMeta.icon} text-[9px]"></i> ${escapeHtml(rtMeta.label)}</span>
                             <span class="px-2 py-0.5 rounded-md bg-slate-800 text-amber-300 border border-slate-700 font-bold">${escapeHtml(getCategoryLabelById(r.category))}</span>
                             ${r.birthYear ? `<span class="text-slate-400 font-semibold">Ročník ${r.birthYear}</span>` : ''}
                         </div>
@@ -11026,12 +11542,16 @@
             }
             if (linksEl) {
                 const links = Array.isArray(cfg.links) ? cfg.links : [];
-                if (links.length === 0) {
+                const seoEmail = (typeof seoDomainConfig !== 'undefined' && seoDomainConfig && seoDomainConfig.syncEmailToFooter !== false)
+                    ? String(seoDomainConfig.contactEmail || '').trim()
+                    : '';
+                const hasEmailAlready = seoEmail && links.some(l => String(l.target || '').toLowerCase().includes(seoEmail.toLowerCase()));
+                if (links.length === 0 && !seoEmail) {
                     linksEl.innerHTML = '';
                     linksEl.classList.add('hidden');
                 } else {
                     linksEl.classList.remove('hidden');
-                    linksEl.innerHTML = links.map(link => {
+                    const linksHtml = links.map(link => {
                         const label = escapeHtml(link.label || 'Odkaz');
                         if (link.type === 'internal') {
                             const safeTarget = footerInternalTargetLabels[link.target] ? link.target : 'rules';
@@ -11044,6 +11564,10 @@
                         const isWeb = /^https?:\/\//i.test(safeHref);
                         return `<a href="${escapeHtml(safeHref)}" ${isWeb ? 'target="_blank" rel="noopener noreferrer"' : ''} class="hover:text-amber-400 transition inline-flex items-center gap-1">${label}${isWeb ? ' <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-65"></i>' : ''}</a>`;
                     }).join('');
+                    const emailBadgeHtml = (seoEmail && !hasEmailAlready)
+                        ? `<a id="site-footer-contact-email" href="mailto:${escapeHtml(seoEmail)}" class="text-amber-300 hover:text-amber-200 transition inline-flex items-center gap-1.5 font-bold"><i class="fa-solid fa-envelope text-[10px]"></i> ${escapeHtml(seoEmail)}</a>`
+                        : '';
+                    linksEl.innerHTML = linksHtml + emailBadgeHtml;
                 }
             }
         }
@@ -15332,8 +15856,488 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             renderAiNewsDraftsList();
         }
 
+        // ============================================================
+        // SEO, GOOGLE SEARCH & CUSTOM DOMAIN + EMAIL ENGINE
+        // ============================================================
+        function normalizeCustomDomainHost(raw) {
+            let s = String(raw || '').trim().toLowerCase();
+            if (!s) return '';
+            s = s.replace(/^https?:\/\//i, '');
+            s = s.split('/')[0].split('?')[0].split('#')[0].trim();
+            s = s.replace(/:\d+$/, '').replace(/\.$/, '');
+            s = s.replace(/[^a-z0-9.-]/g, '');
+            return s;
+        }
+
+        function getNormalizedSeoDomainConfig() {
+            const merged = {
+                ...JSON.parse(JSON.stringify(defaultSeoDomainConfig)),
+                ...(seoDomainConfig && typeof seoDomainConfig === 'object' ? seoDomainConfig : {})
+            };
+            const rawHost = normalizeCustomDomainHost(merged.customDomain);
+            const apexHost = rawHost.replace(/^www\./, '');
+            const canonicalHost = apexHost ? (merged.preferWww ? `www.${apexHost}` : apexHost) : '';
+            const proto = merged.forceHttps !== false ? 'https' : 'http';
+            const canonicalUrl = canonicalHost
+                ? `${proto}://${canonicalHost}/`
+                : (typeof window !== 'undefined' && window.location && /^https?:/i.test(window.location.protocol)
+                    ? `${window.location.origin}${window.location.pathname}`
+                    : 'https://central-europe-emtb-tour-2027.example/');
+            return { ...merged, _apexHost: apexHost, _canonicalHost: canonicalHost, _canonicalUrl: canonicalUrl };
+        }
+
+        function upsertHeadMeta(attrName, attrValue, content) {
+            if (typeof document === 'undefined' || !document.head) return;
+            const selector = `meta[${attrName}="${attrValue}"]`;
+            let el = document.head.querySelector ? document.head.querySelector(selector) : null;
+            if (!el && typeof document.createElement === 'function') {
+                el = document.createElement('meta');
+                el.setAttribute(attrName, attrValue);
+                if (typeof document.head.appendChild === 'function') document.head.appendChild(el);
+            }
+            if (el) el.setAttribute('content', String(content ?? ''));
+        }
+
+        function buildSeoJsonLdObject(cfg) {
+            const upcomingEvents = (Array.isArray(calendar) ? calendar : []).slice(0, 8).map(ev => ({
+                '@type': 'SportsEvent',
+                name: ev.name || 'Central Europe e-MTB Tour 2027',
+                startDate: ev.date || '2027-01-01',
+                eventAttendanceMode: ev.isVirtual
+                    ? 'https://schema.org/OnlineEventAttendanceMode'
+                    : 'https://schema.org/OfflineEventAttendanceMode',
+                location: ev.isVirtual
+                    ? { '@type': 'VirtualLocation', url: cfg._canonicalUrl }
+                    : { '@type': 'Place', name: ev.location || 'Central Europe' }
+            }));
+
+            const orgNode = {
+                '@type': 'SportsOrganization',
+                name: cfg.author || 'Central Europe e-MTB Tour 2027',
+                url: cfg._canonicalUrl,
+                sport: 'e-MTB / Electric Mountain Biking'
+            };
+            if (cfg.contactEmail) orgNode.email = cfg.contactEmail;
+            if (cfg.ogImageUrl) orgNode.logo = cfg.ogImageUrl;
+
+            return {
+                '@context': 'https://schema.org',
+                '@graph': [
+                    {
+                        '@type': 'WebSite',
+                        name: cfg.siteTitle || 'Central Europe e-MTB Tour 2027',
+                        url: cfg._canonicalUrl,
+                        description: cfg.metaDescription || '',
+                        inLanguage: ['cs', 'sk', 'pl', 'de', 'en']
+                    },
+                    orgNode,
+                    ...upcomingEvents
+                ]
+            };
+        }
+
+        function applySeoAndDomainConfig() {
+            const cfg = getNormalizedSeoDomainConfig();
+            if (typeof document === 'undefined') return;
+
+            if (cfg.siteTitle) {
+                document.title = cfg.siteTitle;
+            }
+            upsertHeadMeta('name', 'description', cfg.metaDescription || '');
+            upsertHeadMeta('name', 'keywords', cfg.keywords || '');
+            upsertHeadMeta('name', 'author', cfg.author || 'Central Europe e-MTB Tour');
+            upsertHeadMeta('name', 'robots', cfg.robotsIndex !== false ? 'index, follow, max-image-preview:large' : 'noindex, nofollow');
+
+            if (cfg.googleSiteVerification) {
+                upsertHeadMeta('name', 'google-site-verification', cfg.googleSiteVerification);
+            }
+
+            // Open Graph & Twitter Cards
+            upsertHeadMeta('property', 'og:type', 'website');
+            upsertHeadMeta('property', 'og:site_name', cfg.author || 'Central Europe e-MTB Tour 2027');
+            upsertHeadMeta('property', 'og:title', cfg.siteTitle || 'Central Europe e-MTB Tour 2027');
+            upsertHeadMeta('property', 'og:description', cfg.metaDescription || '');
+            upsertHeadMeta('property', 'og:url', cfg._canonicalUrl);
+            if (cfg.ogImageUrl) {
+                upsertHeadMeta('property', 'og:image', cfg.ogImageUrl);
+                upsertHeadMeta('name', 'twitter:image', cfg.ogImageUrl);
+            }
+            upsertHeadMeta('name', 'twitter:card', cfg.ogImageUrl ? 'summary_large_image' : 'summary');
+            upsertHeadMeta('name', 'twitter:title', cfg.siteTitle || 'Central Europe e-MTB Tour 2027');
+            upsertHeadMeta('name', 'twitter:description', cfg.metaDescription || '');
+
+            // Canonical link
+            const canonicalEl = document.getElementById('seo-canonical-link');
+            if (canonicalEl) {
+                canonicalEl.setAttribute('href', cfg._canonicalUrl);
+            }
+
+            // JSON-LD Structured Data
+            const jsonLdEl = document.getElementById('seo-jsonld-script');
+            if (jsonLdEl) {
+                jsonLdEl.textContent = JSON.stringify(buildSeoJsonLdObject(cfg), null, 2);
+            }
+
+            // Optional Google Analytics 4 (gtag.js)
+            const gaId = String(cfg.googleAnalyticsId || '').trim();
+            if (/^G-[A-Z0-9]{4,}$/i.test(gaId) && document.head && !document.getElementById('seo-ga4-script')) {
+                const s = document.createElement('script');
+                s.id = 'seo-ga4-script';
+                s.async = true;
+                s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+                if (typeof document.head.appendChild === 'function') document.head.appendChild(s);
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
+                window.gtag('js', new Date());
+                window.gtag('config', gaId);
+            }
+
+            // Safe auto-redirect from *.github.io to purchased custom domain (only if explicitly enabled)
+            try {
+                const loc = window.location;
+                if (
+                    cfg.autoRedirectToCustomDomain &&
+                    cfg._canonicalHost &&
+                    loc &&
+                    loc.hostname &&
+                    /\.github\.io$/i.test(loc.hostname) &&
+                    loc.hostname.toLowerCase() !== cfg._canonicalHost.toLowerCase() &&
+                    !(loc.search && /[?&]noredirect=1\b/i.test(loc.search))
+                ) {
+                    const targetUrl = `${cfg.forceHttps !== false ? 'https' : 'http'}://${cfg._canonicalHost}${loc.pathname || '/'}${loc.search || ''}${loc.hash || ''}`;
+                    loc.replace(targetUrl);
+                }
+            } catch (e) { /* ignore redirect restrictions */ }
+        }
+
+        function getGithubPagesOriginHost() {
+            try {
+                if (window.location && /\.github\.io$/i.test(window.location.hostname)) {
+                    return window.location.hostname.toLowerCase();
+                }
+            } catch (e) { /* ignore */ }
+            return 'zdenekjuricek-coder.github.io';
+        }
+
+        function buildDomainDnsRecords(cfg) {
+            const apex = cfg._apexHost || 'vasedomena.cz';
+            const ghHost = getGithubPagesOriginHost();
+            const records = [
+                { type: 'A', host: '@', value: '185.199.108.153', ttl: '3600', note: 'GitHub Pages IP #1 (hlavní doména)' },
+                { type: 'A', host: '@', value: '185.199.109.153', ttl: '3600', note: 'GitHub Pages IP #2' },
+                { type: 'A', host: '@', value: '185.199.110.153', ttl: '3600', note: 'GitHub Pages IP #3' },
+                { type: 'A', host: '@', value: '185.199.111.153', ttl: '3600', note: 'GitHub Pages IP #4' },
+                { type: 'CNAME', host: 'www', value: ghHost, ttl: '3600', note: 'Přesměrování www subdomény na GitHub Pages' }
+            ];
+
+            const emailProvider = cfg.emailProvider || 'wedos';
+            const email = String(cfg.contactEmail || '').trim();
+            const dmarcEmail = email || `postmaster@${apex}`;
+
+            if (emailProvider === 'wedos') {
+                records.push({ type: 'MX', host: '@', value: '10 wes1-mx1.wedos.net', ttl: '3600', note: 'WEDOS Mail – primární MX' });
+                records.push({ type: 'MX', host: '@', value: '20 wes1-mx2.wedos.net', ttl: '3600', note: 'WEDOS Mail – záložní MX' });
+                records.push({ type: 'TXT', host: '@', value: 'v=spf1 include:_spf.wedos.net ~all', ttl: '3600', note: 'SPF ochrana e-mailu (WEDOS)' });
+            } else if (emailProvider === 'seznam') {
+                records.push({ type: 'MX', host: '@', value: '10 mx1.seznam.cz', ttl: '3600', note: 'Seznam Email Profi – primární MX' });
+                records.push({ type: 'MX', host: '@', value: '20 mx2.seznam.cz', ttl: '3600', note: 'Seznam Email Profi – záložní MX' });
+                records.push({ type: 'TXT', host: '@', value: 'v=spf1 include:spf.seznam.cz ~all', ttl: '3600', note: 'SPF ochrana e-mailu (Seznam)' });
+            } else if (emailProvider === 'google') {
+                records.push({ type: 'MX', host: '@', value: '1 smtp.google.com', ttl: '3600', note: 'Google Workspace MX' });
+                records.push({ type: 'TXT', host: '@', value: 'v=spf1 include:_spf.google.com ~all', ttl: '3600', note: 'SPF ochrana e-mailu (Google Workspace)' });
+            } else if (emailProvider === 'microsoft') {
+                const token = apex.replace(/\./g, '-');
+                records.push({ type: 'MX', host: '@', value: `0 ${token}.mail.protection.outlook.com`, ttl: '3600', note: 'Microsoft 365 MX' });
+                records.push({ type: 'TXT', host: '@', value: 'v=spf1 include:spf.protection.outlook.com -all', ttl: '3600', note: 'SPF ochrana e-mailu (Microsoft 365)' });
+            } else if (emailProvider === 'forpsi') {
+                records.push({ type: 'MX', host: '@', value: '10 mxavas.forpsi.com', ttl: '3600', note: 'FORPSI Mail MX' });
+                records.push({ type: 'TXT', host: '@', value: 'v=spf1 include:spf.forpsi.com ~all', ttl: '3600', note: 'SPF ochrana e-mailu (FORPSI)' });
+            } else if (emailProvider === 'custom' && cfg.customMxRecords) {
+                String(cfg.customMxRecords).split('\n').map(l => l.trim()).filter(Boolean).forEach((line, idx) => {
+                    records.push({ type: 'MX', host: '@', value: line, ttl: '3600', note: `Vlastní e-mail MX #${idx + 1}` });
+                });
+            }
+
+            if (email || emailProvider !== 'none') {
+                records.push({ type: 'TXT', host: '_dmarc', value: `v=DMARC1; p=quarantine; rua=mailto:${dmarcEmail}`, ttl: '3600', note: 'DMARC ověření doručitelnosti e-mailu' });
+            }
+            if (cfg.googleSiteVerification) {
+                records.push({ type: 'TXT', host: '@', value: `google-site-verification=${cfg.googleSiteVerification}`, ttl: '3600', note: 'Ověření domény v Google Search Console' });
+            }
+
+            return records;
+        }
+
+        function generateRobotsTxtContent(cfg) {
+            const baseUrl = cfg._canonicalUrl.replace(/\/$/, '');
+            const allowRule = cfg.robotsIndex !== false ? 'Allow: /' : 'Disallow: /';
+            return [
+                'User-agent: *',
+                allowRule,
+                '',
+                `Sitemap: ${baseUrl}/sitemap.xml`,
+                ''
+            ].join('\n');
+        }
+
+        function generateSitemapXmlContent(cfg) {
+            const baseUrl = cfg._canonicalUrl.replace(/\/$/, '');
+            const today = typeof getTodayIsoDate === 'function' ? getTodayIsoDate() : new Date().toISOString().slice(0, 10);
+            const urls = [
+                { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily' },
+                { loc: `${baseUrl}/#news`, priority: '0.9', changefreq: 'daily' },
+                { loc: `${baseUrl}/#leaderboards`, priority: '0.9', changefreq: 'weekly' },
+                { loc: `${baseUrl}/#virtual`, priority: '0.8', changefreq: 'weekly' },
+                { loc: `${baseUrl}/#calendar`, priority: '0.8', changefreq: 'weekly' },
+                { loc: `${baseUrl}/#teams`, priority: '0.8', changefreq: 'weekly' }
+            ];
+            const itemsXml = urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n');
+            return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${itemsXml}\n</urlset>\n`;
+        }
+
+        function generateStaticSeoHeadSnippet(cfg) {
+            const escAttr = (v) => String(v || '').replace(/"/g, '&quot;');
+            return [
+                `<title>${escAttr(cfg.siteTitle)}</title>`,
+                `<meta name="description" content="${escAttr(cfg.metaDescription)}">`,
+                `<meta name="keywords" content="${escAttr(cfg.keywords)}">`,
+                `<meta name="robots" content="${cfg.robotsIndex !== false ? 'index, follow' : 'noindex, nofollow'}">`,
+                `<link rel="canonical" href="${escAttr(cfg._canonicalUrl)}">`,
+                cfg.googleSiteVerification ? `<meta name="google-site-verification" content="${escAttr(cfg.googleSiteVerification)}">` : '',
+                `<meta property="og:title" content="${escAttr(cfg.siteTitle)}">`,
+                `<meta property="og:description" content="${escAttr(cfg.metaDescription)}">`,
+                `<meta property="og:url" content="${escAttr(cfg._canonicalUrl)}">`,
+                cfg.ogImageUrl ? `<meta property="og:image" content="${escAttr(cfg.ogImageUrl)}">` : ''
+            ].filter(Boolean).join('\n');
+        }
+
+        function readSeoDomainFormValues() {
+            const getV = (id, fb = '') => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : fb; };
+            const getC = (id, fb = false) => { const el = document.getElementById(id); return el ? !!el.checked : fb; };
+            return {
+                siteTitle: getV('seo-site-title', defaultSeoDomainConfig.siteTitle),
+                metaDescription: getV('seo-meta-description', defaultSeoDomainConfig.metaDescription),
+                keywords: getV('seo-keywords', defaultSeoDomainConfig.keywords),
+                robotsIndex: getC('seo-robots-index', true),
+                author: getV('seo-author', defaultSeoDomainConfig.author),
+                ogImageUrl: getV('seo-og-image', ''),
+                googleSiteVerification: getV('seo-google-verification-input', ''),
+                googleAnalyticsId: getV('seo-ga4-id', ''),
+                customDomain: normalizeCustomDomainHost(getV('domain-custom-host', '')),
+                preferWww: getC('domain-prefer-www', false),
+                forceHttps: getC('domain-force-https', true),
+                autoRedirectToCustomDomain: getC('domain-auto-redirect', false),
+                contactEmail: getV('domain-contact-email', ''),
+                syncEmailToFooter: getC('domain-sync-email-footer', true),
+                domainRegistrar: getV('domain-registrar', 'wedos'),
+                emailProvider: getV('domain-email-provider', 'wedos'),
+                customMxRecords: getV('domain-custom-mx', '')
+            };
+        }
+
+        function previewSeoDomainLive() {
+            const draft = readSeoDomainFormValues();
+            const prevCfg = seoDomainConfig;
+            seoDomainConfig = draft;
+            const cfg = getNormalizedSeoDomainConfig();
+            seoDomainConfig = prevCfg;
+
+            const titleLenEl = document.getElementById('seo-title-len');
+            const descLenEl = document.getElementById('seo-desc-len');
+            const serpUrlEl = document.getElementById('seo-serp-url');
+            const serpTitleEl = document.getElementById('seo-serp-title');
+            const serpDescEl = document.getElementById('seo-serp-desc');
+            const customMxWrap = document.getElementById('domain-custom-mx-wrap');
+            const dnsBody = document.getElementById('domain-dns-records-tbody');
+            const statusBox = document.getElementById('domain-live-status-box');
+
+            const tLen = (cfg.siteTitle || '').length;
+            const dLen = (cfg.metaDescription || '').length;
+            if (titleLenEl) {
+                titleLenEl.textContent = `${tLen} / 60 znaků`;
+                titleLenEl.className = `text-[11px] font-bold ${tLen >= 30 && tLen <= 65 ? 'text-emerald-400' : 'text-amber-400'}`;
+            }
+            if (descLenEl) {
+                descLenEl.textContent = `${dLen} / 160 znaků`;
+                descLenEl.className = `text-[11px] font-bold ${dLen >= 100 && dLen <= 165 ? 'text-emerald-400' : 'text-amber-400'}`;
+            }
+            if (serpUrlEl) serpUrlEl.textContent = cfg._canonicalUrl.replace(/\/$/, '');
+            if (serpTitleEl) serpTitleEl.textContent = cfg.siteTitle || 'Central Europe e-MTB Tour 2027';
+            if (serpDescEl) serpDescEl.textContent = cfg.metaDescription || '';
+            if (customMxWrap) customMxWrap.classList.toggle('hidden', cfg.emailProvider !== 'custom');
+
+            if (statusBox) {
+                const currentHost = (typeof window !== 'undefined' && window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : '';
+                const isHttps = typeof window !== 'undefined' && window.location && window.location.protocol === 'https:';
+                if (!cfg._canonicalHost) {
+                    statusBox.className = 'rounded-xl border border-slate-700 bg-slate-900/70 px-4 py-3 text-xs text-slate-300';
+                    statusBox.innerHTML = `<i class="fa-solid fa-circle-info text-sky-400 mr-1.5"></i> Zadejte zakoupenou doménu (např. <strong class="text-white">emtb-tour.cz</strong>) a kontaktní e-mail – níže se okamžitě vygenerují přesné DNS záznamy, soubor <code class="text-amber-300">CNAME</code>, <code class="text-amber-300">robots.txt</code> i <code class="text-amber-300">sitemap.xml</code>.`;
+                } else if (currentHost && (currentHost === cfg._canonicalHost || currentHost === cfg._apexHost || currentHost === `www.${cfg._apexHost}`)) {
+                    statusBox.className = 'rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3 text-xs text-emerald-200';
+                    statusBox.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Web právě běží přímo na vaší vlastní doméně <strong>${escapeHtml(currentHost)}</strong> ${isHttps ? '(HTTPS aktivní ✓)' : '(doporučeno zapnout Enforce HTTPS v GitHub Pages)'}.`;
+                } else {
+                    statusBox.className = 'rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-xs text-amber-200';
+                    statusBox.innerHTML = `<i class="fa-solid fa-globe text-amber-400 mr-1.5"></i> Cílová doména nastavena na <strong>${escapeHtml(cfg._canonicalUrl)}</strong>${cfg.contactEmail ? ` • E-mail: <strong>${escapeHtml(cfg.contactEmail)}</strong>` : ''}. Aktuálně prohlížíte web přes <strong>${escapeHtml(currentHost || 'lokální soubor')}</strong>. Po uložení nastavte níže vygenerované DNS záznamy u registrátora a nahrajte soubor <code class="text-white">CNAME</code> do repozitáře GitHub.`;
+                }
+            }
+
+            if (dnsBody) {
+                const records = buildDomainDnsRecords(cfg);
+                dnsBody.innerHTML = records.map(rec => `
+                    <tr class="border-b border-slate-800/80 hover:bg-slate-800/40 transition">
+                        <td class="p-2.5"><span class="px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300 border border-amber-400/30 font-black text-[10px]">${escapeHtml(rec.type)}</span></td>
+                        <td class="p-2.5 font-mono text-xs text-white font-bold">${escapeHtml(rec.host)}</td>
+                        <td class="p-2.5 font-mono text-xs text-sky-300 break-all">${escapeHtml(rec.value)}</td>
+                        <td class="p-2.5 text-[11px] text-slate-400">${escapeHtml(rec.note)}</td>
+                        <td class="p-2.5 text-right">
+                            <button type="button" onclick="copyTextToClipboard('${escapeHtml(rec.value).replace(/'/g, "\\'")}', 'Hodnota DNS záznamu zkopírována')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-[10px] font-bold transition">
+                                <i class="fa-regular fa-copy mr-1"></i> Kopírovat
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function renderAdminSeoDomainPanel() {
+            const cfg = getNormalizedSeoDomainConfig();
+            const setV = (id, val) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val ?? ''; };
+            const setC = (id, val) => { const el = document.getElementById(id); if (el) el.checked = !!val; };
+
+            setV('seo-site-title', cfg.siteTitle);
+            setV('seo-meta-description', cfg.metaDescription);
+            setV('seo-keywords', cfg.keywords);
+            setC('seo-robots-index', cfg.robotsIndex !== false);
+            setV('seo-author', cfg.author);
+            setV('seo-og-image', cfg.ogImageUrl);
+            setV('seo-google-verification-input', cfg.googleSiteVerification);
+            setV('seo-ga4-id', cfg.googleAnalyticsId);
+
+            setV('domain-custom-host', cfg.customDomain);
+            setC('domain-prefer-www', !!cfg.preferWww);
+            setC('domain-force-https', cfg.forceHttps !== false);
+            setC('domain-auto-redirect', !!cfg.autoRedirectToCustomDomain);
+            setV('domain-contact-email', cfg.contactEmail);
+            setC('domain-sync-email-footer', cfg.syncEmailToFooter !== false);
+            setV('domain-registrar', cfg.domainRegistrar || 'wedos');
+            setV('domain-email-provider', cfg.emailProvider || 'wedos');
+            setV('domain-custom-mx', cfg.customMxRecords || '');
+
+            previewSeoDomainLive();
+        }
+
+        function fillRecommendedSeoKeywords() {
+            const el = document.getElementById('seo-keywords');
+            if (!el) return;
+            const brandList = (Array.isArray(availableBrands) ? availableBrands : []).slice(0, 8).join(', ');
+            const motorList = (Array.isArray(availableMotors) ? availableMotors : []).slice(0, 6).join(', ');
+            el.value = [
+                'Central Europe e-MTB Tour 2027',
+                'závody elektrokol',
+                'e-MTB maraton',
+                'e-bike žebříček',
+                'ROUVY virtuální závody',
+                'e-bike novinky',
+                brandList,
+                motorList
+            ].filter(Boolean).join(', ');
+            previewSeoDomainLive();
+        }
+
+        async function saveSeoDomainConfig() {
+            const prev = JSON.parse(JSON.stringify(seoDomainConfig || defaultSeoDomainConfig));
+            const next = readSeoDomainFormValues();
+            if (next.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.contactEmail)) {
+                showModal("Neplatný e-mail", "Zadejte prosím platnou e-mailovou adresu (např. info@vasedomena.cz) nebo pole nechte prázdné.");
+                return;
+            }
+            if (next.googleAnalyticsId && !/^G-[A-Z0-9]{4,}$/i.test(next.googleAnalyticsId)) {
+                showModal("Neplatné GA4 ID", "Google Analytics 4 ID musí začínat na G- (např. G-XXXXXXXXXX), nebo pole nechte prázdné.");
+                return;
+            }
+
+            seoDomainConfig = next;
+            applySeoAndDomainConfig();
+            renderFooter();
+            renderAdminSeoDomainPanel();
+
+            const res = await saveData();
+            if (res.ok) {
+                const cfg = getNormalizedSeoDomainConfig();
+                showModal(
+                    "SEO & Doména uloženo",
+                    `Nastavení SEO pro Google${cfg._canonicalHost ? ` a domény ${cfg._canonicalHost}` : ''}${cfg.contactEmail ? ` (e-mail ${cfg.contactEmail})` : ''} bylo uloženo do Firebase a ihned aktivováno na webu.`
+                );
+            } else {
+                seoDomainConfig = prev;
+                applySeoAndDomainConfig();
+                renderFooter();
+                renderAdminSeoDomainPanel();
+                showModal("Chyba databáze Firebase", `Nastavení SEO & Domény se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        function copyTextToClipboard(text, successTitle) {
+            const val = String(text || '');
+            if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(val).then(() => {
+                    showModal(successTitle || 'Zkopírováno', 'Obsah byl zkopírován do schránky.');
+                }).catch(() => {
+                    showModal('Zkopírování', 'Nepodařilo se zkopírovat automaticky – zkopírujte prosím text ručně.');
+                });
+            } else {
+                showModal(successTitle || 'Obsah připraven', val);
+            }
+        }
+
+        function downloadGeneratedTextFile(filename, content, mimeType) {
+            const blob = new Blob([content], { type: mimeType || 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function downloadCustomDomainCnameFile() {
+            const prevCfg = seoDomainConfig;
+            seoDomainConfig = readSeoDomainFormValues();
+            const cfg = getNormalizedSeoDomainConfig();
+            seoDomainConfig = prevCfg;
+            if (!cfg._canonicalHost) {
+                showModal("Chybí doména", "Nejprve zadejte svou zakoupenou doménu (např. emtb-tour.cz) a poté stáhněte soubor CNAME.");
+                return;
+            }
+            downloadGeneratedTextFile('CNAME', `${cfg._canonicalHost}\n`, 'text/plain;charset=utf-8');
+        }
+
+        function downloadSeoRobotsTxt() {
+            const prevCfg = seoDomainConfig;
+            seoDomainConfig = readSeoDomainFormValues();
+            const cfg = getNormalizedSeoDomainConfig();
+            seoDomainConfig = prevCfg;
+            downloadGeneratedTextFile('robots.txt', generateRobotsTxtContent(cfg), 'text/plain;charset=utf-8');
+        }
+
+        function downloadSeoSitemapXml() {
+            const prevCfg = seoDomainConfig;
+            seoDomainConfig = readSeoDomainFormValues();
+            const cfg = getNormalizedSeoDomainConfig();
+            seoDomainConfig = prevCfg;
+            downloadGeneratedTextFile('sitemap.xml', generateSitemapXmlContent(cfg), 'application/xml;charset=utf-8');
+        }
+
+        function copySeoStaticHeadSnippet() {
+            const prevCfg = seoDomainConfig;
+            seoDomainConfig = readSeoDomainFormValues();
+            const cfg = getNormalizedSeoDomainConfig();
+            seoDomainConfig = prevCfg;
+            copyTextToClipboard(generateStaticSeoHeadSnippet(cfg), 'SEO <head> tagy zkopírovány');
+        }
+
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts };
+            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -15430,11 +16434,19 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                     if (Array.isArray(data.aiNewsDrafts)) {
                         aiNewsDrafts = data.aiNewsDrafts.slice(0, 20);
                     }
+                    if (data.seoDomainConfig && typeof data.seoDomainConfig === 'object') {
+                        seoDomainConfig = {
+                            ...JSON.parse(JSON.stringify(defaultSeoDomainConfig)),
+                            ...data.seoDomainConfig
+                        };
+                    }
                     saveData();
+                    applySeoAndDomainConfig();
                     updateHeroVideoPlayer();
                     updateSponsorsHoverModeUI();
                     populateCategorySelects();
                     populateAdminSelects();
+                    populateRiderCountrySelect();
                     populatePublicRaceResultsSelect();
                     renderAdminCategoriesTable();
                     renderAdminMotorsTable();
@@ -15452,6 +16464,7 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                     renderAdminBackgroundEditor();
                     renderAdminNewsList();
                     renderAdminAiNewsPanel();
+                    renderAdminSeoDomainPanel();
                     renderCalendar();
                     renderPublicLeaderboards();
                     renderPublicVirtualLeaderboards();
@@ -15490,9 +16503,11 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
 
         window.onload = function() {
             setTimeout(() => {
+                applySeoAndDomainConfig();
                 updateHeroVideoPlayer();
                 updateSponsorsHoverModeUI();
                 populateCategorySelects();
+                populateRiderCountrySelect();
                 populateAdminSelects();
                 populateBrandFlagCountrySelect();
                 renderPublicLeaderboards();
@@ -15511,6 +16526,7 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 updateVirtualSinglePointsPreview();
                 initAdminNewsDefaultDate();
                 renderAdminAiNewsPanel();
+                renderAdminSeoDomainPanel();
             }, 300);
         };
     </script>
