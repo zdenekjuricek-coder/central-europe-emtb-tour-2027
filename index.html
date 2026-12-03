@@ -4022,6 +4022,127 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- Section 3: Cookies Banner & GDPR Privacy Settings -->
+                    <div class="bg-[#0f172a] border border-emerald-500/35 rounded-2xl p-4 sm:p-5 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <h4 class="text-sm font-black text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-cookie-bite text-amber-400"></i>
+                                        3. Cookies lišta &amp; GDPR (Ochrana osobních údajů)
+                                    </h4>
+                                    <span id="seo-cookies-status-badge" class="text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                                        Cookie lišta aktivní (v1.0)
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400">
+                                    Nastavte souhlas s cookies pro návštěvníky (EU / GDPR) včetně blokování Google Analytics před souhlasem, správce osobních údajů a text Zásad ochrany osobních údajů.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" onclick="previewCookieBannerInAdmin()" class="px-3.5 py-2 bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 rounded-xl text-[11px] font-black transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-eye"></i> Náhled Cookie lišty
+                                </button>
+                                <button type="button" onclick="openGdprPolicyModal(true)" class="px-3.5 py-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 rounded-xl text-[11px] font-black transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-halved"></i> Náhled GDPR
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cookie Banner Controls -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="md:col-span-2 lg:col-span-3 flex flex-wrap items-center gap-x-6 gap-y-2.5 bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+                                <label class="inline-flex items-center gap-2.5 cursor-pointer text-xs font-black text-emerald-300">
+                                    <input type="checkbox" id="seo-cookies-enabled" onchange="previewSeoDomainLive()" checked class="w-4 h-4 rounded accent-emerald-400">
+                                    <span>Zobrazovat Cookie lištu divákům na webu (souhlas před spuštěním GA4)</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2.5 cursor-pointer text-xs font-bold text-slate-200">
+                                    <input type="checkbox" id="seo-gdpr-footer-links" onchange="previewSeoDomainLive()" checked class="w-4 h-4 rounded accent-amber-400">
+                                    <span>Automaticky zobrazit odkazy „GDPR“ a „Nastavení cookies“ v patičce webu</span>
+                                </label>
+                            </div>
+
+                            <div>
+                                <label for="seo-cookies-position" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Poloha Cookie lišty</label>
+                                <select id="seo-cookies-position" onchange="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                    <option value="bottom-bar">Spodní lišta přes šířku</option>
+                                    <option value="bottom-left">Plovoucí okno vlevo dole</option>
+                                    <option value="bottom-right">Plovoucí okno vpravo dole</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="seo-cookies-title" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Nadpis Cookie lišty</label>
+                                <input type="text" id="seo-cookies-title" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="Používáme soubory cookies">
+                            </div>
+                            <div>
+                                <label for="seo-cookies-version" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Verze souhlasu</label>
+                                <div class="flex items-center gap-2">
+                                    <input type="text" id="seo-cookies-version" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-amber-300 font-mono rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="1.0">
+                                    <button type="button" onclick="bumpCookieConsentVersion()" class="px-3 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-[11px] font-bold whitespace-nowrap transition" title="Zvýší verzi a znovu zobrazí lištu všem návštěvníkům">
+                                        <i class="fa-solid fa-rotate-right mr-1 text-amber-400"></i> +0.1
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2 lg:col-span-3">
+                                <label for="seo-cookies-desc" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Text vysvětlení v Cookie liště</label>
+                                <textarea id="seo-cookies-desc" rows="2" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-xs font-medium focus:border-amber-400 outline-none resize-y" placeholder="Tento web používá nezbytné cookies pro správné fungování..."></textarea>
+                            </div>
+                            <div>
+                                <label for="seo-cookies-btn-accept" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Tlačítko: Přijmout vše</label>
+                                <input type="text" id="seo-cookies-btn-accept" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-emerald-300 rounded-xl p-2.5 text-xs font-bold focus:border-amber-400 outline-none" placeholder="Přijmout vše">
+                            </div>
+                            <div>
+                                <label for="seo-cookies-btn-reject" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Tlačítko: Pouze nezbytné</label>
+                                <input type="text" id="seo-cookies-btn-reject" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2.5 text-xs font-bold focus:border-amber-400 outline-none" placeholder="Pouze nezbytné">
+                            </div>
+                            <div>
+                                <label for="seo-cookies-btn-settings" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Tlačítko: Nastavení</label>
+                                <input type="text" id="seo-cookies-btn-settings" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-sky-300 rounded-xl p-2.5 text-xs font-bold focus:border-amber-400 outline-none" placeholder="Nastavení cookies">
+                            </div>
+                        </div>
+
+                        <!-- GDPR Controller & Policy Text -->
+                        <div class="pt-4 border-t border-slate-800 space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <h5 class="text-xs uppercase tracking-wider font-black text-emerald-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-shield-halved"></i> Správce osobních údajů &amp; text GDPR
+                                </h5>
+                                <button type="button" onclick="generateDefaultGdprPolicyTextToForm()" class="px-3.5 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 rounded-xl text-[11px] font-bold transition inline-flex items-center gap-1.5 w-fit">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Vygenerovat výchozí GDPR text z údajů
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div>
+                                    <label for="seo-gdpr-controller" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Správce údajů (název / jméno)</label>
+                                    <input type="text" id="seo-gdpr-controller" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-xs font-bold focus:border-amber-400 outline-none" placeholder="Central Europe e-MTB Tour">
+                                </div>
+                                <div>
+                                    <label for="seo-gdpr-ico" class="block text-xs uppercase font-black text-slate-400 mb-1.5">IČO (volitelné)</label>
+                                    <input type="text" id="seo-gdpr-ico" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-xs font-mono font-bold focus:border-amber-400 outline-none" placeholder="např. 12345678">
+                                </div>
+                                <div>
+                                    <label for="seo-gdpr-address" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Sídlo / adresa správce</label>
+                                    <input type="text" id="seo-gdpr-address" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-xs font-bold focus:border-amber-400 outline-none" placeholder="Ulice 123, Město, CZ">
+                                </div>
+                                <div>
+                                    <label for="seo-gdpr-email" class="block text-xs uppercase font-black text-slate-400 mb-1.5">E-mail pro GDPR (jinak doménový)</label>
+                                    <input type="email" id="seo-gdpr-email" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-sky-200 rounded-xl p-3 text-xs font-bold focus:border-sky-400 outline-none" placeholder="gdpr@vasedomena.cz">
+                                </div>
+                                <div class="md:col-span-2 lg:col-span-4">
+                                    <label for="seo-gdpr-policy-text" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Zásady ochrany osobních údajů (GDPR) – zobrazuje se divákům</label>
+                                    <textarea id="seo-gdpr-policy-text" rows="7" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3.5 text-xs leading-relaxed font-medium focus:border-amber-400 outline-none resize-y" placeholder="Zde můžete upravit znění Zásad ochrany osobních údajů (GDPR) nebo kliknout výše na Vygenerovat výchozí GDPR text..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+                                <button type="button" onclick="saveSeoDomainConfig()" class="w-full sm:w-auto px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition inline-flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-floppy-disk"></i> Uložit SEO, Doménu, Cookies &amp; GDPR
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -4060,6 +4181,114 @@
             <p id="modal-message" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Zde bude text zprávy...</p>
             <div class="flex justify-end pt-2">
                 <button onclick="closeModal()" class="w-full sm:w-auto px-6 py-3 bg-amber-400 text-slate-950 rounded-xl text-xs font-black hover:bg-amber-300 transition shadow-lg">Zavřít</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Public Cookie Consent Banner -->
+    <div id="cookie-consent-banner" class="hidden fixed bottom-4 left-4 right-4 max-w-5xl mx-auto z-40 bg-[#0f172a]/95 backdrop-blur-xl border border-amber-400/40 rounded-2xl p-4 sm:p-5 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-start gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/35 text-amber-400 flex items-center justify-center text-base shrink-0 mt-0.5">
+                    <i class="fa-solid fa-cookie-bite"></i>
+                </span>
+                <div class="space-y-1 min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h4 id="cookie-banner-title" class="text-sm font-black text-white">Používáme soubory cookies</h4>
+                        <a href="#" onclick="openGdprPolicyModal(); return false;" class="text-[11px] font-bold text-amber-300 hover:text-amber-200 underline">Zásady GDPR</a>
+                    </div>
+                    <p id="cookie-banner-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" id="cookie-banner-btn-settings" onclick="openCookiePreferencesModal()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition whitespace-nowrap">Nastavení cookies</button>
+                <button type="button" id="cookie-banner-btn-reject" onclick="rejectOptionalCookies()" class="px-3.5 py-2.5 bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-600 rounded-xl text-xs font-bold transition whitespace-nowrap">Pouze nezbytné</button>
+                <button type="button" id="cookie-banner-btn-accept" onclick="acceptAllCookies()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black shadow-lg transition whitespace-nowrap">Přijmout vše</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Public Cookie Preferences Modal -->
+    <div id="cookie-settings-modal" onclick="if(event.target===this) closeCookiePreferencesModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-3 sm:p-4">
+        <div class="bg-[#111827] rounded-2xl sm:rounded-3xl p-5 sm:p-6 max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-700 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-400 flex items-center justify-center text-sm shrink-0">
+                        <i class="fa-solid fa-cookie-bite"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-white">Nastavení cookies &amp; soukromí</h3>
+                        <p class="text-[11px] text-slate-400">Vyberte, které kategorie souborů cookies povolíte.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeCookiePreferencesModal()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-xl text-xs font-bold transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <div class="rounded-2xl border border-emerald-500/35 bg-emerald-500/5 p-3.5 flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="text-xs font-black text-white flex items-center gap-2">
+                            <span>Nezbytné (technické) cookies</span>
+                            <span class="text-[10px] uppercase px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">Vždy aktivní</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Zajišťují základní chod webu, uložení jazyka, synchronizaci výsledků a zapamatování vaší volby souhlasu.</p>
+                    </div>
+                    <input type="checkbox" checked disabled class="w-4 h-4 mt-1 accent-emerald-400 shrink-0">
+                </div>
+
+                <label class="rounded-2xl border border-slate-800 hover:border-slate-700 bg-slate-900/70 p-3.5 flex items-start justify-between gap-3 cursor-pointer transition">
+                    <div class="space-y-1">
+                        <div class="text-xs font-black text-white">Analytické cookies (Google Analytics 4)</div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Pomáhají anonymně měřit návštěvnost webu a zjišťovat, které sekce a články zajímají fanoušky e-MTB nejvíce.</p>
+                    </div>
+                    <input type="checkbox" id="cookie-pref-analytics" class="w-4 h-4 mt-1 accent-amber-400 shrink-0">
+                </label>
+
+                <label class="rounded-2xl border border-slate-800 hover:border-slate-700 bg-slate-900/70 p-3.5 flex items-start justify-between gap-3 cursor-pointer transition">
+                    <div class="space-y-1">
+                        <div class="text-xs font-black text-white">Externí média &amp; obsah (YouTube, překlady)</div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Umožňují pohodlné přehrávání vložených YouTube videí ze závodů a bezplatný automatický překlad novinek.</p>
+                    </div>
+                    <input type="checkbox" id="cookie-pref-media" checked class="w-4 h-4 mt-1 accent-amber-400 shrink-0">
+                </label>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <a href="#" onclick="closeCookiePreferencesModal(); openGdprPolicyModal(); return false;" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Zobrazit zásady GDPR</a>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="rejectOptionalCookies()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition">Pouze nezbytné</button>
+                    <button type="button" onclick="saveCookiePreferencesFromModal()" class="px-4 py-2.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 rounded-xl text-xs font-black transition">Uložit moje volby</button>
+                    <button type="button" onclick="acceptAllCookies()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black shadow transition">Přijmout vše</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Public GDPR Privacy Policy Modal -->
+    <div id="gdpr-policy-modal" onclick="if(event.target===this) closeGdprPolicyModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-3 sm:p-4">
+        <div class="bg-[#111827] rounded-2xl sm:rounded-3xl p-5 sm:p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-700 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 flex items-center justify-center text-sm shrink-0">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-base sm:text-xl font-black text-white">Zásady ochrany osobních údajů (GDPR)</h3>
+                        <div id="gdpr-modal-controller-meta" class="text-[11px] text-slate-400 font-medium mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5"></div>
+                    </div>
+                </div>
+                <button type="button" onclick="closeGdprPolicyModal()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-xl text-xs font-bold transition shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="gdpr-modal-policy-body" class="rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line"></div>
+            <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+                <button type="button" onclick="closeGdprPolicyModal(); openCookiePreferencesModal();" class="px-4 py-2.5 bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-cookie-bite"></i> Upravit nastavení cookies
+                </button>
+                <button type="button" onclick="closeGdprPolicyModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition">Zavřít</button>
             </div>
         </div>
     </div>
@@ -4974,7 +5203,21 @@
             syncEmailToFooter: true,
             domainRegistrar: 'wedos',
             emailProvider: 'wedos',
-            customMxRecords: ''
+            customMxRecords: '',
+            cookiesEnabled: true,
+            cookiesBannerPosition: 'bottom-bar',
+            cookiesTitle: 'Používáme soubory cookies',
+            cookiesDescription: 'Tento web používá nezbytné cookies pro správné fungování a volitelné analytické a mediální cookies (Google Analytics, YouTube) pro vylepšení vašeho zážitku.',
+            cookiesAcceptAllLabel: 'Přijmout vše',
+            cookiesRejectLabel: 'Pouze nezbytné',
+            cookiesSettingsLabel: 'Nastavení cookies',
+            cookiesConsentVersion: '1.0',
+            gdprShowFooterLinks: true,
+            gdprControllerName: 'Central Europe e-MTB Tour',
+            gdprControllerId: '',
+            gdprControllerAddress: '',
+            gdprContactEmail: '',
+            gdprPolicyText: ''
         };
         let seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
         let teams = defaultTeams;
@@ -11651,8 +11894,9 @@
                 const seoEmail = (typeof seoDomainConfig !== 'undefined' && seoDomainConfig && seoDomainConfig.syncEmailToFooter !== false)
                     ? String(seoDomainConfig.contactEmail || '').trim()
                     : '';
+                const showGdprLinks = (typeof seoDomainConfig === 'undefined' || !seoDomainConfig || seoDomainConfig.gdprShowFooterLinks !== false);
                 const hasEmailAlready = seoEmail && links.some(l => String(l.target || '').toLowerCase().includes(seoEmail.toLowerCase()));
-                if (links.length === 0 && !seoEmail) {
+                if (links.length === 0 && !seoEmail && !showGdprLinks) {
                     linksEl.innerHTML = '';
                     linksEl.classList.add('hidden');
                 } else {
@@ -11670,10 +11914,13 @@
                         const isWeb = /^https?:\/\//i.test(safeHref);
                         return `<a href="${escapeHtml(safeHref)}" ${isWeb ? 'target="_blank" rel="noopener noreferrer"' : ''} class="hover:text-amber-400 transition inline-flex items-center gap-1">${label}${isWeb ? ' <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-65"></i>' : ''}</a>`;
                     }).join('');
+                    const gdprLinksHtml = showGdprLinks
+                        ? `<a id="site-footer-gdpr-link" href="#" onclick="openGdprPolicyModal(); return false;" class="hover:text-amber-400 transition inline-flex items-center gap-1"><i class="fa-solid fa-shield-halved text-[10px] text-emerald-400"></i> GDPR</a><a id="site-footer-cookies-link" href="#" onclick="openCookiePreferencesModal(); return false;" class="hover:text-amber-400 transition inline-flex items-center gap-1"><i class="fa-solid fa-cookie-bite text-[10px] text-amber-400"></i> Nastavení cookies</a>`
+                        : '';
                     const emailBadgeHtml = (seoEmail && !hasEmailAlready)
                         ? `<a id="site-footer-contact-email" href="mailto:${escapeHtml(seoEmail)}" class="text-amber-300 hover:text-amber-200 transition inline-flex items-center gap-1.5 font-bold"><i class="fa-solid fa-envelope text-[10px]"></i> ${escapeHtml(seoEmail)}</a>`
                         : '';
-                    linksEl.innerHTML = linksHtml + emailBadgeHtml;
+                    linksEl.innerHTML = linksHtml + gdprLinksHtml + emailBadgeHtml;
                 }
             }
         }
@@ -16084,19 +16331,26 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 jsonLdEl.textContent = JSON.stringify(buildSeoJsonLdObject(cfg), null, 2);
             }
 
-            // Optional Google Analytics 4 (gtag.js)
+            // Optional Google Analytics 4 (gtag.js) — respects visitor cookie consent when Cookie banner is enabled
             const gaId = String(cfg.googleAnalyticsId || '').trim();
-            if (/^G-[A-Z0-9]{4,}$/i.test(gaId) && document.head && !document.getElementById('seo-ga4-script')) {
-                const s = document.createElement('script');
-                s.id = 'seo-ga4-script';
-                s.async = true;
-                s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
-                if (typeof document.head.appendChild === 'function') document.head.appendChild(s);
-                window.dataLayer = window.dataLayer || [];
-                window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
-                window.gtag('js', new Date());
-                window.gtag('config', gaId);
+            const analyticsAllowed = cfg.cookiesEnabled === false || hasCookieConsentFor('analytics');
+            if (/^G-[A-Z0-9]{4,}$/i.test(gaId)) {
+                window[`ga-disable-${gaId}`] = !analyticsAllowed;
+                if (analyticsAllowed && document.head && !document.getElementById('seo-ga4-script')) {
+                    const s = document.createElement('script');
+                    s.id = 'seo-ga4-script';
+                    s.async = true;
+                    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+                    if (typeof document.head.appendChild === 'function') document.head.appendChild(s);
+                    window.dataLayer = window.dataLayer || [];
+                    window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
+                    window.gtag('js', new Date());
+                    window.gtag('config', gaId, { anonymize_ip: true });
+                }
             }
+
+            // Render / update visitor Cookie Consent Banner according to config & stored choice
+            renderCookieConsentBanner(false);
 
             // Safe auto-redirect from *.github.io to purchased custom domain (only if explicitly enabled)
             try {
@@ -16114,6 +16368,234 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                     loc.replace(targetUrl);
                 }
             } catch (e) { /* ignore redirect restrictions */ }
+        }
+
+        // ============================================================
+        // COOKIES CONSENT & GDPR PRIVACY ENGINE
+        // ============================================================
+        const COOKIE_CONSENT_STORAGE_KEY = 'ce_emtb_cookie_consent_v1';
+
+        function getStoredCookieConsent() {
+            try {
+                const raw = localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') return null;
+                return {
+                    version: String(parsed.version || '1.0'),
+                    necessary: true,
+                    analytics: !!parsed.analytics,
+                    media: !!parsed.media,
+                    timestamp: Number(parsed.timestamp) || Date.now()
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveStoredCookieConsent(prefs) {
+            const cfg = getNormalizedSeoDomainConfig();
+            const record = {
+                version: String(cfg.cookiesConsentVersion || '1.0').trim() || '1.0',
+                necessary: true,
+                analytics: !!(prefs && prefs.analytics),
+                media: !!(prefs && prefs.media),
+                timestamp: Date.now()
+            };
+            try {
+                localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, JSON.stringify(record));
+            } catch (e) { /* ignore storage restrictions */ }
+            return record;
+        }
+
+        function hasCookieConsentFor(category) {
+            if (category === 'necessary') return true;
+            const cfg = getNormalizedSeoDomainConfig();
+            const stored = getStoredCookieConsent();
+            const activeVer = String(cfg.cookiesConsentVersion || '1.0').trim() || '1.0';
+            if (!stored || stored.version !== activeVer) return false;
+            return !!stored[category];
+        }
+
+        function buildDefaultGdprPolicyText(cfgInput) {
+            const cfg = cfgInput || getNormalizedSeoDomainConfig();
+            const controller = String(cfg.gdprControllerName || cfg.author || 'Central Europe e-MTB Tour').trim();
+            const icoLine = cfg.gdprControllerId ? `\nIČO: ${cfg.gdprControllerId}` : '';
+            const addrLine = cfg.gdprControllerAddress ? `\nSídlo / adresa: ${cfg.gdprControllerAddress}` : '';
+            const email = String(cfg.gdprContactEmail || cfg.contactEmail || 'info@vasedomena.cz').trim();
+            const webUrl = cfg._canonicalUrl || 'https://vasedomena.cz/';
+
+            return `1. SPRÁVCE OSOBNÍCH ÚDAJŮ
+Správcem osobních údajů podle čl. 4 bod 7 nařízení Evropského parlamentu a Rady (EU) 2016/679 (GDPR) je:
+${controller}${icoLine}${addrLine}
+Webové stránky: ${webUrl}
+Kontaktní e-mail pro záležitosti GDPR: ${email}
+
+2. JAKÉ OSOBNÍ ÚDAJE ZPRACOVÁVÁME A ZA JAKÝM ÚČELEM
+• Závodní a sportovní údaje (jméno, příjmení, ročník narození, státní příslušnost, tým, výsledky závodů a žebříčky) – pro vedení veřejných sportovních výsledků a statistik seriálu na základě oprávněného zájmu a účasti v soutěži.
+• Technické údaje a nezbytné cookies (uložení vybraného jazyka webu, technický chod aplikace a databáze Firebase) – nezbytné pro řádné fungování webu.
+• Analytické a mediální cookies (Google Analytics 4, vložená YouTube videa) – zpracovávány pouze na základě vašeho dobrovolného souhlasu uděleného v cookie liště.
+
+3. SOUBORY COOKIES
+• Nezbytné cookies: vždy aktivní, bez nich nelze zajistit správné fungování stránky a uložení vaší volby souhlasu.
+• Analytické cookies: pomáhají anonymně měřit návštěvnost a zlepšovat obsah webu (aktivují se až po vašem souhlasu).
+• Externí média: umožňují přehrávání vložených videí (např. YouTube) a externích prvků.
+Svůj souhlas s cookies můžete kdykoli změnit nebo odvolat kliknutím na odkaz „Nastavení cookies“ v patičce webu.
+
+4. PŘÍJEMCI ÚDAJŮ A DOBA UCHOVÁNÍ
+Pro provoz webu využíváme zabezpečené cloudové služby Google Firebase (hosting/databáze) a GitHub Pages. Údaje uchováváme pouze po dobu nezbytnou k naplnění účelu (sportovní archivy sezóny, případně do odvolání souhlasu).
+
+5. VAŠE PRÁVA PODLE GDPR
+Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo výmaz, omezení zpracování, právo vznést námitku proti zpracování, právo na přenositelnost údajů a právo kdykoli odvolat udělený souhlas na e-mailu ${email}. Máte rovněž právo podat stížnost u Úřadu pro ochranu osobních údajů (www.uoou.cz).`;
+        }
+
+        function generateDefaultGdprPolicyTextToForm() {
+            const draft = readSeoDomainFormValues();
+            const prevCfg = seoDomainConfig;
+            seoDomainConfig = draft;
+            const cfg = getNormalizedSeoDomainConfig();
+            seoDomainConfig = prevCfg;
+            const el = document.getElementById('seo-gdpr-policy-text');
+            if (el) {
+                el.value = buildDefaultGdprPolicyText(cfg);
+            }
+            previewSeoDomainLive();
+        }
+
+        function bumpCookieConsentVersion() {
+            const el = document.getElementById('seo-cookies-version');
+            if (!el) return;
+            const cur = String(el.value || '1.0').trim();
+            const m = cur.match(/^(\d+)\.(\d+)$/);
+            if (m) {
+                el.value = `${m[1]}.${parseInt(m[2], 10) + 1}`;
+            } else {
+                const n = parseFloat(cur);
+                el.value = Number.isFinite(n) ? (n + 0.1).toFixed(1) : '1.1';
+            }
+            previewSeoDomainLive();
+        }
+
+        function renderCookieConsentBanner(forcePreview = false) {
+            const banner = document.getElementById('cookie-consent-banner');
+            if (!banner) return;
+            const cfg = forcePreview
+                ? (() => {
+                    const prevCfg = seoDomainConfig;
+                    seoDomainConfig = readSeoDomainFormValues();
+                    const norm = getNormalizedSeoDomainConfig();
+                    seoDomainConfig = prevCfg;
+                    return norm;
+                })()
+                : getNormalizedSeoDomainConfig();
+
+            const activeVer = String(cfg.cookiesConsentVersion || '1.0').trim() || '1.0';
+            const stored = getStoredCookieConsent();
+            const alreadyConsented = !!(stored && stored.version === activeVer);
+
+            if (!forcePreview && (cfg.cookiesEnabled === false || alreadyConsented)) {
+                banner.classList.add('hidden');
+                return;
+            }
+
+            const pos = cfg.cookiesBannerPosition || 'bottom-bar';
+            const basePosClasses = pos === 'bottom-left'
+                ? 'fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-40'
+                : (pos === 'bottom-right'
+                    ? 'fixed bottom-4 left-4 sm:left-auto right-4 sm:max-w-md z-40'
+                    : 'fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 max-w-5xl mx-auto z-40');
+
+            banner.className = `${basePosClasses} bg-[#0f172a]/95 backdrop-blur-xl border border-amber-400/40 rounded-2xl p-4 sm:p-5 shadow-2xl shadow-slate-950/80`;
+
+            const titleEl = document.getElementById('cookie-banner-title');
+            const descEl = document.getElementById('cookie-banner-desc');
+            const btnAccept = document.getElementById('cookie-banner-btn-accept');
+            const btnReject = document.getElementById('cookie-banner-btn-reject');
+            const btnSettings = document.getElementById('cookie-banner-btn-settings');
+
+            if (titleEl) titleEl.textContent = cfg.cookiesTitle || defaultSeoDomainConfig.cookiesTitle;
+            if (descEl) descEl.textContent = cfg.cookiesDescription || defaultSeoDomainConfig.cookiesDescription;
+            if (btnAccept) btnAccept.textContent = cfg.cookiesAcceptAllLabel || defaultSeoDomainConfig.cookiesAcceptAllLabel;
+            if (btnReject) btnReject.textContent = cfg.cookiesRejectLabel || defaultSeoDomainConfig.cookiesRejectLabel;
+            if (btnSettings) btnSettings.textContent = cfg.cookiesSettingsLabel || defaultSeoDomainConfig.cookiesSettingsLabel;
+        }
+
+        function previewCookieBannerInAdmin() {
+            renderCookieConsentBanner(true);
+        }
+
+        function acceptAllCookies() {
+            saveStoredCookieConsent({ analytics: true, media: true });
+            closeCookiePreferencesModal();
+            applySeoAndDomainConfig();
+        }
+
+        function rejectOptionalCookies() {
+            saveStoredCookieConsent({ analytics: false, media: false });
+            closeCookiePreferencesModal();
+            applySeoAndDomainConfig();
+        }
+
+        function openCookiePreferencesModal() {
+            const modal = document.getElementById('cookie-settings-modal');
+            if (!modal) return;
+            const stored = getStoredCookieConsent();
+            const analyticsEl = document.getElementById('cookie-pref-analytics');
+            const mediaEl = document.getElementById('cookie-pref-media');
+            if (analyticsEl) analyticsEl.checked = stored ? !!stored.analytics : false;
+            if (mediaEl) mediaEl.checked = stored ? !!stored.media : true;
+            modal.classList.remove('hidden');
+        }
+
+        function closeCookiePreferencesModal() {
+            const modal = document.getElementById('cookie-settings-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function saveCookiePreferencesFromModal() {
+            const analyticsEl = document.getElementById('cookie-pref-analytics');
+            const mediaEl = document.getElementById('cookie-pref-media');
+            saveStoredCookieConsent({
+                analytics: !!(analyticsEl && analyticsEl.checked),
+                media: !!(mediaEl && mediaEl.checked)
+            });
+            closeCookiePreferencesModal();
+            applySeoAndDomainConfig();
+        }
+
+        function openGdprPolicyModal(useFormDraft = false) {
+            const modal = document.getElementById('gdpr-policy-modal');
+            const metaEl = document.getElementById('gdpr-modal-controller-meta');
+            const bodyEl = document.getElementById('gdpr-modal-policy-body');
+            if (!modal) return;
+
+            const cfg = useFormDraft
+                ? (() => {
+                    const prevCfg = seoDomainConfig;
+                    seoDomainConfig = readSeoDomainFormValues();
+                    const norm = getNormalizedSeoDomainConfig();
+                    seoDomainConfig = prevCfg;
+                    return norm;
+                })()
+                : getNormalizedSeoDomainConfig();
+
+            const controller = String(cfg.gdprControllerName || cfg.author || 'Central Europe e-MTB Tour').trim();
+            const gdprEmail = String(cfg.gdprContactEmail || cfg.contactEmail || '').trim();
+            const metaItems = [];
+            metaItems.push(`<span><strong class="text-slate-200">Správce:</strong> ${escapeHtml(controller)}</span>`);
+            if (cfg.gdprControllerId) metaItems.push(`<span><strong class="text-slate-200">IČO:</strong> ${escapeHtml(cfg.gdprControllerId)}</span>`);
+            if (cfg.gdprControllerAddress) metaItems.push(`<span><strong class="text-slate-200">Adresa:</strong> ${escapeHtml(cfg.gdprControllerAddress)}</span>`);
+            if (gdprEmail) metaItems.push(`<span><strong class="text-slate-200">GDPR kontakt:</strong> <a href="mailto:${escapeHtml(gdprEmail)}" class="text-amber-300 underline">${escapeHtml(gdprEmail)}</a></span>`);
+            if (metaEl) metaEl.innerHTML = metaItems.join(' <span class="text-slate-600">•</span> ');
+
+            const policyText = String(cfg.gdprPolicyText || '').trim() || buildDefaultGdprPolicyText(cfg);
+            if (bodyEl) bodyEl.textContent = policyText;
+            modal.classList.remove('hidden');
+        }
+
+        function closeGdprPolicyModal() {
+            const modal = document.getElementById('gdpr-policy-modal');
+            if (modal) modal.classList.add('hidden');
         }
 
         function getGithubPagesOriginHost() {
@@ -16219,6 +16701,7 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
 
         function readSeoDomainFormValues() {
             const getV = (id, fb = '') => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : fb; };
+            const getRaw = (id, fb = '') => { const el = document.getElementById(id); return el ? String(el.value || '') : fb; };
             const getC = (id, fb = false) => { const el = document.getElementById(id); return el ? !!el.checked : fb; };
             return {
                 siteTitle: getV('seo-site-title', defaultSeoDomainConfig.siteTitle),
@@ -16237,7 +16720,21 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 syncEmailToFooter: getC('domain-sync-email-footer', true),
                 domainRegistrar: getV('domain-registrar', 'wedos'),
                 emailProvider: getV('domain-email-provider', 'wedos'),
-                customMxRecords: getV('domain-custom-mx', '')
+                customMxRecords: getV('domain-custom-mx', ''),
+                cookiesEnabled: getC('seo-cookies-enabled', true),
+                cookiesBannerPosition: getV('seo-cookies-position', 'bottom-bar') || 'bottom-bar',
+                cookiesTitle: getV('seo-cookies-title', defaultSeoDomainConfig.cookiesTitle),
+                cookiesDescription: getV('seo-cookies-desc', defaultSeoDomainConfig.cookiesDescription),
+                cookiesAcceptAllLabel: getV('seo-cookies-btn-accept', defaultSeoDomainConfig.cookiesAcceptAllLabel),
+                cookiesRejectLabel: getV('seo-cookies-btn-reject', defaultSeoDomainConfig.cookiesRejectLabel),
+                cookiesSettingsLabel: getV('seo-cookies-btn-settings', defaultSeoDomainConfig.cookiesSettingsLabel),
+                cookiesConsentVersion: getV('seo-cookies-version', '1.0') || '1.0',
+                gdprShowFooterLinks: getC('seo-gdpr-footer-links', true),
+                gdprControllerName: getV('seo-gdpr-controller', defaultSeoDomainConfig.gdprControllerName),
+                gdprControllerId: getV('seo-gdpr-ico', ''),
+                gdprControllerAddress: getV('seo-gdpr-address', ''),
+                gdprContactEmail: getV('seo-gdpr-email', ''),
+                gdprPolicyText: getRaw('seo-gdpr-policy-text', '').trim()
             };
         }
 
@@ -16256,6 +16753,7 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             const customMxWrap = document.getElementById('domain-custom-mx-wrap');
             const dnsBody = document.getElementById('domain-dns-records-tbody');
             const statusBox = document.getElementById('domain-live-status-box');
+            const cookiesStatusBadge = document.getElementById('seo-cookies-status-badge');
 
             const tLen = (cfg.siteTitle || '').length;
             const dLen = (cfg.metaDescription || '').length;
@@ -16271,6 +16769,16 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             if (serpTitleEl) serpTitleEl.textContent = cfg.siteTitle || 'Central Europe e-MTB Tour 2027';
             if (serpDescEl) serpDescEl.textContent = cfg.metaDescription || '';
             if (customMxWrap) customMxWrap.classList.toggle('hidden', cfg.emailProvider !== 'custom');
+
+            if (cookiesStatusBadge) {
+                if (cfg.cookiesEnabled !== false) {
+                    cookiesStatusBadge.textContent = `Cookie lišta aktivní (v${cfg.cookiesConsentVersion || '1.0'})`;
+                    cookiesStatusBadge.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                } else {
+                    cookiesStatusBadge.textContent = 'Cookie lišta vypnuta';
+                    cookiesStatusBadge.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+                }
+            }
 
             if (statusBox) {
                 const currentHost = (typeof window !== 'undefined' && window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : '';
@@ -16329,6 +16837,21 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             setV('domain-email-provider', cfg.emailProvider || 'wedos');
             setV('domain-custom-mx', cfg.customMxRecords || '');
 
+            setC('seo-cookies-enabled', cfg.cookiesEnabled !== false);
+            setV('seo-cookies-position', cfg.cookiesBannerPosition || 'bottom-bar');
+            setV('seo-cookies-title', cfg.cookiesTitle || defaultSeoDomainConfig.cookiesTitle);
+            setV('seo-cookies-desc', cfg.cookiesDescription || defaultSeoDomainConfig.cookiesDescription);
+            setV('seo-cookies-btn-accept', cfg.cookiesAcceptAllLabel || defaultSeoDomainConfig.cookiesAcceptAllLabel);
+            setV('seo-cookies-btn-reject', cfg.cookiesRejectLabel || defaultSeoDomainConfig.cookiesRejectLabel);
+            setV('seo-cookies-btn-settings', cfg.cookiesSettingsLabel || defaultSeoDomainConfig.cookiesSettingsLabel);
+            setV('seo-cookies-version', cfg.cookiesConsentVersion || '1.0');
+            setC('seo-gdpr-footer-links', cfg.gdprShowFooterLinks !== false);
+            setV('seo-gdpr-controller', cfg.gdprControllerName || defaultSeoDomainConfig.gdprControllerName);
+            setV('seo-gdpr-ico', cfg.gdprControllerId || '');
+            setV('seo-gdpr-address', cfg.gdprControllerAddress || '');
+            setV('seo-gdpr-email', cfg.gdprContactEmail || '');
+            setV('seo-gdpr-policy-text', cfg.gdprPolicyText || buildDefaultGdprPolicyText(cfg));
+
             previewSeoDomainLive();
         }
 
@@ -16357,6 +16880,10 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 showModal("Neplatný e-mail", "Zadejte prosím platnou e-mailovou adresu (např. info@vasedomena.cz) nebo pole nechte prázdné.");
                 return;
             }
+            if (next.gdprContactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.gdprContactEmail)) {
+                showModal("Neplatný GDPR e-mail", "Zadejte prosím platnou e-mailovou adresu pro GDPR kontakt nebo pole nechte prázdné.");
+                return;
+            }
             if (next.googleAnalyticsId && !/^G-[A-Z0-9]{4,}$/i.test(next.googleAnalyticsId)) {
                 showModal("Neplatné GA4 ID", "Google Analytics 4 ID musí začínat na G- (např. G-XXXXXXXXXX), nebo pole nechte prázdné.");
                 return;
@@ -16371,15 +16898,15 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             if (res.ok) {
                 const cfg = getNormalizedSeoDomainConfig();
                 showModal(
-                    "SEO & Doména uloženo",
-                    `Nastavení SEO pro Google${cfg._canonicalHost ? ` a domény ${cfg._canonicalHost}` : ''}${cfg.contactEmail ? ` (e-mail ${cfg.contactEmail})` : ''} bylo uloženo do Firebase a ihned aktivováno na webu.`
+                    "SEO, Doména, Cookies & GDPR uloženo",
+                    `Nastavení SEO pro Google${cfg._canonicalHost ? `, domény ${cfg._canonicalHost}` : ''}${cfg.contactEmail ? ` (${cfg.contactEmail})` : ''}, Cookie lišty (${cfg.cookiesEnabled !== false ? 'zapnuta' : 'vypnuta'}) i GDPR bylo uloženo do Firebase a ihned aktivováno na webu.`
                 );
             } else {
                 seoDomainConfig = prev;
                 applySeoAndDomainConfig();
                 renderFooter();
                 renderAdminSeoDomainPanel();
-                showModal("Chyba databáze Firebase", `Nastavení SEO & Domény se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+                showModal("Chyba databáze Firebase", `Nastavení SEO, Domény, Cookies & GDPR se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
             }
         }
 
