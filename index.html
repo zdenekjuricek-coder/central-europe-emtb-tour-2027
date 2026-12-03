@@ -27,6 +27,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
     
     <!-- Firebase SDKs (Modular) & Auth Binding -->
     <script type="module">
@@ -650,6 +652,232 @@
                             <li>Vyšší celkový součet bodů získaných na <strong>prémiích (Sprint + KOM dohromady)</strong>.</li>
                             <li>Lepší umístění v <strong>poslední chronologicky odjeté etapě</strong> série.</li>
                         </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: PUBLIC REGISTRATION & INTERACTIVE PDF FORM -->
+        <section id="view-registration" class="hidden space-y-5 sm:space-y-6">
+            <!-- Hero Registration Banner -->
+            <div class="bg-[#111827] border border-amber-400/35 p-5 sm:p-7 rounded-2xl sm:rounded-3xl shadow-2xl space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-2 min-w-0">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35 w-fit">
+                            <i class="fa-solid fa-file-pdf"></i> <span id="pub-reg-badge">Oficiální registrace jezdce 2027</span>
+                        </span>
+                        <h2 id="pub-reg-page-title" class="text-lg sm:text-2xl font-black text-white leading-tight">
+                            Registrace nového jezdce – Central Europe e-MTB Tour 2027
+                        </h2>
+                        <p id="pub-reg-page-subtitle" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+                            Oficiální registrace pro nového e-bikera, virtuálního jezdce (ROUVY) nebo jezdce obou kategorií na portálu https://ceemtbtour.eu/.
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+                        <button type="button" onclick="downloadRegistrationPdf(false)" class="px-5 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-2xl text-xs sm:text-sm shadow-lg shadow-amber-400/20 transition inline-flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i class="fa-solid fa-file-arrow-down text-base"></i>
+                            <span id="pub-reg-btn-download-blank-top-text">Stáhnout prázdný interaktivní PDF formulář</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Portal & Email Quick Info Bar -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                    <div class="rounded-2xl bg-[#0f172a] border border-slate-800 px-4 py-3 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-globe"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <div id="pub-reg-portal-label" class="text-[10px] uppercase font-black tracking-wider text-slate-400">Portál:</div>
+                                <a id="pub-reg-portal-link" href="https://ceemtbtour.eu/" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-black text-amber-300 hover:text-amber-200 underline truncate block">https://ceemtbtour.eu/</a>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 shrink-0"></i>
+                    </div>
+
+                    <div class="rounded-2xl bg-[#0f172a] border border-slate-800 px-4 py-3 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <div id="pub-reg-email-label" class="text-[10px] uppercase font-black tracking-wider text-slate-400">Registrační e-mail:</div>
+                                <a id="pub-reg-email-link" href="mailto:info@ceemtbtour.eu" class="text-xs sm:text-sm font-black text-sky-300 hover:text-sky-200 underline truncate block">info@ceemtbtour.eu</a>
+                            </div>
+                        </div>
+                        <button type="button" onclick="copyRegistrationTargetEmail()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-[11px] font-bold transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy text-sky-400"></i> <span id="pub-reg-btn-copy-email-text">Kopírovat e-mail</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3-Step Visual Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-bold">
+                    <div class="rounded-xl bg-slate-900/80 border border-slate-800 px-3.5 py-2.5 flex items-center gap-2.5 text-slate-200">
+                        <span class="w-6 h-6 rounded-lg bg-amber-400/20 text-amber-300 font-black flex items-center justify-center text-[11px] shrink-0">1</span>
+                        <span id="pub-reg-step-1">1. Vyplňte údaje online nebo přímo v PDF</span>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/80 border border-slate-800 px-3.5 py-2.5 flex items-center gap-2.5 text-slate-200">
+                        <span class="w-6 h-6 rounded-lg bg-amber-400/20 text-amber-300 font-black flex items-center justify-center text-[11px] shrink-0">2</span>
+                        <span id="pub-reg-step-2">2. Stáhněte interaktivní PDF formulář</span>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/80 border border-slate-800 px-3.5 py-2.5 flex items-center gap-2.5 text-slate-200">
+                        <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 font-black flex items-center justify-center text-[11px] shrink-0">3</span>
+                        <span id="pub-reg-step-3">3. Odešlete e-mailem na info@ceemtbtour.eu</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Two-Column Content: Conditions + Interactive Form -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+                <!-- Left Column: Conditions & Instructions -->
+                <div class="lg:col-span-5 bg-[#111827] border border-slate-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-2xl space-y-4">
+                    <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3.5">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </span>
+                        <h3 id="pub-reg-conditions-title" class="text-base sm:text-lg font-black text-white">Podmínky a postup registrace</h3>
+                    </div>
+
+                    <div id="pub-reg-conditions-body" class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line"></div>
+
+                    <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-2">
+                        <button type="button" onclick="switchMainTab('rules')" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-book-open"></i> <span id="pub-reg-btn-rules-text">Pravidla bodování</span>
+                        </button>
+                        <button type="button" onclick="openGdprPolicyModal()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved"></i> <span id="pub-reg-btn-gdpr-text">Zásady GDPR</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Online Registration Form -> Interactive PDF & Email -->
+                <div class="lg:col-span-7 bg-[#111827] border border-slate-800 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-2xl space-y-5">
+                    <div class="space-y-1 border-b border-slate-800 pb-4">
+                        <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-file-signature text-amber-400"></i>
+                            <span id="pub-reg-form-title">Interaktivní registrační formulář jezdce</span>
+                        </h3>
+                        <p id="pub-reg-form-subtitle" class="text-xs text-slate-400">
+                            Vyplňte formulář níže pro stažení předvyplněného interaktivního PDF (nadále upravitelného) nebo pro rychlé odeslání e-mailem.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label id="pub-reg-lbl-fullname" for="pub-reg-fullname" class="block text-xs uppercase font-black text-amber-300 mb-1.5">Jméno a příjmení *</label>
+                            <input type="text" id="pub-reg-fullname" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. Jan Novák">
+                        </div>
+                        <div>
+                            <label id="pub-reg-lbl-birthyear" for="pub-reg-birthyear" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Rok narození *</label>
+                            <input type="number" id="pub-reg-birthyear" min="1940" max="2018" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. 1988">
+                        </div>
+                        <div>
+                            <label id="pub-reg-lbl-nationality" for="pub-reg-nationality" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Národnost / Stát *</label>
+                            <select id="pub-reg-nationality" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none"></select>
+                        </div>
+                        <div>
+                            <label id="pub-reg-lbl-team" for="pub-reg-team" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Tým / Stáj</label>
+                            <input type="text" id="pub-reg-team" list="pub-reg-teams-datalist" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. eMTB Vamos Rápido nebo Individuální">
+                            <datalist id="pub-reg-teams-datalist"></datalist>
+                        </div>
+                        <div>
+                            <label id="pub-reg-lbl-rouvy" for="pub-reg-rouvy-id" class="block text-xs uppercase font-black text-sky-300 mb-1.5">ROUVY ID</label>
+                            <input type="text" id="pub-reg-rouvy-id" class="w-full bg-slate-800 border border-slate-700 text-sky-200 rounded-xl p-3 text-sm font-bold focus:border-sky-400 outline-none" placeholder="Vaše přezdívka / ID na ROUVY">
+                        </div>
+                        <div>
+                            <label id="pub-reg-lbl-strava" for="pub-reg-strava-id" class="block text-xs uppercase font-black text-orange-300 mb-1.5">STRAVA ID / profil</label>
+                            <input type="text" id="pub-reg-strava-id" class="w-full bg-slate-800 border border-slate-700 text-orange-200 rounded-xl p-3 text-sm font-bold focus:border-orange-400 outline-none" placeholder="ID nebo jméno profilu na Stravě">
+                        </div>
+                    </div>
+
+                    <!-- Rider Type Selection: E-Biker / Virtual / Both -->
+                    <div class="space-y-2">
+                        <label id="pub-reg-lbl-ridertype" class="block text-xs uppercase font-black text-slate-400">Kategorie účasti (E-Biker / Virtuální / Obojí) *</label>
+                        <input type="hidden" id="pub-reg-rider-type" value="ebiker">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" id="pub-reg-type-btn-ebiker" onclick="selectPublicRegistrationRiderType('ebiker')" class="text-left p-3 rounded-2xl border-2 border-amber-400 bg-amber-400/15 text-white shadow-lg transition">
+                                <div class="flex items-center gap-2 font-black text-xs">
+                                    <i class="fa-solid fa-bicycle text-amber-400"></i>
+                                    <span id="pub-reg-type-ebiker-title">E-Biker</span>
+                                </div>
+                                <div id="pub-reg-type-ebiker-desc" class="text-[11px] text-slate-300 mt-1">Klasické e-MTB závody</div>
+                            </button>
+                            <button type="button" id="pub-reg-type-btn-virtual" onclick="selectPublicRegistrationRiderType('virtual')" class="text-left p-3 rounded-2xl border border-slate-700 bg-slate-900/70 hover:border-slate-500 text-slate-300 transition">
+                                <div class="flex items-center gap-2 font-black text-xs">
+                                    <i class="fa-solid fa-vr-cardboard text-sky-400"></i>
+                                    <span id="pub-reg-type-virtual-title">Virtuální jezdec</span>
+                                </div>
+                                <div id="pub-reg-type-virtual-desc" class="text-[11px] text-slate-400 mt-1">Virtuální série ROUVY</div>
+                            </button>
+                            <button type="button" id="pub-reg-type-btn-both" onclick="selectPublicRegistrationRiderType('both')" class="text-left p-3 rounded-2xl border border-slate-700 bg-slate-900/70 hover:border-slate-500 text-slate-300 transition">
+                                <div class="flex items-center gap-2 font-black text-xs">
+                                    <i class="fa-solid fa-layer-group text-emerald-400"></i>
+                                    <span id="pub-reg-type-both-title">Obojí</span>
+                                </div>
+                                <div id="pub-reg-type-both-desc" class="text-[11px] text-slate-400 mt-1">E-Biker + Virtuální</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- E-Bike Manufacturer, Model & Motor -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                        <div>
+                            <label id="pub-reg-lbl-ebike-brand" for="pub-reg-ebike-brand" class="block text-xs uppercase font-black text-amber-300 mb-1.5">Výrobce (značka) e-biku *</label>
+                            <input type="text" id="pub-reg-ebike-brand" list="pub-reg-brands-datalist" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. Crussis, Specialized, Cube, Amflow, CTM...">
+                            <datalist id="pub-reg-brands-datalist"></datalist>
+                        </div>
+                        <div>
+                            <label id="pub-reg-lbl-ebike-model" for="pub-reg-ebike-model" class="block text-xs uppercase font-black text-amber-300 mb-1.5">Typ / model e-biku *</label>
+                            <input type="text" id="pub-reg-ebike-model" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. e-Full 11.11, Turbo Levo Pro, PL Carbon...">
+                        </div>
+                        <div>
+                            <label id="pub-reg-lbl-motor" for="pub-reg-motor-type" class="block text-xs uppercase font-black text-amber-300 mb-1.5">Typ motoru *</label>
+                            <input type="text" id="pub-reg-motor-type" list="pub-reg-motors-datalist" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. DJI Avinox, Bosch CX Race, Shimano EP801...">
+                            <datalist id="pub-reg-motors-datalist"></datalist>
+                        </div>
+                        <div>
+                            <label id="pub-reg-lbl-rider-email" for="pub-reg-rider-email" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Váš kontaktní e-mail (volitelné)</label>
+                            <input type="email" id="pub-reg-rider-email" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-sm font-medium focus:border-amber-400 outline-none" placeholder="vas@email.cz">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label id="pub-reg-lbl-notes" for="pub-reg-notes" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Poznámka / odkaz na profil (volitelné)</label>
+                            <textarea id="pub-reg-notes" rows="2" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs font-medium focus:border-amber-400 outline-none resize-y" placeholder="Doplňující informace pro pořadatele..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- GDPR & Rules Consent -->
+                    <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-[#0f172a] border border-slate-800 hover:border-emerald-400/40 cursor-pointer transition select-none">
+                        <input type="checkbox" id="pub-reg-gdpr-consent" checked class="mt-0.5 w-4 h-4 accent-emerald-400 rounded shrink-0">
+                        <span id="pub-reg-lbl-gdpr" class="text-xs text-slate-300 leading-relaxed">
+                            Souhlasím s podmínkami registrace, pravidly seriálu a zveřejněním sportovních údajů ve výsledcích (GDPR).
+                        </span>
+                    </label>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-2 border-t border-slate-800 space-y-3">
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" onclick="downloadRegistrationPdf(true)" class="flex-1 min-w-[220px] px-5 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-2xl text-xs sm:text-sm shadow-lg shadow-amber-400/20 transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-file-pdf text-base"></i>
+                                <span id="pub-reg-btn-download-filled-text">Stáhnout vyplněný interaktivní PDF</span>
+                            </button>
+                            <button type="button" onclick="sendRegistrationByEmail()" class="flex-1 min-w-[220px] px-5 py-3.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/45 font-black rounded-2xl text-xs sm:text-sm transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span id="pub-reg-btn-send-email-text">Odeslat e-mailem (info@ceemtbtour.eu)</span>
+                            </button>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="copyRegistrationEmailText()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy text-amber-400"></i> <span id="pub-reg-btn-copy-body-text">Zkopírovat text pro e-mail</span>
+                            </button>
+                            <button type="button" onclick="resetPublicRegistrationForm()" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-eraser"></i> <span id="pub-reg-btn-reset-text">Vymazat formulář</span>
+                            </button>
+                        </div>
+                        <p id="pub-reg-email-tip" class="text-[11px] text-slate-400">
+                            Tip: Po stažení vyplněného PDF jej jednoduše přiložte k e-mailu odeslanému na info@ceemtbtour.eu.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -1536,6 +1764,9 @@
                     </button>
                     <button onclick="switchAdminSubTab('seo')" id="admin-sub-btn-seo" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
                         <i class="fa-solid fa-magnifying-glass-chart"></i> <span>SEO &amp; Doména</span>
+                    </button>
+                    <button onclick="switchAdminSubTab('pdf')" id="admin-sub-btn-pdf" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-file-pdf"></i> <span>PDF</span>
                     </button>
                 </div>
 
@@ -2771,6 +3002,7 @@
                             <div id="footer-link-internal-wrap" class="hidden">
                                 <label class="block text-xs uppercase font-black text-slate-400 mb-1.5">Cílová sekce webu</label>
                                 <select id="new-footer-link-internal" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                    <option value="registration">Registrace (PDF formulář)</option>
                                     <option value="rules">Pravidla bodování</option>
                                     <option value="news">News &amp; Novinky</option>
                                     <option value="leaderboards">Žebříčky (Tours)</option>
@@ -3004,6 +3236,7 @@
                                 <div id="header-menu-internal-wrap">
                                     <label for="new-header-menu-internal" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Cílová sekce webu</label>
                                     <select id="new-header-menu-internal" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                        <option value="registration">Registrace (PDF formulář)</option>
                                         <option value="rules">Pravidla bodování</option>
                                         <option value="admin">Administrace</option>
                                         <option value="news">News &amp; Novinky</option>
@@ -3022,6 +3255,7 @@
                                 <div>
                                     <label for="new-header-menu-icon" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Ikona položky</label>
                                     <select id="new-header-menu-icon" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                        <option value="fa-file-pdf">📄 PDF / Registrace</option>
                                         <option value="fa-book-open">📖 Kniha (Pravidla)</option>
                                         <option value="fa-lock">🔒 Zámek (Administrace)</option>
                                         <option value="fa-newspaper">📰 Novinky (News)</option>
@@ -4193,6 +4427,145 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Admin Sub-Content: PDF & Rider Registration Form -->
+                <div id="admin-sub-pdf" class="admin-sub-content hidden bg-[#111827] p-5 sm:p-7 rounded-3xl shadow-2xl border border-slate-800 space-y-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                        <div class="space-y-1">
+                            <h3 class="text-base sm:text-xl font-black text-white flex items-center gap-2.5">
+                                <i class="fa-solid fa-file-pdf text-amber-400"></i>
+                                <span>PDF &amp; Registrace nových jezdců</span>
+                            </h3>
+                            <p class="text-xs text-slate-400">
+                                Upravte podmínky registrace, cílový portál (<code class="text-amber-300">https://ceemtbtour.eu/</code>), registrační e-mail (<code class="text-sky-300">info@ceemtbtour.eu</code>) a parametry <strong>interaktivního vyplňovacího PDF formuláře</strong>, který diváci najdou pod tlačítkem <strong>☰ Hlavní menu → Registrace</strong>.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="switchMainTab('registration')" class="px-4 py-2.5 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/40 font-black rounded-xl text-xs transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-eye"></i> Zobrazit veřejnou sekci Registrace
+                            </button>
+                            <button type="button" onclick="resetPdfRegistrationDefaults()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-left"></i> Obnovit výchozí texty
+                            </button>
+                            <button type="button" onclick="savePdfRegistrationConfig()" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> Uložit sekci PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Section 1: Menu visibility, Portal URL & Registration Email -->
+                    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <h4 class="text-sm font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-amber-400"></i>
+                            1. Základní nastavení registrace &amp; položky v Hlavním menu
+                        </h4>
+
+                        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-xs font-bold text-slate-200">
+                            <input type="checkbox" id="pdf-reg-enabled" checked class="w-4 h-4 rounded accent-amber-400">
+                            <span>Zobrazit položku <strong>Registrace</strong> pro diváky pod tlačítkem <strong>☰ Hlavní menu</strong></span>
+                        </label>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div>
+                                <label for="pdf-reg-menu-label" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Text položky v Hlavním menu</label>
+                                <input type="text" id="pdf-reg-menu-label" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="Registrace">
+                            </div>
+                            <div>
+                                <label for="pdf-reg-portal-url" class="block text-xs uppercase font-black text-amber-300 mb-1.5">URL adresa portálu</label>
+                                <input type="url" id="pdf-reg-portal-url" class="w-full bg-slate-800 border border-slate-700 text-amber-200 rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="https://ceemtbtour.eu/">
+                            </div>
+                            <div>
+                                <label for="pdf-reg-email" class="block text-xs uppercase font-black text-sky-300 mb-1.5">Registrační e-mail</label>
+                                <input type="email" id="pdf-reg-email" class="w-full bg-slate-800 border border-slate-700 text-sky-200 rounded-xl p-3 text-sm font-bold focus:border-sky-400 outline-none" placeholder="info@ceemtbtour.eu">
+                            </div>
+                            <div class="md:col-span-2 lg:col-span-3">
+                                <label for="pdf-reg-email-subject" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Předmět e-mailu při odeslání registrace</label>
+                                <input type="text" id="pdf-reg-email-subject" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-xs font-bold focus:border-amber-400 outline-none" placeholder="Registrace jezdce – Central Europe e-MTB Tour 2027">
+                            </div>
+                            <div class="md:col-span-2 lg:col-span-3">
+                                <label for="pdf-reg-page-title" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Hlavní nadpis stránky Registrace</label>
+                                <input type="text" id="pdf-reg-page-title" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="Registrace nového jezdce – Central Europe e-MTB Tour 2027">
+                            </div>
+                            <div class="md:col-span-2 lg:col-span-3">
+                                <label for="pdf-reg-page-subtitle" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Podnadpis / úvodní věta pro diváky</label>
+                                <input type="text" id="pdf-reg-page-subtitle" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs font-medium focus:border-amber-400 outline-none" placeholder="Oficiální registrace pro nového e-bikera nebo virtuálního jezdce...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Conditions & Registration Instructions -->
+                    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <h4 class="text-sm font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-file-lines text-emerald-400"></i>
+                            2. Popis a podmínky registrace (zobrazuje se divákům v sekci Registrace)
+                        </h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="pdf-reg-conditions-title" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Nadpis bloku podmínek</label>
+                                <input type="text" id="pdf-reg-conditions-title" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="Podmínky a postup registrace">
+                            </div>
+                            <div>
+                                <label for="pdf-reg-conditions-text" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Podrobný popis a podmínky registrace</label>
+                                <textarea id="pdf-reg-conditions-text" rows="11" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3.5 text-xs leading-relaxed font-medium focus:border-amber-400 outline-none resize-y" placeholder="Popište postup registrace, povinné údaje a pravidla..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Interactive Fillable PDF Form Settings & Test Downloads -->
+                    <div class="bg-[#0f172a] border border-amber-400/30 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h4 class="text-sm font-black text-white flex items-center gap-2">
+                                <i class="fa-solid fa-file-signature text-amber-400"></i>
+                                3. Interaktivní vyplňovací PDF formulář (AcroForm)
+                            </h4>
+                            <span class="text-[11px] font-black px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 w-fit">
+                                <i class="fa-solid fa-check mr-1"></i> Plná podpora české diakritiky + vyplňovatelná pole
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="pdf-reg-doc-title" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Nadpis v hlavičce PDF formuláře</label>
+                                <input type="text" id="pdf-reg-doc-title" class="w-full bg-slate-800 border border-slate-700 text-amber-200 rounded-xl p-3 text-xs font-bold focus:border-amber-400 outline-none" placeholder="REGISTRAČNÍ FORMULÁŘ JEZDCE 2027">
+                            </div>
+                            <div>
+                                <label for="pdf-reg-footer-note" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Text v patičce PDF formuláře</label>
+                                <input type="text" id="pdf-reg-footer-note" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs font-medium focus:border-amber-400 outline-none" placeholder="Vyplněný formulář zašlete na info@ceemtbtour.eu">
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl border border-slate-800 bg-[#0b1120] p-4 space-y-2.5">
+                            <div class="text-[11px] uppercase tracking-wider font-black text-amber-300">Interaktivní pole obsažená v generovaném PDF:</div>
+                            <div class="flex flex-wrap gap-2 text-[11px] font-bold text-slate-200">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700">Jméno a příjmení</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700">Rok narození</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700">Národnost / Stát</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700">Tým / Stáj</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/35 text-sky-200">ROUVY ID</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-orange-500/15 border border-orange-400/35 text-orange-200">STRAVA ID</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-200">Checkbox: E-Biker / Virtuální / Obojí</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-200">Výrobce e-biku</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-200">Typ / model e-biku</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-200">Typ motoru</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700">Poznámka + GDPR souhlas</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <button type="button" onclick="downloadRegistrationPdf(false)" class="px-4 py-3 bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/40 font-black rounded-xl text-xs transition inline-flex items-center gap-2 shadow">
+                                    <i class="fa-solid fa-file-arrow-down"></i> Stáhnout prázdný interaktivní PDF
+                                </button>
+                                <button type="button" onclick="downloadSampleRegistrationPdf()" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/35 font-bold rounded-xl text-xs transition inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-flask"></i> Stáhnout ukázkové vyplněné PDF (test)
+                                </button>
+                            </div>
+                            <button type="button" onclick="savePdfRegistrationConfig()" class="w-full sm:w-auto px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> Uložit sekci PDF &amp; Registrace
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -4928,6 +5301,12 @@
             if (gdprModal && !gdprModal.classList.contains('hidden') && typeof openGdprPolicyModal === 'function') {
                 openGdprPolicyModal(false);
             }
+            if (typeof renderPublicRegistrationView === 'function') {
+                renderPublicRegistrationView();
+            }
+            if (typeof renderHeaderMainMenu === 'function') {
+                renderHeaderMainMenu(headerConfig);
+            }
         }
 
         window.addEventListener('click', function(e) {
@@ -5283,6 +5662,36 @@
             gdprPolicyText: ''
         };
         let seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
+        const defaultPdfRegistrationConfig = {
+            enabledInMainMenu: true,
+            menuLabel: 'Registrace',
+            portalUrl: 'https://ceemtbtour.eu/',
+            registrationEmail: 'info@ceemtbtour.eu',
+            pageTitle: 'Registrace nového jezdce – Central Europe e-MTB Tour 2027',
+            pageSubtitle: 'Oficiální registrace pro nového e-bikera, virtuálního jezdce (ROUVY) nebo jezdce obou kategorií na portálu https://ceemtbtour.eu/.',
+            conditionsTitle: 'Podmínky a postup registrace',
+            conditionsText: `1. JAK SE ZAREGISTROVAT NA PORTÁLU https://ceemtbtour.eu/
+Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-mailem na adresu info@ceemtbtour.eu nebo stáhnout a odeslat vyplněný interaktivní PDF formulář.
+
+2. POVINNÉ A DOPORUČENÉ ÚDAJE V REGISTRACI
+• Jméno a příjmení jezdce (uvádějte bez přezdívek tak, jak figurujete ve výsledkových listinách)
+• Rok narození (pro správné zařazení do věkové kategorie Elite / Masters / Ženy)
+• Národnost / Stát (zobrazuje se jako státní vlajka v žebříčcích a profilu jezdce)
+• Tým / Stáj (pokud startujete za tým; jinak uveďte „Individuální / Bez týmu“)
+• ROUVY ID (nutné pro virtuální jezdce a jezdce obou kategorií pro párování etap na ROUVY)
+• STRAVA ID / jméno profilu (doporučeno pro sprinterské a vrchařské prémie a propojení profilu)
+• Kategorie účasti: E-Biker / Virtuální jezdec / Obojí (E-Biker + Virtuální)
+• Výrobce (značka) e-biku, typ / model e-biku a typ motoru (pro konstruktérskou soutěž a korekci motorů)
+
+3. SCHVÁLENÍ REGISTRACE A PRAVIDLA
+• Vyplněný interaktivní PDF formulář uložte a zašlete jako přílohu na info@ceemtbtour.eu (případně využijte tlačítko „Odeslat e-mailem“ přímo pod formulářem).
+• Po ověření administrátorem budete zařazeni na portál https://ceemtbtour.eu/ obvykle do 48 hodin.
+• Registrací jezdec souhlasí s pravidly seriálu Central Europe e-MTB Tour 2027, férovým závoděním (bez čipování a nepovolených úprav motoru) a se zveřejněním sportovních výsledků dle Zásad GDPR.`,
+            pdfDocumentTitle: 'REGISTRAČNÍ FORMULÁŘ JEZDCE 2027',
+            pdfFooterNote: 'Vyplněný interaktivní PDF formulář uložte a zašlete e-mailem na info@ceemtbtour.eu • Portál: https://ceemtbtour.eu/',
+            emailSubjectTemplate: 'Registrace jezdce – Central Europe e-MTB Tour 2027'
+        };
+        let pdfRegistrationConfig = JSON.parse(JSON.stringify(defaultPdfRegistrationConfig));
         let teams = defaultTeams;
         let riders = defaultRiders;
         let calendar = defaultCalendar;
@@ -5353,6 +5762,7 @@
             hidePublicNavButton: true,
             logoHomeLinkEnabled: true,
             menuItems: [
+                { id: 'hm_registration', label: 'Registrace', type: 'internal', target: 'registration', icon: 'fa-file-pdf' },
                 { id: 'hm_rules', label: 'Pravidla bodování', type: 'internal', target: 'rules', icon: 'fa-book-open' },
                 { id: 'hm_admin', label: 'Administrace', type: 'internal', target: 'admin', icon: 'fa-lock' }
             ]
@@ -5687,6 +6097,12 @@
                             ...data.seoDomainConfig
                         };
                     }
+                    if (data.pdfRegistrationConfig && typeof data.pdfRegistrationConfig === 'object') {
+                        pdfRegistrationConfig = {
+                            ...JSON.parse(JSON.stringify(defaultPdfRegistrationConfig)),
+                            ...data.pdfRegistrationConfig
+                        };
+                    }
                 } else if (window.auth && window.auth.currentUser) {
                     saveData();
                 }
@@ -5708,6 +6124,7 @@
                 renderSiteBackground();
                 renderHeader();
                 renderFooter();
+                if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
                 if (!document.getElementById('view-admin').classList.contains('hidden')) {
                     const activeEl = document.activeElement;
                     const isEditingIn = (containerId) => {
@@ -5734,6 +6151,7 @@
                         renderAdminAiNewsPanel();
                     }
                     if (!isEditingIn('admin-sub-seo')) renderAdminSeoDomainPanel();
+                    if (!isEditingIn('admin-sub-pdf') && typeof renderAdminPdfRegistrationPanel === 'function') renderAdminPdfRegistrationPanel();
                 }
             }, (error) => {
                 console.error("Firebase snapshot error:", error);
@@ -5765,6 +6183,7 @@
             aiNewsConfig = JSON.parse(JSON.stringify(defaultAiNewsConfig));
             aiNewsDrafts = [];
             seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
+            pdfRegistrationConfig = JSON.parse(JSON.stringify(defaultPdfRegistrationConfig));
             youtubeVideoId = 'dQw4w9WgXcQ';
             isHeroVideoEnabled = true;
             footerConfig = JSON.parse(JSON.stringify(defaultFooterConfig));
@@ -5786,6 +6205,7 @@
             renderSiteBackground();
             renderHeader();
             renderFooter();
+            if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
         };
 
         async function saveData() {
@@ -5815,6 +6235,7 @@
                     aiNewsConfig,
                     aiNewsDrafts,
                     seoDomainConfig,
+                    pdfRegistrationConfig,
                     availableBrands,
                     brandFlags,
                     availableMotors,
@@ -5945,6 +6366,8 @@
         function switchMainTab(tab) {
             currentMainTab = tab;
             document.getElementById('view-rules').classList.add('hidden');
+            const regView = document.getElementById('view-registration');
+            if (regView) regView.classList.add('hidden');
             document.getElementById('view-public').classList.add('hidden');
             document.getElementById('view-admin').classList.add('hidden');
             document.getElementById('public-subnav').classList.add('hidden');
@@ -5973,7 +6396,12 @@
                 }
             };
 
-            if (tab === 'rules') {
+            if (tab === 'registration') {
+                if (regView) regView.classList.remove('hidden');
+                if (typeof renderPublicRegistrationView === 'function') {
+                    renderPublicRegistrationView();
+                }
+            } else if (tab === 'rules') {
                 document.getElementById('view-rules').classList.remove('hidden');
                 setActiveMainBtn('btn-tab-rules');
             } else if (tab === 'public') {
@@ -6005,6 +6433,9 @@
                 renderAdminBackgroundEditor();
                 renderAdminNewsList();
                 renderAdminAiNewsPanel();
+                if (typeof renderAdminPdfRegistrationPanel === 'function') {
+                    renderAdminPdfRegistrationPanel();
+                }
                 switchAdminSubTab(currentAdminSubTab);
             }
             if (typeof applyHeaderNavVisibility === 'function') {
@@ -6170,7 +6601,7 @@
         function switchAdminSubTab(sub) {
             currentAdminSubTab = sub;
             document.querySelectorAll('.admin-sub-content').forEach(el => el.classList.add('hidden'));
-            ['results', 'virtual-lb', 'skills', 'riders', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news', 'seo'].forEach(s => {
+            ['results', 'virtual-lb', 'skills', 'riders', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news', 'seo', 'pdf'].forEach(s => {
                 const btn = document.getElementById(`admin-sub-btn-${s}`);
                 if (btn) {
                     if (s === sub) {
@@ -6215,6 +6646,9 @@
             }
             if (sub === 'seo') {
                 renderAdminSeoDomainPanel();
+            }
+            if (sub === 'pdf') {
+                renderAdminPdfRegistrationPanel();
             }
             if (sub === 'motors') {
                 renderAdminMotorsTable();
@@ -11895,6 +12329,7 @@
         }
 
         const footerInternalTargetLabels = {
+            registration: 'Registrace (PDF formulář)',
             rules: 'Pravidla bodování',
             leaderboards: 'Žebříčky (Tours)',
             virtual_leaderboards: 'Žebříčky (Virtual)',
@@ -11917,7 +12352,9 @@
         }
 
         function handleFooterInternalLink(target) {
-            if (target === 'rules') {
+            if (target === 'registration') {
+                switchMainTab('registration');
+            } else if (target === 'rules') {
                 switchMainTab('rules');
             } else if (target === 'leaderboards' || target === 'virtual_leaderboards' || target === 'race_results' || target === 'calendar' || target === 'teams' || target === 'news') {
                 switchMainTab('public');
@@ -12294,6 +12731,7 @@
             const cleaned = String(rawIcon || '').trim();
             if (/^fa-[a-z0-9-]+$/i.test(cleaned)) return cleaned;
             const defaultsByTarget = {
+                registration: 'fa-file-pdf',
                 rules: 'fa-book-open',
                 admin: 'fa-lock',
                 leaderboards: 'fa-trophy',
@@ -12316,10 +12754,40 @@
             const cfg = overrideCfg || headerConfig || defaultHeaderConfig;
             const listEl = document.getElementById('main-menu-dropdown-list');
             const btnEl = document.getElementById('main-menu-dropdown-btn');
-            const items = Array.isArray(cfg.menuItems) ? cfg.menuItems : defaultHeaderConfig.menuItems;
+            const rawItems = Array.isArray(cfg.menuItems) ? cfg.menuItems : defaultHeaderConfig.menuItems;
+
+            const pdfCfg = typeof getNormalizedPdfRegistrationConfig === 'function'
+                ? getNormalizedPdfRegistrationConfig()
+                : { enabledInMainMenu: true, menuLabel: 'Registrace' };
+            const pdfUi = typeof getPdfRegistrationI18n === 'function'
+                ? getPdfRegistrationI18n(typeof currentLang !== 'undefined' ? currentLang : 'cs')
+                : { menuLabel: 'Registrace' };
+            const effectiveRegLabel = (String(pdfCfg.menuLabel || '').trim() === 'Registrace' && typeof currentLang !== 'undefined' && currentLang !== 'cs')
+                ? pdfUi.menuLabel
+                : (pdfCfg.menuLabel || pdfUi.menuLabel || 'Registrace');
+
+            let items = rawItems.filter(it => {
+                if (!it) return false;
+                if (it.type === 'internal' && it.target === 'registration' && pdfCfg.enabledInMainMenu === false) {
+                    return false;
+                }
+                return true;
+            }).map(it => {
+                if (it.type === 'internal' && it.target === 'registration') {
+                    return { ...it, label: effectiveRegLabel };
+                }
+                return it;
+            });
+
+            if (pdfCfg.enabledInMainMenu !== false && !items.some(it => it && it.type === 'internal' && it.target === 'registration')) {
+                items = [
+                    { id: 'hm_registration_auto', label: effectiveRegLabel, type: 'internal', target: 'registration', icon: 'fa-file-pdf' },
+                    ...items
+                ];
+            }
 
             if (btnEl) {
-                const isMenuSectionActive = (currentMainTab === 'rules' || currentMainTab === 'admin');
+                const isMenuSectionActive = (currentMainTab === 'rules' || currentMainTab === 'admin' || currentMainTab === 'registration');
                 btnEl.className = isMenuSectionActive
                     ? "bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-300 text-[11px] sm:text-xs rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 focus:outline-none font-black flex items-center gap-2 transition shadow-lg shadow-amber-400/20 whitespace-nowrap"
                     : "bg-slate-800/90 hover:bg-slate-800 text-slate-100 border border-slate-700 hover:border-amber-400/60 text-[11px] sm:text-xs rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 focus:outline-none focus:border-amber-400 font-black flex items-center gap-2 transition shadow-sm whitespace-nowrap";
@@ -12351,6 +12819,7 @@
                 if (isInternal) {
                     const safeTarget = footerInternalTargetLabels[item.target] ? item.target : 'rules';
                     const isActive =
+                        (safeTarget === 'registration' && currentMainTab === 'registration') ||
                         (safeTarget === 'rules' && currentMainTab === 'rules') ||
                         (safeTarget === 'admin' && currentMainTab === 'admin') ||
                         (currentMainTab === 'public' && currentPublicSubTab === safeTarget);
@@ -17508,8 +17977,1007 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
             copyTextToClipboard(generateStaticSeoHeadSnippet(cfg), 'SEO <head> tagy zkopírovány');
         }
 
+        // ============================================================
+        // PDF REGISTRATION SECTION & INTERACTIVE ACROFORM PDF ENGINE
+        // ============================================================
+        const pdfRegTranslationCache = new Map();
+        const pdfUnicodeFontBytesCache = { regular: null, bold: null, attempted: false };
+
+        function getNormalizedPdfRegistrationConfig(inputCfg) {
+            const src = inputCfg || (typeof pdfRegistrationConfig !== 'undefined' ? pdfRegistrationConfig : defaultPdfRegistrationConfig);
+            const cfg = {
+                ...defaultPdfRegistrationConfig,
+                ...(src && typeof src === 'object' ? src : {})
+            };
+            const rawUrl = String(cfg.portalUrl || defaultPdfRegistrationConfig.portalUrl).trim();
+            cfg.portalUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : (rawUrl ? `https://${rawUrl}` : 'https://ceemtbtour.eu/');
+            cfg.registrationEmail = String(cfg.registrationEmail || defaultPdfRegistrationConfig.registrationEmail).trim() || 'info@ceemtbtour.eu';
+            cfg.menuLabel = String(cfg.menuLabel || defaultPdfRegistrationConfig.menuLabel).trim() || 'Registrace';
+            cfg.enabledInMainMenu = cfg.enabledInMainMenu !== false;
+            return cfg;
+        }
+
+        function getPdfRegistrationI18n(langInput) {
+            const l = String(langInput || (typeof currentLang !== 'undefined' ? currentLang : 'cs') || 'cs').toLowerCase();
+            const dict = {
+                cs: {
+                    menuLabel: 'Registrace',
+                    badge: 'Oficiální registrace jezdce 2027',
+                    portalLabel: 'Portál:',
+                    emailLabel: 'Registrační e-mail:',
+                    btnCopyEmail: 'Kopírovat e-mail',
+                    btnDownloadBlank: 'Stáhnout prázdný interaktivní PDF formulář',
+                    btnDownloadFilled: 'Stáhnout vyplněný interaktivní PDF',
+                    btnSendEmail: 'Odeslat e-mailem',
+                    btnCopyEmailBody: 'Zkopírovat text pro e-mail',
+                    btnResetForm: 'Vymazat formulář',
+                    btnViewRules: 'Pravidla bodování',
+                    btnViewGdpr: 'Zásady GDPR',
+                    step1: '1. Vyplňte údaje online nebo přímo v PDF',
+                    step2: '2. Stáhněte interaktivní PDF formulář',
+                    step3: '3. Odešlete e-mailem na',
+                    formTitle: 'Interaktivní registrační formulář jezdce',
+                    formSubtitle: 'Vyplňte formulář níže pro stažení předvyplněného interaktivního PDF (nadále upravitelného) nebo pro rychlé odeslání e-mailem.',
+                    lblFullName: 'Jméno a příjmení *',
+                    phFullName: 'např. Jan Novák',
+                    lblBirthYear: 'Rok narození *',
+                    phBirthYear: 'např. 1988',
+                    lblNationality: 'Národnost / Stát *',
+                    lblTeam: 'Tým / Stáj',
+                    phTeam: 'např. eMTB Vamos Rápido nebo Individuální',
+                    lblRouvyId: 'ROUVY ID',
+                    phRouvyId: 'Vaše přezdívka / ID na ROUVY',
+                    lblStravaId: 'STRAVA ID / profil',
+                    phStravaId: 'ID nebo jméno profilu na Stravě',
+                    lblRiderType: 'Kategorie účasti (E-Biker / Virtuální / Obojí) *',
+                    typeEbikerTitle: 'E-Biker',
+                    typeEbikerDesc: 'Klasické e-MTB závody',
+                    typeVirtualTitle: 'Virtuální jezdec',
+                    typeVirtualDesc: 'Virtuální série ROUVY',
+                    typeBothTitle: 'Obojí',
+                    typeBothDesc: 'E-Biker + Virtuální',
+                    lblEbikeBrand: 'Výrobce (značka) e-biku *',
+                    phEbikeBrand: 'např. Crussis, Specialized, Cube, Amflow, CTM...',
+                    lblEbikeModel: 'Typ / model e-biku *',
+                    phEbikeModel: 'např. e-Full 11.11, Turbo Levo Pro, PL Carbon...',
+                    lblMotorType: 'Typ motoru *',
+                    phMotorType: 'např. DJI Avinox, Bosch CX Race, Shimano EP801...',
+                    lblRiderEmail: 'Váš kontaktní e-mail (volitelné)',
+                    phRiderEmail: 'vas@email.cz',
+                    lblNotes: 'Poznámka / odkaz na profil (volitelné)',
+                    phNotes: 'Doplňující informace pro pořadatele...',
+                    gdprConsent: 'Souhlasím s podmínkami registrace, pravidly seriálu a zveřejněním sportovních údajů ve výsledcích (GDPR).',
+                    emailTip: 'Tip: Po stažení vyplněného PDF jej jednoduše přiložte k e-mailu odeslanému na'
+                },
+                sk: {
+                    menuLabel: 'Registrácia',
+                    badge: 'Oficiálna registrácia jazdca 2027',
+                    portalLabel: 'Portál:',
+                    emailLabel: 'Registračný e-mail:',
+                    btnCopyEmail: 'Kopírovať e-mail',
+                    btnDownloadBlank: 'Stiahnuť prázdny interaktívny PDF formulár',
+                    btnDownloadFilled: 'Stiahnuť vyplnený interaktívny PDF',
+                    btnSendEmail: 'Odoslať e-mailom',
+                    btnCopyEmailBody: 'Skopírovať text pre e-mail',
+                    btnResetForm: 'Vymazať formulár',
+                    btnViewRules: 'Pravidlá bodovania',
+                    btnViewGdpr: 'Zásady GDPR',
+                    step1: '1. Vyplňte údaje online alebo priamo v PDF',
+                    step2: '2. Stiahnite interaktívny PDF formulár',
+                    step3: '3. Odošlite e-mailom na',
+                    formTitle: 'Interaktívny registračný formulár jazdca',
+                    formSubtitle: 'Vyplňte formulár nižšie na stiahnutie predvyplneného interaktívneho PDF alebo rýchle odoslanie e-mailom.',
+                    lblFullName: 'Meno a priezvisko *',
+                    phFullName: 'napr. Martin Varga',
+                    lblBirthYear: 'Rok narodenia *',
+                    phBirthYear: 'napr. 1988',
+                    lblNationality: 'Národnosť / Štát *',
+                    lblTeam: 'Tím / Stajňa',
+                    phTeam: 'napr. Tatry e-Bike Squad alebo Individuálny',
+                    lblRouvyId: 'ROUVY ID',
+                    phRouvyId: 'Vaša prezývka / ID na ROUVY',
+                    lblStravaId: 'STRAVA ID / profil',
+                    phStravaId: 'ID alebo meno profilu na Strave',
+                    lblRiderType: 'Kategória účasti (E-Biker / Virtuálny / Oboje) *',
+                    typeEbikerTitle: 'E-Biker',
+                    typeEbikerDesc: 'Klasické e-MTB preteky',
+                    typeVirtualTitle: 'Virtuálny jazdec',
+                    typeVirtualDesc: 'Virtuálna séria ROUVY',
+                    typeBothTitle: 'Oboje',
+                    typeBothDesc: 'E-Biker + Virtuálny',
+                    lblEbikeBrand: 'Výrobca (značka) e-biku *',
+                    phEbikeBrand: 'napr. CTM, Crussis, Specialized, Cube, Amflow...',
+                    lblEbikeModel: 'Typ / model e-biku *',
+                    phEbikeModel: 'napr. Switch Pro, e-Full 11.11, Turbo Levo...',
+                    lblMotorType: 'Typ motora *',
+                    phMotorType: 'napr. DJI Avinox, Bosch CX Race, Shimano EP801...',
+                    lblRiderEmail: 'Váš kontaktný e-mail (voliteľné)',
+                    phRiderEmail: 'vas@email.sk',
+                    lblNotes: 'Poznámka / odkaz na profil (voliteľné)',
+                    phNotes: 'Doplňujúce informácie pre organizátora...',
+                    gdprConsent: 'Súhlasím s podmienkami registrácie, pravidlami seriálu a zverejnením športových údajov vo výsledkoch (GDPR).',
+                    emailTip: 'Tip: Po stiahnutí vyplneného PDF ho jednoducho priložte k e-mailu na adresu'
+                },
+                pl: {
+                    menuLabel: 'Rejestracja',
+                    badge: 'Oficjalna rejestracja zawodnika 2027',
+                    portalLabel: 'Portal:',
+                    emailLabel: 'E-mail rejestracyjny:',
+                    btnCopyEmail: 'Kopiuj e-mail',
+                    btnDownloadBlank: 'Pobierz pusty interaktywny formularz PDF',
+                    btnDownloadFilled: 'Pobierz wypełniony interaktywny PDF',
+                    btnSendEmail: 'Wyślij e-mailem',
+                    btnCopyEmailBody: 'Kopiuj treść e-maila',
+                    btnResetForm: 'Wyczyść formularz',
+                    btnViewRules: 'Zasady punktacji',
+                    btnViewGdpr: 'Polityka RODO',
+                    step1: '1. Wypełnij dane online lub w PDF',
+                    step2: '2. Pobierz interaktywny formularz PDF',
+                    step3: '3. Wyślij e-mailem na',
+                    formTitle: 'Interaktywny formularz rejestracyjny zawodnika',
+                    formSubtitle: 'Wypełnij poniższy formularz, aby pobrać gotowy interaktywny plik PDF lub wysłać zgłoszenie e-mailem.',
+                    lblFullName: 'Imię i nazwisko *',
+                    phFullName: 'np. Piotr Zieliński',
+                    lblBirthYear: 'Rok urodzenia *',
+                    phBirthYear: 'np. 1988',
+                    lblNationality: 'Narodowość / Kraj *',
+                    lblTeam: 'Drużyna / Team',
+                    phTeam: 'np. Sudety Volt Factory lub Indywidualny',
+                    lblRouvyId: 'ROUVY ID',
+                    phRouvyId: 'Twój nick / ID na ROUVY',
+                    lblStravaId: 'STRAVA ID / profil',
+                    phStravaId: 'ID lub nazwa profilu na Strava',
+                    lblRiderType: 'Kategoria udziału (E-Biker / Wirtualny / Oba) *',
+                    typeEbikerTitle: 'E-Biker',
+                    typeEbikerDesc: 'Klasyczne wyścigi e-MTB',
+                    typeVirtualTitle: 'Zawodnik wirtualny',
+                    typeVirtualDesc: 'Wirtualna seria ROUVY',
+                    typeBothTitle: 'Oba',
+                    typeBothDesc: 'E-Biker + Wirtualny',
+                    lblEbikeBrand: 'Producent (marka) e-bike *',
+                    phEbikeBrand: 'np. Kellys, Specialized, Cube, Crussis, Amflow...',
+                    lblEbikeModel: 'Typ / model e-bike *',
+                    phEbikeModel: 'np. Theos F90, Turbo Levo Pro...',
+                    lblMotorType: 'Typ silnika *',
+                    phMotorType: 'np. DJI Avinox, Bosch CX Race, Shimano EP801...',
+                    lblRiderEmail: 'Twój e-mail kontaktowy (opcjonalnie)',
+                    phRiderEmail: 'twoj@email.pl',
+                    lblNotes: 'Uwagi / link do profilu (opcjonalnie)',
+                    phNotes: 'Dodatkowe informacje dla organizatora...',
+                    gdprConsent: 'Akceptuję warunki rejestracji, regulamin serii oraz publikację wyników sportowych (RODO / GDPR).',
+                    emailTip: 'Wskazówka: Po pobraniu wypełnionego PDF dołącz go do wiadomości wysłanej na'
+                },
+                de: {
+                    menuLabel: 'Registrierung',
+                    badge: 'Offizielle Fahrer-Registrierung 2027',
+                    portalLabel: 'Portal:',
+                    emailLabel: 'Registrierungs-E-Mail:',
+                    btnCopyEmail: 'E-Mail kopieren',
+                    btnDownloadBlank: 'Leeres interaktives PDF-Formular herunterladen',
+                    btnDownloadFilled: 'Ausgefülltes interaktives PDF herunterladen',
+                    btnSendEmail: 'Per E-Mail senden',
+                    btnCopyEmailBody: 'E-Mail-Text kopieren',
+                    btnResetForm: 'Formular leeren',
+                    btnViewRules: 'Punkteregeln',
+                    btnViewGdpr: 'Datenschutz (DSGVO)',
+                    step1: '1. Online oder direkt im PDF ausfüllen',
+                    step2: '2. Interaktives PDF herunterladen',
+                    step3: '3. Per E-Mail senden an',
+                    formTitle: 'Interaktives Fahrer-Registrierungsformular',
+                    formSubtitle: 'Füllen Sie das Formular unten aus, um ein vorausgefülltes interaktives PDF herunterzuladen oder direkt per E-Mail zu senden.',
+                    lblFullName: 'Vor- und Nachname *',
+                    phFullName: 'z. B. Max Mustermann',
+                    lblBirthYear: 'Geburtsjahr *',
+                    phBirthYear: 'z. B. 1988',
+                    lblNationality: 'Nationalität / Land *',
+                    lblTeam: 'Team / Verein',
+                    phTeam: 'z. B. Teamname oder Einzelstarter',
+                    lblRouvyId: 'ROUVY ID',
+                    phRouvyId: 'Ihr ROUVY-Benutzername / ID',
+                    lblStravaId: 'STRAVA ID / Profil',
+                    phStravaId: 'Strava-ID oder Profilname',
+                    lblRiderType: 'Teilnahmekategorie (E-Biker / Virtuell / Beides) *',
+                    typeEbikerTitle: 'E-Biker',
+                    typeEbikerDesc: 'Klassische e-MTB-Rennen',
+                    typeVirtualTitle: 'Virtueller Fahrer',
+                    typeVirtualDesc: 'Virtuelle ROUVY-Serie',
+                    typeBothTitle: 'Beides',
+                    typeBothDesc: 'E-Biker + Virtuell',
+                    lblEbikeBrand: 'E-Bike Hersteller (Marke) *',
+                    phEbikeBrand: 'z. B. Cube, Specialized, Focus, Crussis, Amflow...',
+                    lblEbikeModel: 'E-Bike Typ / Modell *',
+                    phEbikeModel: 'z. B. Stereo Hybrid, Turbo Levo Pro...',
+                    lblMotorType: 'Motortyp *',
+                    phMotorType: 'z. B. DJI Avinox, Bosch CX Race, Shimano EP801...',
+                    lblRiderEmail: 'Ihre Kontakt-E-Mail (optional)',
+                    phRiderEmail: 'ihre@email.de',
+                    lblNotes: 'Bemerkung / Profil-Link (optional)',
+                    phNotes: 'Zusätzliche Informationen für den Veranstalter...',
+                    gdprConsent: 'Ich stimme den Registrierungsbedingungen, den Serienregeln und der Veröffentlichung von Sportergebnissen (DSGVO) zu.',
+                    emailTip: 'Tipp: Hängen Sie das heruntergeladene PDF einfach an Ihre E-Mail an'
+                },
+                en: {
+                    menuLabel: 'Registration',
+                    badge: 'Official Rider Registration 2027',
+                    portalLabel: 'Portal:',
+                    emailLabel: 'Registration email:',
+                    btnCopyEmail: 'Copy email',
+                    btnDownloadBlank: 'Download blank interactive PDF form',
+                    btnDownloadFilled: 'Download filled interactive PDF',
+                    btnSendEmail: 'Send via email',
+                    btnCopyEmailBody: 'Copy email text',
+                    btnResetForm: 'Clear form',
+                    btnViewRules: 'Scoring Rules',
+                    btnViewGdpr: 'Privacy Policy (GDPR)',
+                    step1: '1. Fill in online or directly in PDF',
+                    step2: '2. Download the interactive PDF form',
+                    step3: '3. Send by email to',
+                    formTitle: 'Interactive Rider Registration Form',
+                    formSubtitle: 'Complete the form below to download a pre-filled interactive PDF (still editable) or send your registration by email.',
+                    lblFullName: 'Full name *',
+                    phFullName: 'e.g. John Smith',
+                    lblBirthYear: 'Year of birth *',
+                    phBirthYear: 'e.g. 1988',
+                    lblNationality: 'Nationality / Country *',
+                    lblTeam: 'Team / Club',
+                    phTeam: 'e.g. Team name or Individual',
+                    lblRouvyId: 'ROUVY ID',
+                    phRouvyId: 'Your ROUVY username / ID',
+                    lblStravaId: 'STRAVA ID / profile',
+                    phStravaId: 'Strava ID or profile name',
+                    lblRiderType: 'Participation category (E-Biker / Virtual / Both) *',
+                    typeEbikerTitle: 'E-Biker',
+                    typeEbikerDesc: 'Classic e-MTB races',
+                    typeVirtualTitle: 'Virtual rider',
+                    typeVirtualDesc: 'ROUVY Virtual Series',
+                    typeBothTitle: 'Both',
+                    typeBothDesc: 'E-Biker + Virtual',
+                    lblEbikeBrand: 'E-bike manufacturer (brand) *',
+                    phEbikeBrand: 'e.g. Specialized, Cube, Crussis, Amflow, CTM...',
+                    lblEbikeModel: 'E-bike type / model *',
+                    phEbikeModel: 'e.g. Turbo Levo Pro, e-Full 11.11...',
+                    lblMotorType: 'Motor type *',
+                    phMotorType: 'e.g. DJI Avinox, Bosch CX Race, Shimano EP801...',
+                    lblRiderEmail: 'Your contact email (optional)',
+                    phRiderEmail: 'you@email.com',
+                    lblNotes: 'Notes / profile link (optional)',
+                    phNotes: 'Additional info for the race organizer...',
+                    gdprConsent: 'I agree to the registration terms, series rules, and publication of sports results (GDPR).',
+                    emailTip: 'Tip: Attach the downloaded interactive PDF to your email sent to'
+                }
+            };
+            return dict[l] || dict.cs;
+        }
+
+        function formatRegistrationConditionsHtml(rawText) {
+            const safe = escapeHtml(String(rawText || '').trim());
+            if (!safe) return '';
+            return safe
+                .replace(/(https?:\/\/[^\s<]+)/gi, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 underline font-bold">$1</a>')
+                .replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g, '<a href="mailto:$1" class="text-sky-300 hover:text-sky-200 underline font-bold">$1</a>');
+        }
+
+        function resolveLocalizedPdfText(textVal, lang, onTranslated) {
+            const raw = String(textVal || '').trim();
+            const l = String(lang || 'cs').toLowerCase();
+            if (!raw || l === 'cs') return raw;
+            const cacheKey = `${l}::${raw}`;
+            if (pdfRegTranslationCache.has(cacheKey)) {
+                return pdfRegTranslationCache.get(cacheKey);
+            }
+            if (typeof translateTextFreeToLang === 'function') {
+                translateTextFreeToLang(raw, l).then(translated => {
+                    if (translated && translated.trim()) {
+                        pdfRegTranslationCache.set(cacheKey, translated.trim());
+                        if (typeof onTranslated === 'function' && currentLang === l) {
+                            onTranslated(translated.trim());
+                        }
+                    }
+                }).catch(() => {});
+            }
+            return raw;
+        }
+
+        function renderAdminPdfRegistrationPanel() {
+            const cfg = getNormalizedPdfRegistrationConfig();
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && document.activeElement !== el) el.value = val ?? '';
+            };
+            const setChk = (id, checked) => {
+                const el = document.getElementById(id);
+                if (el) el.checked = !!checked;
+            };
+            setChk('pdf-reg-enabled', cfg.enabledInMainMenu);
+            setVal('pdf-reg-menu-label', cfg.menuLabel);
+            setVal('pdf-reg-portal-url', cfg.portalUrl);
+            setVal('pdf-reg-email', cfg.registrationEmail);
+            setVal('pdf-reg-email-subject', cfg.emailSubjectTemplate);
+            setVal('pdf-reg-page-title', cfg.pageTitle);
+            setVal('pdf-reg-page-subtitle', cfg.pageSubtitle);
+            setVal('pdf-reg-conditions-title', cfg.conditionsTitle);
+            setVal('pdf-reg-conditions-text', cfg.conditionsText);
+            setVal('pdf-reg-doc-title', cfg.pdfDocumentTitle);
+            setVal('pdf-reg-footer-note', cfg.pdfFooterNote);
+        }
+
+        function readPdfRegistrationFormValues() {
+            const val = (id, fb = '') => {
+                const el = document.getElementById(id);
+                return el ? String(el.value || '').trim() : fb;
+            };
+            const chk = (id, fb = true) => {
+                const el = document.getElementById(id);
+                return el ? !!el.checked : fb;
+            };
+            return getNormalizedPdfRegistrationConfig({
+                enabledInMainMenu: chk('pdf-reg-enabled', true),
+                menuLabel: val('pdf-reg-menu-label', defaultPdfRegistrationConfig.menuLabel) || defaultPdfRegistrationConfig.menuLabel,
+                portalUrl: val('pdf-reg-portal-url', defaultPdfRegistrationConfig.portalUrl) || defaultPdfRegistrationConfig.portalUrl,
+                registrationEmail: val('pdf-reg-email', defaultPdfRegistrationConfig.registrationEmail) || defaultPdfRegistrationConfig.registrationEmail,
+                emailSubjectTemplate: val('pdf-reg-email-subject', defaultPdfRegistrationConfig.emailSubjectTemplate) || defaultPdfRegistrationConfig.emailSubjectTemplate,
+                pageTitle: val('pdf-reg-page-title', defaultPdfRegistrationConfig.pageTitle) || defaultPdfRegistrationConfig.pageTitle,
+                pageSubtitle: val('pdf-reg-page-subtitle', defaultPdfRegistrationConfig.pageSubtitle),
+                conditionsTitle: val('pdf-reg-conditions-title', defaultPdfRegistrationConfig.conditionsTitle) || defaultPdfRegistrationConfig.conditionsTitle,
+                conditionsText: val('pdf-reg-conditions-text', defaultPdfRegistrationConfig.conditionsText),
+                pdfDocumentTitle: val('pdf-reg-doc-title', defaultPdfRegistrationConfig.pdfDocumentTitle) || defaultPdfRegistrationConfig.pdfDocumentTitle,
+                pdfFooterNote: val('pdf-reg-footer-note', defaultPdfRegistrationConfig.pdfFooterNote)
+            });
+        }
+
+        async function savePdfRegistrationConfig() {
+            pdfRegistrationConfig = readPdfRegistrationFormValues();
+            renderPublicRegistrationView();
+            if (typeof renderHeaderMainMenu === 'function') {
+                renderHeaderMainMenu(headerConfig);
+            }
+            const res = await saveData();
+            if (res && res.ok) {
+                showModal("Sekce PDF & Registrace uložena", "Podmínky registrace, nastavení interaktivního PDF formuláře i položka v Hlavním menu byly uloženy a synchronizovány.");
+            } else {
+                showModal("Uloženo lokálně", "Změny jsou aktivní v náhledu. Pro trvalé uložení do Firebase se přihlaste jako administrátor.");
+            }
+        }
+
+        function resetPdfRegistrationDefaults() {
+            pdfRegistrationConfig = JSON.parse(JSON.stringify(defaultPdfRegistrationConfig));
+            renderAdminPdfRegistrationPanel();
+            renderPublicRegistrationView();
+            if (typeof renderHeaderMainMenu === 'function') {
+                renderHeaderMainMenu(headerConfig);
+            }
+            showModal("Výchozí texty obnoveny", "Do formuláře byly načteny výchozí podmínky registrace pro https://ceemtbtour.eu/ a info@ceemtbtour.eu. Pro uložení klikněte na Uložit sekci PDF & Registrace.");
+        }
+
+        function selectPublicRegistrationRiderType(type) {
+            const valid = (type === 'virtual' || type === 'both') ? type : 'ebiker';
+            const hiddenEl = document.getElementById('pub-reg-rider-type');
+            if (hiddenEl) hiddenEl.value = valid;
+
+            ['ebiker', 'virtual', 'both'].forEach(k => {
+                const btn = document.getElementById(`pub-reg-type-btn-${k}`);
+                if (!btn) return;
+                const active = (k === valid);
+                if (active) {
+                    btn.className = k === 'virtual'
+                        ? 'text-left p-3 rounded-2xl border-2 border-sky-400 bg-sky-500/15 text-white shadow-lg transition'
+                        : (k === 'both'
+                            ? 'text-left p-3 rounded-2xl border-2 border-emerald-400 bg-emerald-500/15 text-white shadow-lg transition'
+                            : 'text-left p-3 rounded-2xl border-2 border-amber-400 bg-amber-400/15 text-white shadow-lg transition');
+                } else {
+                    btn.className = 'text-left p-3 rounded-2xl border border-slate-700 bg-slate-900/70 hover:border-slate-500 text-slate-300 transition';
+                }
+            });
+        }
+
+        function populatePublicRegistrationHelpers() {
+            const natEl = document.getElementById('pub-reg-nationality');
+            if (natEl && typeof availableCountries !== 'undefined' && Array.isArray(availableCountries)) {
+                const prev = natEl.value || 'CZ';
+                natEl.innerHTML = availableCountries.map(c =>
+                    `<option value="${escapeHtml(c.code)}">${escapeHtml(c.label)}</option>`
+                ).join('');
+                natEl.value = availableCountries.some(c => c.code === prev) ? prev : 'CZ';
+            }
+
+            const teamsDl = document.getElementById('pub-reg-teams-datalist');
+            if (teamsDl && Array.isArray(teams)) {
+                const teamOpts = ['Individuální / Bez týmu', ...teams.map(t => t && t.name).filter(Boolean)];
+                teamsDl.innerHTML = [...new Set(teamOpts)].map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+            }
+
+            const brandsDl = document.getElementById('pub-reg-brands-datalist');
+            if (brandsDl && typeof getAllKnownBrands === 'function') {
+                brandsDl.innerHTML = getAllKnownBrands().map(b => `<option value="${escapeHtml(b)}"></option>`).join('');
+            }
+
+            const motorsDl = document.getElementById('pub-reg-motors-datalist');
+            if (motorsDl && Array.isArray(availableMotors)) {
+                motorsDl.innerHTML = availableMotors.map(m => `<option value="${escapeHtml(m)}"></option>`).join('');
+            }
+        }
+
+        function renderPublicRegistrationView() {
+            const cfg = getNormalizedPdfRegistrationConfig();
+            const lang = typeof currentLang !== 'undefined' ? currentLang : 'cs';
+            const ui = getPdfRegistrationI18n(lang);
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            const setPh = (id, v) => { const el = document.getElementById(id); if (el) el.placeholder = v; };
+
+            populatePublicRegistrationHelpers();
+
+            setTxt('pub-reg-badge', ui.badge);
+            const titleEl = document.getElementById('pub-reg-page-title');
+            if (titleEl) {
+                titleEl.textContent = resolveLocalizedPdfText(cfg.pageTitle, lang, (t) => { titleEl.textContent = t; });
+            }
+            const subEl = document.getElementById('pub-reg-page-subtitle');
+            if (subEl) {
+                subEl.textContent = resolveLocalizedPdfText(cfg.pageSubtitle, lang, (t) => { subEl.textContent = t; });
+            }
+
+            setTxt('pub-reg-portal-label', ui.portalLabel);
+            const portalLink = document.getElementById('pub-reg-portal-link');
+            if (portalLink) {
+                portalLink.href = cfg.portalUrl;
+                portalLink.textContent = cfg.portalUrl;
+            }
+            setTxt('pub-reg-email-label', ui.emailLabel);
+            const emailLink = document.getElementById('pub-reg-email-link');
+            if (emailLink) {
+                emailLink.href = `mailto:${cfg.registrationEmail}`;
+                emailLink.textContent = cfg.registrationEmail;
+            }
+
+            setTxt('pub-reg-btn-copy-email-text', ui.btnCopyEmail);
+            setTxt('pub-reg-btn-download-blank-top-text', ui.btnDownloadBlank);
+            setTxt('pub-reg-step-1', ui.step1);
+            setTxt('pub-reg-step-2', ui.step2);
+            setTxt('pub-reg-step-3', `${ui.step3} ${cfg.registrationEmail}`);
+
+            const condTitleEl = document.getElementById('pub-reg-conditions-title');
+            if (condTitleEl) {
+                condTitleEl.textContent = resolveLocalizedPdfText(cfg.conditionsTitle, lang, (t) => { condTitleEl.textContent = t; });
+            }
+            const condBodyEl = document.getElementById('pub-reg-conditions-body');
+            if (condBodyEl) {
+                const localizedCond = resolveLocalizedPdfText(cfg.conditionsText, lang, (t) => {
+                    condBodyEl.innerHTML = formatRegistrationConditionsHtml(t);
+                });
+                condBodyEl.innerHTML = formatRegistrationConditionsHtml(localizedCond);
+            }
+
+            setTxt('pub-reg-btn-rules-text', ui.btnViewRules);
+            setTxt('pub-reg-btn-gdpr-text', ui.btnViewGdpr);
+            setTxt('pub-reg-form-title', ui.formTitle);
+            setTxt('pub-reg-form-subtitle', ui.formSubtitle);
+
+            setTxt('pub-reg-lbl-fullname', ui.lblFullName);
+            setPh('pub-reg-fullname', ui.phFullName);
+            setTxt('pub-reg-lbl-birthyear', ui.lblBirthYear);
+            setPh('pub-reg-birthyear', ui.phBirthYear);
+            setTxt('pub-reg-lbl-nationality', ui.lblNationality);
+            setTxt('pub-reg-lbl-team', ui.lblTeam);
+            setPh('pub-reg-team', ui.phTeam);
+            setTxt('pub-reg-lbl-rouvy', ui.lblRouvyId);
+            setPh('pub-reg-rouvy-id', ui.phRouvyId);
+            setTxt('pub-reg-lbl-strava', ui.lblStravaId);
+            setPh('pub-reg-strava-id', ui.phStravaId);
+            setTxt('pub-reg-lbl-ridertype', ui.lblRiderType);
+            setTxt('pub-reg-type-ebiker-title', ui.typeEbikerTitle);
+            setTxt('pub-reg-type-ebiker-desc', ui.typeEbikerDesc);
+            setTxt('pub-reg-type-virtual-title', ui.typeVirtualTitle);
+            setTxt('pub-reg-type-virtual-desc', ui.typeVirtualDesc);
+            setTxt('pub-reg-type-both-title', ui.typeBothTitle);
+            setTxt('pub-reg-type-both-desc', ui.typeBothDesc);
+            setTxt('pub-reg-lbl-ebike-brand', ui.lblEbikeBrand);
+            setPh('pub-reg-ebike-brand', ui.phEbikeBrand);
+            setTxt('pub-reg-lbl-ebike-model', ui.lblEbikeModel);
+            setPh('pub-reg-ebike-model', ui.phEbikeModel);
+            setTxt('pub-reg-lbl-motor', ui.lblMotorType);
+            setPh('pub-reg-motor-type', ui.phMotorType);
+            setTxt('pub-reg-lbl-rider-email', ui.lblRiderEmail);
+            setPh('pub-reg-rider-email', ui.phRiderEmail);
+            setTxt('pub-reg-lbl-notes', ui.lblNotes);
+            setPh('pub-reg-notes', ui.phNotes);
+            setTxt('pub-reg-lbl-gdpr', ui.gdprConsent);
+
+            setTxt('pub-reg-btn-download-filled-text', ui.btnDownloadFilled);
+            setTxt('pub-reg-btn-send-email-text', `${ui.btnSendEmail} (${cfg.registrationEmail})`);
+            setTxt('pub-reg-btn-copy-body-text', ui.btnCopyEmailBody);
+            setTxt('pub-reg-btn-reset-text', ui.btnResetForm);
+            setTxt('pub-reg-email-tip', `${ui.emailTip} ${cfg.registrationEmail}.`);
+
+            const currentType = document.getElementById('pub-reg-rider-type')?.value || 'ebiker';
+            selectPublicRegistrationRiderType(currentType);
+        }
+
+        function readPublicRegistrationFormValues() {
+            const val = (id) => String(document.getElementById(id)?.value || '').trim();
+            const natCode = val('pub-reg-nationality') || 'CZ';
+            let natDisplay = natCode;
+            if (typeof availableCountries !== 'undefined' && Array.isArray(availableCountries)) {
+                const found = availableCountries.find(c => c.code === natCode);
+                if (found) natDisplay = `${found.name} (${found.code})`;
+            }
+            const riderTypeRaw = val('pub-reg-rider-type') || 'ebiker';
+            const riderType = (riderTypeRaw === 'virtual' || riderTypeRaw === 'both') ? riderTypeRaw : 'ebiker';
+            return {
+                fullName: val('pub-reg-fullname'),
+                birthYear: val('pub-reg-birthyear'),
+                nationalityCode: natCode,
+                nationality: natDisplay,
+                team: val('pub-reg-team'),
+                rouvyId: val('pub-reg-rouvy-id'),
+                stravaId: val('pub-reg-strava-id'),
+                riderType,
+                ebikeBrand: val('pub-reg-ebike-brand'),
+                ebikeModel: val('pub-reg-ebike-model'),
+                motorType: val('pub-reg-motor-type'),
+                riderEmail: val('pub-reg-rider-email'),
+                notes: val('pub-reg-notes'),
+                gdprConsent: !!(document.getElementById('pub-reg-gdpr-consent')?.checked),
+                signatureDate: new Date().toISOString().slice(0, 10)
+            };
+        }
+
+        function getRegistrationRiderTypeLabel(type) {
+            if (type === 'virtual') return 'Virtuální jezdec (ROUVY)';
+            if (type === 'both') return 'Obojí (E-Biker + Virtuální jezdec)';
+            return 'E-Biker (klasické závody)';
+        }
+
+        function buildRegistrationEmailBody(data, cfgInput) {
+            const cfg = getNormalizedPdfRegistrationConfig(cfgInput);
+            const d = data || readPublicRegistrationFormValues();
+            return [
+                `Dobrý den,`,
+                ``,
+                `žádám o registraci nového jezdce na portálu ${cfg.portalUrl}:`,
+                ``,
+                `Jméno a příjmení: ${d.fullName || '[vyplňte]'}`,
+                `Rok narození: ${d.birthYear || '[vyplňte]'}`,
+                `Národnost: ${d.nationality || '[vyplňte]'}`,
+                `Tým: ${d.team || 'Individuální / Bez týmu'}`,
+                `ROUVY ID: ${d.rouvyId || '-'}`,
+                `STRAVA ID: ${d.stravaId || '-'}`,
+                `Typ jezdce: ${getRegistrationRiderTypeLabel(d.riderType)}`,
+                `Výrobce e-biku: ${d.ebikeBrand || '[vyplňte]'}`,
+                `Typ / model e-biku: ${d.ebikeModel || '[vyplňte]'}`,
+                `Typ motoru: ${d.motorType || '[vyplňte]'}`,
+                d.riderEmail ? `Kontaktní e-mail: ${d.riderEmail}` : null,
+                d.notes ? `Poznámka: ${d.notes}` : null,
+                ``,
+                `Souhlas s podmínkami registrace a GDPR: ${d.gdprConsent ? 'ANO' : 'Potvrzuji odesláním e-mailu'}`,
+                `Datum: ${d.signatureDate || new Date().toISOString().slice(0, 10)}`,
+                ``,
+                `(K tomuto e-mailu můžete přiložit také stažený interaktivní PDF formulář.)`
+            ].filter(line => line !== null).join('\n');
+        }
+
+        function copyRegistrationTargetEmail() {
+            const cfg = getNormalizedPdfRegistrationConfig();
+            copyTextToClipboard(cfg.registrationEmail, `E-mail ${cfg.registrationEmail} zkopírován`);
+        }
+
+        function copyRegistrationEmailText() {
+            const cfg = getNormalizedPdfRegistrationConfig();
+            const body = buildRegistrationEmailBody(readPublicRegistrationFormValues(), cfg);
+            copyTextToClipboard(body, `Text registrace pro ${cfg.registrationEmail} zkopírován`);
+        }
+
+        function sendRegistrationByEmail() {
+            const cfg = getNormalizedPdfRegistrationConfig();
+            const data = readPublicRegistrationFormValues();
+            if (!data.fullName) {
+                showModal("Doplňte jméno a příjmení", "Před odesláním registrace e-mailem prosím vyplňte alespoň své jméno a příjmení.");
+                return;
+            }
+            const subject = `${cfg.emailSubjectTemplate} – ${data.fullName}`;
+            const body = buildRegistrationEmailBody(data, cfg);
+            const mailtoUrl = `mailto:${encodeURIComponent(cfg.registrationEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoUrl;
+        }
+
+        function resetPublicRegistrationForm() {
+            ['pub-reg-fullname', 'pub-reg-birthyear', 'pub-reg-team', 'pub-reg-rouvy-id', 'pub-reg-strava-id', 'pub-reg-ebike-brand', 'pub-reg-ebike-model', 'pub-reg-motor-type', 'pub-reg-rider-email', 'pub-reg-notes'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+            const natEl = document.getElementById('pub-reg-nationality');
+            if (natEl) natEl.value = 'CZ';
+            const gdprEl = document.getElementById('pub-reg-gdpr-consent');
+            if (gdprEl) gdprEl.checked = false;
+            selectPublicRegistrationRiderType('ebiker');
+        }
+
+        function stripDiacriticsForPdfFallback(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[–—]/g, '-')
+                .replace(/[•·]/g, '*')
+                .replace(/[^\x20-\x7E\n]/g, ' ');
+        }
+
+        function escapePdfLiteralString(str) {
+            return stripDiacriticsForPdfFallback(str)
+                .replace(/\\/g, '\\\\')
+                .replace(/\(/g, '\\(')
+                .replace(/\)/g, '\\)')
+                .replace(/\r?\n/g, ' ');
+        }
+
+        // 100% offline pure-JS valid PDF 1.4 AcroForm generator fallback (works even if CDN pdf-lib is blocked)
+        function buildFallbackInteractivePdfBytes(prefillData, cfgInput) {
+            const cfg = getNormalizedPdfRegistrationConfig(cfgInput);
+            const d = prefillData || {};
+            const objects = [];
+            const addObj = (body) => { objects.push(body); return objects.length; };
+
+            const catalogId = addObj(''); // 1
+            const pagesId = addObj('');   // 2
+            const pageId = addObj('');    // 3
+            const fontRegId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'); // 4
+            const fontBoldId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'); // 5
+            const fontZapfId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /ZapfDingbats >>'); // 6
+
+            const fieldIds = [];
+            const addTextField = (name, x, y, w, h, val, multiline = false) => {
+                const ff = multiline ? 4096 : 0;
+                const safeVal = escapePdfLiteralString(val || '');
+                const id = addObj(
+                    `<< /Type /Annot /Subtype /Widget /FT /Tx /T (${escapePdfLiteralString(name)}) ` +
+                    `/Rect [${x} ${y} ${x + w} ${y + h}] /P ${pageId} 0 R /F 4 /Ff ${ff} ` +
+                    `/V (${safeVal}) /DA (/Helv 10 Tf 0.06 0.09 0.16 rg) ` +
+                    `/MK << /BC [0.58 0.64 0.72] /BG [0.97 0.98 0.99] >> >>`
+                );
+                fieldIds.push(id);
+                return id;
+            };
+            const addCheckBox = (name, x, y, size, checked) => {
+                const state = checked ? '/Yes' : '/Off';
+                const id = addObj(
+                    `<< /Type /Annot /Subtype /Widget /FT /Btn /T (${escapePdfLiteralString(name)}) ` +
+                    `/Rect [${x} ${y} ${x + size} ${y + size}] /P ${pageId} 0 R /F 4 ` +
+                    `/V ${state} /AS ${state} /DA (/ZaDb 12 Tf 0.06 0.09 0.16 rg) ` +
+                    `/MK << /CA (4) /BC [0.20 0.25 0.33] /BG [0.97 0.98 0.99] >> >>`
+                );
+                fieldIds.push(id);
+                return id;
+            };
+
+            addTextField('fullName', 40, 588, 340, 24, d.fullName || '');
+            addTextField('birthYear', 395, 588, 160, 24, d.birthYear || '');
+            addTextField('nationality', 40, 540, 250, 24, d.nationality || '');
+            addTextField('team', 305, 540, 250, 24, d.team || '');
+            addTextField('rouvyId', 40, 492, 250, 24, d.rouvyId || '');
+            addTextField('stravaId', 305, 492, 250, 24, d.stravaId || '');
+            addCheckBox('type_ebiker', 50, 420, 15, d.riderType === 'ebiker');
+            addCheckBox('type_virtual', 225, 420, 15, d.riderType === 'virtual');
+            addCheckBox('type_both', 402, 420, 15, d.riderType === 'both');
+            addTextField('ebikeBrand', 40, 332, 250, 24, d.ebikeBrand || '');
+            addTextField('ebikeModel', 305, 332, 250, 24, d.ebikeModel || '');
+            addTextField('motorType', 40, 284, 515, 24, d.motorType || '');
+            addTextField('notes', 40, 186, 515, 46, d.notes || '', true);
+            addCheckBox('gdprConsent', 50, 143, 15, !!d.gdprConsent);
+            addTextField('signatureDate', 40, 84, 160, 22, d.signatureDate || '');
+            addTextField('riderEmail', 215, 84, 340, 22, d.riderEmail || '');
+
+            const streamLines = [
+                '0.06 0.09 0.16 rg 0 742 595 100 re f',
+                '0.98 0.75 0.14 rg 0 738 595 4 re f',
+                'BT /F2 10 Tf 0.98 0.75 0.14 rg 40 816 Td (CENTRAL EUROPE e-MTB TOUR 2027) Tj ET',
+                `BT /F2 18 Tf 1 1 1 rg 40 790 Td (${escapePdfLiteralString(cfg.pdfDocumentTitle)}) Tj ET`,
+                `BT /F1 9.5 Tf 0.80 0.84 0.88 rg 40 762 Td (${escapePdfLiteralString(`Portal: ${cfg.portalUrl}  |  E-mail: ${cfg.registrationEmail}`)}) Tj ET`,
+                '0.95 0.97 0.99 rg 40 656 515 70 re f',
+                '0.80 0.84 0.88 RG 0.8 w 40 656 515 70 re S',
+                'BT /F2 9.5 Tf 0.06 0.09 0.16 rg 52 708 Td (PODMINKY A POSTUP REGISTRACE) Tj ET',
+                `BT /F1 8.5 Tf 0.20 0.25 0.33 rg 52 693 Td (${escapePdfLiteralString(`Pro registraci noveho e-bikera nebo virtualniho jezdce na portalu ${cfg.portalUrl}`)}) Tj ET`,
+                `BT /F1 8.5 Tf 0.20 0.25 0.33 rg 52 680 Td (${escapePdfLiteralString(`vyplnte tento interaktivni PDF formular, ulozte jej a poslete e-mailem na ${cfg.registrationEmail}.`)}) Tj ET`,
+                'BT /F1 8.5 Tf 0.20 0.25 0.33 rg 52 667 Td (Udaje slouzi k zarazeni do zebricku Tours / Virtual, tymove souteze a tovarniho hodnoceni.) Tj ET',
+                'BT /F2 10.5 Tf 0.06 0.09 0.16 rg 40 634 Td (1. OSOBNI UDAJE A PROFIL JEZDCE) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 40 616 Td (Jmeno a prijmeni *) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 395 616 Td (Rok narozeni *) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 40 568 Td (Narodnost / Stat *) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 305 568 Td (Tym / Staj) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 40 520 Td (ROUVY ID) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 305 520 Td (STRAVA ID / profil) Tj ET',
+                'BT /F2 10.5 Tf 0.06 0.09 0.16 rg 40 462 Td (2. KATEGORIE UCASTI - ZASKRTNETE JEDNU MOZNOST) Tj ET',
+                '0.97 0.98 0.99 rg 40 406 515 44 re f',
+                'BT /F2 9 Tf 0.06 0.09 0.16 rg 72 424 Td (E-Biker (klasicke zavody)) Tj ET',
+                'BT /F2 9 Tf 0.06 0.09 0.16 rg 247 424 Td (Virtualni jezdec (ROUVY)) Tj ET',
+                'BT /F2 9 Tf 0.06 0.09 0.16 rg 424 424 Td (Oboji (E-Biker + Virtualni)) Tj ET',
+                'BT /F2 10.5 Tf 0.06 0.09 0.16 rg 40 378 Td (3. TECHNIKA - E-BIKE A MOTOR) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 40 360 Td (Vyrobce (znacka) e-biku *) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 305 360 Td (Typ / model e-biku *) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 40 312 Td (Typ motoru *) Tj ET',
+                'BT /F2 10.5 Tf 0.06 0.09 0.16 rg 40 254 Td (4. POZNAMKA A POTVRZENI REGISTRACE) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 40 236 Td (Poznamka / odkaz na profil (volitelne)) Tj ET',
+                'BT /F1 8.5 Tf 0.20 0.25 0.33 rg 72 152 Td (Souhlasim s podminkami registrace, pravidly serialu a zverejnenim vysledku (GDPR).) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 40 110 Td (Datum vyplneni) Tj ET',
+                'BT /F2 8.5 Tf 0.28 0.33 0.41 rg 215 110 Td (Kontaktni e-mail jezdce) Tj ET',
+                '0.06 0.09 0.16 rg 0 0 595 54 re f',
+                '0.98 0.75 0.14 rg 0 54 595 2 re f',
+                `BT /F1 8.5 Tf 0.95 0.97 0.99 rg 40 25 Td (${escapePdfLiteralString(cfg.pdfFooterNote)}) Tj ET`
+            ].join('\n');
+
+            const contentId = addObj(`<< /Length ${streamLines.length} >>\nstream\n${streamLines}\nendstream`);
+            const acroFormDict = `<< /Fields [${fieldIds.map(id => `${id} 0 R`).join(' ')}] /NeedAppearances true /DR << /Font << /Helv ${fontRegId} 0 R /ZaDb ${fontZapfId} 0 R >> >> /DA (/Helv 10 Tf 0 0 0 rg) >>`;
+
+            objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R /AcroForm ${acroFormDict} >>`;
+            objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageId} 0 R] /Count 1 >>`;
+            objects[pageId - 1] = `<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 ${fontRegId} 0 R /F2 ${fontBoldId} 0 R /Helv ${fontRegId} 0 R /ZaDb ${fontZapfId} 0 R >> >> /Contents ${contentId} 0 R /Annots [${fieldIds.map(id => `${id} 0 R`).join(' ')}] >>`;
+
+            let out = '%PDF-1.4\n';
+            const offsets = [0];
+            for (let i = 0; i < objects.length; i++) {
+                offsets.push(out.length);
+                out += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
+            }
+            const xrefOffset = out.length;
+            out += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+            for (let i = 1; i <= objects.length; i++) {
+                out += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+            }
+            out += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+
+            const bytes = new Uint8Array(out.length);
+            for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 0xff;
+            return bytes;
+        }
+
+        async function loadPdfUnicodeFonts(pdfDoc) {
+            if (typeof window === 'undefined' || !window.fontkit || typeof fetch !== 'function') {
+                return null;
+            }
+            try {
+                if (!pdfUnicodeFontBytesCache.attempted) {
+                    pdfUnicodeFontBytesCache.attempted = true;
+                    const regUrl = 'https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans.ttf';
+                    const boldUrl = 'https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans-Bold.ttf';
+                    const [rRes, bRes] = await Promise.all([fetch(regUrl), fetch(boldUrl)]);
+                    if (rRes.ok && bRes.ok) {
+                        pdfUnicodeFontBytesCache.regular = new Uint8Array(await rRes.arrayBuffer());
+                        pdfUnicodeFontBytesCache.bold = new Uint8Array(await bRes.arrayBuffer());
+                    }
+                }
+                if (pdfUnicodeFontBytesCache.regular && pdfUnicodeFontBytesCache.bold) {
+                    pdfDoc.registerFontkit(window.fontkit);
+                    // subset: false keeps full Czech/Slovak/Polish/German glyphs available when user types inside AcroForm fields!
+                    const regularFont = await pdfDoc.embedFont(pdfUnicodeFontBytesCache.regular, { subset: false });
+                    const boldFont = await pdfDoc.embedFont(pdfUnicodeFontBytesCache.bold, { subset: false });
+                    return { regularFont, boldFont, unicode: true };
+                }
+            } catch (e) {
+                console.warn('Unicode PDF font load skipped, using WinAnsi fallback:', e);
+            }
+            return null;
+        }
+
+        async function generateInteractiveRegistrationPdfBytes(prefillData, cfgInput) {
+            const cfg = getNormalizedPdfRegistrationConfig(cfgInput);
+            const d = prefillData || {};
+
+            if (typeof window === 'undefined' || !window.PDFLib || !window.PDFLib.PDFDocument) {
+                return buildFallbackInteractivePdfBytes(d, cfg);
+            }
+
+            try {
+                const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+                const pdfDoc = await PDFDocument.create();
+                pdfDoc.setTitle(cfg.pdfDocumentTitle || 'Registrační formulář jezdce 2027');
+                pdfDoc.setAuthor('Central Europe e-MTB Tour 2027');
+                pdfDoc.setSubject(`Registrace jezdce – ${cfg.portalUrl} (${cfg.registrationEmail})`);
+
+                let fontPack = await loadPdfUnicodeFonts(pdfDoc);
+                if (!fontPack) {
+                    const regularFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
+                    const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+                    fontPack = { regularFont, boldFont, unicode: false };
+                }
+                const { regularFont, boldFont, unicode } = fontPack;
+                const txt = (s) => unicode ? String(s || '') : stripDiacriticsForPdfFallback(s);
+
+                const page = pdfDoc.addPage([595.28, 841.89]); // A4 portrait
+                const form = pdfDoc.getForm();
+
+                const cNavy = rgb(0.06, 0.09, 0.16);
+                const cSlate = rgb(0.20, 0.25, 0.33);
+                const cMuted = rgb(0.39, 0.45, 0.54);
+                const cAmber = rgb(0.98, 0.75, 0.14);
+                const cLightBg = rgb(0.96, 0.97, 0.99);
+                const cBorder = rgb(0.75, 0.80, 0.87);
+                const cWhite = rgb(1, 1, 1);
+
+                // Top Header Banner
+                page.drawRectangle({ x: 0, y: 742, width: 595.28, height: 100, color: cNavy });
+                page.drawRectangle({ x: 0, y: 738, width: 595.28, height: 4, color: cAmber });
+                page.drawText(txt('CENTRAL EUROPE e-MTB TOUR 2027  •  OFFICIAL PRO & ROUVY VIRTUAL SERIES'), {
+                    x: 40, y: 816, size: 8.5, font: boldFont, color: cAmber
+                });
+                page.drawText(txt(cfg.pdfDocumentTitle || 'REGISTRAČNÍ FORMULÁŘ JEZDCE 2027'), {
+                    x: 40, y: 789, size: 17, font: boldFont, color: cWhite
+                });
+                page.drawText(txt(`Portál: ${cfg.portalUrl}   •   Odeslat e-mailem na: ${cfg.registrationEmail}`), {
+                    x: 40, y: 762, size: 9.5, font: regularFont, color: rgb(0.84, 0.88, 0.93)
+                });
+
+                // Registration Conditions Box
+                page.drawRectangle({ x: 40, y: 656, width: 515, height: 70, color: cLightBg, borderColor: cBorder, borderWidth: 0.9 });
+                page.drawRectangle({ x: 40, y: 656, width: 4, height: 70, color: cAmber });
+                page.drawText(txt((cfg.conditionsTitle || 'PODMÍNKY A POSTUP REGISTRACE').toUpperCase()), {
+                    x: 54, y: 710, size: 9, font: boldFont, color: cNavy
+                });
+                page.drawText(txt(`Pro registraci nového e-bikera nebo virtuálního jezdce na portálu ${cfg.portalUrl} vyplňte`), {
+                    x: 54, y: 695, size: 8.4, font: regularFont, color: cSlate
+                });
+                page.drawText(txt(`tento interaktivní PDF formulář, uložte změny a zašlete jej e-mailem na ${cfg.registrationEmail}.`), {
+                    x: 54, y: 682, size: 8.4, font: boldFont, color: cNavy
+                });
+                page.drawText(txt('Údaje slouží k zařazení jezdce do žebříčků Tours / Virtual, týmové soutěže a hodnocení výrobců e-biků a motorů.'), {
+                    x: 54, y: 669, size: 8.1, font: regularFont, color: cMuted
+                });
+
+                const drawSectionTitle = (title, y) => {
+                    page.drawText(txt(title), { x: 40, y, size: 10, font: boldFont, color: cNavy });
+                    page.drawRectangle({ x: 40, y: y - 5, width: 515, height: 1, color: cBorder });
+                };
+
+                const addField = (name, label, x, y, width, height, value, opts = {}) => {
+                    page.drawText(txt(label), { x, y: y + height + 5, size: 8.2, font: boldFont, color: cSlate });
+                    const tf = form.createTextField(name);
+                    if (opts.multiline) tf.enableMultiline();
+                    if (value) tf.setText(txt(value));
+                    tf.addToPage(page, {
+                        x, y, width, height,
+                        textColor: cNavy,
+                        backgroundColor: cLightBg,
+                        borderColor: cBorder,
+                        borderWidth: 1,
+                        font: regularFont
+                    });
+                    tf.setFontSize(opts.fontSize || 10);
+                };
+
+                // Section 1: Rider Identity & Profiles
+                drawSectionTitle('1. OSOBNÍ ÚDAJE A PROFIL JEZDCE', 634);
+                addField('fullName', 'Jméno a příjmení *', 40, 588, 340, 24, d.fullName || '');
+                addField('birthYear', 'Rok narození *', 395, 588, 160, 24, d.birthYear || '');
+                addField('nationality', 'Národnost / Stát *', 40, 540, 250, 24, d.nationality || '');
+                addField('team', 'Tým / Stáj (nebo Individuální)', 305, 540, 250, 24, d.team || '');
+                addField('rouvyId', 'ROUVY ID (pro virtuální sérii)', 40, 492, 250, 24, d.rouvyId || '');
+                addField('stravaId', 'STRAVA ID / jméno profilu', 305, 492, 250, 24, d.stravaId || '');
+
+                // Section 2: Participation Type
+                drawSectionTitle('2. KATEGORIE ÚČASTI (ZAŠKRTNĚTE JEDNU MOŽNOST) *', 462);
+                page.drawRectangle({ x: 40, y: 406, width: 515, height: 44, color: cLightBg, borderColor: cBorder, borderWidth: 0.9 });
+
+                const addBox = (name, label, x, y, checked) => {
+                    const cb = form.createCheckBox(name);
+                    cb.addToPage(page, {
+                        x, y, width: 15, height: 15,
+                        textColor: cNavy,
+                        backgroundColor: cWhite,
+                        borderColor: cNavy,
+                        borderWidth: 1.2
+                    });
+                    if (checked) cb.check();
+                    page.drawText(txt(label), { x: x + 21, y: y + 4, size: 8.8, font: boldFont, color: cNavy });
+                };
+
+                addBox('type_ebiker', 'E-Biker (klasické závody)', 50, 420, d.riderType === 'ebiker');
+                addBox('type_virtual', 'Virtuální jezdec (ROUVY)', 225, 420, d.riderType === 'virtual');
+                addBox('type_both', 'Obojí (E-Biker + Virtuální)', 402, 420, d.riderType === 'both');
+
+                // Section 3: E-Bike & Motor
+                drawSectionTitle('3. TECHNIKA – VÝROBCE E-BIKU, TYP E-BIKU A MOTOR', 378);
+                addField('ebikeBrand', 'Výrobce (značka) e-biku *', 40, 332, 250, 24, d.ebikeBrand || '');
+                addField('ebikeModel', 'Typ / model e-biku *', 305, 332, 250, 24, d.ebikeModel || '');
+                addField('motorType', 'Typ motoru * (např. DJI Avinox, Bosch CX Race, Shimano EP801, Yamaha PW-X3...)', 40, 284, 515, 24, d.motorType || '');
+
+                // Section 4: Notes & GDPR
+                drawSectionTitle('4. POZNÁMKA A POTVRZENÍ REGISTRACE', 254);
+                addField('notes', 'Poznámka / odkaz na profil (volitelné)', 40, 186, 515, 46, d.notes || '', { multiline: true, fontSize: 9.5 });
+
+                page.drawRectangle({ x: 40, y: 128, width: 515, height: 44, color: cLightBg, borderColor: cBorder, borderWidth: 0.9 });
+                const gdprCb = form.createCheckBox('gdprConsent');
+                gdprCb.addToPage(page, {
+                    x: 50, y: 143, width: 15, height: 15,
+                    textColor: cNavy,
+                    backgroundColor: cWhite,
+                    borderColor: cNavy,
+                    borderWidth: 1.2
+                });
+                if (d.gdprConsent) gdprCb.check();
+                page.drawText(txt(`Souhlasím s podmínkami registrace a pravidly seriálu Central Europe e-MTB Tour 2027 na ${cfg.portalUrl}`), {
+                    x: 72, y: 154, size: 8.2, font: boldFont, color: cNavy
+                });
+                page.drawText(txt('a se zpracováním a zveřejněním sportovních údajů ve veřejných žebříčcích v souladu se Zásadami GDPR.'), {
+                    x: 72, y: 141, size: 8.1, font: regularFont, color: cSlate
+                });
+
+                addField('signatureDate', 'Datum vyplnění', 40, 84, 160, 22, d.signatureDate || '', { fontSize: 9.5 });
+                addField('riderEmail', 'Kontaktní e-mail jezdce (volitelné)', 215, 84, 340, 22, d.riderEmail || '', { fontSize: 9.5 });
+
+                // Footer Strip
+                page.drawRectangle({ x: 0, y: 0, width: 595.28, height: 54, color: cNavy });
+                page.drawRectangle({ x: 0, y: 54, width: 595.28, height: 2.5, color: cAmber });
+                page.drawText(txt(cfg.pdfFooterNote || `Vyplněný interaktivní PDF formulář uložte a zašlete na ${cfg.registrationEmail} • ${cfg.portalUrl}`), {
+                    x: 40, y: 31, size: 8.5, font: boldFont, color: cWhite
+                });
+                page.drawText(txt('Interaktivní formulář PDF (AcroForm) – lze vyplnit a uložit v Adobe Acrobat Reader, Chrome, Edge nebo Apple Preview.'), {
+                    x: 40, y: 15, size: 7.8, font: regularFont, color: rgb(0.75, 0.80, 0.88)
+                });
+
+                form.updateFieldAppearances(regularFont);
+                return await pdfDoc.save();
+            } catch (err) {
+                console.warn('PDFLib generation fallback triggered:', err);
+                return buildFallbackInteractivePdfBytes(d, cfg);
+            }
+        }
+
+        function triggerPdfBlobDownload(pdfBytes, filename) {
+            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            if (document.body && typeof document.body.appendChild === 'function') {
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            } else {
+                a.click();
+            }
+            setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 2500);
+        }
+
+        async function downloadRegistrationPdf(useFormData = false) {
+            const cfg = getNormalizedPdfRegistrationConfig();
+            let prefill = {};
+            let safeSlug = 'prazdny';
+            if (useFormData) {
+                prefill = readPublicRegistrationFormValues();
+                if (!prefill.fullName) {
+                    showModal("Doplňte jméno a příjmení", "Pro stažení předvyplněného PDF formuláře zadejte alespoň své jméno a příjmení (nebo klikněte na „Stáhnout prázdný interaktivní PDF formulář“).");
+                    return;
+                }
+                safeSlug = stripDiacriticsForPdfFallback(prefill.fullName)
+                    .replace(/[^a-zA-Z0-9]+/g, '_')
+                    .replace(/^_+|_+$/g, '')
+                    .slice(0, 40) || 'jezdec';
+            }
+            const pdfBytes = await generateInteractiveRegistrationPdfBytes(prefill, cfg);
+            const filename = `Registrace_ceemtbtour_2027_${safeSlug}.pdf`;
+            triggerPdfBlobDownload(pdfBytes, filename);
+        }
+
+        async function downloadSampleRegistrationPdf() {
+            const cfg = readPdfRegistrationFormValues();
+            const sample = {
+                fullName: 'Lukáš Kovář',
+                birthYear: '1989',
+                nationality: 'Česká republika (CZ)',
+                team: 'eMTB Vamos Rápido',
+                rouvyId: 'LukasKovar_eMTB',
+                stravaId: 'lukas-kovar-emtb',
+                riderType: 'both',
+                ebikeBrand: 'Crussis',
+                ebikeModel: 'e-Full 11.11',
+                motorType: 'DJI Avinox',
+                riderEmail: 'lukas.kovar@example.cz',
+                notes: 'Ukázkový vyplněný interaktivní formulář pro sezónu 2027.',
+                gdprConsent: true,
+                signatureDate: new Date().toISOString().slice(0, 10)
+            };
+            const pdfBytes = await generateInteractiveRegistrationPdfBytes(sample, cfg);
+            triggerPdfBlobDownload(pdfBytes, 'Registrace_ceemtbtour_2027_ukazka.pdf');
+        }
+
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig };
+            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -17612,6 +19080,12 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
                             ...data.seoDomainConfig
                         };
                     }
+                    if (data.pdfRegistrationConfig && typeof data.pdfRegistrationConfig === 'object') {
+                        pdfRegistrationConfig = {
+                            ...JSON.parse(JSON.stringify(defaultPdfRegistrationConfig)),
+                            ...data.pdfRegistrationConfig
+                        };
+                    }
                     saveData();
                     applySeoAndDomainConfig();
                     updateHeroVideoPlayer();
@@ -17637,6 +19111,8 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
                     renderAdminNewsList();
                     renderAdminAiNewsPanel();
                     renderAdminSeoDomainPanel();
+                    renderAdminPdfRegistrationPanel();
+                    renderPublicRegistrationView();
                     renderCalendar();
                     renderPublicLeaderboards();
                     renderPublicVirtualLeaderboards();
@@ -17699,6 +19175,8 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
                 initAdminNewsDefaultDate();
                 renderAdminAiNewsPanel();
                 renderAdminSeoDomainPanel();
+                renderAdminPdfRegistrationPanel();
+                renderPublicRegistrationView();
             }, 300);
         };
     </script>
