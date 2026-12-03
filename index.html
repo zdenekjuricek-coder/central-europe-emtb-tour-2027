@@ -10,6 +10,8 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="google-site-verification" id="seo-google-verification" content="">
     <link rel="canonical" id="seo-canonical-link" href="">
+    <link rel="icon" id="seo-favicon-link" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" id="seo-apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="cs_CZ">
     <meta property="og:site_name" content="Central Europe e-MTB Tour 2027">
@@ -399,6 +401,12 @@
             color: #f8fafc;
             font-weight: 700;
         }
+        #main-menu-dropdown-menu,
+        #lang-dropdown-menu {
+            background-color: #0f172a !important;
+            border-color: rgba(71, 85, 105, 0.9) !important;
+            box-shadow: 0 24px 48px -12px rgba(2, 6, 23, 0.92), 0 0 0 1px rgba(251, 191, 36, 0.12) !important;
+        }
         body.site-bg-apply-theme .jersey-hero-card {
             backdrop-filter: blur(var(--sb-glass-blur, 14px));
             -webkit-backdrop-filter: blur(var(--sb-glass-blur, 14px));
@@ -454,7 +462,7 @@
                         <span id="current-lang-text">Čeština</span>
                         <i class="fa-solid fa-chevron-down text-[10px] ml-0.5 text-slate-400"></i>
                     </button>
-                    <div id="lang-dropdown-menu" class="hidden absolute left-0 lg:left-auto lg:right-0 mt-2 w-44 bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl z-50 overflow-hidden py-1.5 backdrop-blur-md">
+                    <div id="lang-dropdown-menu" class="hidden absolute left-0 lg:left-auto lg:right-0 mt-2 w-44 bg-[#0f172a] border border-slate-600 rounded-2xl shadow-2xl z-50 overflow-hidden py-1.5">
                         <button onclick="selectLanguage('cs', 'Čeština', 'cz')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-800 hover:text-amber-400 flex items-center gap-3 transition">
                             <img src="https://flagcdn.com/24x18/cz.png" width="18" height="13" style="border-radius: 2px;" alt="CZ"> Čeština
                         </button>
@@ -486,8 +494,8 @@
                             <span data-i18n="nav_main_menu">Hlavní menu</span>
                             <i class="fa-solid fa-chevron-down text-[10px] ml-0.5 text-slate-400"></i>
                         </button>
-                        <div id="main-menu-dropdown-menu" class="hidden absolute right-0 mt-2 w-64 bg-slate-900/98 border border-slate-700 rounded-2xl shadow-2xl z-50 overflow-hidden py-1.5 backdrop-blur-md">
-                            <div id="main-menu-dropdown-list" class="divide-y divide-slate-800/60"></div>
+                        <div id="main-menu-dropdown-menu" class="hidden absolute right-0 mt-2 w-64 bg-[#0f172a] border border-slate-600 rounded-2xl shadow-2xl z-50 overflow-hidden py-1.5">
+                            <div id="main-menu-dropdown-list" class="divide-y divide-slate-800/70"></div>
                         </div>
                     </div>
                 </div>
@@ -3892,6 +3900,44 @@
                                     <input type="text" id="seo-ga4-id" oninput="previewSeoDomainLive()" class="w-full bg-slate-800 border border-slate-700 text-sky-300 rounded-xl p-3 text-xs font-mono font-bold focus:border-amber-400 outline-none" placeholder="např. G-XXXXXXXXXX">
                                 </div>
                             </div>
+
+                            <!-- Favicon Upload & Live Tab Preview -->
+                            <div class="lg:col-span-2 rounded-2xl border border-amber-400/25 bg-[#0b1120] p-4 space-y-3">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-icons text-amber-400"></i>
+                                        <label for="seo-favicon-url" class="text-xs uppercase font-black text-white">Favicon webu (ikona v záložce prohlížeče a v Google)</label>
+                                    </div>
+                                    <span id="seo-favicon-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700 w-fit">Výchozí ikona</span>
+                                </div>
+
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+                                    <!-- Browser Tab Preview -->
+                                    <div class="lg:col-span-4 rounded-xl bg-slate-900 border border-slate-700/80 p-3 space-y-2">
+                                        <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Náhled záložky prohlížeče</div>
+                                        <div class="flex items-center gap-2 bg-[#1e293b] border border-slate-600/80 rounded-t-xl px-3 py-2 shadow-inner">
+                                            <img id="seo-favicon-preview-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E" alt="Favicon preview" class="w-5 h-5 rounded object-contain shrink-0 bg-slate-950/60">
+                                            <span id="seo-favicon-preview-title" class="text-[11px] font-bold text-slate-100 truncate flex-1">Central Europe e-MTB Tour 2027</span>
+                                            <i class="fa-solid fa-xmark text-[10px] text-slate-400 shrink-0"></i>
+                                        </div>
+                                    </div>
+
+                                    <!-- URL & Upload Controls -->
+                                    <div class="lg:col-span-8 space-y-2">
+                                        <div class="flex flex-col sm:flex-row gap-2">
+                                            <input type="text" id="seo-favicon-url" oninput="previewSeoDomainLive(); applySiteFavicon(this.value);" class="flex-1 bg-slate-800 border border-slate-700 text-amber-200 rounded-xl p-2.5 text-xs font-mono font-bold focus:border-amber-400 outline-none" placeholder="https://vasedomena.cz/favicon.png nebo nahrajte soubor vpravo →">
+                                            <label for="seo-favicon-file" class="cursor-pointer px-3.5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow">
+                                                <i class="fa-solid fa-upload"></i> Nahrát favicon
+                                            </label>
+                                            <input type="file" id="seo-favicon-file" accept=".png,.svg,.ico,.webp,.jpg,.jpeg,image/png,image/svg+xml,image/x-icon,image/webp,image/jpeg" onchange="handleSeoFaviconUpload(event)" class="hidden">
+                                            <button type="button" onclick="clearSeoFavicon()" title="Obnovit výchozí ikonu" class="px-3 py-2.5 bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-slate-700 hover:border-rose-500/40 rounded-xl text-xs font-bold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                                <i class="fa-solid fa-rotate-left"></i> Výchozí
+                                            </button>
+                                        </div>
+                                        <p id="seo-favicon-file-info" class="text-[11px] text-slate-400">Podporované formáty: PNG, SVG, ICO, WebP nebo JPG (obrázky se automaticky zmenší na ostrý 64×64 px PNG pro rychlé načítání).</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-xs font-bold text-slate-200">
@@ -3904,7 +3950,10 @@
                             <div class="text-[10px] uppercase tracking-wider font-black text-slate-400 flex items-center gap-1.5 mb-2">
                                 <i class="fa-brands fa-google text-amber-400"></i> Živý náhled výsledku ve vyhledávači Google
                             </div>
-                            <div id="seo-serp-url" class="text-xs text-emerald-400 font-medium truncate">https://vasedomena.cz</div>
+                            <div class="flex items-center gap-2 min-w-0">
+                                <img id="seo-serp-favicon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E" alt="Google SERP favicon" class="w-4 h-4 rounded-sm object-contain shrink-0">
+                                <div id="seo-serp-url" class="text-xs text-emerald-400 font-medium truncate">https://vasedomena.cz</div>
+                            </div>
                             <div id="seo-serp-title" class="text-base sm:text-lg font-bold text-sky-400 leading-snug">Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol</div>
                             <div id="seo-serp-desc" class="text-xs text-slate-300 leading-relaxed">Oficiální portál Central Europe e-MTB Tour 2027...</div>
                         </div>
@@ -4195,7 +4244,7 @@
                 <div class="space-y-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                         <h4 id="cookie-banner-title" class="text-sm font-black text-white">Používáme soubory cookies</h4>
-                        <a href="#" onclick="openGdprPolicyModal(); return false;" class="text-[11px] font-bold text-amber-300 hover:text-amber-200 underline">Zásady GDPR</a>
+                        <a href="#" id="cookie-banner-gdpr-link" onclick="openGdprPolicyModal(); return false;" class="text-[11px] font-bold text-amber-300 hover:text-amber-200 underline">Zásady GDPR</a>
                     </div>
                     <p id="cookie-banner-desc" class="text-xs text-slate-300 leading-relaxed"></p>
                 </div>
@@ -4217,8 +4266,8 @@
                         <i class="fa-solid fa-cookie-bite"></i>
                     </span>
                     <div>
-                        <h3 class="text-base sm:text-lg font-black text-white">Nastavení cookies &amp; soukromí</h3>
-                        <p class="text-[11px] text-slate-400">Vyberte, které kategorie souborů cookies povolíte.</p>
+                        <h3 id="cookie-modal-title" class="text-base sm:text-lg font-black text-white">Nastavení cookies &amp; soukromí</h3>
+                        <p id="cookie-modal-subtitle" class="text-[11px] text-slate-400">Vyberte, které kategorie souborů cookies povolíte.</p>
                     </div>
                 </div>
                 <button type="button" onclick="closeCookiePreferencesModal()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-xl text-xs font-bold transition">
@@ -4229,38 +4278,38 @@
             <div class="space-y-3">
                 <div class="rounded-2xl border border-emerald-500/35 bg-emerald-500/5 p-3.5 flex items-start justify-between gap-3">
                     <div class="space-y-1">
-                        <div class="text-xs font-black text-white flex items-center gap-2">
-                            <span>Nezbytné (technické) cookies</span>
-                            <span class="text-[10px] uppercase px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">Vždy aktivní</span>
+                        <div class="text-xs font-black text-white flex items-center gap-2 flex-wrap">
+                            <span id="cookie-modal-necessary-title">Nezbytné (technické) cookies</span>
+                            <span id="cookie-modal-necessary-badge" class="text-[10px] uppercase px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">Vždy aktivní</span>
                         </div>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">Zajišťují základní chod webu, uložení jazyka, synchronizaci výsledků a zapamatování vaší volby souhlasu.</p>
+                        <p id="cookie-modal-necessary-desc" class="text-[11px] text-slate-400 leading-relaxed">Zajišťují základní chod webu, uložení jazyka, synchronizaci výsledků a zapamatování vaší volby souhlasu.</p>
                     </div>
                     <input type="checkbox" checked disabled class="w-4 h-4 mt-1 accent-emerald-400 shrink-0">
                 </div>
 
                 <label class="rounded-2xl border border-slate-800 hover:border-slate-700 bg-slate-900/70 p-3.5 flex items-start justify-between gap-3 cursor-pointer transition">
                     <div class="space-y-1">
-                        <div class="text-xs font-black text-white">Analytické cookies (Google Analytics 4)</div>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">Pomáhají anonymně měřit návštěvnost webu a zjišťovat, které sekce a články zajímají fanoušky e-MTB nejvíce.</p>
+                        <div id="cookie-modal-analytics-title" class="text-xs font-black text-white">Analytické cookies (Google Analytics 4)</div>
+                        <p id="cookie-modal-analytics-desc" class="text-[11px] text-slate-400 leading-relaxed">Pomáhají anonymně měřit návštěvnost webu a zjišťovat, které sekce a články zajímají fanoušky e-MTB nejvíce.</p>
                     </div>
                     <input type="checkbox" id="cookie-pref-analytics" class="w-4 h-4 mt-1 accent-amber-400 shrink-0">
                 </label>
 
                 <label class="rounded-2xl border border-slate-800 hover:border-slate-700 bg-slate-900/70 p-3.5 flex items-start justify-between gap-3 cursor-pointer transition">
                     <div class="space-y-1">
-                        <div class="text-xs font-black text-white">Externí média &amp; obsah (YouTube, překlady)</div>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">Umožňují pohodlné přehrávání vložených YouTube videí ze závodů a bezplatný automatický překlad novinek.</p>
+                        <div id="cookie-modal-media-title" class="text-xs font-black text-white">Externí média &amp; obsah (YouTube, překlady)</div>
+                        <p id="cookie-modal-media-desc" class="text-[11px] text-slate-400 leading-relaxed">Umožňují pohodlné přehrávání vložených YouTube videí ze závodů a bezplatný automatický překlad novinek.</p>
                     </div>
                     <input type="checkbox" id="cookie-pref-media" checked class="w-4 h-4 mt-1 accent-amber-400 shrink-0">
                 </label>
             </div>
 
             <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                <a href="#" onclick="closeCookiePreferencesModal(); openGdprPolicyModal(); return false;" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Zobrazit zásady GDPR</a>
+                <a href="#" id="cookie-modal-view-gdpr" onclick="closeCookiePreferencesModal(); openGdprPolicyModal(); return false;" class="text-xs font-bold text-amber-300 hover:text-amber-200 underline">Zobrazit zásady GDPR</a>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="rejectOptionalCookies()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition">Pouze nezbytné</button>
-                    <button type="button" onclick="saveCookiePreferencesFromModal()" class="px-4 py-2.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 rounded-xl text-xs font-black transition">Uložit moje volby</button>
-                    <button type="button" onclick="acceptAllCookies()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black shadow transition">Přijmout vše</button>
+                    <button type="button" id="cookie-modal-btn-reject" onclick="rejectOptionalCookies()" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition">Pouze nezbytné</button>
+                    <button type="button" id="cookie-modal-btn-save" onclick="saveCookiePreferencesFromModal()" class="px-4 py-2.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 rounded-xl text-xs font-black transition">Uložit moje volby</button>
+                    <button type="button" id="cookie-modal-btn-accept" onclick="acceptAllCookies()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black shadow transition">Přijmout vše</button>
                 </div>
             </div>
         </div>
@@ -4275,7 +4324,7 @@
                         <i class="fa-solid fa-shield-halved"></i>
                     </span>
                     <div>
-                        <h3 class="text-base sm:text-xl font-black text-white">Zásady ochrany osobních údajů (GDPR)</h3>
+                        <h3 id="gdpr-modal-title" class="text-base sm:text-xl font-black text-white">Zásady ochrany osobních údajů (GDPR)</h3>
                         <div id="gdpr-modal-controller-meta" class="text-[11px] text-slate-400 font-medium mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5"></div>
                     </div>
                 </div>
@@ -4286,9 +4335,9 @@
             <div id="gdpr-modal-policy-body" class="rounded-2xl border border-slate-800 bg-[#0b1120] p-4 sm:p-5 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line"></div>
             <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
                 <button type="button" onclick="closeGdprPolicyModal(); openCookiePreferencesModal();" class="px-4 py-2.5 bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-cookie-bite"></i> Upravit nastavení cookies
+                    <i class="fa-solid fa-cookie-bite"></i> <span id="gdpr-modal-btn-cookies-text">Upravit nastavení cookies</span>
                 </button>
-                <button type="button" onclick="closeGdprPolicyModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition">Zavřít</button>
+                <button type="button" id="gdpr-modal-btn-close" onclick="closeGdprPolicyModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition">Zavřít</button>
             </div>
         </div>
     </div>
@@ -4866,6 +4915,19 @@
                     openNewsDetailModal(activeNewsDetailModalId, { preserveMedia: true });
                 }
             }
+            if (typeof renderFooter === 'function') {
+                renderFooter();
+            }
+            if (typeof localizeCookiesAndGdprUI === 'function') {
+                localizeCookiesAndGdprUI(lang);
+            }
+            if (typeof renderCookieConsentBanner === 'function') {
+                renderCookieConsentBanner(false);
+            }
+            const gdprModal = document.getElementById('gdpr-policy-modal');
+            if (gdprModal && !gdprModal.classList.contains('hidden') && typeof openGdprPolicyModal === 'function') {
+                openGdprPolicyModal(false);
+            }
         }
 
         window.addEventListener('click', function(e) {
@@ -5192,6 +5254,7 @@
             keywords: 'e-MTB, elektrokola, e-bike závody 2027, Central Europe e-MTB Tour, ROUVY virtuální závody, Bosch CX, DJI Avinox, výsledky e-MTB, žebříček elektrokol',
             robotsIndex: true,
             author: 'Central Europe e-MTB Tour',
+            faviconUrl: '',
             ogImageUrl: '',
             googleSiteVerification: '',
             googleAnalyticsId: '',
@@ -11914,8 +11977,9 @@
                         const isWeb = /^https?:\/\//i.test(safeHref);
                         return `<a href="${escapeHtml(safeHref)}" ${isWeb ? 'target="_blank" rel="noopener noreferrer"' : ''} class="hover:text-amber-400 transition inline-flex items-center gap-1">${label}${isWeb ? ' <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-65"></i>' : ''}</a>`;
                     }).join('');
+                    const gdprUi = typeof getCookiesGdprI18n === 'function' ? getCookiesGdprI18n(typeof currentLang !== 'undefined' ? currentLang : 'cs') : { footerGdpr: 'GDPR', footerCookies: 'Nastavení cookies' };
                     const gdprLinksHtml = showGdprLinks
-                        ? `<a id="site-footer-gdpr-link" href="#" onclick="openGdprPolicyModal(); return false;" class="hover:text-amber-400 transition inline-flex items-center gap-1"><i class="fa-solid fa-shield-halved text-[10px] text-emerald-400"></i> GDPR</a><a id="site-footer-cookies-link" href="#" onclick="openCookiePreferencesModal(); return false;" class="hover:text-amber-400 transition inline-flex items-center gap-1"><i class="fa-solid fa-cookie-bite text-[10px] text-amber-400"></i> Nastavení cookies</a>`
+                        ? `<a id="site-footer-gdpr-link" href="#" onclick="openGdprPolicyModal(); return false;" class="hover:text-amber-400 transition inline-flex items-center gap-1"><i class="fa-solid fa-shield-halved text-[10px] text-emerald-400"></i> ${escapeHtml(gdprUi.footerGdpr)}</a><a id="site-footer-cookies-link" href="#" onclick="openCookiePreferencesModal(); return false;" class="hover:text-amber-400 transition inline-flex items-center gap-1"><i class="fa-solid fa-cookie-bite text-[10px] text-amber-400"></i> ${escapeHtml(gdprUi.footerCookies)}</a>`
                         : '';
                     const emailBadgeHtml = (seoEmail && !hasEmailAlready)
                         ? `<a id="site-footer-contact-email" href="mailto:${escapeHtml(seoEmail)}" class="text-amber-300 hover:text-amber-200 transition inline-flex items-center gap-1.5 font-bold"><i class="fa-solid fa-envelope text-[10px]"></i> ${escapeHtml(seoEmail)}</a>`
@@ -16325,6 +16389,9 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 canonicalEl.setAttribute('href', cfg._canonicalUrl);
             }
 
+            // Favicon (tab icon & apple-touch-icon)
+            applySiteFavicon(cfg.faviconUrl);
+
             // JSON-LD Structured Data
             const jsonLdEl = document.getElementById('seo-jsonld-script');
             if (jsonLdEl) {
@@ -16349,7 +16416,8 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 }
             }
 
-            // Render / update visitor Cookie Consent Banner according to config & stored choice
+            // Render / update visitor Cookie Consent Banner & localized modals according to config & active language
+            localizeCookiesAndGdprUI(typeof currentLang !== 'undefined' ? currentLang : 'cs');
             renderCookieConsentBanner(false);
 
             // Safe auto-redirect from *.github.io to purchased custom domain (only if explicitly enabled)
@@ -16371,9 +16439,303 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
         }
 
         // ============================================================
-        // COOKIES CONSENT & GDPR PRIVACY ENGINE
+        // FAVICON UPLOAD, LIVE PREVIEW & APPLICATION
+        // ============================================================
+        const DEFAULT_SVG_FAVICON_DATA_URL = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E";
+
+        function normalizeFaviconUrl(raw) {
+            const val = String(raw || '').trim();
+            if (!val) return '';
+            if (/^data:image\/(png|jpeg|jpg|webp|svg\+xml|x-icon|vnd\.microsoft\.icon|gif);base64,/i.test(val)) return val;
+            if (/^data:image\/svg\+xml,/i.test(val)) return val;
+            if (/^https?:\/\/\S+$/i.test(val)) return val;
+            return '';
+        }
+
+        function applySiteFavicon(rawUrl) {
+            if (typeof document === 'undefined') return;
+            const safeUrl = normalizeFaviconUrl(rawUrl) || DEFAULT_SVG_FAVICON_DATA_URL;
+            const iconLink = document.getElementById('seo-favicon-link');
+            const appleLink = document.getElementById('seo-apple-touch-icon');
+            if (iconLink) {
+                iconLink.setAttribute('href', safeUrl);
+                if (safeUrl.startsWith('data:image/svg+xml')) iconLink.setAttribute('type', 'image/svg+xml');
+                else if (safeUrl.startsWith('data:image/png') || /\.png(\?|$)/i.test(safeUrl)) iconLink.setAttribute('type', 'image/png');
+                else if (/\.ico(\?|$)/i.test(safeUrl) || safeUrl.includes('x-icon')) iconLink.setAttribute('type', 'image/x-icon');
+                else iconLink.removeAttribute ? iconLink.removeAttribute('type') : iconLink.setAttribute('type', '');
+            }
+            if (appleLink) {
+                appleLink.setAttribute('href', safeUrl);
+            }
+        }
+
+        function updateSeoFaviconPreview(cfgInput) {
+            const cfg = cfgInput || getNormalizedSeoDomainConfig();
+            const safeUrl = normalizeFaviconUrl(cfg.faviconUrl) || DEFAULT_SVG_FAVICON_DATA_URL;
+            const isCustom = !!normalizeFaviconUrl(cfg.faviconUrl);
+            const tabIconEl = document.getElementById('seo-favicon-preview-img');
+            const tabTitleEl = document.getElementById('seo-favicon-preview-title');
+            const serpIconEl = document.getElementById('seo-serp-favicon');
+            const badgeEl = document.getElementById('seo-favicon-status-badge');
+            if (tabIconEl) tabIconEl.setAttribute('src', safeUrl);
+            if (tabTitleEl) tabTitleEl.textContent = (cfg.siteTitle || 'Central Europe e-MTB Tour 2027').slice(0, 38);
+            if (serpIconEl) serpIconEl.setAttribute('src', safeUrl);
+            if (badgeEl) {
+                badgeEl.textContent = isCustom ? 'Vlastní favicon ✓' : 'Výchozí ikona';
+                badgeEl.className = isCustom
+                    ? 'text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                    : 'text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-400 border border-slate-700';
+            }
+        }
+
+        function handleSeoFaviconUpload(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const urlEl = document.getElementById('seo-favicon-url');
+            const infoEl = document.getElementById('seo-favicon-file-info');
+
+            const isSvgOrIco = /image\/(svg\+xml|x-icon|vnd\.microsoft\.icon)/i.test(file.type) || /\.(svg|ico)$/i.test(file.name || '');
+            const isImage = (file.type && file.type.startsWith('image/')) || isSvgOrIco;
+            if (!isImage) {
+                showModal("Neplatný formát faviconu", "Nahrajte prosím obrázek PNG, SVG, ICO, WebP nebo JPG.");
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const rawDataUrl = String(e.target.result || '');
+                if (isSvgOrIco) {
+                    if (rawDataUrl.length > 90000) {
+                        showModal("Soubor je příliš velký", "SVG nebo ICO favicon by měl mít maximálně 65 KB. Použijte prosím menší ikonu nebo PNG.");
+                        event.target.value = '';
+                        return;
+                    }
+                    if (urlEl) urlEl.value = rawDataUrl;
+                    if (infoEl) infoEl.textContent = `Favicon nahrán (${Math.max(1, Math.round(rawDataUrl.length * 0.75 / 1024))} KB) ✓`;
+                    applySiteFavicon(rawDataUrl);
+                    previewSeoDomainLive();
+                    event.target.value = '';
+                    return;
+                }
+
+                // Optimize PNG/JPG/WebP cleanly to crisp 64x64 square PNG (keeps Firebase payload tiny)
+                const img = new Image();
+                img.onload = function() {
+                    const size = 64;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const scale = Math.min(size / img.width, size / img.height);
+                    const drawW = Math.round(img.width * scale);
+                    const drawH = Math.round(img.height * scale);
+                    const dx = Math.round((size - drawW) / 2);
+                    const dy = Math.round((size - drawH) / 2);
+                    ctx.clearRect(0, 0, size, size);
+                    ctx.drawImage(img, dx, dy, drawW, drawH);
+                    const optimized = canvas.toDataURL('image/png');
+                    if (urlEl) urlEl.value = optimized;
+                    if (infoEl) {
+                        const kb = Math.max(1, Math.round((optimized.length * 0.75) / 1024));
+                        infoEl.textContent = `Favicon optimalizován (64×64 PNG, cca ${kb} KB) ✓`;
+                    }
+                    applySiteFavicon(optimized);
+                    previewSeoDomainLive();
+                    event.target.value = '';
+                };
+                img.onerror = function() {
+                    showModal("Chyba obrázku", "Nepodařilo se načíst vybraný obrázek pro favicon.");
+                    event.target.value = '';
+                };
+                img.src = rawDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearSeoFavicon() {
+            const urlEl = document.getElementById('seo-favicon-url');
+            const infoEl = document.getElementById('seo-favicon-file-info');
+            if (urlEl) urlEl.value = '';
+            if (infoEl) infoEl.textContent = 'Obnovena výchozí ikona (nezapomeňte uložit).';
+            applySiteFavicon('');
+            previewSeoDomainLive();
+        }
+
+        // ============================================================
+        // COOKIES CONSENT & GDPR PRIVACY ENGINE (MULTILINGUAL CS/SK/PL/DE/EN)
         // ============================================================
         const COOKIE_CONSENT_STORAGE_KEY = 'ce_emtb_cookie_consent_v1';
+        const cookiesGdprTranslationCache = new Map();
+
+        function getCookiesGdprI18n(langInput) {
+            const l = String(langInput || (typeof currentLang !== 'undefined' ? currentLang : 'cs') || 'cs').toLowerCase();
+            const dict = {
+                cs: {
+                    title: 'Používáme soubory cookies',
+                    desc: 'Tento web používá nezbytné cookies pro správné fungování a volitelné analytické a mediální cookies (Google Analytics, YouTube) pro vylepšení vašeho zážitku.',
+                    gdprLink: 'Zásady GDPR',
+                    btnAccept: 'Přijmout vše',
+                    btnReject: 'Pouze nezbytné',
+                    btnSettings: 'Nastavení cookies',
+                    modalTitle: 'Nastavení cookies & soukromí',
+                    modalSubtitle: 'Vyberte, které kategorie souborů cookies povolíte.',
+                    necessaryTitle: 'Nezbytné (technické) cookies',
+                    necessaryBadge: 'Vždy aktivní',
+                    necessaryDesc: 'Zajišťují základní chod webu, uložení jazyka, synchronizaci výsledků a zapamatování vaší volby souhlasu.',
+                    analyticsTitle: 'Analytické cookies (Google Analytics 4)',
+                    analyticsDesc: 'Pomáhají anonymně měřit návštěvnost webu a zjišťovat, které sekce a články zajímají fanoušky e-MTB nejvíce.',
+                    mediaTitle: 'Externí média & obsah (YouTube, překlady)',
+                    mediaDesc: 'Umožňují pohodlné přehrávání vložených YouTube videí ze závodů a bezplatný automatický překlad novinek.',
+                    viewGdpr: 'Zobrazit zásady GDPR',
+                    btnSaveChoices: 'Uložit moje volby',
+                    gdprModalTitle: 'Zásady ochrany osobních údajů (GDPR)',
+                    controllerLabel: 'Správce:',
+                    icoLabel: 'IČO:',
+                    addressLabel: 'Adresa:',
+                    emailLabel: 'GDPR kontakt:',
+                    btnEditCookies: 'Upravit nastavení cookies',
+                    btnClose: 'Zavřít',
+                    footerGdpr: 'GDPR',
+                    footerCookies: 'Nastavení cookies'
+                },
+                sk: {
+                    title: 'Používame súbory cookies',
+                    desc: 'Tento web používa nevyhnutné cookies pre správne fungovanie a voliteľné analytické a mediálne cookies (Google Analytics, YouTube) na vylepšenie vášho zážitku.',
+                    gdprLink: 'Zásady GDPR',
+                    btnAccept: 'Prijať všetko',
+                    btnReject: 'Iba nevyhnutné',
+                    btnSettings: 'Nastavenie cookies',
+                    modalTitle: 'Nastavenie cookies & súkromia',
+                    modalSubtitle: 'Vyberte, ktoré kategórie súborov cookies povolíte.',
+                    necessaryTitle: 'Nevyhnutné (technické) cookies',
+                    necessaryBadge: 'Vždy aktívne',
+                    necessaryDesc: 'Zaisťujú základný chod webu, uloženie jazyka, synchronizáciu výsledkov a zapamätanie vašej voľby súhlasu.',
+                    analyticsTitle: 'Analytické cookies (Google Analytics 4)',
+                    analyticsDesc: 'Pomáhajú anonymne merať návštevnosť webu a zisťovať, ktoré sekcie a články zaujímajú fanúšikov e-MTB najviac.',
+                    mediaTitle: 'Externé médiá & obsah (YouTube, preklady)',
+                    mediaDesc: 'Umožňujú pohodlné prehrávanie vložených YouTube videí z pretekov a bezplatný automatický preklad noviniek.',
+                    viewGdpr: 'Zobraziť zásady GDPR',
+                    btnSaveChoices: 'Uložiť moje voľby',
+                    gdprModalTitle: 'Zásady ochrany osobných údajov (GDPR)',
+                    controllerLabel: 'Prevádzkovateľ:',
+                    icoLabel: 'IČO:',
+                    addressLabel: 'Adresa:',
+                    emailLabel: 'GDPR kontakt:',
+                    btnEditCookies: 'Upraviť nastavenie cookies',
+                    btnClose: 'Zavrieť',
+                    footerGdpr: 'GDPR',
+                    footerCookies: 'Nastavenie cookies'
+                },
+                pl: {
+                    title: 'Używamy plików cookies',
+                    desc: 'Ta strona korzysta z niezbędnych plików cookies do prawidłowego działania oraz opcjonalnych plików analitycznych i multimedialnych (Google Analytics, YouTube), aby poprawić komfort korzystania z serwisu.',
+                    gdprLink: 'Polityka RODO / GDPR',
+                    btnAccept: 'Akceptuj wszystko',
+                    btnReject: 'Tylko niezbędne',
+                    btnSettings: 'Ustawienia cookies',
+                    modalTitle: 'Ustawienia cookies i prywatności',
+                    modalSubtitle: 'Wybierz kategorie plików cookies, na które wyrażasz zgodę.',
+                    necessaryTitle: 'Niezbędne (techniczne) pliki cookies',
+                    necessaryBadge: 'Zawsze aktywne',
+                    necessaryDesc: 'Zapewniają podstawowe działanie strony, zapis wybranego języka, synchronizację wyników i zapamiętanie Twojej decyzji.',
+                    analyticsTitle: 'Analityczne pliki cookies (Google Analytics 4)',
+                    analyticsDesc: 'Pomagają anonimowo mierzyć ruch na stronie i sprawdzać, które sekcje i artykuły najbardziej interesują fanów e-MTB.',
+                    mediaTitle: 'Zewnętrzne media i treści (YouTube, tłumaczenia)',
+                    mediaDesc: 'Umożliwiają wygodne odtwarzanie osadzonych filmów YouTube z wyścigów oraz automatyczne tłumaczenie artykułów.',
+                    viewGdpr: 'Zobacz politykę RODO',
+                    btnSaveChoices: 'Zapisz moje wybory',
+                    gdprModalTitle: 'Polityka prywatności (RODO / GDPR)',
+                    controllerLabel: 'Administrator:',
+                    icoLabel: 'NIP / ID:',
+                    addressLabel: 'Adres:',
+                    emailLabel: 'Kontakt RODO:',
+                    btnEditCookies: 'Zmień ustawienia cookies',
+                    btnClose: 'Zamknij',
+                    footerGdpr: 'RODO / GDPR',
+                    footerCookies: 'Ustawienia cookies'
+                },
+                de: {
+                    title: 'Wir verwenden Cookies',
+                    desc: 'Diese Website verwendet notwendige Cookies für den technischen Betrieb sowie optionale Analyse- und Medien-Cookies (Google Analytics, YouTube), um Ihr Erlebnis zu verbessern.',
+                    gdprLink: 'Datenschutz (DSGVO)',
+                    btnAccept: 'Alle akzeptieren',
+                    btnReject: 'Nur notwendige',
+                    btnSettings: 'Cookie-Einstellungen',
+                    modalTitle: 'Cookie- & Datenschutzeinstellungen',
+                    modalSubtitle: 'Wählen Sie aus, welche Cookie-Kategorien Sie zulassen möchten.',
+                    necessaryTitle: 'Notwendige (technische) Cookies',
+                    necessaryBadge: 'Immer aktiv',
+                    necessaryDesc: 'Gewährleisten die Grundfunktionen der Website, die Sprachauswahl, die Ergebnissynchronisierung und das Speichern Ihrer Einwilligung.',
+                    analyticsTitle: 'Analyse-Cookies (Google Analytics 4)',
+                    analyticsDesc: 'Helfen uns anonym die Besucherzahlen zu messen und zu verstehen, welche Bereiche und Artikel e-MTB-Fans am meisten interessieren.',
+                    mediaTitle: 'Externe Medien & Inhalte (YouTube, Übersetzungen)',
+                    mediaDesc: 'Ermöglichen die Wiedergabe eingebetteter YouTube-Rennvideos sowie die automatische Übersetzung von News-Artikeln.',
+                    viewGdpr: 'Datenschutzerklärung (DSGVO)',
+                    btnSaveChoices: 'Meine Auswahl speichern',
+                    gdprModalTitle: 'Datenschutzerklärung (DSGVO / GDPR)',
+                    controllerLabel: 'Verantwortlicher:',
+                    icoLabel: 'Reg.-Nr.:',
+                    addressLabel: 'Adresse:',
+                    emailLabel: 'Datenschutz-Kontakt:',
+                    btnEditCookies: 'Cookie-Einstellungen ändern',
+                    btnClose: 'Schließen',
+                    footerGdpr: 'Datenschutz (DSGVO)',
+                    footerCookies: 'Cookie-Einstellungen'
+                },
+                en: {
+                    title: 'We use cookies',
+                    desc: 'This website uses essential cookies for proper operation and optional analytics & media cookies (Google Analytics, YouTube) to improve your experience.',
+                    gdprLink: 'Privacy Policy (GDPR)',
+                    btnAccept: 'Accept all',
+                    btnReject: 'Essential only',
+                    btnSettings: 'Cookie settings',
+                    modalTitle: 'Cookie & Privacy Settings',
+                    modalSubtitle: 'Choose which categories of cookies you would like to allow.',
+                    necessaryTitle: 'Essential (technical) cookies',
+                    necessaryBadge: 'Always active',
+                    necessaryDesc: 'Ensure core site functionality, language preference, live results sync, and storing your consent choice.',
+                    analyticsTitle: 'Analytics cookies (Google Analytics 4)',
+                    analyticsDesc: 'Help us anonymously measure website traffic and learn which sections and articles e-MTB fans enjoy most.',
+                    mediaTitle: 'External media & content (YouTube, translations)',
+                    mediaDesc: 'Enable playback of embedded YouTube race videos and free automatic news translation.',
+                    viewGdpr: 'View Privacy Policy (GDPR)',
+                    btnSaveChoices: 'Save my choices',
+                    gdprModalTitle: 'Privacy Policy (GDPR)',
+                    controllerLabel: 'Controller:',
+                    icoLabel: 'Company ID:',
+                    addressLabel: 'Address:',
+                    emailLabel: 'GDPR contact:',
+                    btnEditCookies: 'Manage cookie settings',
+                    btnClose: 'Close',
+                    footerGdpr: 'Privacy (GDPR)',
+                    footerCookies: 'Cookie settings'
+                }
+            };
+            return dict[l] || dict.cs;
+        }
+
+        function localizeCookiesAndGdprUI(langInput) {
+            const ui = getCookiesGdprI18n(langInput);
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setTxt('cookie-banner-gdpr-link', ui.gdprLink);
+            setTxt('cookie-modal-title', ui.modalTitle);
+            setTxt('cookie-modal-subtitle', ui.modalSubtitle);
+            setTxt('cookie-modal-necessary-title', ui.necessaryTitle);
+            setTxt('cookie-modal-necessary-badge', ui.necessaryBadge);
+            setTxt('cookie-modal-necessary-desc', ui.necessaryDesc);
+            setTxt('cookie-modal-analytics-title', ui.analyticsTitle);
+            setTxt('cookie-modal-analytics-desc', ui.analyticsDesc);
+            setTxt('cookie-modal-media-title', ui.mediaTitle);
+            setTxt('cookie-modal-media-desc', ui.mediaDesc);
+            setTxt('cookie-modal-view-gdpr', ui.viewGdpr);
+            setTxt('cookie-modal-btn-reject', ui.btnReject);
+            setTxt('cookie-modal-btn-save', ui.btnSaveChoices);
+            setTxt('cookie-modal-btn-accept', ui.btnAccept);
+            setTxt('gdpr-modal-title', ui.gdprModalTitle);
+            setTxt('gdpr-modal-btn-cookies-text', ui.btnEditCookies);
+            setTxt('gdpr-modal-btn-close', ui.btnClose);
+        }
 
         function getStoredCookieConsent() {
             try {
@@ -16417,14 +16779,123 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             return !!stored[category];
         }
 
-        function buildDefaultGdprPolicyText(cfgInput) {
+        function buildDefaultGdprPolicyText(cfgInput, langInput) {
             const cfg = cfgInput || getNormalizedSeoDomainConfig();
+            const l = String(langInput || 'cs').toLowerCase();
             const controller = String(cfg.gdprControllerName || cfg.author || 'Central Europe e-MTB Tour').trim();
-            const icoLine = cfg.gdprControllerId ? `\nIČO: ${cfg.gdprControllerId}` : '';
-            const addrLine = cfg.gdprControllerAddress ? `\nSídlo / adresa: ${cfg.gdprControllerAddress}` : '';
             const email = String(cfg.gdprContactEmail || cfg.contactEmail || 'info@vasedomena.cz').trim();
             const webUrl = cfg._canonicalUrl || 'https://vasedomena.cz/';
 
+            if (l === 'sk') {
+                const icoLine = cfg.gdprControllerId ? `\nIČO: ${cfg.gdprControllerId}` : '';
+                const addrLine = cfg.gdprControllerAddress ? `\nSídlo / adresa: ${cfg.gdprControllerAddress}` : '';
+                return `1. PREVÁDZKOVATEĽ OSOBNÝCH ÚDAJOV
+Prevádzkovateľom osobných údajov podľa čl. 4 bod 7 nariadenia Európskeho parlamentu a Rady (EÚ) 2016/679 (GDPR) je:
+${controller}${icoLine}${addrLine}
+Webové stránky: ${webUrl}
+Kontaktný e-mail pre záležitosti GDPR: ${email}
+
+2. AKÉ OSOBNÉ ÚDAJE SPRACÚVAME A NA AKÝ ÚČEL
+• Športové a pretekárske údaje (meno, priezvisko, ročník narodenia, štátna príslušnosť, tím, výsledky pretekov a rebríčky) – na vedenie verejných športových výsledkov a štatistík seriálu na základe oprávneného záujmu a účasti v súťaži.
+• Technické údaje a nevyhnutné cookies (uloženie vybraného jazyka webu, technický chod aplikácie a databázy Firebase) – nevyhnutné pre riadne fungovanie webu.
+• Analytické a mediálne cookies (Google Analytics 4, vložené YouTube videá) – spracúvané výlučne na základe vášho dobrovoľného súhlasu udeleného v cookie lište.
+
+3. SÚBORY COOKIES
+• Nevyhnutné cookies: vždy aktívne, bez nich nie je možné zaistiť správne fungovanie stránky a uloženie vašej voľby súhlasu.
+• Analytické cookies: pomáhajú anonymne merať návštevnosť a zlepšovať obsah webu (aktivujú sa až po vašom súhlase).
+• Externé médiá: umožňujú prehrávanie vložených videí (napr. YouTube) a externých prvkov.
+Svoj súhlas s cookies môžete kedykoľvek zmeniť alebo odvolať kliknutím na odkaz „Nastavenie cookies“ v pätičke webu.
+
+4. PRÍJEMCOVIA ÚDAJOV A DOBA UCHOVÁVANIA
+Pre prevádzku webu využívame zabezpečené cloudové služby Google Firebase a GitHub Pages. Údaje uchovávame len po dobu nevyhnutnú na splnenie účelu (športové archívy sezóny, prípadne do odvolania súhlasu).
+
+5. VAŠE PRÁVA PODĽA GDPR
+Máte právo požadovať prístup k svojim osobným údajom, ich opravu alebo vymazanie, obmedzenie spracúvania, právo namietať proti spracúvaniu, právo na prenosnosť údajov a právo kedykoľvek odvolať udelený súhlas na e-maile ${email}. Máte tiež právo podať sťažnosť na Úrad na ochranu osobných údajov SR (dataprotection.gov.sk).`;
+            }
+
+            if (l === 'pl') {
+                const icoLine = cfg.gdprControllerId ? `\nNIP / ID: ${cfg.gdprControllerId}` : '';
+                const addrLine = cfg.gdprControllerAddress ? `\nAdres: ${cfg.gdprControllerAddress}` : '';
+                return `1. ADMINISTRATOR DANYCH OSOBOWYCH
+Administratorem danych osobowych zgodnie z art. 4 pkt 7 Rozporządzenia (UE) 2016/679 (RODO / GDPR) jest:
+${controller}${icoLine}${addrLine}
+Strona internetowa: ${webUrl}
+E-mail kontaktowy w sprawach RODO: ${email}
+
+2. JAKIE DANE PRZETWARZAMY I W JAKIM CELU
+• Dane sportowe i wyścigowe (imię, nazwisko, rocznik, narodowość, zespół, wyniki wyścigów i rankingi) – w celu prowadzenia publicznych klasyfikacji i statystyk serii na podstawie prawnie uzasadnionego interesu oraz udziału w zawodach.
+• Dane techniczne i niezbędne pliki cookies (zapis wybranego języka, działanie aplikacji i bazy Firebase) – niezbędne do prawidłowego funkcjonowania serwisu.
+• Analityczne i multimedialne pliki cookies (Google Analytics 4, osadzone filmy YouTube) – przetwarzane wyłącznie na podstawie Twojej dobrowolnej zgody wyrażonej w banerze cookies.
+
+3. PLIKI COOKIES
+• Niezbędne pliki cookies: zawsze aktywne, zapewniają prawidłowe działanie strony i zapamiętanie wyboru zgody.
+• Analityczne pliki cookies: pomagają anonimowo mierzyć ruch i ulepszać treści (aktywowane wyłącznie po wyrażeniu zgody).
+• Zewnętrzne media: umożliwiają odtwarzanie osadzonych filmów (np. YouTube) oraz tłumaczeń.
+Swoją zgodę możesz w każdej chwili zmienić lub wycofać, klikając link „Ustawienia cookies“ w stopce strony.
+
+4. ODBIORCY DANYCH I OKRES PRZECHOWYWANIA
+Do działania strony wykorzystujemy zabezpieczone usługi chmurowe Google Firebase oraz GitHub Pages. Dane przechowujemy wyłącznie przez okres niezbędny do realizacji celu (archiwum sportowe sezonu lub do wycofania zgody).
+
+5. TWOJE PRAWA ZGODNIE Z RODO
+Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, prawo do wniesienia sprzeciwu, przenoszenia danych oraz wycofania zgody w dowolnym momencie pod adresem ${email}. Przysługuje Ci również prawo wniesienia skargi do organu nadzorczego (UODO).`;
+            }
+
+            if (l === 'de') {
+                const icoLine = cfg.gdprControllerId ? `\nReg.-Nr.: ${cfg.gdprControllerId}` : '';
+                const addrLine = cfg.gdprControllerAddress ? `\nAdresse: ${cfg.gdprControllerAddress}` : '';
+                return `1. VERANTWORTLICHER FÜR DIE DATENVERARBEITUNG
+Verantwortlicher im Sinne von Art. 4 Nr. 7 der Datenschutz-Grundverordnung (EU) 2016/679 (DSGVO) ist:
+${controller}${icoLine}${addrLine}
+Website: ${webUrl}
+Kontakt-E-Mail für Datenschutzanfragen: ${email}
+
+2. WELCHE DATEN WIR VERARBEITEN UND ZU WELCHEM ZWECK
+• Sport- und Renn-Daten (Vorname, Nachname, Jahrgang, Nationalität, Team, Rennergebnisse und Ranglisten) – zur Veröffentlichung von Ranglisten und Statistiken der Rennserie aufgrund berechtigten Interesses und der Wettbewerbsteilnahme.
+• Technische Daten und notwendige Cookies (Speicherung der Sprachauswahl, technischer Betrieb der Web-App und Firebase-Datenbank) – erforderlich für den ordnungsgemäßen Betrieb der Website.
+• Analyse- und Medien-Cookies (Google Analytics 4, eingebettete YouTube-Videos) – werden ausschließlich auf Grundlage Ihrer freiwilligen Einwilligung über das Cookie-Banner verarbeitet.
+
+3. COOKIES
+• Notwendige Cookies: immer aktiv, erforderlich für die Grundfunktionen der Website und zur Speicherung Ihrer Einwilligung.
+• Analyse-Cookies: helfen, Besucherzahlen anonym zu erfassen und die Inhalte zu verbessern (erst nach Ihrer Einwilligung aktiv).
+• Externe Medien: ermöglichen die Wiedergabe eingebetteter Videos (z. B. YouTube) und automatischer Übersetzungen.
+Sie können Ihre Cookie-Einwilligung jederzeit über den Link „Cookie-Einstellungen“ in der Fußzeile ändern oder widerrufen.
+
+4. EMPFÄNGER UND SPEICHERDAUER
+Für den Betrieb der Website nutzen wir die sicheren Cloud-Dienste Google Firebase und GitHub Pages. Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck erforderlich ist (Saisonarchiv oder bis zum Widerruf Ihrer Einwilligung).
+
+5. IHRE RECHTE NACH DER DSGVO
+Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch, Datenübertragbarkeit sowie jederzeitigen Widerruf Ihrer Einwilligung per E-Mail an ${email}. Zudem besteht ein Beschwerderecht bei der zuständigen Datenschutzaufsichtsbehörde.`;
+            }
+
+            if (l === 'en') {
+                const icoLine = cfg.gdprControllerId ? `\nCompany ID: ${cfg.gdprControllerId}` : '';
+                const addrLine = cfg.gdprControllerAddress ? `\nAddress: ${cfg.gdprControllerAddress}` : '';
+                return `1. DATA CONTROLLER
+The data controller pursuant to Article 4(7) of Regulation (EU) 2016/679 (GDPR) is:
+${controller}${icoLine}${addrLine}
+Website: ${webUrl}
+Privacy / GDPR contact email: ${email}
+
+2. WHAT DATA WE PROCESS AND WHY
+• Sports & race data (name, birth year, nationality, team, race results, and standings) – used to publish public race standings and series statistics based on legitimate interest and competition participation.
+• Technical data & essential cookies (selected site language, core web application functionality, and Firebase synchronization) – strictly necessary for the website to operate properly.
+• Analytics & media cookies (Google Analytics 4, embedded YouTube videos) – processed strictly based on your voluntary consent given in the cookie banner.
+
+3. COOKIES
+• Essential cookies: always active, required for core site functionality and remembering your consent choice.
+• Analytics cookies: help us anonymously measure traffic and improve content (activated only after your consent).
+• External media: allow playback of embedded videos (e.g. YouTube) and external content.
+You may change or withdraw your cookie consent at any time by clicking “Cookie settings” in the website footer.
+
+4. RECIPIENTS & RETENTION PERIOD
+We use secure cloud infrastructure from Google Firebase and GitHub Pages to operate the website. Data is retained only for as long as necessary to fulfill its purpose (season sports archives or until consent is withdrawn).
+
+5. YOUR RIGHTS UNDER GDPR
+You have the right to request access to your personal data, rectification or erasure, restriction of processing, objection, data portability, and the right to withdraw consent at any time via ${email}. You also have the right to lodge a complaint with a supervisory data protection authority.`;
+            }
+
+            const icoLine = cfg.gdprControllerId ? `\nIČO: ${cfg.gdprControllerId}` : '';
+            const addrLine = cfg.gdprControllerAddress ? `\nSídlo / adresa: ${cfg.gdprControllerAddress}` : '';
             return `1. SPRÁVCE OSOBNÍCH ÚDAJŮ
 Správcem osobních údajů podle čl. 4 bod 7 nařízení Evropského parlamentu a Rady (EU) 2016/679 (GDPR) je:
 ${controller}${icoLine}${addrLine}
@@ -16457,7 +16928,7 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
             seoDomainConfig = prevCfg;
             const el = document.getElementById('seo-gdpr-policy-text');
             if (el) {
-                el.value = buildDefaultGdprPolicyText(cfg);
+                el.value = buildDefaultGdprPolicyText(cfg, 'cs');
             }
             previewSeoDomainLive();
         }
@@ -16476,9 +16947,35 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
             previewSeoDomainLive();
         }
 
+        function resolveLocalizedCookieField(rawValue, defaultCsValue, localizedDefault, targetLang, onAsyncTranslated) {
+            const val = String(rawValue || '').trim();
+            const tl = String(targetLang || 'cs').toLowerCase();
+            if (tl === 'cs') return val || defaultCsValue;
+            if (!val || val === defaultCsValue) return localizedDefault;
+            const cacheKey = `${tl}|${val}`;
+            if (cookiesGdprTranslationCache.has(cacheKey)) {
+                return cookiesGdprTranslationCache.get(cacheKey);
+            }
+            if (typeof translateTextFreeToLang === 'function') {
+                translateTextFreeToLang(val, tl).then(res => {
+                    if (res && res.text && res.translated) {
+                        cookiesGdprTranslationCache.set(cacheKey, res.text);
+                        if (typeof onAsyncTranslated === 'function' && String(currentLang || 'cs').toLowerCase() === tl) {
+                            onAsyncTranslated(res.text);
+                        }
+                    }
+                }).catch(() => { /* fallback stays visible */ });
+            }
+            return localizedDefault;
+        }
+
         function renderCookieConsentBanner(forcePreview = false) {
             const banner = document.getElementById('cookie-consent-banner');
             if (!banner) return;
+            const activeLang = forcePreview ? 'cs' : String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase();
+            const ui = getCookiesGdprI18n(activeLang);
+            localizeCookiesAndGdprUI(activeLang);
+
             const cfg = forcePreview
                 ? (() => {
                     const prevCfg = seoDomainConfig;
@@ -16513,11 +17010,21 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
             const btnReject = document.getElementById('cookie-banner-btn-reject');
             const btnSettings = document.getElementById('cookie-banner-btn-settings');
 
-            if (titleEl) titleEl.textContent = cfg.cookiesTitle || defaultSeoDomainConfig.cookiesTitle;
-            if (descEl) descEl.textContent = cfg.cookiesDescription || defaultSeoDomainConfig.cookiesDescription;
-            if (btnAccept) btnAccept.textContent = cfg.cookiesAcceptAllLabel || defaultSeoDomainConfig.cookiesAcceptAllLabel;
-            if (btnReject) btnReject.textContent = cfg.cookiesRejectLabel || defaultSeoDomainConfig.cookiesRejectLabel;
-            if (btnSettings) btnSettings.textContent = cfg.cookiesSettingsLabel || defaultSeoDomainConfig.cookiesSettingsLabel;
+            if (titleEl) {
+                titleEl.textContent = resolveLocalizedCookieField(cfg.cookiesTitle, defaultSeoDomainConfig.cookiesTitle, ui.title, activeLang, txt => { titleEl.textContent = txt; });
+            }
+            if (descEl) {
+                descEl.textContent = resolveLocalizedCookieField(cfg.cookiesDescription, defaultSeoDomainConfig.cookiesDescription, ui.desc, activeLang, txt => { descEl.textContent = txt; });
+            }
+            if (btnAccept) {
+                btnAccept.textContent = resolveLocalizedCookieField(cfg.cookiesAcceptAllLabel, defaultSeoDomainConfig.cookiesAcceptAllLabel, ui.btnAccept, activeLang, txt => { btnAccept.textContent = txt; });
+            }
+            if (btnReject) {
+                btnReject.textContent = resolveLocalizedCookieField(cfg.cookiesRejectLabel, defaultSeoDomainConfig.cookiesRejectLabel, ui.btnReject, activeLang, txt => { btnReject.textContent = txt; });
+            }
+            if (btnSettings) {
+                btnSettings.textContent = resolveLocalizedCookieField(cfg.cookiesSettingsLabel, defaultSeoDomainConfig.cookiesSettingsLabel, ui.btnSettings, activeLang, txt => { btnSettings.textContent = txt; });
+            }
         }
 
         function previewCookieBannerInAdmin() {
@@ -16539,6 +17046,7 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
         function openCookiePreferencesModal() {
             const modal = document.getElementById('cookie-settings-modal');
             if (!modal) return;
+            localizeCookiesAndGdprUI(typeof currentLang !== 'undefined' ? currentLang : 'cs');
             const stored = getStoredCookieConsent();
             const analyticsEl = document.getElementById('cookie-pref-analytics');
             const mediaEl = document.getElementById('cookie-pref-media');
@@ -16569,6 +17077,10 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
             const bodyEl = document.getElementById('gdpr-modal-policy-body');
             if (!modal) return;
 
+            const activeLang = useFormDraft ? 'cs' : String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase();
+            const ui = getCookiesGdprI18n(activeLang);
+            localizeCookiesAndGdprUI(activeLang);
+
             const cfg = useFormDraft
                 ? (() => {
                     const prevCfg = seoDomainConfig;
@@ -16582,14 +17094,36 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
             const controller = String(cfg.gdprControllerName || cfg.author || 'Central Europe e-MTB Tour').trim();
             const gdprEmail = String(cfg.gdprContactEmail || cfg.contactEmail || '').trim();
             const metaItems = [];
-            metaItems.push(`<span><strong class="text-slate-200">Správce:</strong> ${escapeHtml(controller)}</span>`);
-            if (cfg.gdprControllerId) metaItems.push(`<span><strong class="text-slate-200">IČO:</strong> ${escapeHtml(cfg.gdprControllerId)}</span>`);
-            if (cfg.gdprControllerAddress) metaItems.push(`<span><strong class="text-slate-200">Adresa:</strong> ${escapeHtml(cfg.gdprControllerAddress)}</span>`);
-            if (gdprEmail) metaItems.push(`<span><strong class="text-slate-200">GDPR kontakt:</strong> <a href="mailto:${escapeHtml(gdprEmail)}" class="text-amber-300 underline">${escapeHtml(gdprEmail)}</a></span>`);
+            metaItems.push(`<span><strong class="text-slate-200">${escapeHtml(ui.controllerLabel)}</strong> ${escapeHtml(controller)}</span>`);
+            if (cfg.gdprControllerId) metaItems.push(`<span><strong class="text-slate-200">${escapeHtml(ui.icoLabel)}</strong> ${escapeHtml(cfg.gdprControllerId)}</span>`);
+            if (cfg.gdprControllerAddress) metaItems.push(`<span><strong class="text-slate-200">${escapeHtml(ui.addressLabel)}</strong> ${escapeHtml(cfg.gdprControllerAddress)}</span>`);
+            if (gdprEmail) metaItems.push(`<span><strong class="text-slate-200">${escapeHtml(ui.emailLabel)}</strong> <a href="mailto:${escapeHtml(gdprEmail)}" class="text-amber-300 underline">${escapeHtml(gdprEmail)}</a></span>`);
             if (metaEl) metaEl.innerHTML = metaItems.join(' <span class="text-slate-600">•</span> ');
 
-            const policyText = String(cfg.gdprPolicyText || '').trim() || buildDefaultGdprPolicyText(cfg);
-            if (bodyEl) bodyEl.textContent = policyText;
+            const rawCustomText = String(cfg.gdprPolicyText || '').trim();
+            const defaultCsText = buildDefaultGdprPolicyText(cfg, 'cs').trim();
+            const isDefaultOrEmpty = !rawCustomText || rawCustomText === defaultCsText;
+
+            if (activeLang === 'cs' || isDefaultOrEmpty) {
+                if (bodyEl) bodyEl.textContent = isDefaultOrEmpty ? buildDefaultGdprPolicyText(cfg, activeLang) : rawCustomText;
+            } else {
+                const cacheKey = `gdpr|${activeLang}|${rawCustomText}`;
+                if (cookiesGdprTranslationCache.has(cacheKey)) {
+                    if (bodyEl) bodyEl.textContent = cookiesGdprTranslationCache.get(cacheKey);
+                } else {
+                    if (bodyEl) bodyEl.textContent = buildDefaultGdprPolicyText(cfg, activeLang);
+                    if (typeof translateTextFreeToLang === 'function') {
+                        translateTextFreeToLang(rawCustomText, activeLang).then(res => {
+                            if (res && res.text && res.translated) {
+                                cookiesGdprTranslationCache.set(cacheKey, res.text);
+                                if (bodyEl && !modal.classList.contains('hidden') && String(currentLang || 'cs').toLowerCase() === activeLang) {
+                                    bodyEl.textContent = res.text;
+                                }
+                            }
+                        }).catch(() => { /* keep native localized template */ });
+                    }
+                }
+            }
             modal.classList.remove('hidden');
         }
 
@@ -16685,12 +17219,14 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
 
         function generateStaticSeoHeadSnippet(cfg) {
             const escAttr = (v) => String(v || '').replace(/"/g, '&quot;');
+            const httpFavicon = /^https?:\/\//i.test(cfg.faviconUrl || '') ? cfg.faviconUrl : '';
             return [
                 `<title>${escAttr(cfg.siteTitle)}</title>`,
                 `<meta name="description" content="${escAttr(cfg.metaDescription)}">`,
                 `<meta name="keywords" content="${escAttr(cfg.keywords)}">`,
                 `<meta name="robots" content="${cfg.robotsIndex !== false ? 'index, follow' : 'noindex, nofollow'}">`,
                 `<link rel="canonical" href="${escAttr(cfg._canonicalUrl)}">`,
+                httpFavicon ? `<link rel="icon" href="${escAttr(httpFavicon)}">` : '',
                 cfg.googleSiteVerification ? `<meta name="google-site-verification" content="${escAttr(cfg.googleSiteVerification)}">` : '',
                 `<meta property="og:title" content="${escAttr(cfg.siteTitle)}">`,
                 `<meta property="og:description" content="${escAttr(cfg.metaDescription)}">`,
@@ -16709,6 +17245,7 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
                 keywords: getV('seo-keywords', defaultSeoDomainConfig.keywords),
                 robotsIndex: getC('seo-robots-index', true),
                 author: getV('seo-author', defaultSeoDomainConfig.author),
+                faviconUrl: normalizeFaviconUrl(getV('seo-favicon-url', '')),
                 ogImageUrl: getV('seo-og-image', ''),
                 googleSiteVerification: getV('seo-google-verification-input', ''),
                 googleAnalyticsId: getV('seo-ga4-id', ''),
@@ -16768,6 +17305,7 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
             if (serpUrlEl) serpUrlEl.textContent = cfg._canonicalUrl.replace(/\/$/, '');
             if (serpTitleEl) serpTitleEl.textContent = cfg.siteTitle || 'Central Europe e-MTB Tour 2027';
             if (serpDescEl) serpDescEl.textContent = cfg.metaDescription || '';
+            updateSeoFaviconPreview(cfg);
             if (customMxWrap) customMxWrap.classList.toggle('hidden', cfg.emailProvider !== 'custom');
 
             if (cookiesStatusBadge) {
@@ -16823,6 +17361,7 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
             setV('seo-keywords', cfg.keywords);
             setC('seo-robots-index', cfg.robotsIndex !== false);
             setV('seo-author', cfg.author);
+            setV('seo-favicon-url', cfg.faviconUrl || '');
             setV('seo-og-image', cfg.ogImageUrl);
             setV('seo-google-verification-input', cfg.googleSiteVerification);
             setV('seo-ga4-id', cfg.googleAnalyticsId);
