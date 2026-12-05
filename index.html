@@ -4696,6 +4696,121 @@
                         </div>
                     </div>
 
+                    <!-- AI Price Watch: Scheduled (by day) & Manual Internet Price & Discount Checker -->
+                    <div id="admin-emtb-price-watch-card" class="bg-gradient-to-br from-emerald-950/35 via-slate-900/90 to-rose-950/25 border border-emerald-400/35 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div>
+                                <h4 class="text-sm sm:text-base font-black text-white flex items-center gap-2 flex-wrap">
+                                    <span class="w-7 h-7 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 inline-flex items-center justify-center text-xs shrink-0">
+                                        <i class="fa-solid fa-tags"></i>
+                                    </span>
+                                    <span>AI Cenový hlídač e-biků – Automatická (dle dne) &amp; Ruční aktualizace cen a slev</span>
+                                </h4>
+                                <p class="text-[11px] text-slate-400 mt-1">
+                                    Prohledá internet (Google Search / Gemini) pro <strong>všechny uložené e-biky</strong>, zjistí aktivní slevy a automaticky doplní odkaz na obchod s nejlepší cenou pro diváky.
+                                </p>
+                            </div>
+                            <span id="admin-emtb-pw-last-run" class="px-3 py-1.5 rounded-xl bg-slate-950/85 border border-slate-700 text-[11px] font-bold text-amber-300 whitespace-nowrap self-start lg:self-center">Kontrola cen zatím neběžela</span>
+                        </div>
+
+                        <!-- Schedule & Gemini API Settings -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 bg-slate-950/65 border border-slate-800 rounded-2xl p-3.5">
+                            <div class="lg:col-span-3 flex items-center">
+                                <label class="inline-flex items-center gap-2.5 cursor-pointer text-xs font-black text-emerald-300">
+                                    <input type="checkbox" id="admin-emtb-pw-autorun" class="w-4 h-4 rounded accent-emerald-400">
+                                    <span>Automaticky spouštět dle dne</span>
+                                </label>
+                            </div>
+                            <div class="lg:col-span-3">
+                                <label class="block text-[10px] uppercase font-black text-slate-400 mb-1">Režim plánování</label>
+                                <select id="admin-emtb-pw-mode" onchange="handleAdminEmtbPwModeChange()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-emerald-400 outline-none">
+                                    <option value="interval">Podle intervalu (každých N dní)</option>
+                                    <option value="weekday">Konkrétní den v týdnu</option>
+                                </select>
+                            </div>
+                            <div id="admin-emtb-pw-interval-wrap" class="lg:col-span-2">
+                                <label class="block text-[10px] uppercase font-black text-slate-400 mb-1">Frekvence</label>
+                                <select id="admin-emtb-pw-interval" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-emerald-400 outline-none">
+                                    <option value="1">Každý den (1 den)</option>
+                                    <option value="2">Každé 2 dny</option>
+                                    <option value="3" selected>Každé 3 dny</option>
+                                    <option value="7">Každý týden (7 dní)</option>
+                                    <option value="14">Každých 14 dní</option>
+                                </select>
+                            </div>
+                            <div id="admin-emtb-pw-weekday-wrap" class="hidden lg:col-span-2">
+                                <label class="block text-[10px] uppercase font-black text-slate-400 mb-1">Den v týdnu</label>
+                                <select id="admin-emtb-pw-weekday" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-emerald-400 outline-none">
+                                    <option value="1">Pondělí</option>
+                                    <option value="2">Úterý</option>
+                                    <option value="3">Středa</option>
+                                    <option value="4">Čtvrtek</option>
+                                    <option value="5">Pátek</option>
+                                    <option value="6">Sobota</option>
+                                    <option value="7">Neděle</option>
+                                </select>
+                            </div>
+                            <div class="lg:col-span-4">
+                                <label class="block text-[10px] uppercase font-black text-amber-300 mb-1 flex items-center justify-between">
+                                    <span>Gemini API klíč (pro plný automat)</span>
+                                    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[10px] text-sky-300 hover:text-sky-200 underline normal-case font-bold">Získat zdarma →</a>
+                                </label>
+                                <input type="password" id="admin-emtb-pw-apikey" autocomplete="off" placeholder="AIza... (uloženo jen lokálně v prohlížeči)" class="w-full bg-slate-800 border border-slate-700 text-amber-200 rounded-xl p-2 text-xs font-mono focus:border-amber-400 outline-none">
+                            </div>
+
+                            <div class="sm:col-span-2 lg:col-span-6">
+                                <label class="block text-[10px] uppercase font-black text-slate-400 mb-1">Sledované trhy a e-shopy</label>
+                                <input type="text" id="admin-emtb-pw-regions" placeholder="CZ, SK, DE, PL, AT, EU (Bikero, Mojekolo, Bike-Discount, Bike24, Koloshop…)" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2 text-xs font-medium focus:border-emerald-400 outline-none">
+                            </div>
+                            <div class="sm:col-span-2 lg:col-span-6">
+                                <label class="block text-[10px] uppercase font-black text-slate-400 mb-1">Vlastní doplnění promptu (volitelné)</label>
+                                <input type="text" id="admin-emtb-pw-notes" placeholder="např. Preferuj skladem velikosti M/L a ověřené EU e-shopy s doručením do ČR/SR" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2 text-xs font-medium focus:border-emerald-400 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="saveAdminEmtbPriceWatchSettings()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-floppy-disk text-emerald-400"></i> Uložit plánovač
+                                </button>
+                                <button type="button" onclick="copyAdminEmtbBulkPricePrompt()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/35 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                                    <i class="fa-regular fa-copy"></i> Zkopírovat hromadný prompt (bez API klíče)
+                                </button>
+                                <button type="button" onclick="toggleAdminEmtbPricePromptPreview()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/35 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-code"></i> Náhled promptu
+                                </button>
+                            </div>
+                            <button type="button" id="admin-emtb-pw-run-btn" onclick="runAdminEmtbPriceWatchNow(false)" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg shadow-emerald-500/20 transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass-dollar"></i> Spustit kontrolu cen všech e-biků teď
+                            </button>
+                        </div>
+
+                        <div id="admin-emtb-pw-status" class="hidden"></div>
+
+                        <!-- Collapsible Bulk Prompt Preview -->
+                        <div id="admin-emtb-pw-prompt-preview" class="hidden bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-emerald-300">
+                                <span>Připravený prompt pro kontrolu cen a slev všech e-biků (pro Gemini / vyhledávání na internetu):</span>
+                                <button type="button" onclick="toggleAdminEmtbPricePromptPreview()" class="text-slate-400 hover:text-white underline">Skrýt</button>
+                            </div>
+                            <pre id="admin-emtb-pw-prompt-code" class="text-[11px] text-slate-300 font-mono whitespace-pre-wrap max-h-60 overflow-y-auto bg-slate-900/80 p-3 rounded-lg border border-slate-800"></pre>
+                        </div>
+
+                        <!-- Manual Bulk JSON Paste Box (works without any API key) -->
+                        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+                            <div class="text-[11px] font-bold text-slate-300 flex items-center justify-between gap-2 flex-wrap">
+                                <span><i class="fa-solid fa-paste text-emerald-400 mr-1"></i> Ruční vložení JSON odpovědi z Gemini (hromadná aktualizace cen, slev a odkazů najednou):</span>
+                            </div>
+                            <textarea id="admin-emtb-pw-bulk-textarea" rows="3" placeholder='Sem vložte JSON pole s cenami, slevami a odkazy na obchody z Gemini a klikněte na „Aktualizovat ceny všech e-biků“...' class="w-full bg-slate-950/90 border border-slate-700/90 focus:border-emerald-400 text-slate-200 placeholder-slate-500 rounded-xl p-3 text-xs font-mono leading-relaxed outline-none"></textarea>
+                            <div class="flex justify-end">
+                                <button type="button" onclick="importAdminEmtbBulkPricesFromTextarea()" class="px-4 py-2 bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/45 font-black rounded-xl text-xs transition inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-bolt"></i> Aktualizovat ceny všech e-biků z JSONu
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- AI / Gemini Import Template & Auto-Fill Card -->
                     <div id="admin-emtb-import-card" class="bg-gradient-to-br from-violet-950/40 via-slate-900/90 to-slate-950/90 border border-violet-400/35 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
                         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -4811,14 +4926,52 @@
                                     <span>Orientační cena (Kč)</span>
                                     <button type="button" onclick="convertAdminEmtbPrice('czk2eur')" class="text-[10px] text-sky-300 hover:text-sky-200 underline normal-case font-bold">→ přepočítat €</button>
                                 </label>
-                                <input type="number" id="admin-emtb-price-czk" min="0" step="100" placeholder="např. 279990" class="w-full bg-slate-800 border border-slate-700 text-emerald-200 rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                                <input type="number" id="admin-emtb-price-czk" min="0" step="100" oninput="updateAdminEmtbDiscountBadgePreview()" placeholder="např. 279990" class="w-full bg-slate-800 border border-slate-700 text-emerald-200 rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
                             </div>
                             <div>
                                 <label class="block text-[11px] uppercase font-black text-sky-300 mb-1 flex items-center justify-between">
                                     <span>Orientační cena (€ / EUR)</span>
                                     <button type="button" onclick="convertAdminEmtbPrice('eur2czk')" class="text-[10px] text-emerald-300 hover:text-emerald-200 underline normal-case font-bold">→ přepočítat Kč</button>
                                 </label>
-                                <input type="number" id="admin-emtb-price-eur" min="0" step="10" placeholder="např. 10999" class="w-full bg-slate-800 border border-slate-700 text-sky-200 rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                                <input type="number" id="admin-emtb-price-eur" min="0" step="10" oninput="updateAdminEmtbDiscountBadgePreview()" placeholder="např. 10999" class="w-full bg-slate-800 border border-slate-700 text-sky-200 rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Row 2B: Sale / Best Online Price & Where to Buy -->
+                        <div class="bg-gradient-to-r from-rose-950/30 via-slate-950/80 to-emerald-950/25 border border-rose-500/30 rounded-2xl p-3.5 sm:p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-black uppercase tracking-wider text-rose-300 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-tags text-rose-400"></i> Akční cena / Sleva &amp; Kde koupit za nejlepší cenu
+                                </span>
+                                <span id="admin-emtb-discount-preview" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 border border-slate-700">Bez aktivní slevy</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                                <div>
+                                    <label class="block text-[10px] uppercase font-black text-rose-300 mb-1 flex items-center justify-between">
+                                        <span>Akční cena (Kč)</span>
+                                        <button type="button" onclick="convertAdminEmtbDealPrice('czk2eur')" class="text-[10px] text-sky-300 hover:text-sky-200 underline normal-case font-bold">→ €</button>
+                                    </label>
+                                    <input type="number" id="admin-emtb-deal-price-czk" min="0" step="100" oninput="updateAdminEmtbDiscountBadgePreview()" placeholder="např. 229990" class="w-full bg-slate-800 border border-slate-700 text-rose-200 rounded-xl p-2 text-xs sm:text-sm font-bold focus:border-rose-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] uppercase font-black text-amber-200 mb-1 flex items-center justify-between">
+                                        <span>Akční cena (€)</span>
+                                        <button type="button" onclick="convertAdminEmtbDealPrice('eur2czk')" class="text-[10px] text-emerald-300 hover:text-emerald-200 underline normal-case font-bold">→ Kč</button>
+                                    </label>
+                                    <input type="number" id="admin-emtb-deal-price-eur" min="0" step="10" oninput="updateAdminEmtbDiscountBadgePreview()" placeholder="např. 9199" class="w-full bg-slate-800 border border-slate-700 text-amber-200 rounded-xl p-2 text-xs sm:text-sm font-bold focus:border-rose-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] uppercase font-black text-emerald-300 mb-1">Obchod s nejlepší cenou</label>
+                                    <input type="text" id="admin-emtb-deal-shop" placeholder="např. Bike-Discount.de" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs sm:text-sm font-bold focus:border-emerald-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] uppercase font-black text-emerald-300 mb-1">Odkaz ke koupi (URL)</label>
+                                    <input type="url" id="admin-emtb-deal-url" placeholder="https://www.eshop.cz/..." class="w-full bg-slate-800 border border-slate-700 text-emerald-200 rounded-xl p-2 text-xs sm:text-sm font-medium focus:border-emerald-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] uppercase font-black text-slate-400 mb-1">Datum kontroly ceny</label>
+                                    <input type="date" id="admin-emtb-price-updated" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2 text-xs sm:text-sm font-bold focus:border-amber-400 outline-none">
+                                </div>
                             </div>
                         </div>
 
@@ -5004,6 +5157,20 @@
                         <div>
                             <label class="block text-[11px] uppercase font-black text-slate-300 mb-1">Text recenze</label>
                             <textarea id="admin-emtb-review" rows="5" placeholder="Detailní redakční a závodní recenze modelu…" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-amber-400 outline-none"></textarea>
+                        </div>
+
+                        <!-- YouTube Video Review URL -->
+                        <div class="bg-slate-950/70 border border-red-500/30 rounded-2xl p-4 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label for="admin-emtb-youtube-url" class="text-xs font-black uppercase tracking-wider text-red-300 flex items-center gap-1.5">
+                                    <i class="fa-brands fa-youtube text-red-500 text-sm"></i> YouTube video recenze pro diváky
+                                </label>
+                                <button type="button" onclick="openAdminEmtbYoutubeSearch()" class="px-2.5 py-1 bg-red-600/20 hover:bg-red-600/35 text-red-200 border border-red-500/40 rounded-lg text-[11px] font-bold transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-magnifying-glass"></i> Najít recenzi na YouTube
+                                </button>
+                            </div>
+                            <input type="url" id="admin-emtb-youtube-url" oninput="updateAdminEmtbYoutubePreview()" placeholder="Vložte odkaz na YouTube video (např. https://www.youtube.com/watch?v=... nebo https://youtu.be/...)" class="w-full bg-slate-800 border border-slate-700 text-slate-100 rounded-xl p-2.5 text-xs sm:text-sm font-medium focus:border-red-400 outline-none">
+                            <div id="admin-emtb-youtube-preview" class="hidden"></div>
                         </div>
 
                         <!-- Row 7: Flags & Save -->
@@ -5979,7 +6146,15 @@
                 emtb_cons_title: "Mínusy",
                 emtb_review_title: "Text recenze",
                 emtb_other_models: "Další eMTB modely",
-                emtb_btn_manufacturer_web: "Web výrobce"
+                emtb_btn_manufacturer_web: "Web výrobce",
+                emtb_video_review_title: "Video recenze YouTube",
+                emtb_btn_watch_video: "Přehrát video recenzi",
+                emtb_btn_open_youtube: "Otevřít na YouTube",
+                emtb_sale_badge: "SLEVA",
+                emtb_best_deal_label: "Akční cena",
+                emtb_btn_buy_best_price: "Koupit za nejlepší cenu",
+                emtb_price_checked_at: "Cena ověřena",
+                emtb_catalog_price: "Katalogová cena"
             },
             sk: {
                 sub_leaderboards: "Rebríčky (Tours)",
@@ -6241,7 +6416,15 @@
                 emtb_cons_title: "Mínusy",
                 emtb_review_title: "Text recenzie",
                 emtb_other_models: "Ďalšie eMTB modely",
-                emtb_btn_manufacturer_web: "Web výrobcu"
+                emtb_btn_manufacturer_web: "Web výrobcu",
+                emtb_video_review_title: "Video recenzia YouTube",
+                emtb_btn_watch_video: "Prehrať video recenziu",
+                emtb_btn_open_youtube: "Otvoriť na YouTube",
+                emtb_sale_badge: "ZĽAVA",
+                emtb_best_deal_label: "Akciová cena",
+                emtb_btn_buy_best_price: "Kúpiť za najlepšiu cenu",
+                emtb_price_checked_at: "Cena overená",
+                emtb_catalog_price: "Katalógová cena"
             },
             pl: {
                 sub_leaderboards: "Rankingi (Tours)",
@@ -6516,7 +6699,15 @@
                 emtb_cons_title: "Minusy",
                 emtb_review_title: "Pełny tekst recenzji",
                 emtb_other_models: "Inne modele eMTB",
-                emtb_btn_manufacturer_web: "Strona producenta"
+                emtb_btn_manufacturer_web: "Strona producenta",
+                emtb_video_review_title: "Recenzja wideo YouTube",
+                emtb_btn_watch_video: "Obejrzyj recenzję wideo",
+                emtb_btn_open_youtube: "Otwórz w YouTube",
+                emtb_sale_badge: "PROMOCJA",
+                emtb_best_deal_label: "Najlepsza cena online",
+                emtb_btn_buy_best_price: "Kup w najlepszej cenie",
+                emtb_price_checked_at: "Cena sprawdzona",
+                emtb_catalog_price: "Cena katalogowa"
             },
             de: {
                 sub_leaderboards: "Ranglisten (Tours)",
@@ -6791,7 +6982,15 @@
                 emtb_cons_title: "Minuspunkte",
                 emtb_review_title: "Vollständiger Testbericht",
                 emtb_other_models: "Weitere eMTB-Modelle",
-                emtb_btn_manufacturer_web: "Hersteller-Website"
+                emtb_btn_manufacturer_web: "Hersteller-Website",
+                emtb_video_review_title: "YouTube Video-Test",
+                emtb_btn_watch_video: "Video-Test ansehen",
+                emtb_btn_open_youtube: "Auf YouTube öffnen",
+                emtb_sale_badge: "ANGEBOT",
+                emtb_best_deal_label: "Bester Online-Preis",
+                emtb_btn_buy_best_price: "Zum Bestpreis kaufen",
+                emtb_price_checked_at: "Preis geprüft",
+                emtb_catalog_price: "UVP"
             },
             en: {
                 sub_leaderboards: "Leaderboards (Tours)",
@@ -7066,7 +7265,15 @@
                 emtb_cons_title: "Cons",
                 emtb_review_title: "Full Editorial Review",
                 emtb_other_models: "More eMTB Specials",
-                emtb_btn_manufacturer_web: "Manufacturer Website"
+                emtb_btn_manufacturer_web: "Manufacturer Website",
+                emtb_video_review_title: "YouTube Video Review",
+                emtb_btn_watch_video: "Watch Video Review",
+                emtb_btn_open_youtube: "Open on YouTube",
+                emtb_sale_badge: "SALE",
+                emtb_best_deal_label: "Best Online Deal",
+                emtb_btn_buy_best_price: "Buy at Best Price",
+                emtb_price_checked_at: "Price verified",
+                emtb_catalog_price: "Retail price"
             }
         };
 
@@ -8019,6 +8226,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (Array.isArray(data.emtbModels)) {
                         emtbModels = data.emtbModels.map((m, i) => normalizeEmtbModel(m, i));
                     }
+                    if (data.emtbPriceWatchConfig && typeof data.emtbPriceWatchConfig === 'object') {
+                        emtbPriceWatchConfig = {
+                            ...JSON.parse(JSON.stringify(defaultEmtbPriceWatchConfig)),
+                            ...data.emtbPriceWatchConfig
+                        };
+                    }
                 } else if (window.auth && window.auth.currentUser) {
                     saveData();
                 }
@@ -8069,7 +8282,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     }
                     if (!isEditingIn('admin-sub-seo')) renderAdminSeoDomainPanel();
                     if (!isEditingIn('admin-sub-pdf') && typeof renderAdminPdfRegistrationPanel === 'function') renderAdminPdfRegistrationPanel();
-                    if (!isEditingIn('admin-sub-emtb') && typeof renderAdminEmtbList === 'function') renderAdminEmtbList();
+                    if (!isEditingIn('admin-sub-emtb')) {
+                        if (typeof renderAdminEmtbList === 'function') renderAdminEmtbList();
+                        if (typeof renderAdminEmtbPriceWatchPanel === 'function') renderAdminEmtbPriceWatchPanel();
+                    }
                 }
             }, (error) => {
                 console.error("Firebase snapshot error:", error);
@@ -8103,6 +8319,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
             pdfRegistrationConfig = JSON.parse(JSON.stringify(defaultPdfRegistrationConfig));
             emtbModels = JSON.parse(JSON.stringify(defaultEmtbModels));
+            emtbPriceWatchConfig = JSON.parse(JSON.stringify(defaultEmtbPriceWatchConfig));
             youtubeVideoId = 'dQw4w9WgXcQ';
             isHeroVideoEnabled = true;
             footerConfig = JSON.parse(JSON.stringify(defaultFooterConfig));
@@ -8157,6 +8374,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     seoDomainConfig,
                     pdfRegistrationConfig,
                     emtbModels,
+                    emtbPriceWatchConfig,
                     availableBrands,
                     brandFlags,
                     availableMotors,
@@ -8595,6 +8813,13 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderAdminEmtbList();
                 updateAdminEmtbMainImagePreview();
                 renderAdminEmtbGalleryDraft();
+                if (typeof renderAdminEmtbPriceWatchPanel === 'function') renderAdminEmtbPriceWatchPanel();
+                if (typeof updateAdminEmtbYoutubePreview === 'function') updateAdminEmtbYoutubePreview();
+                if (typeof updateAdminEmtbDiscountBadgePreview === 'function') updateAdminEmtbDiscountBadgePreview();
+                if (!window._emtbPwAutoChecked && typeof checkAndRunScheduledEmtbPriceWatch === 'function') {
+                    window._emtbPwAutoChecked = true;
+                    checkAndRunScheduledEmtbPriceWatch();
+                }
             }
             if (sub === 'motors') {
                 renderAdminMotorsTable();
@@ -21317,6 +21542,13 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 ? src.cons.map(c => String(c || '').trim()).filter(Boolean)
                 : String(src.cons || '').split('\n').map(c => c.trim()).filter(Boolean);
 
+            const bestDealPriceCzk = Math.max(0, Math.round(Number(src.bestDealPriceCzk) || 0));
+            const bestDealPriceEur = Math.max(0, Math.round(Number(src.bestDealPriceEur) || 0));
+            const discountPercent = typeof computeEmtbDiscountPercent === 'function'
+                ? computeEmtbDiscountPercent(priceCzk, priceEur, bestDealPriceCzk, bestDealPriceEur)
+                : 0;
+            const isOnSale = discountPercent > 0;
+
             return {
                 id: String(src.id || `emtb_${slug}_${idx}`),
                 slug,
@@ -21335,10 +21567,18 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 weightKg: Number.isFinite(Number(src.weightKg)) ? Math.round(Number(src.weightKg) * 10) / 10 : 0,
                 priceCzk,
                 priceEur,
+                bestDealPriceCzk,
+                bestDealPriceEur,
+                bestDealShopName: String(src.bestDealShopName || '').trim(),
+                bestDealUrl: String(src.bestDealUrl || '').trim(),
+                priceUpdatedAt: String(src.priceUpdatedAt || '').trim(),
+                discountPercent,
+                isOnSale,
                 accentColor: /^#[0-9a-f]{3,8}$/i.test(String(src.accentColor || '')) ? src.accentColor : (category === 'full' ? '#fbbf24' : '#38bdf8'),
                 frameColor: /^#[0-9a-f]{3,8}$/i.test(String(src.frameColor || '')) ? src.frameColor : '#1e293b',
                 mainImageSource: ['direct', 'manufacturer', 'studio'].includes(src.mainImageSource) ? src.mainImageSource : (src.mainImageUrl ? 'direct' : 'studio'),
                 manufacturerUrl: String(src.manufacturerUrl || '').trim(),
+                youtubeReviewUrl: String(src.youtubeReviewUrl || '').trim(),
                 mainImageFlipX: !!src.mainImageFlipX,
                 mainImageUrl: String(src.mainImageUrl || '').trim(),
                 gallery,
@@ -21580,6 +21820,18 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             }
         }
 
+        function openEmtbDetailAtVideo(slugOrId) {
+            navigateToEmtbDetail(slugOrId, { skipScroll: true });
+            setTimeout(() => {
+                const ytEl = document.getElementById('emtb-detail-youtube-section');
+                if (ytEl && typeof ytEl.scrollIntoView === 'function') {
+                    ytEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else if (typeof window.scrollTo === 'function') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, 60);
+        }
+
         function applyEmtbHashRoute() {
             if (typeof window === 'undefined' || !window.location) return false;
             const rawHash = String(window.location.hash || '').trim();
@@ -21768,10 +22020,16 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             });
 
             const sortMode = sortEl ? sortEl.value : 'featured';
+            const getEffectivePriceCzk = (m) => {
+                if (m.isOnSale && (m.bestDealPriceCzk || m.bestDealPriceEur)) {
+                    return m.bestDealPriceCzk || m.bestDealPriceEur * 25;
+                }
+                return m.priceCzk || m.priceEur * 25 || 9999999;
+            };
             filtered.sort((a, b) => {
                 if (sortMode === 'score_desc') return b.scoreOverall - a.scoreOverall || a.weightKg - b.weightKg;
                 if (sortMode === 'weight_asc') return (a.weightKg || 99) - (b.weightKg || 99);
-                if (sortMode === 'price_asc') return (a.priceCzk || a.priceEur * 25 || 9999999) - (b.priceCzk || b.priceEur * 25 || 9999999);
+                if (sortMode === 'price_asc') return getEffectivePriceCzk(a) - getEffectivePriceCzk(b);
                 if (sortMode === 'battery_desc') return (b.batteryWh + b.rangeExtenderWh) - (a.batteryWh + a.rangeExtenderWh);
                 if (a.featured !== b.featured) return a.featured ? -1 : 1;
                 return b.scoreOverall - a.scoreOverall;
@@ -21787,6 +22045,10 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 const imgUrl = resolveEmtbMainImage(bike);
                 const fallbackImg = buildEmtbStudioFallbackImage(bike);
                 const price = formatEmtbPrice(bike.priceCzk, bike.priceEur);
+                const dealPrice = formatEmtbPrice(bike.bestDealPriceCzk, bike.bestDealPriceEur);
+                const hasSale = !!(bike.isOnSale && (dealPrice.czk || dealPrice.eur));
+                const safeDealUrl = normalizeFooterExternalUrl(bike.bestDealUrl);
+                const ytId = typeof extractYouTubeVideoId === 'function' ? extractYouTubeVideoId(bike.youtubeReviewUrl) : '';
                 const isLight = bike.category === 'light';
                 const catBadge = isLight
                     ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/40"><i class="fa-solid fa-feather-pointed"></i> ${escapeHtml(t('emtb_cat_light'))}</span>`
@@ -21794,19 +22056,27 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 const featuredBadge = bike.featured
                     ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow"><i class="fa-solid fa-star"></i> ${escapeHtml(t('emtb_featured_badge'))}</span>`
                     : '';
+                const saleBadge = hasSale
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-rose-600 text-white shadow border border-rose-300/40"><i class="fa-solid fa-fire"></i> ${escapeHtml(t('emtb_sale_badge'))} -${bike.discountPercent}%</span>`
+                    : '';
+                const ytBadge = ytId
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-red-600/90 text-white shadow"><i class="fa-brands fa-youtube"></i> Video</span>`
+                    : '';
                 const isCompared = selectedEmtbCompareIds.includes(bike.id);
                 const batLabel = bike.rangeExtenderWh > 0 ? `${bike.batteryWh} + ${bike.rangeExtenderWh} Wh` : `${bike.batteryWh} Wh`;
 
                 const shouldFlipCard = !!(bike.mainImageFlipX && bike.mainImageSource !== 'studio' && normalizeLogoUrl(bike.mainImageUrl));
 
                 return `
-                    <article class="group bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0b1120] rounded-2xl sm:rounded-3xl border ${bike.featured ? 'border-amber-400/45 hover:border-amber-400' : 'border-slate-800 hover:border-slate-600'} shadow-2xl overflow-hidden flex flex-col justify-between transition duration-200 hover:-translate-y-0.5">
+                    <article class="group bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0b1120] rounded-2xl sm:rounded-3xl border ${bike.featured ? 'border-amber-400/45 hover:border-amber-400' : (hasSale ? 'border-rose-500/40 hover:border-rose-400' : 'border-slate-800 hover:border-slate-600')} shadow-2xl overflow-hidden flex flex-col justify-between transition duration-200 hover:-translate-y-0.5">
                         <div>
                             <div onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="relative aspect-[16/10] w-full bg-[#090f1c] overflow-hidden cursor-pointer border-b border-slate-800/80">
                                 <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" loading="lazy" class="w-full h-full object-cover ${shouldFlipCard ? '-scale-x-100' : 'group-hover:scale-[1.03]'} transition duration-300">
-                                <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                                <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 max-w-[72%]">
                                     ${catBadge}
                                     ${featuredBadge}
+                                    ${saleBadge}
+                                    ${ytBadge}
                                 </div>
                                 <div class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-amber-400/50 backdrop-blur-sm text-center shadow-xl">
                                     <div class="text-base sm:text-lg font-black text-amber-400 leading-none tabular-nums">${bike.scoreOverall.toFixed(1)}<span class="text-[10px] text-slate-400 font-bold">/10</span></div>
@@ -21827,8 +22097,15 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                         </h3>
                                     </div>
                                     <div class="sm:text-right shrink-0">
-                                        ${price.czk ? `<div class="text-sm font-black text-emerald-300 tabular-nums">${escapeHtml(price.czk)}</div>` : ''}
-                                        ${price.eur ? `<div class="text-[11px] font-bold text-sky-300 tabular-nums">${escapeHtml(price.eur)}</div>` : ''}
+                                        ${hasSale ? `
+                                            ${price.czk || price.eur ? `<div class="text-[10px] font-bold text-slate-500 line-through tabular-nums">${escapeHtml(price.czk || price.eur)}</div>` : ''}
+                                            ${dealPrice.czk ? `<div class="text-sm font-black text-rose-300 tabular-nums">${escapeHtml(dealPrice.czk)}</div>` : ''}
+                                            ${dealPrice.eur ? `<div class="text-[11px] font-bold text-amber-200 tabular-nums">${escapeHtml(dealPrice.eur)}</div>` : ''}
+                                        ` : `
+                                            ${price.czk ? `<div class="text-sm font-black text-emerald-300 tabular-nums">${escapeHtml(price.czk)}</div>` : ''}
+                                            ${price.eur ? `<div class="text-[11px] font-bold text-sky-300 tabular-nums">${escapeHtml(price.eur)}</div>` : ''}
+                                        `}
+                                        ${safeDealUrl ? `<a href="${escapeHtml(safeDealUrl)}" target="_blank" rel="noopener noreferrer" class="mt-0.5 inline-flex items-center gap-1 text-[10px] font-black text-emerald-300 hover:text-emerald-200 underline"><i class="fa-solid fa-cart-shopping text-[9px]"></i> ${escapeHtml(bike.bestDealShopName || t('emtb_btn_buy_best_price'))}</a>` : ''}
                                     </div>
                                 </div>
 
@@ -21856,11 +22133,16 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                             </div>
                         </div>
 
-                        <div class="px-4 sm:px-5 pb-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2.5">
+                        <div class="px-4 sm:px-5 pb-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
                             <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="flex-1 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs transition inline-flex items-center justify-center gap-2 shadow">
                                 <span>${escapeHtml(t('emtb_btn_read_review'))}</span>
                                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </button>
+                            ${ytId ? `
+                                <button type="button" onclick="openEmtbDetailAtVideo('${escapeHtml(bike.slug)}')" class="px-3 py-2.5 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap bg-red-600/20 hover:bg-red-600/35 text-red-300 border border-red-500/40" title="${escapeHtml(t('emtb_btn_watch_video'))}">
+                                    <i class="fa-brands fa-youtube text-red-500"></i>
+                                </button>
+                            ` : ''}
                             <button type="button" onclick="toggleEmtbCompare('${escapeHtml(bike.id)}')" class="px-3.5 py-2.5 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap border ${isCompared ? 'bg-sky-500 text-slate-950 border-sky-400 shadow' : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'}">
                                 <i class="fa-solid ${isCompared ? 'fa-check' : 'fa-scale-balanced'}"></i>
                                 <span>${escapeHtml(isCompared ? t('emtb_btn_compared') : t('emtb_btn_compare'))}</span>
@@ -21901,6 +22183,10 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
 
             const rowsHtml = models.map(m => {
                 const price = formatEmtbPrice(m.priceCzk, m.priceEur);
+                const dealPrice = formatEmtbPrice(m.bestDealPriceCzk, m.bestDealPriceEur);
+                const hasSale = !!(m.isOnSale && (dealPrice.czk || dealPrice.eur));
+                const safeDealUrl = normalizeFooterExternalUrl(m.bestDealUrl);
+                const ytId = typeof extractYouTubeVideoId === 'function' ? extractYouTubeVideoId(m.youtubeReviewUrl) : '';
                 const totalWh = m.batteryWh + m.rangeExtenderWh;
                 const isLight = m.category === 'light';
                 return `
@@ -21910,6 +22196,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                 <div class="flex items-center gap-1.5">
                                     ${getFlagIcon(m.country)}
                                     <span class="font-black text-white group-hover:text-amber-400 transition whitespace-nowrap">${escapeHtml(m.brand)} ${escapeHtml(m.model)}</span>
+                                    ${ytId ? `<i class="fa-brands fa-youtube text-red-500 text-xs" title="YouTube"></i>` : ''}
                                 </div>
                                 <div class="text-[10px] text-slate-400 mt-0.5">${m.year} • ${escapeHtml(m.motorName)}</div>
                             </button>
@@ -21930,8 +22217,18 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                             ${m.weightKg ? `${m.weightKg.toFixed(1)} kg` : '—'}
                         </td>
                         <td class="px-3 py-3 whitespace-nowrap tabular-nums">
-                            ${price.czk ? `<div class="text-xs font-black text-emerald-300">${escapeHtml(price.czk)}</div>` : ''}
-                            ${price.eur ? `<div class="text-[11px] font-bold text-sky-300">${escapeHtml(price.eur)}</div>` : ''}
+                            ${hasSale ? `
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-black text-rose-300">${escapeHtml(dealPrice.czk || dealPrice.eur)}</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-black">-${m.discountPercent}%</span>
+                                </div>
+                                ${dealPrice.eur && dealPrice.czk ? `<div class="text-[10px] font-bold text-amber-200">${escapeHtml(dealPrice.eur)}</div>` : ''}
+                                ${price.czk || price.eur ? `<div class="text-[10px] text-slate-500 line-through">${escapeHtml(price.czk || price.eur)}</div>` : ''}
+                            ` : `
+                                ${price.czk ? `<div class="text-xs font-black text-emerald-300">${escapeHtml(price.czk)}</div>` : ''}
+                                ${price.eur ? `<div class="text-[11px] font-bold text-sky-300">${escapeHtml(price.eur)}</div>` : ''}
+                            `}
+                            ${safeDealUrl ? `<a href="${escapeHtml(safeDealUrl)}" target="_blank" rel="noopener noreferrer" class="mt-0.5 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300 hover:text-emerald-200 underline"><i class="fa-solid fa-cart-shopping text-[9px]"></i> ${escapeHtml(m.bestDealShopName || t('emtb_btn_buy_best_price'))}</a>` : ''}
                         </td>
                         <td class="px-3 py-3 text-center whitespace-nowrap tabular-nums">
                             <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-black ${m.scoreOverall === maxOverall ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-amber-300 border border-slate-700'}">
@@ -21969,6 +22266,11 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const mainItem = gallery[0];
             const fallbackImg = buildEmtbStudioFallbackImage(bike);
             const price = formatEmtbPrice(bike.priceCzk, bike.priceEur);
+            const dealPrice = formatEmtbPrice(bike.bestDealPriceCzk, bike.bestDealPriceEur);
+            const hasSale = !!(bike.isOnSale && (dealPrice.czk || dealPrice.eur));
+            const safeDealUrl = normalizeFooterExternalUrl(bike.bestDealUrl);
+            const ytId = typeof extractYouTubeVideoId === 'function' ? extractYouTubeVideoId(bike.youtubeReviewUrl) : '';
+            const ytWatchUrl = ytId ? (typeof normalizeYouTubeWatchUrl === 'function' ? normalizeYouTubeWatchUrl(bike.youtubeReviewUrl) : `https://www.youtube.com/watch?v=${ytId}`) : '';
             const isLight = bike.category === 'light';
             const isCompared = selectedEmtbCompareIds.includes(bike.id);
             const otherModels = getNormalizedEmtbModels().filter(m => m.published && m.id !== bike.id).slice(0, 3);
@@ -21983,6 +22285,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                         <span>${escapeHtml(t('emtb_btn_back'))}</span>
                     </button>
                     <div class="flex flex-wrap items-center gap-2">
+                        ${ytId ? `<button type="button" onclick="const el=document.getElementById('emtb-detail-youtube-section'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'});" class="px-3.5 py-2.5 bg-red-600/20 hover:bg-red-600/35 text-red-300 border border-red-500/45 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5"><i class="fa-brands fa-youtube text-red-500"></i><span>${escapeHtml(t('emtb_btn_watch_video'))}</span></button>` : ''}
                         ${safeMfrUrl ? `<a href="${escapeHtml(safeMfrUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>${escapeHtml(t('emtb_btn_manufacturer_web'))}</span></a>` : ''}
                         <button type="button" onclick="copyEmtbDetailLink('${escapeHtml(bike.slug)}')" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
                             <i class="fa-solid fa-link text-sky-400"></i>
@@ -21999,6 +22302,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     <div class="lg:col-span-7 space-y-3">
                         <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#090f1c] border border-slate-800 group cursor-zoom-in" onclick="openEmtbLightbox(document.getElementById('emtb-detail-main-img').src, document.getElementById('emtb-detail-main-img').getAttribute('data-caption'))">
                             <img id="emtb-detail-main-img" src="${escapeHtml(mainItem.url)}" data-caption="${escapeHtml(mainItem.caption)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" class="w-full h-full object-cover ${shouldFlipMain ? '-scale-x-100' : ''}">
+                            ${hasSale ? `<span class="absolute top-3 left-3 px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-black uppercase tracking-wider shadow-xl border border-rose-300/40 inline-flex items-center gap-1.5"><i class="fa-solid fa-fire"></i> ${escapeHtml(t('emtb_sale_badge'))} -${bike.discountPercent}%</span>` : ''}
                             <span class="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-xl bg-slate-950/85 text-slate-200 border border-slate-700 text-[11px] font-bold backdrop-blur-sm inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-magnifying-glass-plus text-amber-400"></i> ${escapeHtml(t('emtb_zoom_photo'))}
                             </span>
@@ -22020,6 +22324,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                     <i class="fa-solid ${isLight ? 'fa-feather-pointed' : 'fa-bolt'}"></i> ${escapeHtml(isLight ? t('emtb_cat_light') : t('emtb_cat_full'))}
                                 </span>
                                 ${bike.featured ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-amber-400 text-slate-950"><i class="fa-solid fa-star"></i> ${escapeHtml(t('emtb_featured_badge'))}</span>` : ''}
+                                ${hasSale ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-rose-600 text-white shadow"><i class="fa-solid fa-tag"></i> ${escapeHtml(t('emtb_sale_badge'))} -${bike.discountPercent}%</span>` : ''}
                                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-700">
                                     ${getFlagIcon(bike.country)} ${escapeHtml(getEmtbCountryDisplayName(bike.country))}
                                 </span>
@@ -22031,16 +22336,33 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                             </div>
 
                             <div class="grid grid-cols-2 gap-3">
-                                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5">
-                                    <div class="text-[10px] uppercase font-black tracking-wider text-slate-400">${escapeHtml(t('emtb_spec_price'))}</div>
-                                    ${price.czk ? `<div class="text-lg font-black text-emerald-300 mt-1 tabular-nums">${escapeHtml(price.czk)}</div>` : ''}
-                                    ${price.eur ? `<div class="text-xs font-bold text-sky-300 mt-0.5 tabular-nums">${escapeHtml(price.eur)}</div>` : ''}
+                                <div class="${hasSale ? 'bg-gradient-to-br from-rose-500/20 via-slate-900 to-slate-900 border-rose-400/45' : 'bg-slate-900/90 border-slate-800'} border rounded-2xl p-3.5">
+                                    <div class="text-[10px] uppercase font-black tracking-wider ${hasSale ? 'text-rose-300' : 'text-slate-400'}">${escapeHtml(hasSale ? t('emtb_best_deal_label') : t('emtb_spec_price'))}</div>
+                                    ${hasSale ? `
+                                        ${dealPrice.czk ? `<div class="text-lg font-black text-rose-300 mt-1 tabular-nums leading-tight">${escapeHtml(dealPrice.czk)}</div>` : ''}
+                                        ${dealPrice.eur ? `<div class="text-xs font-bold text-amber-200 mt-0.5 tabular-nums">${escapeHtml(dealPrice.eur)}</div>` : ''}
+                                        ${price.combined ? `<div class="text-[10px] text-slate-400 line-through mt-1 tabular-nums">${escapeHtml(t('emtb_catalog_price'))}: ${escapeHtml(price.czk || price.eur)}</div>` : ''}
+                                    ` : `
+                                        ${price.czk ? `<div class="text-lg font-black text-emerald-300 mt-1 tabular-nums">${escapeHtml(price.czk)}</div>` : ''}
+                                        ${price.eur ? `<div class="text-xs font-bold text-sky-300 mt-0.5 tabular-nums">${escapeHtml(price.eur)}</div>` : ''}
+                                    `}
+                                    ${bike.priceUpdatedAt ? `<div class="text-[9px] text-slate-400 mt-1"><i class="fa-regular fa-clock mr-0.5"></i> ${escapeHtml(t('emtb_price_checked_at'))}: ${escapeHtml(bike.priceUpdatedAt)}</div>` : ''}
                                 </div>
                                 <div class="bg-gradient-to-br from-amber-500/20 to-slate-900 border border-amber-400/45 rounded-2xl p-3.5 flex flex-col justify-center">
                                     <div class="text-[10px] uppercase font-black tracking-wider text-amber-300">${escapeHtml(t('emtb_overall_score'))}</div>
                                     <div class="text-2xl sm:text-3xl font-black text-amber-400 leading-tight mt-0.5 tabular-nums">${bike.scoreOverall.toFixed(1)} <span class="text-sm text-slate-400 font-bold">/ 10</span></div>
                                 </div>
                             </div>
+
+                            ${safeDealUrl ? `
+                                <a href="${escapeHtml(safeDealUrl)}" target="_blank" rel="noopener noreferrer" class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-between gap-2">
+                                    <span class="inline-flex items-center gap-2 min-w-0">
+                                        <i class="fa-solid fa-cart-shopping shrink-0"></i>
+                                        <span class="truncate">${escapeHtml(t('emtb_btn_buy_best_price'))}${bike.bestDealShopName ? ` • ${escapeHtml(bike.bestDealShopName)}` : ''}</span>
+                                    </span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square shrink-0"></i>
+                                </a>
+                            ` : ''}
 
                             <div class="grid grid-cols-2 gap-2.5">
                                 <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
@@ -22115,6 +22437,26 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     </div>
                 </div>
 
+                ${ytId ? `
+                    <div id="emtb-detail-youtube-section" class="bg-[#111827] border border-red-500/35 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xl space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2.5">
+                            <h3 class="text-base sm:text-xl font-black text-white flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-red-600/20 border border-red-500/40 text-red-500 inline-flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-youtube"></i>
+                                </span>
+                                <span>${escapeHtml(t('emtb_video_review_title'))}</span>
+                            </h3>
+                            <a href="${escapeHtml(ytWatchUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 bg-red-600/20 hover:bg-red-600/35 text-red-200 border border-red-500/40 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5">
+                                <i class="fa-brands fa-youtube text-red-400"></i>
+                                <span>${escapeHtml(t('emtb_btn_open_youtube'))}</span>
+                            </a>
+                        </div>
+                        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-slate-800 shadow-2xl">
+                            <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1" title="${escapeHtml(`${bike.brand} ${bike.model}`)} YouTube" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                ` : ''}
+
                 <div class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xl space-y-3">
                     <h3 class="text-base sm:text-xl font-black text-white flex items-center gap-2">
                         <i class="fa-solid fa-file-lines text-amber-400"></i>
@@ -22128,11 +22470,14 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                         <h3 class="text-sm sm:text-base font-black text-slate-300 uppercase tracking-wider">${escapeHtml(t('emtb_other_models'))}</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                             ${otherModels.map(o => {
-                                const op = formatEmtbPrice(o.priceCzk, o.priceEur);
+                                const op = formatEmtbPrice(o.isOnSale && o.bestDealPriceCzk ? o.bestDealPriceCzk : o.priceCzk, o.isOnSale && o.bestDealPriceEur ? o.bestDealPriceEur : o.priceEur);
                                 return `
                                     <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(o.slug)}')" class="text-left bg-[#111827] hover:bg-slate-800/80 border border-slate-800 hover:border-amber-400/50 rounded-2xl p-3.5 transition flex items-center justify-between gap-3">
                                         <div class="min-w-0">
-                                            <div class="text-[10px] font-black uppercase text-amber-400">${escapeHtml(o.brand)}</div>
+                                            <div class="text-[10px] font-black uppercase text-amber-400 flex items-center gap-1.5">
+                                                <span>${escapeHtml(o.brand)}</span>
+                                                ${o.isOnSale ? `<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px]">-${o.discountPercent}%</span>` : ''}
+                                            </div>
                                             <div class="text-sm font-black text-white truncate">${escapeHtml(o.model)}</div>
                                             <div class="text-[11px] text-slate-400 mt-0.5 tabular-nums">${o.motorNm} Nm • ${o.weightKg} kg • ${escapeHtml(op.czk || op.eur)}</div>
                                         </div>
@@ -22186,6 +22531,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 const eur = Number(eurEl.value) || 0;
                 if (eur > 0) czkEl.value = String(Math.round((eur * rate) / 10) * 10);
             }
+            if (typeof updateAdminEmtbDiscountBadgePreview === 'function') updateAdminEmtbDiscountBadgePreview();
         }
 
         function recalcAdminEmtbOverallScore(isAutoInput = false) {
@@ -22706,6 +23052,11 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             setVal('admin-emtb-slug', '');
             setVal('admin-emtb-price-czk', '');
             setVal('admin-emtb-price-eur', '');
+            setVal('admin-emtb-deal-price-czk', '');
+            setVal('admin-emtb-deal-price-eur', '');
+            setVal('admin-emtb-deal-shop', '');
+            setVal('admin-emtb-deal-url', '');
+            setVal('admin-emtb-price-updated', '');
             setVal('admin-emtb-motor-name', '');
             setVal('admin-emtb-motor-nm', '');
             setVal('admin-emtb-motor-w', '');
@@ -22721,6 +23072,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             setVal('admin-emtb-score-overall', '8.9');
             setVal('admin-emtb-main-image-url', '');
             setVal('admin-emtb-manufacturer-url', '');
+            setVal('admin-emtb-youtube-url', '');
             setVal('admin-emtb-pros', '');
             setVal('admin-emtb-cons', '');
             setVal('admin-emtb-setup-tip', '');
@@ -22741,6 +23093,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             renderAdminEmtbFetchedCandidates();
             renderAdminEmtbGalleryDraft();
             setAdminEmtbImageSourceMode('manufacturer');
+            if (typeof updateAdminEmtbYoutubePreview === 'function') updateAdminEmtbYoutubePreview();
+            if (typeof updateAdminEmtbDiscountBadgePreview === 'function') updateAdminEmtbDiscountBadgePreview();
         }
 
         function editAdminEmtbModel(modelId) {
@@ -22758,6 +23112,11 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             setVal('admin-emtb-slug', m.slug);
             setVal('admin-emtb-price-czk', m.priceCzk || '');
             setVal('admin-emtb-price-eur', m.priceEur || '');
+            setVal('admin-emtb-deal-price-czk', m.bestDealPriceCzk || '');
+            setVal('admin-emtb-deal-price-eur', m.bestDealPriceEur || '');
+            setVal('admin-emtb-deal-shop', m.bestDealShopName || '');
+            setVal('admin-emtb-deal-url', m.bestDealUrl || '');
+            setVal('admin-emtb-price-updated', m.priceUpdatedAt || '');
             setVal('admin-emtb-motor-name', m.motorName);
             setVal('admin-emtb-motor-nm', m.motorNm || '');
             setVal('admin-emtb-motor-w', m.motorW || '');
@@ -22773,6 +23132,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             setVal('admin-emtb-score-overall', m.scoreOverall.toFixed(1));
             setVal('admin-emtb-main-image-url', m.mainImageUrl || '');
             setVal('admin-emtb-manufacturer-url', m.manufacturerUrl || '');
+            setVal('admin-emtb-youtube-url', m.youtubeReviewUrl || '');
             setVal('admin-emtb-pros', (m.pros || []).join('\n'));
             setVal('admin-emtb-cons', (m.cons || []).join('\n'));
             setVal('admin-emtb-setup-tip', m.raceSetupTip || '');
@@ -22794,6 +23154,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             renderAdminEmtbGalleryDraft();
             const initialMode = m.mainImageSource || (m.manufacturerUrl ? 'manufacturer' : (m.mainImageUrl ? 'direct' : 'studio'));
             setAdminEmtbImageSourceMode(initialMode);
+            if (typeof updateAdminEmtbYoutubePreview === 'function') updateAdminEmtbYoutubePreview();
+            if (typeof updateAdminEmtbDiscountBadgePreview === 'function') updateAdminEmtbDiscountBadgePreview();
             const card = document.getElementById('admin-emtb-form-card');
             if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -22826,6 +23188,11 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 country: document.getElementById('admin-emtb-country')?.value || 'DE',
                 priceCzk: Number(document.getElementById('admin-emtb-price-czk')?.value) || 0,
                 priceEur: Number(document.getElementById('admin-emtb-price-eur')?.value) || 0,
+                bestDealPriceCzk: Number(document.getElementById('admin-emtb-deal-price-czk')?.value) || 0,
+                bestDealPriceEur: Number(document.getElementById('admin-emtb-deal-price-eur')?.value) || 0,
+                bestDealShopName: String(document.getElementById('admin-emtb-deal-shop')?.value || '').trim(),
+                bestDealUrl: String(document.getElementById('admin-emtb-deal-url')?.value || '').trim(),
+                priceUpdatedAt: String(document.getElementById('admin-emtb-price-updated')?.value || '').trim(),
                 motorName: String(document.getElementById('admin-emtb-motor-name')?.value || '').trim() || 'e-MTB Drive',
                 motorNm: Number(document.getElementById('admin-emtb-motor-nm')?.value) || 0,
                 motorW: Number(document.getElementById('admin-emtb-motor-w')?.value) || 0,
@@ -22841,6 +23208,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 scoreOverall: Number(document.getElementById('admin-emtb-score-overall')?.value),
                 mainImageSource: document.getElementById('admin-emtb-image-source-mode')?.value || 'direct',
                 manufacturerUrl: String(document.getElementById('admin-emtb-manufacturer-url')?.value || '').trim(),
+                youtubeReviewUrl: String(document.getElementById('admin-emtb-youtube-url')?.value || '').trim(),
                 mainImageFlipX: !!document.getElementById('admin-emtb-main-image-flip')?.checked,
                 mainImageUrl: String(document.getElementById('admin-emtb-main-image-url')?.value || '').trim(),
                 gallery: JSON.parse(JSON.stringify(adminEmtbGalleryDraft || [])),
@@ -22935,7 +23303,10 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             listEl.innerHTML = list.map(m => {
                 const thumb = resolveEmtbMainImage(m);
                 const price = formatEmtbPrice(m.priceCzk, m.priceEur);
+                const dealPrice = formatEmtbPrice(m.bestDealPriceCzk, m.bestDealPriceEur);
                 const isLight = m.category === 'light';
+                const ytId = typeof extractYouTubeVideoId === 'function' ? extractYouTubeVideoId(m.youtubeReviewUrl) : '';
+                const safeDealUrl = normalizeFooterExternalUrl(m.bestDealUrl);
                 return `
                     <div class="bg-slate-900/80 border ${m.published ? 'border-slate-800' : 'border-slate-800/60 opacity-70'} rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div class="flex items-center gap-3.5 min-w-0">
@@ -22946,12 +23317,18 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                     <span class="text-sm font-black text-white truncate">${escapeHtml(m.brand)} ${escapeHtml(m.model)} (${m.year})</span>
                                     <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${isLight ? 'bg-sky-500/20 text-sky-300 border border-sky-400/35' : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'}">${isLight ? 'Light e-MTB' : 'Full-Power'}</span>
                                     <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-400/15 text-amber-300 border border-amber-400/30 tabular-nums">${m.scoreOverall.toFixed(1)}/10</span>
+                                    ${ytId ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-red-500/20 text-red-300 border border-red-400/40 inline-flex items-center gap-1"><i class="fa-brands fa-youtube text-red-400"></i> Video</span>` : ''}
+                                    ${m.isOnSale ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-500/20 text-rose-300 border border-rose-400/45 tabular-nums"><i class="fa-solid fa-tag mr-0.5"></i> SLEVA -${m.discountPercent}%</span>` : ''}
                                 </div>
                                 <div class="text-[11px] text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                                     <span><strong class="text-slate-200">${escapeHtml(m.motorName)}</strong> (${m.motorNm} Nm / ${m.motorW} W)</span>
                                     <span>${m.batteryWh}${m.rangeExtenderWh ? `+${m.rangeExtenderWh}` : ''} Wh</span>
                                     <span>${m.weightKg ? `${m.weightKg.toFixed(1)} kg` : '—'}</span>
-                                    <span class="text-emerald-300 font-bold">${escapeHtml(price.combined)}</span>
+                                    ${m.isOnSale && dealPrice.combined
+                                        ? `<span class="line-through text-slate-500">${escapeHtml(price.combined)}</span> <span class="text-rose-300 font-black">${escapeHtml(dealPrice.combined)}</span>`
+                                        : `<span class="text-emerald-300 font-bold">${escapeHtml(price.combined)}</span>`
+                                    }
+                                    ${safeDealUrl ? `<a href="${escapeHtml(safeDealUrl)}" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:text-emerald-200 underline font-bold inline-flex items-center gap-1"><i class="fa-solid fa-cart-shopping text-[10px]"></i> ${escapeHtml(m.bestDealShopName || 'Nejlepší cena')}</a>` : (m.bestDealShopName ? `<span class="text-slate-300 font-semibold">${escapeHtml(m.bestDealShopName)}</span>` : '')}
                                 </div>
                             </div>
                         </div>
@@ -23007,6 +23384,11 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 scoreRaceRange: 9.6,
                 scoreOverall: 9.4,
                 manufacturerUrl: 'https://www.specialized.com/',
+                youtubeReviewUrl: '',
+                bestDealPriceCzk: 0,
+                bestDealPriceEur: 0,
+                bestDealShopName: '',
+                bestDealUrl: '',
                 mainImageUrl: '',
                 mainImageFlipX: false,
                 gallery: [
@@ -23046,6 +23428,8 @@ Pravidla pro vyplnění polí:
 - "category": uveď přesně "light" (pro Light e-MTB) nebo "full" (pro Full-Power e-MTB).
 - "country": 2písmenný ISO kód země původu značky (např. CZ, DE, CH, ES, US, CN, IT, FR, PL, AT, CA, GB, TW).
 - "priceCzk" a "priceEur": pouze celá čísla bez mezer a měny (orientační katalogová cena v Kč i EUR).
+- "bestDealPriceCzk", "bestDealPriceEur", "bestDealShopName", "bestDealUrl": pokud je kolo aktuálně ve slevě na ověřeném e-shopu, uveď akční cenu, název e-shopu a přímý odkaz (jinak 0 a "").
+- "youtubeReviewUrl": odkaz na kvalitní YouTube video recenzi tohoto modelu (pokud znáš, jinak "").
 - "motorNm", "motorW", "batteryWh", "rangeExtenderWh", "travelFrontMm", "travelRearMm": pouze čísla (pokud range extender neexistuje, uveď 0).
 - "weightKg": číslo s tečkou (např. 18.9).
 - "scoreClimbing", "scoreHandling", "scoreOver25", "scoreRaceRange", "scoreOverall": realistické maratonské hodnocení 0.0 až 10.0 (s tečkou).
@@ -23357,6 +23741,21 @@ Pravidla pro vyplnění polí:
             const mfrUrlVal = pick('manufacturerUrl', 'web vyrobce', 'url vyrobce', 'odkaz', 'website');
             if (mfrUrlVal !== undefined) out.manufacturerUrl = String(mfrUrlVal).trim();
 
+            const ytReviewVal = pick('youtubeReviewUrl', 'youtube', 'youtube recenze', 'video recenze', 'video');
+            if (ytReviewVal !== undefined) out.youtubeReviewUrl = String(ytReviewVal).trim();
+
+            const dealCzkVal = parseEmtbNumberLoose(pick('bestDealPriceCzk', 'akcni cena kc', 'sleva kc', 'nejlepsi cena kc'), false);
+            if (dealCzkVal !== null && dealCzkVal >= 0) out.bestDealPriceCzk = Math.round(dealCzkVal);
+            const dealEurVal = parseEmtbNumberLoose(pick('bestDealPriceEur', 'akcni cena eur', 'sleva eur', 'nejlepsi cena eur'), false);
+            if (dealEurVal !== null && dealEurVal >= 0) out.bestDealPriceEur = Math.round(dealEurVal);
+            if (out.bestDealPriceCzk && !out.bestDealPriceEur) out.bestDealPriceEur = Math.round(out.bestDealPriceCzk / 25);
+            if (out.bestDealPriceEur && !out.bestDealPriceCzk) out.bestDealPriceCzk = Math.round((out.bestDealPriceEur * 25) / 10) * 10;
+
+            const dealShopVal = pick('bestDealShopName', 'eshop', 'obchod', 'prodejce');
+            if (dealShopVal !== undefined) out.bestDealShopName = String(dealShopVal).trim();
+            const dealUrlVal = pick('bestDealUrl', 'kde koupit', 'odkaz eshop', 'url eshop');
+            if (dealUrlVal !== undefined) out.bestDealUrl = String(dealUrlVal).trim();
+
             const imgUrlVal = pick('mainImageUrl', 'hlavni fotka', 'fotka', 'image', 'imageUrl');
             if (imgUrlVal !== undefined) out.mainImageUrl = String(imgUrlVal).trim();
 
@@ -23431,6 +23830,13 @@ Pravidla pro vyplnění polí:
             }
             setVal('admin-emtb-price-czk', parsed.priceCzk);
             setVal('admin-emtb-price-eur', parsed.priceEur);
+            setVal('admin-emtb-deal-price-czk', parsed.bestDealPriceCzk);
+            setVal('admin-emtb-deal-price-eur', parsed.bestDealPriceEur);
+            setVal('admin-emtb-deal-shop', parsed.bestDealShopName);
+            setVal('admin-emtb-deal-url', parsed.bestDealUrl);
+            if (parsed.bestDealPriceCzk || parsed.bestDealPriceEur || parsed.bestDealUrl) {
+                setVal('admin-emtb-price-updated', new Date().toISOString().slice(0, 10));
+            }
             setVal('admin-emtb-motor-name', parsed.motorName);
             setVal('admin-emtb-motor-nm', parsed.motorNm);
             setVal('admin-emtb-motor-w', parsed.motorW);
@@ -23451,6 +23857,7 @@ Pravidla pro vyplnění polí:
             }
 
             if (parsed.manufacturerUrl) setVal('admin-emtb-manufacturer-url', parsed.manufacturerUrl);
+            if (parsed.youtubeReviewUrl) setVal('admin-emtb-youtube-url', parsed.youtubeReviewUrl);
             if (parsed.mainImageUrl) setVal('admin-emtb-main-image-url', parsed.mainImageUrl);
             if (typeof parsed.mainImageFlipX === 'boolean') {
                 const flipEl = document.getElementById('admin-emtb-main-image-flip');
@@ -23476,6 +23883,9 @@ Pravidla pro vyplnění polí:
                 if (featEl) featEl.checked = parsed.featured;
             }
 
+            updateAdminEmtbYoutubePreview();
+            updateAdminEmtbDiscountBadgePreview();
+
             // Pick best photo source mode based on imported fields
             if (parsed.mainImageUrl && isLikelyDirectImageUrl(parsed.mainImageUrl)) {
                 setAdminEmtbImageSourceMode('direct');
@@ -23494,8 +23904,465 @@ Pravidla pro vyplnění polí:
             }
         }
 
+        // ============================================================
+        // ADMIN eMTB: YOUTUBE VIDEO REVIEW HELPERS & AI PRICE WATCH
+        // ============================================================
+        const defaultEmtbPriceWatchConfig = {
+            autoRunEnabled: false,
+            scheduleMode: 'interval', // 'interval' (every N days) | 'weekday' (specific day of week)
+            intervalDays: 3, // 1 = daily, 3 = every 3 days, 7 = weekly
+            weekday: 1, // 1=Po .. 7=Ne
+            regions: 'CZ, SK, DE, PL, AT, EU (Bikero, Mojekolo, Bike-Discount, Bike24, Koloshop, oficiální weby)',
+            customNotes: '',
+            lastRunAt: '',
+            lastRunSummary: ''
+        };
+        let emtbPriceWatchConfig = JSON.parse(JSON.stringify(defaultEmtbPriceWatchConfig));
+        const EMTB_PRICE_WATCH_KEY_STORAGE = 'ceemtb_admin_gemini_price_watch_key_v1';
+
+        function getEmtbPriceWatchApiKey() {
+            try { return String(localStorage.getItem(EMTB_PRICE_WATCH_KEY_STORAGE) || '').trim(); } catch (e) { return ''; }
+        }
+
+        function saveEmtbPriceWatchApiKey(val) {
+            try {
+                const cleaned = String(val || '').trim();
+                if (cleaned) localStorage.setItem(EMTB_PRICE_WATCH_KEY_STORAGE, cleaned);
+                else localStorage.removeItem(EMTB_PRICE_WATCH_KEY_STORAGE);
+            } catch (e) { /* ignore */ }
+        }
+
+        function openAdminEmtbYoutubeSearch() {
+            const brand = String(document.getElementById('admin-emtb-brand')?.value || '').trim();
+            const model = String(document.getElementById('admin-emtb-model')?.value || '').trim();
+            const year = String(document.getElementById('admin-emtb-year')?.value || '').trim();
+            const q = `${brand} ${model} ${year} eMTB review`.trim() || 'eMTB review';
+            window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function updateAdminEmtbYoutubePreview() {
+            const url = String(document.getElementById('admin-emtb-youtube-url')?.value || '').trim();
+            const previewEl = document.getElementById('admin-emtb-youtube-preview');
+            if (!previewEl) return;
+            const ytId = typeof extractYouTubeVideoId === 'function' ? extractYouTubeVideoId(url) : '';
+            if (!ytId) {
+                previewEl.classList.add('hidden');
+                previewEl.innerHTML = '';
+                return;
+            }
+            previewEl.classList.remove('hidden');
+            previewEl.innerHTML = `
+                <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-900 border border-red-500/35">
+                    <img src="https://img.youtube.com/vi/${encodeURIComponent(ytId)}/mqdefault.jpg" alt="YouTube preview" class="w-24 h-14 rounded-lg object-cover shrink-0 bg-black">
+                    <div class="min-w-0 text-xs">
+                        <div class="font-black text-red-300 flex items-center gap-1.5"><i class="fa-brands fa-youtube text-red-500"></i> YouTube video rozpoznáno (ID: ${escapeHtml(ytId)})</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Diváci si video recenzi přehrají přímo v detailu tohoto e-biku.</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function convertAdminEmtbDealPrice(direction) {
+            const czkEl = document.getElementById('admin-emtb-deal-price-czk');
+            const eurEl = document.getElementById('admin-emtb-deal-price-eur');
+            if (!czkEl || !eurEl) return;
+            const rate = 25;
+            if (direction === 'czk2eur') {
+                const czk = Number(czkEl.value) || 0;
+                if (czk > 0) eurEl.value = String(Math.round(czk / rate));
+            } else {
+                const eur = Number(eurEl.value) || 0;
+                if (eur > 0) czkEl.value = String(Math.round((eur * rate) / 10) * 10);
+            }
+            updateAdminEmtbDiscountBadgePreview();
+        }
+
+        function computeEmtbDiscountPercent(catalogCzk, catalogEur, dealCzk, dealEur) {
+            const pcts = [];
+            if (catalogCzk > 0 && dealCzk > 0 && dealCzk < catalogCzk) {
+                pcts.push(Math.round(((catalogCzk - dealCzk) / catalogCzk) * 100));
+            }
+            if (catalogEur > 0 && dealEur > 0 && dealEur < catalogEur) {
+                pcts.push(Math.round(((catalogEur - dealEur) / catalogEur) * 100));
+            }
+            if (!pcts.length) return 0;
+            return Math.max(1, Math.min(90, Math.max(...pcts)));
+        }
+
+        function updateAdminEmtbDiscountBadgePreview() {
+            const el = document.getElementById('admin-emtb-discount-preview');
+            if (!el) return;
+            const catCzk = Number(document.getElementById('admin-emtb-price-czk')?.value) || 0;
+            const catEur = Number(document.getElementById('admin-emtb-price-eur')?.value) || 0;
+            const dealCzk = Number(document.getElementById('admin-emtb-deal-price-czk')?.value) || 0;
+            const dealEur = Number(document.getElementById('admin-emtb-deal-price-eur')?.value) || 0;
+            const pct = computeEmtbDiscountPercent(catCzk, catEur, dealCzk, dealEur);
+            if (pct > 0) {
+                el.textContent = `AKTIVNÍ SLEVA -${pct} %`;
+                el.className = 'text-[10px] font-black uppercase px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/40';
+            } else if (dealCzk > 0 || dealEur > 0) {
+                el.textContent = 'Akční cena zadána';
+                el.className = 'text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700';
+            } else {
+                el.textContent = 'Bez aktivní slevy';
+                el.className = 'text-[10px] font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 border border-slate-700';
+            }
+        }
+
+        function getNormalizedEmtbPriceWatchConfig() {
+            const cfg = {
+                ...defaultEmtbPriceWatchConfig,
+                ...(emtbPriceWatchConfig && typeof emtbPriceWatchConfig === 'object' ? emtbPriceWatchConfig : {})
+            };
+            cfg.autoRunEnabled = !!cfg.autoRunEnabled;
+            cfg.scheduleMode = cfg.scheduleMode === 'weekday' ? 'weekday' : 'interval';
+            cfg.intervalDays = Math.max(1, Math.min(30, parseInt(cfg.intervalDays, 10) || 3));
+            cfg.weekday = Math.max(1, Math.min(7, parseInt(cfg.weekday, 10) || 1));
+            cfg.regions = String(cfg.regions || defaultEmtbPriceWatchConfig.regions).trim();
+            cfg.customNotes = String(cfg.customNotes || '').trim();
+            cfg.lastRunAt = String(cfg.lastRunAt || '').trim();
+            cfg.lastRunSummary = String(cfg.lastRunSummary || '').trim();
+            return cfg;
+        }
+
+        function isEmtbPriceWatchDueToday(cfgInput, nowDate = new Date()) {
+            const cfg = cfgInput || getNormalizedEmtbPriceWatchConfig();
+            if (!cfg.autoRunEnabled) return false;
+            const todayIso = nowDate.toISOString().slice(0, 10);
+            const lastDay = cfg.lastRunAt ? String(cfg.lastRunAt).slice(0, 10) : '';
+            if (lastDay === todayIso) return false;
+
+            if (cfg.scheduleMode === 'weekday') {
+                const jsDay = nowDate.getDay();
+                const isoWeekday = jsDay === 0 ? 7 : jsDay;
+                return isoWeekday === cfg.weekday;
+            }
+            if (!lastDay) return true;
+            const lastMs = Date.parse(lastDay + 'T00:00:00Z');
+            const todayMs = Date.parse(todayIso + 'T00:00:00Z');
+            if (!Number.isFinite(lastMs)) return true;
+            const diffDays = Math.floor((todayMs - lastMs) / 86400000);
+            return diffDays >= cfg.intervalDays;
+        }
+
+        function buildAdminEmtbBulkPriceWatchPrompt() {
+            const cfg = getNormalizedEmtbPriceWatchConfig();
+            const list = getNormalizedEmtbModels();
+            const todayIso = new Date().toISOString().slice(0, 10);
+            const catalogLines = list.map((m, idx) =>
+                `${idx + 1}. id="${m.id}" | ${m.brand} ${m.model} (${m.year}) | katalog: ${m.priceCzk || 0} Kč / ${m.priceEur || 0} EUR`
+            ).join('\n');
+
+            const sampleJson = JSON.stringify(list.slice(0, 2).map(m => ({
+                id: m.id,
+                brand: m.brand,
+                model: m.model,
+                priceCzk: m.priceCzk || 0,
+                priceEur: m.priceEur || 0,
+                bestDealPriceCzk: m.bestDealPriceCzk || Math.round((m.priceCzk || 250000) * 0.85),
+                bestDealPriceEur: m.bestDealPriceEur || Math.round((m.priceEur || 9999) * 0.85),
+                bestDealShopName: m.bestDealShopName || 'Bike-Discount.de',
+                bestDealUrl: m.bestDealUrl || 'https://www.bike-discount.de/',
+                isOnSale: true,
+                priceUpdatedAt: todayIso
+            })), null, 2);
+
+            return `Jsi cenový analytik a odborník na e-MTB kola pro portál Central Europe e-MTB Tour 2027 (https://ceemtbtour.eu/).
+Dnešní datum: ${todayIso}.
+
+Prohledej celý internet a ověřené cyklistické e-shopy (${cfg.regions}) pro VŠECHNY následující závodní e-MTB modely:
+
+${catalogLines}
+
+Pro každý model zjisti:
+1. Aktuální oficiální / běžnou katalogovou cenu v Kč a EUR ("priceCzk", "priceEur").
+2. Nejnižší aktuálně dostupnou cenu na internetu / ve slevě / ve výprodeji ("bestDealPriceCzk", "bestDealPriceEur") — vždy přepočítej obě měny (kurz cca 25 Kč/EUR), pokud e-shop uvádí jen jednu.
+3. Přesný název ověřeného obchodu ("bestDealShopName") a funkční přímý odkaz, kde lze kolo za tuto nejlepší cenu koupit ("bestDealUrl").
+4. Zda je kolo aktuálně ve slevě ("isOnSale": true/false).
+${cfg.customNotes ? `\nDoplňující pokyny administrátora:\n${cfg.customNotes}\n` : ''}
+Vrať odpověď VÝHRADNĚ jako jeden platný JSON seznam (pole objektů pro všechny modely) v bloku \`\`\`json ... \`\`\` přesně v tomto formátu:
+
+\`\`\`json
+${sampleJson}
+\`\`\`
+
+Pravidla:
+- Zachovej přesné pole "id" z výše uvedeného seznamu.
+- Ceny uveď pouze jako celá čísla bez mezer a měny.
+- Do "bestDealUrl" uveď skutečnou funkční adresu e-shopu začínající https:// (žádné vymyšlené URL).
+- Do "priceUpdatedAt" uveď dnešní datum "${todayIso}".
+- Nevkládej žádné komentáře dovnitř JSON.`;
+        }
+
+        function setAdminEmtbPriceWatchStatus(htmlMsg, tone = 'info') {
+            const el = document.getElementById('admin-emtb-pw-status');
+            if (!el) return;
+            if (!htmlMsg) {
+                el.classList.add('hidden');
+                el.innerHTML = '';
+                return;
+            }
+            const styles = {
+                info: 'bg-sky-500/15 text-sky-200 border-sky-400/35',
+                ok: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/35',
+                warn: 'bg-amber-500/15 text-amber-200 border-amber-400/35',
+                error: 'bg-rose-500/15 text-rose-200 border-rose-400/35'
+            };
+            el.className = `text-xs font-bold rounded-xl px-3.5 py-2.5 border ${styles[tone] || styles.info}`;
+            el.innerHTML = htmlMsg;
+            el.classList.remove('hidden');
+        }
+
+        function renderAdminEmtbPriceWatchPanel() {
+            const cfg = getNormalizedEmtbPriceWatchConfig();
+            const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
+            setChk('admin-emtb-pw-autorun', cfg.autoRunEnabled);
+            setVal('admin-emtb-pw-mode', cfg.scheduleMode);
+            setVal('admin-emtb-pw-interval', String(cfg.intervalDays));
+            setVal('admin-emtb-pw-weekday', String(cfg.weekday));
+            setVal('admin-emtb-pw-regions', cfg.regions);
+            setVal('admin-emtb-pw-notes', cfg.customNotes);
+            setVal('admin-emtb-pw-apikey', getEmtbPriceWatchApiKey());
+
+            const intWrap = document.getElementById('admin-emtb-pw-interval-wrap');
+            const wdWrap = document.getElementById('admin-emtb-pw-weekday-wrap');
+            if (intWrap) intWrap.classList.toggle('hidden', cfg.scheduleMode !== 'interval');
+            if (wdWrap) wdWrap.classList.toggle('hidden', cfg.scheduleMode !== 'weekday');
+
+            const lastBadge = document.getElementById('admin-emtb-pw-last-run');
+            if (lastBadge) {
+                const due = isEmtbPriceWatchDueToday(cfg);
+                if (cfg.lastRunAt) {
+                    lastBadge.textContent = `Poslední kontrola: ${cfg.lastRunAt}${cfg.lastRunSummary ? ` • ${cfg.lastRunSummary}` : ''}`;
+                } else {
+                    lastBadge.textContent = 'Kontrola cen zatím neběžela';
+                }
+                if (due) lastBadge.textContent += ' • Dnes naplánováno!';
+            }
+        }
+
+        function handleAdminEmtbPwModeChange() {
+            const mode = document.getElementById('admin-emtb-pw-mode')?.value || 'interval';
+            const intWrap = document.getElementById('admin-emtb-pw-interval-wrap');
+            const wdWrap = document.getElementById('admin-emtb-pw-weekday-wrap');
+            if (intWrap) intWrap.classList.toggle('hidden', mode !== 'interval');
+            if (wdWrap) wdWrap.classList.toggle('hidden', mode !== 'weekday');
+        }
+
+        function saveAdminEmtbPriceWatchSettings(silent = false) {
+            const apiKey = document.getElementById('admin-emtb-pw-apikey')?.value || '';
+            saveEmtbPriceWatchApiKey(apiKey);
+            emtbPriceWatchConfig = {
+                ...getNormalizedEmtbPriceWatchConfig(),
+                autoRunEnabled: !!document.getElementById('admin-emtb-pw-autorun')?.checked,
+                scheduleMode: document.getElementById('admin-emtb-pw-mode')?.value === 'weekday' ? 'weekday' : 'interval',
+                intervalDays: Math.max(1, Math.min(30, parseInt(document.getElementById('admin-emtb-pw-interval')?.value, 10) || 3)),
+                weekday: Math.max(1, Math.min(7, parseInt(document.getElementById('admin-emtb-pw-weekday')?.value, 10) || 1)),
+                regions: String(document.getElementById('admin-emtb-pw-regions')?.value || defaultEmtbPriceWatchConfig.regions).trim(),
+                customNotes: String(document.getElementById('admin-emtb-pw-notes')?.value || '').trim()
+            };
+            saveData();
+            renderAdminEmtbPriceWatchPanel();
+            if (!silent) {
+                setAdminEmtbPriceWatchStatus('<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Nastavení automatického plánovače cen bylo uloženo (Gemini API klíč zůstává bezpečně uložen pouze lokálně ve vašem prohlížeči).', 'ok');
+            }
+        }
+
+        function copyAdminEmtbBulkPricePrompt() {
+            const promptText = buildAdminEmtbBulkPriceWatchPrompt();
+            if (typeof copyTextToClipboard === 'function') {
+                copyTextToClipboard(promptText, 'Hromadný cenový prompt pro Gemini zkopírován!');
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(promptText).catch(() => {});
+            }
+            setAdminEmtbPriceWatchStatus('<i class="fa-solid fa-tags text-amber-400 mr-1.5"></i> Hromadný prompt pro všechny e-biky zkopírován! Vložte ho do <strong>Gemini</strong>, zkopírujte JSON s aktuálními cenami a slevami a vložte jej níže.', 'ok');
+        }
+
+        function toggleAdminEmtbPricePromptPreview() {
+            const box = document.getElementById('admin-emtb-pw-prompt-preview');
+            const pre = document.getElementById('admin-emtb-pw-prompt-code');
+            if (!box) return;
+            const willShow = box.classList.contains('hidden');
+            if (willShow && pre) pre.textContent = buildAdminEmtbBulkPriceWatchPrompt();
+            box.classList.toggle('hidden', !willShow);
+        }
+
+        function parseAdminEmtbBulkPriceWatchResponse(rawText) {
+            const text = String(rawText || '').trim();
+            if (!text) return [];
+            const candidates = [];
+            const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+            if (fenced) candidates.push(fenced[1].trim());
+            const firstBracket = text.indexOf('[');
+            const lastBracket = text.lastIndexOf(']');
+            if (firstBracket !== -1 && lastBracket > firstBracket) {
+                candidates.push(text.slice(firstBracket, lastBracket + 1));
+            }
+            const firstBrace = text.indexOf('{');
+            const lastBrace = text.lastIndexOf('}');
+            if (firstBrace !== -1 && lastBrace > firstBrace) {
+                candidates.push(text.slice(firstBrace, lastBrace + 1));
+            }
+            candidates.push(text);
+
+            for (const cand of candidates) {
+                try {
+                    const cleaned = cand.replace(/^\s*\/\/.*$/gm, '').replace(/,\s*([}\]])/g, '$1');
+                    const parsed = JSON.parse(cleaned);
+                    if (Array.isArray(parsed)) return parsed;
+                    if (parsed && typeof parsed === 'object') {
+                        if (Array.isArray(parsed.models)) return parsed.models;
+                        if (Array.isArray(parsed.items)) return parsed.items;
+                        if (Array.isArray(parsed.prices)) return parsed.prices;
+                        return [parsed];
+                    }
+                } catch (e) { /* try next */ }
+            }
+            return [];
+        }
+
+        function applyAdminEmtbBulkPriceUpdates(updates, sourceLabel = 'ruční import') {
+            if (!Array.isArray(updates) || !updates.length) return { updated: 0, onSale: 0 };
+            const list = getNormalizedEmtbModels();
+            const todayIso = new Date().toISOString().slice(0, 10);
+            let updatedCount = 0;
+            let onSaleCount = 0;
+
+            updates.forEach(u => {
+                if (!u || typeof u !== 'object') return;
+                const uId = String(u.id || '').trim();
+                const uSlug = slugifyEmtbText(u.slug || `${u.brand || ''} ${u.model || ''}`);
+                const target = list.find(m =>
+                    (uId && m.id === uId) ||
+                    (uSlug && m.slug === uSlug) ||
+                    (u.model && normalizeImportText(`${m.brand} ${m.model}`).includes(normalizeImportText(u.model)))
+                );
+                if (!target) return;
+
+                const catCzk = parseEmtbNumberLoose(u.priceCzk, false);
+                const catEur = parseEmtbNumberLoose(u.priceEur, false);
+                if (catCzk !== null && catCzk > 0) target.priceCzk = Math.round(catCzk);
+                if (catEur !== null && catEur > 0) target.priceEur = Math.round(catEur);
+
+                let dealCzk = parseEmtbNumberLoose(u.bestDealPriceCzk, false);
+                let dealEur = parseEmtbNumberLoose(u.bestDealPriceEur, false);
+                if (dealCzk && !dealEur) dealEur = Math.round(dealCzk / 25);
+                if (dealEur && !dealCzk) dealCzk = Math.round((dealEur * 25) / 10) * 10;
+
+                if (dealCzk !== null && dealCzk >= 0) target.bestDealPriceCzk = Math.round(dealCzk);
+                if (dealEur !== null && dealEur >= 0) target.bestDealPriceEur = Math.round(dealEur);
+                if (u.bestDealShopName !== undefined) target.bestDealShopName = String(u.bestDealShopName || '').trim();
+                if (u.bestDealUrl !== undefined) target.bestDealUrl = normalizeFooterExternalUrl(u.bestDealUrl) || '';
+                target.priceUpdatedAt = String(u.priceUpdatedAt || todayIso).trim();
+
+                const normalized = normalizeEmtbModel(target);
+                Object.assign(target, normalized);
+                updatedCount++;
+                if (target.isOnSale) onSaleCount++;
+            });
+
+            if (updatedCount > 0) {
+                emtbModels = list;
+                emtbPriceWatchConfig = {
+                    ...getNormalizedEmtbPriceWatchConfig(),
+                    lastRunAt: todayIso,
+                    lastRunSummary: `Aktualizováno ${updatedCount} modelů (${onSaleCount} ve slevě) – ${sourceLabel}`
+                };
+                saveData();
+                renderAdminEmtbPriceWatchPanel();
+                renderAdminEmtbList();
+                renderPublicEmtbView();
+            }
+            return { updated: updatedCount, onSale: onSaleCount };
+        }
+
+        function importAdminEmtbBulkPricesFromTextarea() {
+            const ta = document.getElementById('admin-emtb-pw-bulk-textarea');
+            const raw = ta ? ta.value : '';
+            if (!String(raw || '').trim()) {
+                setAdminEmtbPriceWatchStatus('<i class="fa-solid fa-circle-info mr-1.5"></i> Vložte JSON výstup z Gemini s cenami a odkazy do textového pole níže.', 'warn');
+                return;
+            }
+            const items = parseAdminEmtbBulkPriceWatchResponse(raw);
+            if (!items.length) {
+                setAdminEmtbPriceWatchStatus('<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Nepodařilo se přečíst JSON pole s cenami. Ujistěte se, že jste zkopírovali celý JSON blok z Gemini.', 'error');
+                return;
+            }
+            const res = applyAdminEmtbBulkPriceUpdates(items, 'Gemini import');
+            if (res.updated > 0) {
+                if (ta) ta.value = '';
+                setAdminEmtbPriceWatchStatus(`<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Hotovo! Aktualizováno <strong>${res.updated} e-MTB modelů</strong> (${res.onSale} s aktivní slevou) a ihned uloženo na veřejný web.`, 'ok');
+            } else {
+                setAdminEmtbPriceWatchStatus('<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Žádný záznam v JSONu neodpovídal uloženým e-MTB modelům (zkontrolujte pole "id" nebo "model").', 'warn');
+            }
+        }
+
+        async function runAdminEmtbPriceWatchNow(isAutoTriggered = false) {
+            saveAdminEmtbPriceWatchSettings(true);
+            const apiKey = getEmtbPriceWatchApiKey();
+            if (!apiKey) {
+                if (isAutoTriggered) {
+                    setAdminEmtbPriceWatchStatus('<i class="fa-solid fa-clock text-amber-400 mr-1.5"></i> <strong>Dnes je naplánovaná kontrola cen e-biků!</strong> Pro plně automatický běh vložte bezplatný Gemini API klíč, nebo klikněte na <em>Zkopírovat hromadný prompt</em> a vložte výsledek níže.', 'warn');
+                    return;
+                }
+                copyAdminEmtbBulkPricePrompt();
+                return;
+            }
+
+            const btn = document.getElementById('admin-emtb-pw-run-btn');
+            if (btn) btn.disabled = true;
+            setAdminEmtbPriceWatchStatus('<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Gemini právě prohledává internet (Google Search) pro aktuální ceny, slevy a nejlepší e-shopy všech e-biků…', 'info');
+
+            try {
+                const prompt = buildAdminEmtbBulkPriceWatchPrompt();
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+                const resp = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        tools: [{ google_search: {} }],
+                        generationConfig: { temperature: 0.2 }
+                    })
+                });
+                if (!resp.ok) {
+                    const errTxt = await resp.text().catch(() => '');
+                    throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
+                }
+                const data = await resp.json();
+                const parts = data?.candidates?.[0]?.content?.parts || [];
+                const textOut = parts.map(p => p.text || '').join('\n').trim();
+                const updates = parseAdminEmtbBulkPriceWatchResponse(textOut);
+                if (!updates.length) {
+                    const ta = document.getElementById('admin-emtb-pw-bulk-textarea');
+                    if (ta) ta.value = textOut;
+                    throw new Error('Gemini nevrátil čistý JSON seznam – surový text byl vložen do pole níže ke kontrole.');
+                }
+                const res = applyAdminEmtbBulkPriceUpdates(updates, isAutoTriggered ? 'automatický denní běh' : 'ruční Gemini Search');
+                setAdminEmtbPriceWatchStatus(`<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Automatická kontrola dokončena! Aktualizováno <strong>${res.updated} e-biků</strong> (${res.onSale} ve slevě) s odkazy na nejlepší e-shopy.`, 'ok');
+            } catch (err) {
+                setAdminEmtbPriceWatchStatus(`<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Nepodařilo se dokončit automatickou kontrolu přes Gemini API (${escapeHtml(err.message || 'chyba')}). Můžete použít ruční tlačítko <strong>Zkopírovat hromadný prompt</strong>.`, 'error');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function checkAndRunScheduledEmtbPriceWatch() {
+            const cfg = getNormalizedEmtbPriceWatchConfig();
+            renderAdminEmtbPriceWatchPanel();
+            if (!isEmtbPriceWatchDueToday(cfg)) return;
+            const isAdminSignedIn = !!(window.auth && window.auth.currentUser);
+            const hasKey = !!getEmtbPriceWatchApiKey();
+            if (isAdminSignedIn && hasKey) {
+                runAdminEmtbPriceWatchNow(true);
+            } else {
+                setAdminEmtbPriceWatchStatus('<i class="fa-solid fa-clock text-amber-400 mr-1.5"></i> <strong>Dnes je naplánovaná kontrola cen a slev e-biků.</strong> Klikněte na <em>Spustit kontrolu cen teď</em> nebo zkopírujte hromadný prompt pro Gemini.', 'warn');
+            }
+        }
+
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels };
+            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -23607,6 +24474,12 @@ Pravidla pro vyplnění polí:
                     if (Array.isArray(data.emtbModels)) {
                         emtbModels = data.emtbModels.map((m, i) => normalizeEmtbModel(m, i));
                     }
+                    if (data.emtbPriceWatchConfig && typeof data.emtbPriceWatchConfig === 'object') {
+                        emtbPriceWatchConfig = {
+                            ...JSON.parse(JSON.stringify(defaultEmtbPriceWatchConfig)),
+                            ...data.emtbPriceWatchConfig
+                        };
+                    }
                     saveData();
                     applySeoAndDomainConfig();
                     updateHeroVideoPlayer();
@@ -23635,6 +24508,7 @@ Pravidla pro vyplnění polí:
                     renderAdminSeoDomainPanel();
                     renderAdminPdfRegistrationPanel();
                     renderAdminEmtbList();
+                    renderAdminEmtbPriceWatchPanel();
                     renderPublicRegistrationView();
                     renderPublicEmtbView();
                     renderCalendar();
@@ -23702,11 +24576,13 @@ Pravidla pro vyplnění polí:
                 renderAdminSeoDomainPanel();
                 renderAdminPdfRegistrationPanel();
                 renderAdminEmtbList();
+                renderAdminEmtbPriceWatchPanel();
                 updateAdminEmtbMainImagePreview();
                 renderAdminEmtbGalleryDraft();
                 renderPublicRegistrationView();
                 renderPublicEmtbView();
                 applyEmtbHashRoute();
+                checkAndRunScheduledEmtbPriceWatch();
             }, 300);
         };
     </script>
