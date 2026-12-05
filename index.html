@@ -4829,16 +4829,70 @@
                         <!-- Row 5: Main Photo & Detail Gallery -->
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
-                                <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
                                     <label class="text-xs font-black uppercase tracking-wider text-slate-300">
                                         <i class="fa-solid fa-image text-amber-400 mr-1"></i> Hlavní fotka kola (profil doprava)
                                     </label>
-                                    <label class="cursor-pointer px-3 py-1.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/35 rounded-xl text-[11px] font-bold transition inline-flex items-center gap-1.5">
-                                        <i class="fa-solid fa-upload"></i> Nahrát soubor
-                                        <input type="file" id="admin-emtb-main-image-file" accept="image/*" onchange="handleAdminEmtbMainImageUpload(event)" class="hidden">
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer text-[11px] font-bold text-slate-300 hover:text-amber-300 transition">
+                                        <input type="checkbox" id="admin-emtb-main-image-flip" onchange="updateAdminEmtbMainImagePreview()" class="w-3.5 h-3.5 rounded accent-amber-400">
+                                        <i class="fa-solid fa-arrows-left-right text-amber-400 text-[10px]"></i>
+                                        <span>Zrcadlit profil (doprava)</span>
                                     </label>
                                 </div>
-                                <input type="text" id="admin-emtb-main-image-url" oninput="updateAdminEmtbMainImagePreview()" placeholder="URL fotky kola (ponechte prázdné pro čistou studiovou grafiku)" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2.5 text-xs font-medium focus:border-amber-400 outline-none">
+
+                                <!-- 3-mode Photo Source Selector -->
+                                <input type="hidden" id="admin-emtb-image-source-mode" value="manufacturer">
+                                <div class="grid grid-cols-3 gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+                                    <button type="button" id="admin-emtb-src-btn-manufacturer" onclick="setAdminEmtbImageSourceMode('manufacturer')" class="flex-1 px-2.5 py-2 rounded-xl text-[11px] font-black bg-amber-400 text-slate-950 shadow transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                        <i class="fa-solid fa-globe"></i> <span>Web výrobce</span>
+                                    </button>
+                                    <button type="button" id="admin-emtb-src-btn-direct" onclick="setAdminEmtbImageSourceMode('direct')" class="flex-1 px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                        <i class="fa-solid fa-link"></i> <span>URL / Soubor</span>
+                                    </button>
+                                    <button type="button" id="admin-emtb-src-btn-studio" onclick="setAdminEmtbImageSourceMode('studio')" class="flex-1 px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Studiová</span>
+                                    </button>
+                                </div>
+
+                                <!-- Mode 1: Manufacturer Website Auto-Extract -->
+                                <div id="admin-emtb-src-panel-manufacturer" class="space-y-2.5">
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <input type="url" id="admin-emtb-manufacturer-url" placeholder="URL stránky modelu u výrobce (např. https://www.orbea.com/...)" class="flex-1 bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2.5 text-xs font-medium focus:border-amber-400 outline-none">
+                                        <button type="button" id="admin-emtb-btn-fetch-mfr" onclick="fetchAdminEmtbPhotoFromManufacturer()" class="px-3.5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow">
+                                            <i class="fa-solid fa-cloud-arrow-down"></i> Načíst fotky
+                                        </button>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                                        <button type="button" onclick="openAdminEmtbManufacturerSearch()" class="text-[11px] font-bold text-sky-300 hover:text-sky-200 inline-flex items-center gap-1.5 transition">
+                                            <i class="fa-solid fa-magnifying-glass"></i> Najít model na webu výrobce
+                                        </button>
+                                        <span class="text-[10px] text-slate-500">Vytáhne produktové fotky z JSON-LD / OG / HTML stránky</span>
+                                    </div>
+                                    <div id="admin-emtb-fetch-status" class="hidden"></div>
+                                    <div id="admin-emtb-fetched-candidates" class="hidden bg-slate-900/90 border border-slate-800 rounded-xl p-2.5"></div>
+                                </div>
+
+                                <!-- Mode 2: Direct Image URL or File Upload -->
+                                <div id="admin-emtb-src-panel-direct" class="hidden space-y-2">
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <input type="text" id="admin-emtb-main-image-url" oninput="updateAdminEmtbMainImagePreview()" placeholder="Přímá URL obrázku (.jpg / .png / .webp)" class="flex-1 bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2.5 text-xs font-medium focus:border-amber-400 outline-none">
+                                        <label class="cursor-pointer px-3 py-2.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/35 rounded-xl text-xs font-bold transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                            <i class="fa-solid fa-upload"></i> Nahrát soubor
+                                            <input type="file" id="admin-emtb-main-image-file" accept="image/*" onchange="handleAdminEmtbMainImageUpload(event)" class="hidden">
+                                        </label>
+                                    </div>
+                                    <div id="admin-emtb-direct-url-hint" class="hidden bg-amber-500/15 border border-amber-400/35 rounded-xl px-3 py-2 text-[11px] text-amber-200 flex items-center justify-between gap-2 flex-wrap">
+                                        <span><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i> Vypadá to jako URL webové stránky výrobce, ne přímý obrázek.</span>
+                                        <button type="button" onclick="useDirectUrlAsManufacturerFetch()" class="px-2.5 py-1 bg-amber-400 text-slate-950 font-black rounded-lg text-[10px] hover:bg-amber-300 transition">Načíst fotku z této stránky</button>
+                                    </div>
+                                </div>
+
+                                <!-- Mode 3: Studio Graphic -->
+                                <div id="admin-emtb-src-panel-studio" class="hidden bg-slate-900/80 border border-slate-800 rounded-xl p-3 text-[11px] text-slate-300">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-1"></i>
+                                    Automaticky vygeneruje čistou studiovou grafiku kola (profil doprava) s názvem modelu a technickými parametry.
+                                </div>
+
                                 <div id="admin-emtb-main-image-preview" class="aspect-[16/9] rounded-xl overflow-hidden bg-slate-900 border border-slate-800 flex items-center justify-center text-xs text-slate-500">
                                     Náhled hlavní fotky
                                 </div>
@@ -5859,7 +5913,8 @@
                 emtb_pros_title: "Plusy",
                 emtb_cons_title: "Mínusy",
                 emtb_review_title: "Text recenze",
-                emtb_other_models: "Další eMTB modely"
+                emtb_other_models: "Další eMTB modely",
+                emtb_btn_manufacturer_web: "Web výrobce"
             },
             sk: {
                 sub_leaderboards: "Rebríčky (Tours)",
@@ -6120,7 +6175,8 @@
                 emtb_pros_title: "Plusy",
                 emtb_cons_title: "Mínusy",
                 emtb_review_title: "Text recenzie",
-                emtb_other_models: "Ďalšie eMTB modely"
+                emtb_other_models: "Ďalšie eMTB modely",
+                emtb_btn_manufacturer_web: "Web výrobcu"
             },
             pl: {
                 sub_leaderboards: "Rankingi (Tours)",
@@ -6394,7 +6450,8 @@
                 emtb_pros_title: "Plusy",
                 emtb_cons_title: "Minusy",
                 emtb_review_title: "Pełny tekst recenzji",
-                emtb_other_models: "Inne modele eMTB"
+                emtb_other_models: "Inne modele eMTB",
+                emtb_btn_manufacturer_web: "Strona producenta"
             },
             de: {
                 sub_leaderboards: "Ranglisten (Tours)",
@@ -6668,7 +6725,8 @@
                 emtb_pros_title: "Pluspunkte",
                 emtb_cons_title: "Minuspunkte",
                 emtb_review_title: "Vollständiger Testbericht",
-                emtb_other_models: "Weitere eMTB-Modelle"
+                emtb_other_models: "Weitere eMTB-Modelle",
+                emtb_btn_manufacturer_web: "Hersteller-Website"
             },
             en: {
                 sub_leaderboards: "Leaderboards (Tours)",
@@ -6942,7 +7000,8 @@
                 emtb_pros_title: "Pros",
                 emtb_cons_title: "Cons",
                 emtb_review_title: "Full Editorial Review",
-                emtb_other_models: "More eMTB Specials"
+                emtb_other_models: "More eMTB Specials",
+                emtb_btn_manufacturer_web: "Manufacturer Website"
             }
         };
 
@@ -20960,6 +21019,8 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                 priceEur: 10999,
                 accentColor: '#38bdf8',
                 frameColor: '#0f766e',
+                mainImageSource: 'manufacturer',
+                manufacturerUrl: 'https://www.orbea.com/cz-cs/ebikes/horska-kola/rise/',
                 mainImageUrl: '',
                 gallery: [],
                 scoreClimbing: 9.5,
@@ -21004,6 +21065,8 @@ V dlouhých etapách vyniká mimořádně jisté vedení stopy díky 160/150 mm 
                 priceEur: 14499,
                 accentColor: '#a78bfa',
                 frameColor: '#334155',
+                mainImageSource: 'manufacturer',
+                manufacturerUrl: 'https://www.scott-sports.com/global/en/products/bike-ebikes-mountain-lumen-eride',
                 mainImageUrl: '',
                 gallery: [],
                 scoreClimbing: 8.6,
@@ -21049,6 +21112,8 @@ Na rychlých maratonských tratích s průměrnou rychlostí nad 27 km/h exceluj
                 priceEur: 9799,
                 accentColor: '#fbbf24',
                 frameColor: '#1e293b',
+                mainImageSource: 'manufacturer',
+                manufacturerUrl: 'https://www.amflowbikes.com/pl-carbon',
                 mainImageUrl: '',
                 gallery: [],
                 scoreClimbing: 9.9,
@@ -21093,6 +21158,8 @@ V ostrém závodním nasazení je jeho zrychlení ve stoupáních bezkonkurenčn
                 priceEur: 9499,
                 accentColor: '#34d399',
                 frameColor: '#1f2937',
+                mainImageSource: 'manufacturer',
+                manufacturerUrl: 'https://www.cube.eu/e-bikes/mountainbike/fullsuspension/ams-hybrid-one44',
                 mainImageUrl: '',
                 gallery: [],
                 scoreClimbing: 9.0,
@@ -21194,6 +21261,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 priceEur,
                 accentColor: /^#[0-9a-f]{3,8}$/i.test(String(src.accentColor || '')) ? src.accentColor : (category === 'full' ? '#fbbf24' : '#38bdf8'),
                 frameColor: /^#[0-9a-f]{3,8}$/i.test(String(src.frameColor || '')) ? src.frameColor : '#1e293b',
+                mainImageSource: ['direct', 'manufacturer', 'studio'].includes(src.mainImageSource) ? src.mainImageSource : (src.mainImageUrl ? 'direct' : 'studio'),
+                manufacturerUrl: String(src.manufacturerUrl || '').trim(),
+                mainImageFlipX: !!src.mainImageFlipX,
                 mainImageUrl: String(src.mainImageUrl || '').trim(),
                 gallery,
                 scoreClimbing,
@@ -21333,7 +21403,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
         }
 
         function resolveEmtbMainImage(bike) {
-            const safeUrl = normalizeLogoUrl(bike.mainImageUrl);
+            if (bike && bike.mainImageSource === 'studio') return buildEmtbStudioFallbackImage(bike);
+            const safeUrl = normalizeLogoUrl(bike && bike.mainImageUrl);
             return safeUrl || buildEmtbStudioFallbackImage(bike);
         }
 
@@ -21650,11 +21721,13 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 const isCompared = selectedEmtbCompareIds.includes(bike.id);
                 const batLabel = bike.rangeExtenderWh > 0 ? `${bike.batteryWh} + ${bike.rangeExtenderWh} Wh` : `${bike.batteryWh} Wh`;
 
+                const shouldFlipCard = !!(bike.mainImageFlipX && bike.mainImageSource !== 'studio' && normalizeLogoUrl(bike.mainImageUrl));
+
                 return `
                     <article class="group bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0b1120] rounded-2xl sm:rounded-3xl border ${bike.featured ? 'border-amber-400/45 hover:border-amber-400' : 'border-slate-800 hover:border-slate-600'} shadow-2xl overflow-hidden flex flex-col justify-between transition duration-200 hover:-translate-y-0.5">
                         <div>
                             <div onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="relative aspect-[16/10] w-full bg-[#090f1c] overflow-hidden cursor-pointer border-b border-slate-800/80">
-                                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300">
+                                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" loading="lazy" class="w-full h-full object-cover ${shouldFlipCard ? '-scale-x-100' : 'group-hover:scale-[1.03]'} transition duration-300">
                                 <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
                                     ${catBadge}
                                     ${featuredBadge}
@@ -21824,6 +21897,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const isCompared = selectedEmtbCompareIds.includes(bike.id);
             const otherModels = getNormalizedEmtbModels().filter(m => m.published && m.id !== bike.id).slice(0, 3);
 
+            const safeMfrUrl = normalizeFooterExternalUrl(bike.manufacturerUrl);
+            const shouldFlipMain = !!(bike.mainImageFlipX && bike.mainImageSource !== 'studio' && normalizeLogoUrl(bike.mainImageUrl));
+
             panel.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2.5">
                     <button type="button" onclick="navigateToEmtbOverview()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 rounded-xl text-xs font-black transition inline-flex items-center gap-2">
@@ -21831,6 +21907,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                         <span>${escapeHtml(t('emtb_btn_back'))}</span>
                     </button>
                     <div class="flex flex-wrap items-center gap-2">
+                        ${safeMfrUrl ? `<a href="${escapeHtml(safeMfrUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>${escapeHtml(t('emtb_btn_manufacturer_web'))}</span></a>` : ''}
                         <button type="button" onclick="copyEmtbDetailLink('${escapeHtml(bike.slug)}')" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
                             <i class="fa-solid fa-link text-sky-400"></i>
                             <span>${escapeHtml(t('emtb_btn_copy_link'))}</span>
@@ -21845,7 +21922,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 <div class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-7 space-y-3">
                         <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#090f1c] border border-slate-800 group cursor-zoom-in" onclick="openEmtbLightbox(document.getElementById('emtb-detail-main-img').src, document.getElementById('emtb-detail-main-img').getAttribute('data-caption'))">
-                            <img id="emtb-detail-main-img" src="${escapeHtml(mainItem.url)}" data-caption="${escapeHtml(mainItem.caption)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" class="w-full h-full object-cover">
+                            <img id="emtb-detail-main-img" src="${escapeHtml(mainItem.url)}" data-caption="${escapeHtml(mainItem.caption)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" class="w-full h-full object-cover ${shouldFlipMain ? '-scale-x-100' : ''}">
                             <span class="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-xl bg-slate-950/85 text-slate-200 border border-slate-700 text-[11px] font-bold backdrop-blur-sm inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-magnifying-glass-plus text-amber-400"></i> ${escapeHtml(t('emtb_zoom_photo'))}
                             </span>
@@ -21854,7 +21931,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                         <div class="grid grid-cols-4 sm:grid-cols-5 gap-2">
                             ${gallery.map((g, idx) => `
                                 <button type="button" onclick="selectEmtbDetailGalleryPhoto('${escapeHtml(g.url)}', '${escapeHtml(g.caption).replace(/'/g, '&#39;')}', ${idx})" class="emtb-gallery-thumb aspect-[16/10] rounded-xl overflow-hidden bg-slate-950 border-2 ${idx === 0 ? 'border-amber-400' : 'border-slate-700'} hover:border-amber-300 transition">
-                                    <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-cover">
+                                    <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-cover ${idx === 0 && shouldFlipMain ? '-scale-x-100' : ''}">
                                 </button>
                             `).join('')}
                         </div>
@@ -22082,6 +22159,362 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             });
         }
 
+        const emtbManufacturerDomains = {
+            orbea: 'orbea.com',
+            scott: 'scott-sports.com',
+            amflow: 'amflowbikes.com',
+            cube: 'cube.eu',
+            specialized: 'specialized.com',
+            canyon: 'canyon.com',
+            trek: 'trekbikes.com',
+            giant: 'giant-bicycles.com',
+            crussis: 'crussis.cz',
+            haibike: 'haibike.com',
+            mondraker: 'mondraker.com',
+            'santa cruz': 'santacruzbicycles.com',
+            cannondale: 'cannondale.com',
+            merida: 'merida-bikes.com',
+            ghost: 'ghost-bikes.com',
+            lapierre: 'lapierrebikes.com',
+            focus: 'focus-bikes.com',
+            kellys: 'kellysbike.com',
+            superior: 'superiorbikes.com',
+            pivot: 'pivotcycles.com',
+            'rocky mountain': 'bikes.com',
+            yt: 'yt-industries.com',
+            commencal: 'commencal.com',
+            bmc: 'bmc-switzerland.com',
+            bianchi: 'bianchi.com',
+            conway: 'conway-bikes.com',
+            raymon: 'raymon-bicycles.com',
+            husqvarna: 'husqvarna-bicycles.com',
+            gasgas: 'gasgas.com',
+            norco: 'norco.com',
+            yeti: 'yeticycles.com',
+            scor: 'scor-mtb.com',
+            unno: 'unno.com',
+            kross: 'kross.eu',
+            rockmachine: 'rockmachinebikes.com',
+            'rock machine': 'rockmachinebikes.com',
+            ktm: 'ktm-bikes.at',
+            simplon: 'simplon.com',
+            rotWild: 'rotwild.com',
+            rotwild: 'rotwild.com',
+            thok: 'thokbikes.com',
+            fantic: 'fantic.com',
+            bh: 'bhbikes.com',
+            megamo: 'megamo.com'
+        };
+
+        let adminEmtbFetchedCandidates = [];
+
+        function getEmtbManufacturerDomainForBrand(brandRaw) {
+            const norm = String(brandRaw || '').trim().toLowerCase();
+            if (!norm) return '';
+            if (emtbManufacturerDomains[norm]) return emtbManufacturerDomains[norm];
+            for (const [k, dom] of Object.entries(emtbManufacturerDomains)) {
+                if (norm.includes(k) || k.includes(norm)) return dom;
+            }
+            return '';
+        }
+
+        function setAdminEmtbImageSourceMode(mode) {
+            const validMode = ['direct', 'manufacturer', 'studio'].includes(mode) ? mode : 'direct';
+            const hiddenEl = document.getElementById('admin-emtb-image-source-mode');
+            if (hiddenEl) hiddenEl.value = validMode;
+
+            ['manufacturer', 'direct', 'studio'].forEach(m => {
+                const btn = document.getElementById(`admin-emtb-src-btn-${m}`);
+                if (!btn) return;
+                const active = (m === validMode);
+                btn.className = active
+                    ? 'flex-1 px-2.5 py-2 rounded-xl text-[11px] font-black bg-amber-400 text-slate-950 shadow transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap'
+                    : 'flex-1 px-2.5 py-2 rounded-xl text-[11px] font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
+            });
+
+            const mfrPanel = document.getElementById('admin-emtb-src-panel-manufacturer');
+            const directPanel = document.getElementById('admin-emtb-src-panel-direct');
+            const studioPanel = document.getElementById('admin-emtb-src-panel-studio');
+            if (mfrPanel) mfrPanel.classList.toggle('hidden', validMode !== 'manufacturer');
+            if (directPanel) directPanel.classList.toggle('hidden', validMode !== 'direct');
+            if (studioPanel) studioPanel.classList.toggle('hidden', validMode !== 'studio');
+
+            updateAdminEmtbMainImagePreview();
+        }
+
+        function isLikelyDirectImageUrl(urlStr) {
+            const val = String(urlStr || '').trim();
+            if (!val) return false;
+            if (/^data:image\//i.test(val)) return true;
+            if (/\.(?:jpe?g|png|webp|avif|gif|svg)(?:[?#].*)?$/i.test(val)) return true;
+            return false;
+        }
+
+        function openAdminEmtbManufacturerSearch() {
+            const brand = String(document.getElementById('admin-emtb-brand')?.value || '').trim();
+            const model = String(document.getElementById('admin-emtb-model')?.value || '').trim();
+            const year = String(document.getElementById('admin-emtb-year')?.value || '').trim();
+            const mfrUrlInput = String(document.getElementById('admin-emtb-manufacturer-url')?.value || '').trim();
+            if (mfrUrlInput && /^https?:\/\//i.test(mfrUrlInput)) {
+                window.open(mfrUrlInput, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            const dom = getEmtbManufacturerDomainForBrand(brand);
+            const q = dom
+                ? `site:${dom} ${brand} ${model} ${year}`.trim()
+                : `${brand} ${model} ${year} e-MTB official`.trim();
+            const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(q || 'e-MTB official')}`;
+            window.open(searchUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function resolveRelativeAssetUrl(rawUrl, baseUrl) {
+            const val = String(rawUrl || '').trim().replace(/&amp;/g, '&');
+            if (!val || /^javascript:/i.test(val)) return '';
+            if (/^data:image\//i.test(val)) return '';
+            try {
+                const resolved = new URL(val, baseUrl).href;
+                return /^https?:\/\//i.test(resolved) ? resolved : '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function extractImagesFromManufacturerHtml(htmlText, baseUrl) {
+            const text = String(htmlText || '');
+            if (!text) return [];
+            const found = [];
+            const seen = new Set();
+            const pushCandidate = (rawUrl, source, priority = 50, caption = '') => {
+                const url = resolveRelativeAssetUrl(rawUrl, baseUrl);
+                if (!url || seen.has(url)) return;
+                if (/(?:favicon|apple-touch-icon|sprite|icon-\d+|logo[_-]?small|pixel|analytics|doubleclick|facebook\.com\/tr|1x1|\.ico(?:[?#]|$))/i.test(url)) return;
+                seen.add(url);
+                let score = priority;
+                if (/\.(?:jpe?g|png|webp|avif)(?:[?#]|$)/i.test(url)) score += 15;
+                if (/(?:bike|ebike|product|hero|side|profile|gallery|media|cdn|assets|images|bikes)/i.test(url)) score += 12;
+                if (/(?:thumb|small|mini|avatar|icon|logo|badge|flag)/i.test(url)) score -= 25;
+                found.push({ url, source, score, caption });
+            };
+
+            // 1. JSON-LD Product / WebPage structured images (highest quality on manufacturer bike sites!)
+            const ldRe = /<script[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+            let m;
+            while ((m = ldRe.exec(text)) !== null) {
+                try {
+                    const parsed = JSON.parse(m[1].trim());
+                    const walk = (node) => {
+                        if (!node || typeof node !== 'object') return;
+                        if (Array.isArray(node)) { node.forEach(walk); return; }
+                        const isProduct = /Product|Bicycle|Vehicle/i.test(String(node['@type'] || ''));
+                        const prio = isProduct ? 98 : 78;
+                        if (node.image) {
+                            const imgs = Array.isArray(node.image) ? node.image : [node.image];
+                            imgs.forEach((im, idx) => {
+                                const u = typeof im === 'string' ? im : (im && (im.url || im.contentUrl));
+                                if (u) pushCandidate(u, 'JSON-LD', prio - idx, node.name || '');
+                            });
+                        }
+                        if (Array.isArray(node['@graph'])) walk(node['@graph']);
+                    };
+                    walk(parsed);
+                } catch (e) { /* skip malformed ld+json */ }
+            }
+
+            // 2. OpenGraph & Twitter Card meta images
+            const metaRe = /<meta\s+[^>]*>/gi;
+            while ((m = metaRe.exec(text)) !== null) {
+                const tag = m[0];
+                const prop = (tag.match(/(?:property|name)\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
+                if (/^(?:og:image(?::secure_url)?|twitter:image(?::src)?)$/i.test(prop)) {
+                    const content = (tag.match(/content\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
+                    if (content) pushCandidate(content, prop, 90, '');
+                }
+            }
+
+            // 3. Large product <img> tags (src / data-src / srcset)
+            const imgRe = /<img\s+[^>]*>/gi;
+            let imgCount = 0;
+            while ((m = imgRe.exec(text)) !== null && imgCount < 80) {
+                imgCount++;
+                const tag = m[0];
+                const alt = (tag.match(/\balt\s*=\s*["']([^"']*)["']/i) || [])[1] || '';
+                const src = (tag.match(/\b(?:data-src|data-lazy-src|src)\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
+                if (src) pushCandidate(src, 'HTML img', 60, alt);
+                const srcset = (tag.match(/\b(?:data-srcset|srcset)\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
+                if (srcset) {
+                    const parts = srcset.split(',').map(p => p.trim().split(/\s+/)[0]).filter(Boolean);
+                    if (parts.length) pushCandidate(parts[parts.length - 1], 'srcset', 64, alt);
+                }
+            }
+
+            found.sort((a, b) => b.score - a.score);
+            return found.slice(0, 12);
+        }
+
+        function setAdminEmtbFetchStatus(message, tone = 'info') {
+            const el = document.getElementById('admin-emtb-fetch-status');
+            if (!el) return;
+            if (!message) {
+                el.classList.add('hidden');
+                el.innerHTML = '';
+                return;
+            }
+            const styles = {
+                info: 'bg-sky-500/15 text-sky-200 border-sky-400/35',
+                ok: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/35',
+                warn: 'bg-amber-500/15 text-amber-200 border-amber-400/35',
+                error: 'bg-rose-500/15 text-rose-200 border-rose-400/35'
+            };
+            el.className = `text-[11px] font-bold rounded-xl px-3 py-2 border ${styles[tone] || styles.info}`;
+            el.innerHTML = message;
+            el.classList.remove('hidden');
+        }
+
+        function renderAdminEmtbFetchedCandidates() {
+            const box = document.getElementById('admin-emtb-fetched-candidates');
+            if (!box) return;
+            if (!adminEmtbFetchedCandidates.length) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
+            const currentMain = String(document.getElementById('admin-emtb-main-image-url')?.value || '').trim();
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="text-[10px] uppercase font-black tracking-wider text-slate-400 mb-1.5 flex items-center justify-between">
+                    <span>Nalezené fotky ze stránky výrobce (${adminEmtbFetchedCandidates.length}) – klikněte pro výběr:</span>
+                    <button type="button" onclick="adminEmtbFetchedCandidates=[]; renderAdminEmtbFetchedCandidates();" class="text-slate-500 hover:text-slate-300 underline normal-case font-bold">Skrýt</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto pr-1">
+                    ${adminEmtbFetchedCandidates.map((c, idx) => {
+                        const isSelected = currentMain === c.url;
+                        return `
+                            <div class="rounded-xl overflow-hidden border ${isSelected ? 'border-amber-400 ring-1 ring-amber-400/50' : 'border-slate-700'} bg-slate-900 flex flex-col justify-between">
+                                <div class="aspect-[16/10] bg-slate-950 overflow-hidden cursor-pointer" onclick="selectAdminEmtbCandidateAsMain(${idx})">
+                                    <img src="${escapeHtml(c.url)}" alt="${escapeHtml(c.caption || '')}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition">
+                                </div>
+                                <div class="p-1.5 flex items-center justify-between gap-1 bg-slate-950/90">
+                                    <button type="button" onclick="selectAdminEmtbCandidateAsMain(${idx})" class="flex-1 px-1.5 py-1 rounded-lg text-[10px] font-black transition ${isSelected ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 hover:bg-amber-400 hover:text-slate-950 text-amber-300'}">
+                                        ${isSelected ? '✓ Hlavní' : 'Hlavní'}
+                                    </button>
+                                    <button type="button" onclick="addAdminEmtbCandidateToGallery(${idx})" class="px-1.5 py-1 rounded-lg text-[10px] font-bold bg-slate-800 hover:bg-emerald-500/30 text-emerald-300 transition" title="Přidat do galerie detailů">
+                                        + Gal.
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function selectAdminEmtbCandidateAsMain(idx) {
+            const c = adminEmtbFetchedCandidates[idx];
+            if (!c || !c.url) return;
+            const urlInput = document.getElementById('admin-emtb-main-image-url');
+            if (urlInput) urlInput.value = c.url;
+            updateAdminEmtbMainImagePreview();
+            renderAdminEmtbFetchedCandidates();
+        }
+
+        function addAdminEmtbCandidateToGallery(idx) {
+            const c = adminEmtbFetchedCandidates[idx];
+            if (!c || !c.url) return;
+            if (!adminEmtbGalleryDraft.some(g => g.url === c.url)) {
+                adminEmtbGalleryDraft.push({ url: c.url, caption: c.caption || 'Detail výrobce' });
+                renderAdminEmtbGalleryDraft();
+            }
+        }
+
+        async function fetchAdminEmtbPhotoFromManufacturer(overrideUrl) {
+            const mfrInput = document.getElementById('admin-emtb-manufacturer-url');
+            let rawUrl = String(overrideUrl || (mfrInput ? mfrInput.value : '') || '').trim();
+            if (!rawUrl) {
+                const brand = String(document.getElementById('admin-emtb-brand')?.value || '').trim();
+                const dom = getEmtbManufacturerDomainForBrand(brand);
+                if (dom) {
+                    rawUrl = `https://www.${dom}/`;
+                    if (mfrInput) mfrInput.value = rawUrl;
+                } else {
+                    setAdminEmtbFetchStatus('<i class="fa-solid fa-circle-info mr-1"></i> Zadejte URL produktové stránky výrobce (např. https://www.orbea.com/...) nebo klikněte na „Najít na webu výrobce“.', 'warn');
+                    return;
+                }
+            }
+            if (!/^https?:\/\//i.test(rawUrl)) {
+                rawUrl = 'https://' + rawUrl;
+                if (mfrInput) mfrInput.value = rawUrl;
+            }
+
+            // If user pasted a direct image URL directly, apply it immediately!
+            if (isLikelyDirectImageUrl(rawUrl)) {
+                const urlInput = document.getElementById('admin-emtb-main-image-url');
+                if (urlInput) urlInput.value = rawUrl;
+                updateAdminEmtbMainImagePreview();
+                setAdminEmtbFetchStatus('<i class="fa-solid fa-check-circle mr-1"></i> Přímá URL fotky byla úspěšně načtena.', 'ok');
+                return;
+            }
+
+            const btn = document.getElementById('admin-emtb-btn-fetch-mfr');
+            if (btn) btn.disabled = true;
+            setAdminEmtbFetchStatus('<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Načítám produktové fotografie ze stránky výrobce…', 'info');
+            adminEmtbFetchedCandidates = [];
+            renderAdminEmtbFetchedCandidates();
+
+            const collected = [];
+            const seenUrls = new Set();
+            const pushUnique = (item) => {
+                if (!item || !item.url || seenUrls.has(item.url)) return;
+                seenUrls.add(item.url);
+                collected.push(item);
+            };
+
+            // Source 1: Microlink public metadata API (CORS-enabled JSON, extracts og:image / product hero)
+            try {
+                const r1 = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(rawUrl)}`);
+                if (r1.ok) {
+                    const j1 = await r1.json();
+                    const imgUrl = j1 && j1.data && j1.data.image && j1.data.image.url;
+                    if (imgUrl) {
+                        pushUnique({ url: imgUrl, source: 'Microlink OG', score: 96, caption: (j1.data.title || '').slice(0, 60) });
+                    }
+                }
+            } catch (e) { /* continue to HTML extractor */ }
+
+            // Source 2: AllOrigins read-only HTML parser (extracts JSON-LD Product.image[], og:image, high-res <img>)
+            try {
+                const r2 = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(rawUrl)}`);
+                if (r2.ok) {
+                    const htmlText = await r2.text();
+                    if (htmlText && htmlText.length > 200) {
+                        const extracted = extractImagesFromManufacturerHtml(htmlText, rawUrl);
+                        extracted.forEach(pushUnique);
+                    }
+                }
+            } catch (e) { /* ignore network errors */ }
+
+            if (btn) btn.disabled = false;
+
+            if (collected.length > 0) {
+                collected.sort((a, b) => (b.score || 0) - (a.score || 0));
+                adminEmtbFetchedCandidates = collected.slice(0, 12);
+                const mainInput = document.getElementById('admin-emtb-main-image-url');
+                if (mainInput) mainInput.value = adminEmtbFetchedCandidates[0].url;
+                updateAdminEmtbMainImagePreview();
+                renderAdminEmtbFetchedCandidates();
+                setAdminEmtbFetchStatus(`<i class="fa-solid fa-circle-check mr-1"></i> Nalezeno ${adminEmtbFetchedCandidates.length} fotek ze stránky výrobce. Nejlepší byla automaticky nastavena jako hlavní – můžete si vybrat jinou nebo přidat detaily do galerie.`, 'ok');
+            } else {
+                setAdminEmtbFetchStatus(`<i class="fa-solid fa-triangle-exclamation mr-1"></i> Tento web výrobce pravděpodobně chrání stránku proti automatickému načtení. Otevřete stránku tlačítkem <strong>„Najít na webu výrobce“</strong>, klikněte pravým na fotku → <em>Kopírovat adresu obrázku</em> a vložte ji do režimu <strong>URL fotky / Soubor</strong>.`, 'warn');
+            }
+        }
+
+        function useDirectUrlAsManufacturerFetch() {
+            const directVal = String(document.getElementById('admin-emtb-main-image-url')?.value || '').trim();
+            const mfrInput = document.getElementById('admin-emtb-manufacturer-url');
+            if (mfrInput && directVal) mfrInput.value = directVal;
+            setAdminEmtbImageSourceMode('manufacturer');
+            fetchAdminEmtbPhotoFromManufacturer(directVal);
+        }
+
         async function handleAdminEmtbMainImageUpload(event) {
             const file = event?.target?.files?.[0];
             if (!file) return;
@@ -22089,6 +22522,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 const dataUrl = await compressEmtbImageFile(file, 1280, 0.8);
                 const urlInput = document.getElementById('admin-emtb-main-image-url');
                 if (urlInput) urlInput.value = dataUrl;
+                setAdminEmtbImageSourceMode('direct');
                 updateAdminEmtbMainImagePreview();
             } catch (err) {
                 showModal('Chyba', 'Nepodařilo se zpracovat nahranou fotografii.');
@@ -22099,11 +22533,29 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
 
         function updateAdminEmtbMainImagePreview() {
             const box = document.getElementById('admin-emtb-main-image-preview');
-            if (!box) return;
+            const hintBox = document.getElementById('admin-emtb-direct-url-hint');
+            const mode = document.getElementById('admin-emtb-image-source-mode')?.value || 'direct';
+            const flipX = !!document.getElementById('admin-emtb-main-image-flip')?.checked;
             const rawUrl = String(document.getElementById('admin-emtb-main-image-url')?.value || '').trim();
-            const safe = normalizeLogoUrl(rawUrl);
+            const safe = mode === 'studio' ? '' : normalizeLogoUrl(rawUrl);
+
+            if (hintBox) {
+                const looksLikeWebpage = mode === 'direct' && /^https?:\/\//i.test(rawUrl) && !isLikelyDirectImageUrl(rawUrl);
+                hintBox.classList.toggle('hidden', !looksLikeWebpage);
+            }
+
+            if (!box) return;
             if (safe) {
-                box.innerHTML = `<img src="${escapeHtml(safe)}" alt="Preview" class="w-full h-full object-cover">`;
+                const fallbackBike = normalizeEmtbModel({
+                    brand: document.getElementById('admin-emtb-brand')?.value || 'e-MTB',
+                    model: document.getElementById('admin-emtb-model')?.value || 'Preview',
+                    category: document.getElementById('admin-emtb-category')?.value || 'light',
+                    motorNm: document.getElementById('admin-emtb-motor-nm')?.value || 85,
+                    batteryWh: document.getElementById('admin-emtb-battery-wh')?.value || 600,
+                    weightKg: document.getElementById('admin-emtb-weight-kg')?.value || 18.5
+                });
+                const fbSvg = buildEmtbStudioFallbackImage(fallbackBike);
+                box.innerHTML = `<img src="${escapeHtml(safe)}" alt="Preview" onerror="this.onerror=null;this.src='${escapeHtml(fbSvg)}'" class="w-full h-full object-cover ${flipX ? '-scale-x-100' : ''}">`;
             } else {
                 const previewBike = normalizeEmtbModel({
                     brand: document.getElementById('admin-emtb-brand')?.value || 'e-MTB',
@@ -22192,10 +22644,13 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             setVal('admin-emtb-score-range', '8.8');
             setVal('admin-emtb-score-overall', '8.9');
             setVal('admin-emtb-main-image-url', '');
+            setVal('admin-emtb-manufacturer-url', '');
             setVal('admin-emtb-pros', '');
             setVal('admin-emtb-cons', '');
             setVal('admin-emtb-setup-tip', '');
             setVal('admin-emtb-review', '');
+            const flipEl = document.getElementById('admin-emtb-main-image-flip');
+            if (flipEl) flipEl.checked = false;
             const pubEl = document.getElementById('admin-emtb-published');
             const featEl = document.getElementById('admin-emtb-featured');
             if (pubEl) pubEl.checked = true;
@@ -22205,8 +22660,11 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const cancelBtn = document.getElementById('admin-emtb-cancel-edit-btn');
             if (cancelBtn) cancelBtn.classList.add('hidden');
             adminEmtbGalleryDraft = [];
+            adminEmtbFetchedCandidates = [];
+            setAdminEmtbFetchStatus('');
+            renderAdminEmtbFetchedCandidates();
             renderAdminEmtbGalleryDraft();
-            updateAdminEmtbMainImagePreview();
+            setAdminEmtbImageSourceMode('manufacturer');
         }
 
         function editAdminEmtbModel(modelId) {
@@ -22238,10 +22696,13 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             setVal('admin-emtb-score-range', m.scoreRaceRange.toFixed(1));
             setVal('admin-emtb-score-overall', m.scoreOverall.toFixed(1));
             setVal('admin-emtb-main-image-url', m.mainImageUrl || '');
+            setVal('admin-emtb-manufacturer-url', m.manufacturerUrl || '');
             setVal('admin-emtb-pros', (m.pros || []).join('\n'));
             setVal('admin-emtb-cons', (m.cons || []).join('\n'));
             setVal('admin-emtb-setup-tip', m.raceSetupTip || '');
             setVal('admin-emtb-review', m.reviewText || '');
+            const flipEl = document.getElementById('admin-emtb-main-image-flip');
+            if (flipEl) flipEl.checked = !!m.mainImageFlipX;
             const pubEl = document.getElementById('admin-emtb-published');
             const featEl = document.getElementById('admin-emtb-featured');
             if (pubEl) pubEl.checked = m.published !== false;
@@ -22251,8 +22712,12 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const cancelBtn = document.getElementById('admin-emtb-cancel-edit-btn');
             if (cancelBtn) cancelBtn.classList.remove('hidden');
             adminEmtbGalleryDraft = JSON.parse(JSON.stringify(m.gallery || []));
+            adminEmtbFetchedCandidates = [];
+            setAdminEmtbFetchStatus('');
+            renderAdminEmtbFetchedCandidates();
             renderAdminEmtbGalleryDraft();
-            updateAdminEmtbMainImagePreview();
+            const initialMode = m.mainImageSource || (m.manufacturerUrl ? 'manufacturer' : (m.mainImageUrl ? 'direct' : 'studio'));
+            setAdminEmtbImageSourceMode(initialMode);
             const card = document.getElementById('admin-emtb-form-card');
             if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -22298,6 +22763,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 scoreOver25: Number(document.getElementById('admin-emtb-score-over25')?.value),
                 scoreRaceRange: Number(document.getElementById('admin-emtb-score-range')?.value),
                 scoreOverall: Number(document.getElementById('admin-emtb-score-overall')?.value),
+                mainImageSource: document.getElementById('admin-emtb-image-source-mode')?.value || 'direct',
+                manufacturerUrl: String(document.getElementById('admin-emtb-manufacturer-url')?.value || '').trim(),
+                mainImageFlipX: !!document.getElementById('admin-emtb-main-image-flip')?.checked,
                 mainImageUrl: String(document.getElementById('admin-emtb-main-image-url')?.value || '').trim(),
                 gallery: JSON.parse(JSON.stringify(adminEmtbGalleryDraft || [])),
                 pros: String(document.getElementById('admin-emtb-pros')?.value || '').split('\n').map(s => s.trim()).filter(Boolean),
