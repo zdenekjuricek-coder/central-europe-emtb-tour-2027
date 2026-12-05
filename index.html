@@ -6165,7 +6165,10 @@
                 emtb_top_riders_wins_badge: "{count}× vítězství",
                 emtb_top_riders_podiums_badge: "{count}× pódium",
                 emtb_top_riders_card_badge: "V Žebříčku Tours: #{rank} {name}",
-                emtb_top_riders_more_count: "+{count} další"
+                emtb_top_riders_more_count: "+{count} další",
+                emtb_translating_detail: "Automaticky překládám detailní recenzi do češtiny…",
+                emtb_translated_badge: "Text recenze byl automaticky přeložen ({lang})",
+                emtb_extender_short: "Extender"
             },
             sk: {
                 sub_leaderboards: "Rebríčky (Tours)",
@@ -6446,7 +6449,10 @@
                 emtb_top_riders_wins_badge: "{count}× víťazstvo",
                 emtb_top_riders_podiums_badge: "{count}× pódium",
                 emtb_top_riders_card_badge: "V Rebríčku Tours: #{rank} {name}",
-                emtb_top_riders_more_count: "+{count} ďalší"
+                emtb_top_riders_more_count: "+{count} ďalší",
+                emtb_translating_detail: "Automaticky prekladám detailnú recenziu do slovenčiny…",
+                emtb_translated_badge: "Text recenzie bol automaticky preložený ({lang})",
+                emtb_extender_short: "Extender"
             },
             pl: {
                 sub_leaderboards: "Rankingi (Tours)",
@@ -6740,7 +6746,10 @@
                 emtb_top_riders_wins_badge: "{count}× wygrana",
                 emtb_top_riders_podiums_badge: "{count}× podium",
                 emtb_top_riders_card_badge: "Ranking Tours: #{rank} {name}",
-                emtb_top_riders_more_count: "+{count} inni"
+                emtb_top_riders_more_count: "+{count} inni",
+                emtb_translating_detail: "Automatyczne tłumaczenie recenzji na język polski…",
+                emtb_translated_badge: "Recenzja została automatycznie przetłumaczona ({lang})",
+                emtb_extender_short: "Range Extender"
             },
             de: {
                 sub_leaderboards: "Ranglisten (Tours)",
@@ -7034,7 +7043,10 @@
                 emtb_top_riders_wins_badge: "{count}× Sieg",
                 emtb_top_riders_podiums_badge: "{count}× Podium",
                 emtb_top_riders_card_badge: "Tours-Rangliste: #{rank} {name}",
-                emtb_top_riders_more_count: "+{count} weitere"
+                emtb_top_riders_more_count: "+{count} weitere",
+                emtb_translating_detail: "Automatische Übersetzung des Testberichts ins Deutsche…",
+                emtb_translated_badge: "Testbericht automatisch übersetzt ({lang})",
+                emtb_extender_short: "Range Extender"
             },
             en: {
                 sub_leaderboards: "Leaderboards (Tours)",
@@ -7328,7 +7340,10 @@
                 emtb_top_riders_wins_badge: "{count}× win",
                 emtb_top_riders_podiums_badge: "{count}× podium",
                 emtb_top_riders_card_badge: "Tours Leaderboard: #{rank} {name}",
-                emtb_top_riders_more_count: "+{count} more"
+                emtb_top_riders_more_count: "+{count} more",
+                emtb_translating_detail: "Automatically translating the full review into English…",
+                emtb_translated_badge: "Review automatically translated ({lang})",
+                emtb_extender_short: "Range Extender"
             }
         };
 
@@ -21668,13 +21683,25 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             return { czk: '—', eur: '', combined: '—' };
         }
 
+        const emtbRegionDisplayNamesCache = {};
         function getEmtbCountryDisplayName(code) {
             const upper = String(code || '').toUpperCase();
+            if (!upper) return 'EU';
+            const lang = String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase().trim() || 'cs';
+            if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function' && /^[A-Z]{2}$/.test(upper)) {
+                try {
+                    if (!emtbRegionDisplayNamesCache[lang]) {
+                        emtbRegionDisplayNamesCache[lang] = new Intl.DisplayNames([lang], { type: 'region' });
+                    }
+                    const localized = emtbRegionDisplayNamesCache[lang].of(upper);
+                    if (localized && localized !== upper) return localized;
+                } catch (e) { /* fallback below */ }
+            }
             if (typeof allWorldCountries !== 'undefined' && Array.isArray(allWorldCountries)) {
                 const hit = allWorldCountries.find(c => c.code === upper);
                 if (hit) return hit.name;
             }
-            return upper || 'EU';
+            return upper;
         }
 
         function buildEmtbStudioFallbackImage(bike) {
@@ -21749,9 +21776,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
         function buildEmtbDetailFallbackCardSvg(bike, kind) {
             const accent = bike.accentColor || '#fbbf24';
             const titles = {
-                motor: { title: bike.motorName, sub: `${bike.motorNm} Nm  •  ${bike.motorW} W`, tag: 'DRIVE UNIT' },
-                battery: { title: `${bike.batteryWh} Wh${bike.rangeExtenderWh ? ` + ${bike.rangeExtenderWh} Wh` : ''}`, sub: bike.rangeExtenderWh ? 'Integrated + Range Extender' : 'High-Capacity Integrated Battery', tag: 'MARATHON RANGE' },
-                chassis: { title: `${bike.travelFrontMm} / ${bike.travelRearMm} mm`, sub: `${bike.weightKg} kg  •  ${bike.category === 'full' ? 'Full-Power' : 'Light e-MTB'}`, tag: 'CHASSIS & SUSPENSION' }
+                motor: { title: bike.motorName, sub: `${bike.motorNm} Nm  •  ${bike.motorW} W`, tag: t('emtb_spec_motor').toUpperCase() },
+                battery: { title: `${bike.batteryWh} Wh${bike.rangeExtenderWh ? ` + ${bike.rangeExtenderWh} Wh` : ''}`, sub: bike.rangeExtenderWh ? t('emtb_with_extender') : t('emtb_integrated_battery'), tag: t('emtb_spec_battery').toUpperCase() },
+                chassis: { title: `${bike.travelFrontMm} / ${bike.travelRearMm} mm`, sub: `${bike.weightKg} kg  •  ${bike.category === 'full' ? t('emtb_cat_full') : t('emtb_cat_light')}`, tag: t('emtb_spec_travel').toUpperCase() }
             };
             const info = titles[kind] || titles.motor;
             const escSvg = (s) => String(s || '').replace(/[<>&"']/g, '');
@@ -22531,9 +22558,234 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             `;
         }
 
-        function renderPublicEmtbDetail(bike) {
+        const PUBLIC_EMTB_I18N_CACHE_KEY = 'ceemtb_public_emtb_i18n_v1';
+        const publicEmtbTranslationCache = new Map();
+        let publicEmtbTranslationCacheLoaded = false;
+        let publicEmtbTranslationRunId = 0;
+
+        function loadPublicEmtbTranslationCache() {
+            if (publicEmtbTranslationCacheLoaded) return;
+            publicEmtbTranslationCacheLoaded = true;
+            try {
+                if (typeof sessionStorage === 'undefined') return;
+                const raw = sessionStorage.getItem(PUBLIC_EMTB_I18N_CACHE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    Object.entries(parsed).forEach(([k, v]) => {
+                        if (v && typeof v === 'object') publicEmtbTranslationCache.set(k, v);
+                    });
+                }
+            } catch (e) { /* ignore storage restrictions */ }
+        }
+
+        function persistPublicEmtbTranslationCache() {
+            try {
+                if (typeof sessionStorage === 'undefined') return;
+                const entries = Array.from(publicEmtbTranslationCache.entries());
+                const trimmed = entries.length > 80 ? entries.slice(entries.length - 80) : entries;
+                const obj = {};
+                trimmed.forEach(([k, v]) => { obj[k] = v; });
+                sessionStorage.setItem(PUBLIC_EMTB_I18N_CACHE_KEY, JSON.stringify(obj));
+            } catch (e) { /* ignore quota errors */ }
+        }
+
+        function computeEmtbTranslationSig(bike) {
+            if (!bike) return '0';
+            const galleryCaps = Array.isArray(bike.gallery) ? bike.gallery.map(g => String(g && g.caption || '')).join('\u001e') : '';
+            const raw = [
+                String(bike.reviewText || ''),
+                String(bike.raceSetupTip || ''),
+                Array.isArray(bike.pros) ? bike.pros.join('\u001e') : '',
+                Array.isArray(bike.cons) ? bike.cons.join('\u001e') : '',
+                galleryCaps
+            ].join('\u001f');
+            let hash = 5381;
+            for (let i = 0; i < raw.length; i++) {
+                hash = ((hash << 5) + hash + raw.charCodeAt(i)) >>> 0;
+            }
+            return `${raw.length}_${hash.toString(36)}`;
+        }
+
+        function getPublicEmtbTranslationKey(bike, lang) {
+            const tl = String(lang || currentLang || 'cs').toLowerCase().trim() || 'cs';
+            return `${tl}|${bike && bike.id || ''}|${computeEmtbTranslationSig(bike)}`;
+        }
+
+        function getTranslatedPublicEmtbBike(bike, lang) {
+            if (!bike) return bike;
+            loadPublicEmtbTranslationCache();
+            const tl = String(lang || currentLang || 'cs').toLowerCase().trim() || 'cs';
+            const cached = publicEmtbTranslationCache.get(getPublicEmtbTranslationKey(bike, tl));
+            if (!cached) return bike;
+            const translatedGallery = Array.isArray(bike.gallery)
+                ? bike.gallery.map((g, idx) => ({
+                    ...g,
+                    caption: (Array.isArray(cached.galleryCaptions) && cached.galleryCaptions[idx]) ? cached.galleryCaptions[idx] : (g && g.caption || '')
+                }))
+                : [];
+            return {
+                ...bike,
+                reviewText: cached.reviewText || bike.reviewText,
+                raceSetupTip: cached.raceSetupTip || bike.raceSetupTip,
+                pros: Array.isArray(cached.pros) && cached.pros.length ? cached.pros : bike.pros,
+                cons: Array.isArray(cached.cons) && cached.cons.length ? cached.cons : bike.cons,
+                gallery: translatedGallery,
+                _translatedLang: tl
+            };
+        }
+
+        function needsPublicEmtbTranslation(bike, lang) {
+            if (!bike || !lang) return false;
+            loadPublicEmtbTranslationCache();
+            const tl = String(lang).toLowerCase().trim();
+            if (!['cs', 'sk', 'pl', 'de', 'en'].includes(tl)) return false;
+            if (publicEmtbTranslationCache.has(getPublicEmtbTranslationKey(bike, tl))) return false;
+            const sample = [
+                bike.reviewText || '',
+                bike.raceSetupTip || '',
+                ...(Array.isArray(bike.pros) ? bike.pros : []),
+                ...(Array.isArray(bike.cons) ? bike.cons : []),
+                ...(Array.isArray(bike.gallery) ? bike.gallery.map(g => g && g.caption || '') : [])
+            ].join(' ').trim();
+            if (!sample) return false;
+            if (tl === 'cs' && typeof isLikelyCzechText === 'function' && isLikelyCzechText(sample)) return false;
+            return true;
+        }
+
+        function setPublicEmtbDetailTranslateBanner(state, lang) {
+            const banner = document.getElementById('emtb-detail-translate-banner');
+            if (!banner) return;
+            const tl = String(lang || currentLang || 'cs').toLowerCase().trim() || 'cs';
+            if (state === 'loading') {
+                banner.className = 'rounded-xl border border-sky-400/35 bg-sky-500/10 px-3.5 py-2 text-xs text-sky-200 flex items-center justify-center gap-2 font-semibold';
+                banner.innerHTML = `<i class="fa-solid fa-language text-sky-400"></i><i class="fa-solid fa-spinner fa-spin text-sky-400 text-[11px]"></i><span>${escapeHtml(t('emtb_translating_detail'))}</span>`;
+            } else if (state === 'done' && tl !== 'cs') {
+                banner.className = 'rounded-xl border border-slate-700/80 bg-slate-900/75 px-3 py-1.5 text-[11px] text-slate-300 flex items-center justify-center gap-2 font-semibold';
+                banner.innerHTML = `<i class="fa-solid fa-language text-amber-400"></i><span>${escapeHtml(t('emtb_translated_badge', { lang: tl.toUpperCase() }))}</span>`;
+            } else {
+                banner.className = 'hidden';
+                banner.innerHTML = '';
+            }
+        }
+
+        function applyTranslatedEmtbDetailInPlace(bikeRaw, lang) {
+            const bike = getTranslatedPublicEmtbBike(bikeRaw, lang);
+            const setupEl = document.getElementById('emtb-detail-setup-tip');
+            if (setupEl) setupEl.textContent = bike.raceSetupTip || t('emtb_no_setup_tip');
+
+            const prosEl = document.getElementById('emtb-detail-pros-list');
+            if (prosEl) {
+                prosEl.innerHTML = (bike.pros.length ? bike.pros : ['—'])
+                    .map(p => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i><span>${escapeHtml(p)}</span></li>`)
+                    .join('');
+            }
+
+            const consEl = document.getElementById('emtb-detail-cons-list');
+            if (consEl) {
+                consEl.innerHTML = (bike.cons.length ? bike.cons : ['—'])
+                    .map(c => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-xmark text-rose-400 mt-1 shrink-0"></i><span>${escapeHtml(c)}</span></li>`)
+                    .join('');
+            }
+
+            const reviewEl = document.getElementById('emtb-detail-review-text');
+            if (reviewEl) reviewEl.textContent = bike.reviewText || '—';
+
+            const gallery = resolveEmtbGalleryItems(bike);
+            const mainImgEl = document.getElementById('emtb-detail-main-img');
+            const mainCapEl = document.getElementById('emtb-detail-main-caption');
+            if (gallery[0] && mainImgEl && mainCapEl) {
+                const activeIdx = gallery.findIndex(g => g.url === mainImgEl.src);
+                const curItem = gallery[activeIdx >= 0 ? activeIdx : 0];
+                mainImgEl.setAttribute('data-caption', curItem.caption);
+                mainCapEl.textContent = curItem.caption;
+            }
+            const thumbsWrap = document.getElementById('emtb-detail-gallery-thumbs');
+            if (thumbsWrap) {
+                const shouldFlipMain = !!(bike.mainImageFlipX && bike.mainImageSource !== 'studio' && normalizeLogoUrl(bike.mainImageUrl));
+                thumbsWrap.innerHTML = gallery.map((g, idx) => `
+                    <button type="button" onclick="selectEmtbDetailGalleryPhoto('${escapeHtml(g.url)}', '${escapeHtml(g.caption).replace(/'/g, '&#39;')}', ${idx})" class="emtb-gallery-thumb aspect-[16/10] rounded-xl overflow-hidden bg-slate-950 border-2 ${idx === 0 ? 'border-amber-400' : 'border-slate-700'} hover:border-amber-300 transition">
+                        <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-cover ${idx === 0 && shouldFlipMain ? '-scale-x-100' : ''}">
+                    </button>
+                `).join('');
+            }
+        }
+
+        async function ensurePublicEmtbDetailTranslation(bikeRaw, lang) {
+            if (!bikeRaw || typeof translateTextFreeToLang !== 'function') return false;
+            const tl = String(lang || currentLang || 'cs').toLowerCase().trim() || 'cs';
+            const runId = ++publicEmtbTranslationRunId;
+            const key = getPublicEmtbTranslationKey(bikeRaw, tl);
+
+            loadPublicEmtbTranslationCache();
+            if (publicEmtbTranslationCache.has(key)) {
+                setPublicEmtbDetailTranslateBanner(tl !== 'cs' ? 'done' : 'hidden', tl);
+                return false;
+            }
+            if (!needsPublicEmtbTranslation(bikeRaw, tl)) {
+                setPublicEmtbDetailTranslateBanner('hidden', tl);
+                return false;
+            }
+
+            setPublicEmtbDetailTranslateBanner('loading', tl);
+
+            const rawReview = String(bikeRaw.reviewText || '').trim();
+            const rawSetup = String(bikeRaw.raceSetupTip || '').trim();
+            const rawPros = Array.isArray(bikeRaw.pros) ? bikeRaw.pros : [];
+            const rawCons = Array.isArray(bikeRaw.cons) ? bikeRaw.cons : [];
+            const rawGalCaps = Array.isArray(bikeRaw.gallery) ? bikeRaw.gallery.map(g => String(g && g.caption || '').trim()) : [];
+
+            const trOne = (txt) => txt
+                ? translateTextFreeToLang(txt, tl).catch(() => ({ text: txt, translated: false }))
+                : Promise.resolve({ text: '', translated: false });
+
+            const [reviewRes, setupRes, prosResList, consResList, galCapResList] = await Promise.all([
+                trOne(rawReview),
+                trOne(rawSetup),
+                Promise.all(rawPros.map(trOne)),
+                Promise.all(rawCons.map(trOne)),
+                Promise.all(rawGalCaps.map(trOne))
+            ]);
+
+            const anyTranslated = !!(
+                reviewRes.translated ||
+                setupRes.translated ||
+                prosResList.some(r => r.translated) ||
+                consResList.some(r => r.translated) ||
+                galCapResList.some(r => r.translated)
+            );
+
+            if (anyTranslated || (tl === 'cs' && typeof isLikelyCzechText === 'function' && !isLikelyCzechText(`${rawReview} ${rawSetup}`))) {
+                publicEmtbTranslationCache.set(key, {
+                    reviewText: reviewRes.text || rawReview,
+                    raceSetupTip: setupRes.text || rawSetup,
+                    pros: prosResList.map((r, i) => r.text || rawPros[i]),
+                    cons: consResList.map((r, i) => r.text || rawCons[i]),
+                    galleryCaptions: galCapResList.map((r, i) => r.text || rawGalCaps[i]),
+                    ts: Date.now()
+                });
+                persistPublicEmtbTranslationCache();
+            }
+
+            if (runId !== publicEmtbTranslationRunId || String(currentLang || 'cs').toLowerCase() !== tl || currentEmtbDetailSlug !== bikeRaw.slug) {
+                return false;
+            }
+
+            if (publicEmtbTranslationCache.has(key)) {
+                applyTranslatedEmtbDetailInPlace(bikeRaw, tl);
+                setPublicEmtbDetailTranslateBanner(tl !== 'cs' ? 'done' : 'hidden', tl);
+                return true;
+            }
+            setPublicEmtbDetailTranslateBanner('hidden', tl);
+            return false;
+        }
+
+        function renderPublicEmtbDetail(bikeRaw, options = {}) {
             const panel = document.getElementById('emtb-detail-panel');
-            if (!panel || !bike) return;
+            if (!panel || !bikeRaw) return;
+
+            const activeLang = String(currentLang || 'cs').toLowerCase().trim() || 'cs';
+            const bike = getTranslatedPublicEmtbBike(bikeRaw, activeLang);
 
             const gallery = resolveEmtbGalleryItems(bike);
             const mainItem = gallery[0];
@@ -22571,6 +22823,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     </div>
                 </div>
 
+                <div id="emtb-detail-translate-banner" class="hidden"></div>
+
                 <div class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-7 space-y-3">
                         <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#090f1c] border border-slate-800 group cursor-zoom-in" onclick="openEmtbLightbox(document.getElementById('emtb-detail-main-img').src, document.getElementById('emtb-detail-main-img').getAttribute('data-caption'))">
@@ -22581,7 +22835,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                             </span>
                         </div>
                         <div id="emtb-detail-main-caption" class="text-[11px] text-slate-400 font-semibold px-1">${escapeHtml(mainItem.caption)}</div>
-                        <div class="grid grid-cols-4 sm:grid-cols-5 gap-2">
+                        <div id="emtb-detail-gallery-thumbs" class="grid grid-cols-4 sm:grid-cols-5 gap-2">
                             ${gallery.map((g, idx) => `
                                 <button type="button" onclick="selectEmtbDetailGalleryPhoto('${escapeHtml(g.url)}', '${escapeHtml(g.caption).replace(/'/g, '&#39;')}', ${idx})" class="emtb-gallery-thumb aspect-[16/10] rounded-xl overflow-hidden bg-slate-950 border-2 ${idx === 0 ? 'border-amber-400' : 'border-slate-700'} hover:border-amber-300 transition">
                                     <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-cover ${idx === 0 && shouldFlipMain ? '-scale-x-100' : ''}">
@@ -22646,7 +22900,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                 <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
                                     <div class="text-[10px] uppercase font-bold text-slate-400">${escapeHtml(t('emtb_spec_battery'))}</div>
                                     <div class="text-sm font-black text-white mt-0.5 tabular-nums">${bike.batteryWh} Wh</div>
-                                    <div class="text-[11px] font-bold text-emerald-300 mt-0.5">${bike.rangeExtenderWh > 0 ? `+ ${bike.rangeExtenderWh} Wh Extender` : escapeHtml(t('emtb_no_extender'))}</div>
+                                    <div class="text-[11px] font-bold text-emerald-300 mt-0.5">${bike.rangeExtenderWh > 0 ? `+ ${bike.rangeExtenderWh} Wh ${escapeHtml(t('emtb_extender_short'))}` : escapeHtml(t('emtb_no_extender'))}</div>
                                 </div>
                                 <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
                                     <div class="text-[10px] uppercase font-bold text-slate-400">${escapeHtml(t('emtb_spec_travel'))}</div>
@@ -22682,7 +22936,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                 <i class="fa-solid fa-wrench text-amber-400"></i>
                                 <span>${escapeHtml(t('emtb_race_setup_title'))}</span>
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(bike.raceSetupTip || t('emtb_no_setup_tip'))}</p>
+                            <p id="emtb-detail-setup-tip" class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(bike.raceSetupTip || t('emtb_no_setup_tip'))}</p>
                         </div>
                         <div class="pt-3 border-t border-amber-400/20 flex items-center justify-between gap-2 text-[11px] text-amber-200/80 font-bold">
                             <span><i class="fa-solid fa-flag-checkered mr-1"></i> Central Europe e-MTB Tour 2027</span>
@@ -22697,7 +22951,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                             <i class="fa-solid fa-circle-plus"></i>
                             <span>${escapeHtml(t('emtb_pros_title'))}</span>
                         </h3>
-                        <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                        <ul id="emtb-detail-pros-list" class="space-y-2 text-xs sm:text-sm text-slate-200">
                             ${(bike.pros.length ? bike.pros : ['—']).map(p => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i><span>${escapeHtml(p)}</span></li>`).join('')}
                         </ul>
                     </div>
@@ -22706,7 +22960,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                             <i class="fa-solid fa-circle-minus"></i>
                             <span>${escapeHtml(t('emtb_cons_title'))}</span>
                         </h3>
-                        <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                        <ul id="emtb-detail-cons-list" class="space-y-2 text-xs sm:text-sm text-slate-200">
                             ${(bike.cons.length ? bike.cons : ['—']).map(c => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-xmark text-rose-400 mt-1 shrink-0"></i><span>${escapeHtml(c)}</span></li>`).join('')}
                         </ul>
                     </div>
@@ -22737,7 +22991,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                         <i class="fa-solid fa-file-lines text-amber-400"></i>
                         <span>${escapeHtml(t('emtb_review_title'))}</span>
                     </h3>
-                    <div class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(bike.reviewText || '—')}</div>
+                    <div id="emtb-detail-review-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(bike.reviewText || '—')}</div>
                 </div>
 
                 ${otherModels.length > 0 ? `
@@ -22764,6 +23018,10 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     </div>
                 ` : ''}
             `;
+
+            if (!options.skipAutoTranslate) {
+                ensurePublicEmtbDetailTranslation(bikeRaw, activeLang);
+            }
         }
 
         function populateAdminEmtbCountrySelect() {
