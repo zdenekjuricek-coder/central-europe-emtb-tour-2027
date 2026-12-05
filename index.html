@@ -7636,8 +7636,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
         function getLocalizedCategoryName(cat) {
             if (!cat) return '';
-            if (cat.id === 'Women' || String(cat.name || '').trim() === 'Ženy') return t('cat_women');
-            return cat.name || cat.id || '';
+            const rawName = String(cat.name || '').trim();
+            const normName = rawName.toLowerCase();
+            if ((!rawName && cat.id === 'Women') || ['ženy', 'zeny', 'women', 'kobiety', 'damen'].includes(normName)) {
+                return t('cat_women');
+            }
+            return rawName || cat.id || '';
         }
 
         function formatAgeCategoryLabel(cat) {
@@ -11726,22 +11730,29 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 );
                 if (byNorm) return byNorm.id;
                 if (['zeny', 'zena', 'women', 'woman', 'female', 'f', 'w', 'damy'].includes(norm)) {
-                    const womenCat = ageCategories.find(c => /women|zen/i.test(normalizeImportText(c.id + ' ' + c.name)));
+                    const womenCat = ageCategories.find(c => /women|zen|damen|kobiety/i.test(normalizeImportText(c.name || c.id)));
                     if (womenCat) return womenCat.id;
                 }
+                if (norm.includes('grandmaster')) {
+                    const gmCat = ageCategories.find(c => normalizeImportText(c.name || c.id).includes('grandmaster'));
+                    if (gmCat) return gmCat.id;
+                }
                 if (norm.includes('master')) {
-                    const masterCat = ageCategories.find(c => normalizeImportText(c.id + ' ' + c.name).includes('master'));
+                    const masterCat = ageCategories.find(c => {
+                        const tName = normalizeImportText(c.name || c.id);
+                        return tName.includes('master') && !tName.includes('grandmaster');
+                    }) || ageCategories.find(c => normalizeImportText(c.name || c.id).includes('master'));
                     if (masterCat) return masterCat.id;
                 }
                 if (norm.includes('elite') || norm.includes('muzi') || norm === 'm') {
-                    const eliteCat = ageCategories.find(c => normalizeImportText(c.id + ' ' + c.name).includes('elite'));
+                    const eliteCat = ageCategories.find(c => normalizeImportText(c.name || c.id).includes('elite'));
                     if (eliteCat) return eliteCat.id;
                 }
             }
             if (birthYear && Number.isFinite(birthYear)) {
                 const age = 2027 - birthYear;
                 const byAge = ageCategories.find(c => {
-                    if (/women|zen/i.test(normalizeImportText(c.id + ' ' + c.name))) return false;
+                    if (/women|zen|damen|kobiety/i.test(normalizeImportText(c.name || c.id))) return false;
                     const fromOk = c.ageFrom === null || c.ageFrom === undefined || c.ageFrom === '' || age >= Number(c.ageFrom);
                     const toOk = c.ageTo === null || c.ageTo === undefined || c.ageTo === '' || age <= Number(c.ageTo);
                     return fromOk && toOk;
