@@ -883,6 +883,104 @@
             </div>
         </section>
 
+        <!-- VIEW: PUBLIC eMTB SPECIALS & REVIEWS -->
+        <section id="view-emtb" class="hidden space-y-5 sm:space-y-6">
+            <!-- Overview Panel (#/emtb) -->
+            <div id="emtb-overview-panel" class="space-y-5 sm:space-y-6">
+                <!-- Hero Banner -->
+                <div class="bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0f172a] rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl border border-amber-400/30 relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div class="space-y-2.5 max-w-3xl">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[11px] font-black uppercase tracking-wider">
+                                <i class="fa-solid fa-bicycle"></i>
+                                <span data-i18n="emtb_badge">Maratonské e-MTB speciály 2027</span>
+                            </span>
+                            <h2 class="text-xl sm:text-3xl font-black text-white tracking-tight" data-i18n="emtb_title">
+                                eMTB speciály, recenze &amp; srovnání
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="emtb_subtitle">
+                                Přehled nejlepších maratonských Light e-MTB a Full-Power závodních speciálů s reálným bodovým hodnocením, technickými parametry, orientačními cenami v Kč i EUR a tipy na závodní setup.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                            <span id="emtb-overview-stats-pill" class="px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs font-black text-slate-200 inline-flex items-center gap-2"></span>
+                            <button type="button" onclick="scrollToEmtbComparison()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black transition inline-flex items-center gap-2 shadow-lg shadow-amber-400/20">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                                <span data-i18n="emtb_btn_jump_compare">Srovnávací přehled</span>
+                                <span id="emtb-compare-count-badge" class="px-1.5 py-0.5 rounded-md bg-slate-950/20 text-[10px] font-black tabular-nums hidden">0</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters & Single-Row Search Bar -->
+                <div class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-xl space-y-3.5">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <button type="button" id="emtb-filter-all" onclick="switchEmtbCategoryFilter('all')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20 transition whitespace-nowrap">
+                                <i class="fa-solid fa-border-all text-slate-950"></i>
+                                <span data-i18n="emtb_filter_all">Vše</span>
+                                <span id="emtb-count-all" class="px-1.5 py-0.5 rounded-md bg-slate-950/20 text-[10px] font-black tabular-nums">0</span>
+                            </button>
+                            <button type="button" id="emtb-filter-light" onclick="switchEmtbCategoryFilter('light')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap">
+                                <i class="fa-solid fa-feather-pointed text-sky-400"></i>
+                                <span data-i18n="emtb_cat_light">Light e-MTB</span>
+                                <span id="emtb-count-light" class="px-1.5 py-0.5 rounded-md bg-slate-950/50 text-[10px] font-black tabular-nums">0</span>
+                            </button>
+                            <button type="button" id="emtb-filter-full" onclick="switchEmtbCategoryFilter('full')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap">
+                                <i class="fa-solid fa-bolt text-amber-400"></i>
+                                <span data-i18n="emtb_cat_full">Full-Power</span>
+                                <span id="emtb-count-full" class="px-1.5 py-0.5 rounded-md bg-slate-950/50 text-[10px] font-black tabular-nums">0</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label for="emtb-sort-select" class="text-[11px] font-bold text-slate-400 whitespace-nowrap" data-i18n="emtb_sort_label">Řazení:</label>
+                            <select id="emtb-sort-select" onchange="renderPublicEmtbOverview()" class="bg-slate-900 border border-slate-700 text-slate-200 rounded-xl px-3 py-2 text-xs font-bold focus:border-amber-400 outline-none">
+                                <option value="featured" data-i18n="emtb_sort_featured">Doporučené &amp; skóre</option>
+                                <option value="score_desc" data-i18n="emtb_sort_score">Nejvyšší skóre</option>
+                                <option value="weight_asc" data-i18n="emtb_sort_weight">Nejnižší hmotnost</option>
+                                <option value="price_asc" data-i18n="emtb_sort_price">Nejnižší cena</option>
+                                <option value="battery_desc" data-i18n="emtb_sort_battery">Největší baterie</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                        <input type="text" id="emtb-search-input" oninput="handleEmtbSearchInput()" class="w-full bg-slate-900/90 border border-slate-700/90 focus:border-amber-400 text-white placeholder-slate-400 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm font-semibold outline-none transition" placeholder="Hledat podle značky, modelu nebo motoru (např. Orbea, Scott, DJI Avinox, Bosch SX)…" data-i18n-placeholder="emtb_search_placeholder">
+                        <button type="button" id="emtb-search-clear" onclick="clearEmtbSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs transition" title="Vymazat hledání" data-i18n-title="btn_clear_search">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Presentation Cards Grid -->
+                <div id="emtb-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+                <!-- Interactive Side-by-Side Comparison Overview -->
+                <div id="emtb-comparison-section" class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base sm:text-xl font-black text-white flex items-center gap-2">
+                                <i class="fa-solid fa-scale-balanced text-amber-400"></i>
+                                <span data-i18n="emtb_compare_title">Srovnávací přehled maratonských e-MTB</span>
+                            </h3>
+                            <p id="emtb-compare-subtitle" class="text-xs text-slate-400 mt-0.5" data-i18n="emtb_compare_subtitle">
+                                Vyberte si modely tlačítkem „Porovnat“ na kartách výše, nebo si prohlédněte srovnání všech zobrazených kol.
+                            </p>
+                        </div>
+                        <button type="button" id="emtb-compare-clear-btn" onclick="clearEmtbComparison()" class="hidden px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 rounded-xl text-xs font-bold transition whitespace-nowrap">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> <span data-i18n="emtb_compare_reset">Zobrazit vše</span>
+                        </button>
+                    </div>
+                    <div id="emtb-comparison-table-wrap" class="overflow-x-auto rounded-2xl border border-slate-800 bg-[#0b1120]"></div>
+                </div>
+            </div>
+
+            <!-- Detail Review Panel (#/emtb/<slug>) -->
+            <div id="emtb-detail-panel" class="hidden space-y-5 sm:space-y-6"></div>
+        </section>
+
         <!-- VIEW: PUBLIC -->
         <section id="view-public" class="space-y-4">
             <!-- Public Top Running Website Partners Logo Slider (Left to Right, Optional Toggle) -->
@@ -1767,6 +1865,9 @@
                     </button>
                     <button onclick="switchAdminSubTab('pdf')" id="admin-sub-btn-pdf" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
                         <i class="fa-solid fa-file-pdf"></i> <span>PDF</span>
+                    </button>
+                    <button onclick="switchAdminSubTab('emtb')" id="admin-sub-btn-emtb" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-bicycle"></i> <span>eMTB</span>
                     </button>
                 </div>
 
@@ -3003,6 +3104,7 @@
                                 <label class="block text-xs uppercase font-black text-slate-400 mb-1.5">Cílová sekce webu</label>
                                 <select id="new-footer-link-internal" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
                                     <option value="registration">Registrace (PDF formulář)</option>
+                                    <option value="emtb">eMTB (Speciály &amp; recenze)</option>
                                     <option value="rules">Pravidla bodování</option>
                                     <option value="news">News &amp; Novinky</option>
                                     <option value="leaderboards">Žebříčky (Tours)</option>
@@ -3237,6 +3339,7 @@
                                     <label for="new-header-menu-internal" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Cílová sekce webu</label>
                                     <select id="new-header-menu-internal" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
                                         <option value="registration">Registrace (PDF formulář)</option>
+                                        <option value="emtb">eMTB (Speciály &amp; recenze)</option>
                                         <option value="rules">Pravidla bodování</option>
                                         <option value="admin">Administrace</option>
                                         <option value="news">News &amp; Novinky</option>
@@ -4566,6 +4669,251 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Admin Sub-Content: eMTB Specials & Reviews Management -->
+                <div id="admin-sub-emtb" class="admin-sub-content hidden bg-[#111827] p-5 sm:p-7 rounded-3xl shadow-2xl border border-slate-800 space-y-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2.5">
+                                <i class="fa-solid fa-bicycle text-amber-400"></i>
+                                Správa sekce eMTB (Maratonské speciály &amp; recenze)
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1">
+                                Přidávejte, upravujte, publikujte a zvýrazňujte závodní e-MTB speciály včetně cen v Kč i EUR, fotek a detailního hodnocení. Změny se ihned projeví na veřejné stránce <strong class="text-amber-300">#/emtb</strong>.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="admin-emtb-count-badge" class="text-[11px] font-black text-amber-300 bg-amber-400/15 border border-amber-400/35 px-3 py-1.5 rounded-xl whitespace-nowrap">0 modelů</span>
+                            <button type="button" onclick="navigateToEmtbOverview()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/35 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Otevřít veřejnou sekci eMTB
+                            </button>
+                            <button type="button" onclick="resetAdminEmtbDefaults()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                                <i class="fa-solid fa-rotate-left text-amber-400"></i> Obnovit výchozí modely
+                            </button>
+                            <button type="button" onclick="resetAdminEmtbForm()" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap shadow">
+                                <i class="fa-solid fa-plus"></i> Nový model
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Editor Card -->
+                    <div id="admin-emtb-form-card" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                            <h4 id="admin-emtb-form-heading" class="text-sm sm:text-base font-black text-amber-400 flex items-center gap-2">
+                                <i class="fa-solid fa-pen-to-square"></i> Přidat nový maratonský e-MTB speciál
+                            </h4>
+                            <button type="button" id="admin-emtb-cancel-edit-btn" onclick="resetAdminEmtbForm()" class="hidden px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-bold transition">
+                                <i class="fa-solid fa-xmark mr-1"></i> Zrušit úpravu
+                            </button>
+                        </div>
+                        <input type="hidden" id="admin-emtb-edit-id" value="">
+
+                        <!-- Row 1: Identity & Category -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
+                            <div class="lg:col-span-2">
+                                <label class="block text-[11px] uppercase font-black text-amber-300 mb-1">Značka *</label>
+                                <input type="text" id="admin-emtb-brand" oninput="syncAdminEmtbAutoSlug()" placeholder="např. Orbea" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div class="lg:col-span-2">
+                                <label class="block text-[11px] uppercase font-black text-amber-300 mb-1">Název modelu *</label>
+                                <input type="text" id="admin-emtb-model" oninput="syncAdminEmtbAutoSlug()" placeholder="např. Rise LT M-Team" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Rok *</label>
+                                <input type="number" id="admin-emtb-year" min="2020" max="2035" value="2026" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Kategorie *</label>
+                                <select id="admin-emtb-category" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                                    <option value="light">Light e-MTB</option>
+                                    <option value="full">Full-Power</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Country, Slug & Dual Price (CZK + EUR) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Země původu (vlajka)</label>
+                                <select id="admin-emtb-country" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none"></select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">URL slug (#/emtb/...)</label>
+                                <input type="text" id="admin-emtb-slug" placeholder="orbea-rise-lt-m-team" class="w-full bg-slate-800 border border-slate-700 text-sky-300 rounded-xl p-2.5 text-sm font-mono font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-emerald-300 mb-1 flex items-center justify-between">
+                                    <span>Orientační cena (Kč)</span>
+                                    <button type="button" onclick="convertAdminEmtbPrice('czk2eur')" class="text-[10px] text-sky-300 hover:text-sky-200 underline normal-case font-bold">→ přepočítat €</button>
+                                </label>
+                                <input type="number" id="admin-emtb-price-czk" min="0" step="100" placeholder="např. 279990" class="w-full bg-slate-800 border border-slate-700 text-emerald-200 rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-sky-300 mb-1 flex items-center justify-between">
+                                    <span>Orientační cena (€ / EUR)</span>
+                                    <button type="button" onclick="convertAdminEmtbPrice('eur2czk')" class="text-[10px] text-emerald-300 hover:text-emerald-200 underline normal-case font-bold">→ přepočítat Kč</button>
+                                </label>
+                                <input type="number" id="admin-emtb-price-eur" min="0" step="10" placeholder="např. 10999" class="w-full bg-slate-800 border border-slate-700 text-sky-200 rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Motor, Battery, Suspension & Weight -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-3">
+                            <div class="lg:col-span-2">
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Motor (název) *</label>
+                                <input type="text" id="admin-emtb-motor-name" placeholder="např. Shimano EP801 RS Gen2" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Moment (Nm)</label>
+                                <input type="number" id="admin-emtb-motor-nm" min="0" max="200" placeholder="85" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Výkon (W)</label>
+                                <input type="number" id="admin-emtb-motor-w" min="0" max="2000" placeholder="600" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Baterie (Wh)</label>
+                                <input type="number" id="admin-emtb-battery-wh" min="0" max="2000" placeholder="630" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Extender (Wh)</label>
+                                <input type="number" id="admin-emtb-extender-wh" min="0" max="1000" placeholder="210" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Zdvihy P/Z (mm)</label>
+                                <div class="flex items-center gap-1">
+                                    <input type="number" id="admin-emtb-travel-front" min="0" max="250" placeholder="160" class="w-1/2 bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-amber-400 outline-none">
+                                    <input type="number" id="admin-emtb-travel-rear" min="0" max="250" placeholder="150" class="w-1/2 bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-amber-400 outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Hmotnost (kg)</label>
+                                <input type="number" id="admin-emtb-weight-kg" min="5" max="40" step="0.1" placeholder="18.9" class="w-full bg-slate-800 border border-slate-700 text-amber-300 rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Ratings (0..10) -->
+                        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-star"></i> Bodové hodnocení (0 – 10)
+                                </span>
+                                <button type="button" onclick="recalcAdminEmtbOverallScore()" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 rounded-lg text-[11px] font-bold transition">
+                                    <i class="fa-solid fa-calculator mr-1"></i> Spočítat průměr celkového skóre
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-400 mb-1">Výjezdy</label>
+                                    <input type="number" id="admin-emtb-score-climbing" min="0" max="10" step="0.1" value="9.0" oninput="recalcAdminEmtbOverallScore(true)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-sm font-black focus:border-amber-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-400 mb-1">Ovladatelnost</label>
+                                    <input type="number" id="admin-emtb-score-handling" min="0" max="10" step="0.1" value="9.0" oninput="recalcAdminEmtbOverallScore(true)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-sm font-black focus:border-amber-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-400 mb-1">Jízda nad 25 km/h</label>
+                                    <input type="number" id="admin-emtb-score-over25" min="0" max="10" step="0.1" value="8.5" oninput="recalcAdminEmtbOverallScore(true)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-sm font-black focus:border-amber-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-400 mb-1">Závodní dojezd</label>
+                                    <input type="number" id="admin-emtb-score-range" min="0" max="10" step="0.1" value="8.8" oninput="recalcAdminEmtbOverallScore(true)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-sm font-black focus:border-amber-400 outline-none">
+                                </div>
+                                <div class="col-span-2 sm:col-span-1">
+                                    <label class="block text-[11px] font-black text-amber-300 mb-1">Celkové skóre / 10</label>
+                                    <input type="number" id="admin-emtb-score-overall" min="0" max="10" step="0.1" value="8.8" class="w-full bg-amber-400/15 border border-amber-400/50 text-amber-300 rounded-xl p-2 text-sm font-black focus:border-amber-400 outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 5: Main Photo & Detail Gallery -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label class="text-xs font-black uppercase tracking-wider text-slate-300">
+                                        <i class="fa-solid fa-image text-amber-400 mr-1"></i> Hlavní fotka kola (profil doprava)
+                                    </label>
+                                    <label class="cursor-pointer px-3 py-1.5 bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/35 rounded-xl text-[11px] font-bold transition inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-upload"></i> Nahrát soubor
+                                        <input type="file" id="admin-emtb-main-image-file" accept="image/*" onchange="handleAdminEmtbMainImageUpload(event)" class="hidden">
+                                    </label>
+                                </div>
+                                <input type="text" id="admin-emtb-main-image-url" oninput="updateAdminEmtbMainImagePreview()" placeholder="URL fotky kola (ponechte prázdné pro čistou studiovou grafiku)" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2.5 text-xs font-medium focus:border-amber-400 outline-none">
+                                <div id="admin-emtb-main-image-preview" class="aspect-[16/9] rounded-xl overflow-hidden bg-slate-900 border border-slate-800 flex items-center justify-center text-xs text-slate-500">
+                                    Náhled hlavní fotky
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <label class="text-xs font-black uppercase tracking-wider text-slate-300">
+                                        <i class="fa-solid fa-images text-sky-400 mr-1"></i> Galerie detailů
+                                    </label>
+                                    <label class="cursor-pointer px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/35 rounded-xl text-[11px] font-bold transition inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i> Nahrát fotky do galerie
+                                        <input type="file" id="admin-emtb-gallery-files" accept="image/*" multiple onchange="handleAdminEmtbGalleryUpload(event)" class="hidden">
+                                    </label>
+                                </div>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" id="admin-emtb-gallery-url-input" placeholder="URL detailní fotky (např. motor, kokpit…)" class="flex-1 bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2 text-xs focus:border-amber-400 outline-none">
+                                    <input type="text" id="admin-emtb-gallery-caption-input" placeholder="Popisek (volitelné)" class="sm:w-40 bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2 text-xs focus:border-amber-400 outline-none">
+                                    <button type="button" onclick="addAdminEmtbGalleryUrl()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/35 rounded-xl text-xs font-black transition whitespace-nowrap">
+                                        <i class="fa-solid fa-plus"></i> Přidat
+                                    </button>
+                                </div>
+                                <div id="admin-emtb-gallery-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- Row 6: Pros, Cons, Race Setup Tip & Full Review -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-emerald-300 mb-1">Plusy (jeden bod na řádek)</label>
+                                <textarea id="admin-emtb-pros" rows="4" placeholder="Nízká hmotnost a hravý projev&#10;Tichý chod motoru v prudkých výjezdech&#10;Výborná efektivita nad 25 km/h" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-amber-400 outline-none"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase font-black text-rose-300 mb-1">Mínusy (jeden bod na řádek)</label>
+                                <textarea id="admin-emtb-cons" rows="4" placeholder="Vyšší pořizovací cena&#10;Na dlouhé maratony nutný range extender" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-amber-400 outline-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] uppercase font-black text-amber-300 mb-1">Tip na závodní setup</label>
+                            <textarea id="admin-emtb-setup-tip" rows="2" placeholder="Doporučené pláště, tlaky, nastavení asistence motoru pro maratonské tratě…" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-amber-400 outline-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] uppercase font-black text-slate-300 mb-1">Text recenze</label>
+                            <textarea id="admin-emtb-review" rows="5" placeholder="Detailní redakční a závodní recenze modelu…" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-amber-400 outline-none"></textarea>
+                        </div>
+
+                        <!-- Row 7: Flags & Save -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-slate-800">
+                            <div class="flex flex-wrap items-center gap-5">
+                                <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-200">
+                                    <input type="checkbox" id="admin-emtb-published" checked class="w-4 h-4 rounded accent-emerald-400">
+                                    <span>Publikováno na webu</span>
+                                </label>
+                                <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-amber-300">
+                                    <input type="checkbox" id="admin-emtb-featured" class="w-4 h-4 rounded accent-amber-400">
+                                    <span><i class="fa-solid fa-star text-amber-400 mr-1"></i> Zvýrazněno (Doporučeno)</span>
+                                </label>
+                            </div>
+                            <button type="button" onclick="saveAdminEmtbModel()" class="w-full sm:w-auto px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> Uložit eMTB model
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Admin List of Models -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-sm font-black uppercase tracking-wider text-slate-300">Seznam uložených eMTB modelů</h4>
+                            <span class="text-[11px] text-slate-400">Přepínače Publikováno / Zvýrazněno se ukládají okamžitě</span>
+                        </div>
+                        <div id="admin-emtb-list" class="space-y-3"></div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -4758,6 +5106,21 @@
             </div>
             <div class="relative w-full rounded-xl sm:rounded-2xl overflow-hidden bg-black shadow-xl" style="padding-bottom: 56.25%; height: 0;">
                 <iframe id="race-video-modal-iframe" src="" class="absolute top-0 left-0 w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- eMTB Gallery Lightbox Modal -->
+    <div id="emtb-lightbox-modal" onclick="if(event.target===this) closeEmtbLightbox()" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center hidden p-3 sm:p-6">
+        <div class="bg-[#111827] rounded-2xl sm:rounded-3xl p-4 sm:p-5 max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-700 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+                <h3 id="emtb-lightbox-caption" class="text-sm sm:text-base font-black text-white truncate"></h3>
+                <button type="button" onclick="closeEmtbLightbox()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-black transition shrink-0">
+                    <i class="fa-solid fa-xmark"></i> <span data-i18n="btn_close">Zavřít</span>
+                </button>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 flex items-center justify-center">
+                <img id="emtb-lightbox-img" src="" alt="" class="w-full max-h-[76vh] object-contain">
             </div>
         </div>
     </div>
@@ -5441,7 +5804,62 @@
                 news_cat_ebike_short: "Svět e-biků",
                 news_cat_ai_news_label: "AI News – Svět e-biků, motory, Čína & slevy",
                 news_cat_ai_news_short: "AI News",
-                news_topic_youtube_video: "YouTube video"
+                news_topic_youtube_video: "YouTube video",
+                nav_emtb: "eMTB",
+                emtb_badge: "Maratonské e-MTB speciály 2027",
+                emtb_title: "eMTB speciály, recenze & srovnání",
+                emtb_subtitle: "Přehled nejlepších maratonských Light e-MTB a Full-Power závodních speciálů s reálným bodovým hodnocením, technickými parametry, orientačními cenami v Kč i EUR a tipy na závodní setup.",
+                emtb_btn_jump_compare: "Srovnávací přehled",
+                emtb_filter_all: "Vše",
+                emtb_cat_light: "Light e-MTB",
+                emtb_cat_full: "Full-Power",
+                emtb_sort_label: "Řazení:",
+                emtb_sort_featured: "Doporučené & skóre",
+                emtb_sort_score: "Nejvyšší skóre",
+                emtb_sort_weight: "Nejnižší hmotnost",
+                emtb_sort_price: "Nejnižší cena",
+                emtb_sort_battery: "Největší baterie",
+                emtb_search_placeholder: "Hledat podle značky, modelu nebo motoru (např. Orbea, Scott, DJI Avinox, Bosch SX)…",
+                emtb_compare_title: "Srovnávací přehled maratonských e-MTB",
+                emtb_compare_subtitle: "Vyberte si modely tlačítkem „Porovnat“ na kartách výše, nebo si prohlédněte srovnání všech zobrazených kol.",
+                emtb_compare_selected_info: "Porovnáváte {count} vybraných modelů vedle sebe.",
+                emtb_compare_reset: "Zobrazit vše",
+                emtb_models_unit: "modelů",
+                emtb_empty_state: "Pro vybraný filtr zatím nejsou publikovány žádné eMTB modely.",
+                emtb_featured_badge: "Doporučeno",
+                emtb_score_short: "Skóre",
+                emtb_spec_motor: "Motor",
+                emtb_spec_battery: "Baterie",
+                emtb_spec_weight: "Hmotnost",
+                emtb_spec_travel: "Zdvihy",
+                emtb_spec_price: "Orient. cena",
+                emtb_with_extender: "včetně Range Extenderu",
+                emtb_integrated_battery: "Integrovaná baterie",
+                emtb_no_extender: "Bez extenderu",
+                emtb_travel_front_rear: "Přední / Zadní",
+                emtb_race_ready: "Závodní hmotnost",
+                emtb_score_climbing: "Výjezdy",
+                emtb_score_handling: "Ovladatelnost",
+                emtb_score_over25: "Jízda nad 25 km/h",
+                emtb_score_range: "Závodní dojezd",
+                emtb_overall_score: "Celkové skóre",
+                emtb_rating_breakdown: "Detailní bodové hodnocení",
+                emtb_btn_read_review: "Detailní recenze",
+                emtb_btn_compare: "Porovnat",
+                emtb_btn_compared: "V porovnání",
+                emtb_btn_back: "Zpět na přehled eMTB",
+                emtb_btn_copy_link: "Kopírovat odkaz",
+                emtb_link_copied: "Přímý odkaz na recenzi zkopírován",
+                emtb_zoom_photo: "Zvětšit fotku",
+                emtb_profile_caption: "Boční profil",
+                emtb_th_model: "Značka & Model",
+                emtb_th_category: "Kategorie",
+                emtb_race_setup_title: "Tip na závodní setup",
+                emtb_no_setup_tip: "Zatím bez specifického tipu na setup.",
+                emtb_pros_title: "Plusy",
+                emtb_cons_title: "Mínusy",
+                emtb_review_title: "Text recenze",
+                emtb_other_models: "Další eMTB modely"
             },
             sk: {
                 sub_leaderboards: "Rebríčky (Tours)",
@@ -5647,7 +6065,62 @@
                 news_cat_ebike_short: "Svet e-bikov",
                 news_cat_ai_news_label: "AI News – Svet e-bikov, motory, Čína & zľavy",
                 news_cat_ai_news_short: "AI News",
-                news_topic_youtube_video: "YouTube video"
+                news_topic_youtube_video: "YouTube video",
+                nav_emtb: "eMTB",
+                emtb_badge: "Maratónske e-MTB špeciály 2027",
+                emtb_title: "eMTB špeciály, recenzie & porovnanie",
+                emtb_subtitle: "Prehľad najlepších maratónskych Light e-MTB a Full-Power pretekárskych špeciálov s bodovým hodnotením, technickými parametrami, orientačnými cenami v Kč aj EUR a tipmi na pretekársky setup.",
+                emtb_btn_jump_compare: "Porovnávací prehľad",
+                emtb_filter_all: "Všetko",
+                emtb_cat_light: "Light e-MTB",
+                emtb_cat_full: "Full-Power",
+                emtb_sort_label: "Radenie:",
+                emtb_sort_featured: "Odporúčané & skóre",
+                emtb_sort_score: "Najvyššie skóre",
+                emtb_sort_weight: "Najnižšia hmotnosť",
+                emtb_sort_price: "Najnižšia cena",
+                emtb_sort_battery: "Najväčšia batéria",
+                emtb_search_placeholder: "Hľadať podľa značky, modelu alebo motora (napr. Orbea, Scott, DJI Avinox, Bosch SX)…",
+                emtb_compare_title: "Porovnávací prehľad maratónskych e-MTB",
+                emtb_compare_subtitle: "Vyberte si modely tlačidlom „Porovnať“ na kartách vyššie, alebo si prezrite porovnanie všetkých zobrazených bicyklov.",
+                emtb_compare_selected_info: "Porovnávate {count} vybraných modelov vedľa seba.",
+                emtb_compare_reset: "Zobraziť všetko",
+                emtb_models_unit: "modelov",
+                emtb_empty_state: "Pre vybraný filter zatiaľ nie sú publikované žiadne eMTB modely.",
+                emtb_featured_badge: "Odporúčané",
+                emtb_score_short: "Skóre",
+                emtb_spec_motor: "Motor",
+                emtb_spec_battery: "Batéria",
+                emtb_spec_weight: "Hmotnosť",
+                emtb_spec_travel: "Zdvihy",
+                emtb_spec_price: "Orient. cena",
+                emtb_with_extender: "vrátane Range Extenderu",
+                emtb_integrated_battery: "Integrovaná batéria",
+                emtb_no_extender: "Bez extenderu",
+                emtb_travel_front_rear: "Predný / Zadný",
+                emtb_race_ready: "Pretekárska hmotnosť",
+                emtb_score_climbing: "Výjazdy",
+                emtb_score_handling: "Ovladateľnosť",
+                emtb_score_over25: "Jazda nad 25 km/h",
+                emtb_score_range: "Pretekársky dojazd",
+                emtb_overall_score: "Celkové skóre",
+                emtb_rating_breakdown: "Detailné bodové hodnotenie",
+                emtb_btn_read_review: "Detailná recenzia",
+                emtb_btn_compare: "Porovnať",
+                emtb_btn_compared: "V porovnaní",
+                emtb_btn_back: "Späť na prehľad eMTB",
+                emtb_btn_copy_link: "Kopírovať odkaz",
+                emtb_link_copied: "Priamy odkaz na recenziu bol skopírovaný",
+                emtb_zoom_photo: "Zväčšiť fotku",
+                emtb_profile_caption: "Bočný profil",
+                emtb_th_model: "Značka & Model",
+                emtb_th_category: "Kategória",
+                emtb_race_setup_title: "Tip na pretekársky setup",
+                emtb_no_setup_tip: "Zatiaľ bez špecifického tipu na setup.",
+                emtb_pros_title: "Plusy",
+                emtb_cons_title: "Mínusy",
+                emtb_review_title: "Text recenzie",
+                emtb_other_models: "Ďalšie eMTB modely"
             },
             pl: {
                 sub_leaderboards: "Rankingi (Tours)",
@@ -5866,7 +6339,62 @@
                 news_cat_ebike_short: "Świat e-bike",
                 news_cat_ai_news_label: "AI News – Świat e-bike, silniki, Chiny i promocje",
                 news_cat_ai_news_short: "AI News",
-                news_topic_youtube_video: "Wideo YouTube"
+                news_topic_youtube_video: "Wideo YouTube",
+                nav_emtb: "eMTB",
+                emtb_badge: "Maratonowe rowery e-MTB 2027",
+                emtb_title: "eMTB – Specjały, recenzje i porównanie",
+                emtb_subtitle: "Przegląd najlepszych maratonowych rowerów Light e-MTB i Full-Power z oceną punktową, parametrami technicznymi, orientacyjną ceną w CZK i EUR oraz wskazówkami setupu wyścigowego.",
+                emtb_btn_jump_compare: "Tabela porównawcza",
+                emtb_filter_all: "Wszystkie",
+                emtb_cat_light: "Light e-MTB",
+                emtb_cat_full: "Full-Power",
+                emtb_sort_label: "Sortowanie:",
+                emtb_sort_featured: "Polecane i ocena",
+                emtb_sort_score: "Najwyższa ocena",
+                emtb_sort_weight: "Najniższa waga",
+                emtb_sort_price: "Najniższa cena",
+                emtb_sort_battery: "Największa bateria",
+                emtb_search_placeholder: "Szukaj według marki, modelu lub silnika (np. Orbea, Scott, DJI Avinox, Bosch SX)…",
+                emtb_compare_title: "Porównanie maratonowych e-MTB",
+                emtb_compare_subtitle: "Wybierz modele przyciskiem „Porównaj” na kartach powyżej lub porównaj wszystkie wyświetlone rowery.",
+                emtb_compare_selected_info: "Porównujesz {count} wybranych modeli obok siebie.",
+                emtb_compare_reset: "Pokaż wszystkie",
+                emtb_models_unit: "modeli",
+                emtb_empty_state: "Brak opublikowanych modeli eMTB dla wybranego filtra.",
+                emtb_featured_badge: "Polecane",
+                emtb_score_short: "Ocena",
+                emtb_spec_motor: "Silnik",
+                emtb_spec_battery: "Bateria",
+                emtb_spec_weight: "Waga",
+                emtb_spec_travel: "Skok",
+                emtb_spec_price: "Cena orient.",
+                emtb_with_extender: "z Range Extenderem",
+                emtb_integrated_battery: "Bateria zintegrowana",
+                emtb_no_extender: "Bez extendera",
+                emtb_travel_front_rear: "Przód / Tył",
+                emtb_race_ready: "Waga startowa",
+                emtb_score_climbing: "Podjazdy",
+                emtb_score_handling: "Prowadzenie",
+                emtb_score_over25: "Jazda pow. 25 km/h",
+                emtb_score_range: "Zasięg wyścigowy",
+                emtb_overall_score: "Ocena łączna",
+                emtb_rating_breakdown: "Szczegółowa ocena punktowa",
+                emtb_btn_read_review: "Szczegółowa recenzja",
+                emtb_btn_compare: "Porównaj",
+                emtb_btn_compared: "W porównaniu",
+                emtb_btn_back: "Powrót do przeglądu eMTB",
+                emtb_btn_copy_link: "Kopiuj link",
+                emtb_link_copied: "Skopiowano link do recenzji",
+                emtb_zoom_photo: "Powiększ zdjęcie",
+                emtb_profile_caption: "Profil boczny",
+                emtb_th_model: "Marka i model",
+                emtb_th_category: "Kategoria",
+                emtb_race_setup_title: "Wskazówka na setup wyścigowy",
+                emtb_no_setup_tip: "Brak dodanej wskazówki setupu.",
+                emtb_pros_title: "Plusy",
+                emtb_cons_title: "Minusy",
+                emtb_review_title: "Pełny tekst recenzji",
+                emtb_other_models: "Inne modele eMTB"
             },
             de: {
                 sub_leaderboards: "Ranglisten (Tours)",
@@ -6085,7 +6613,62 @@
                 news_cat_ebike_short: "E-Bike-Welt",
                 news_cat_ai_news_label: "AI News – E-Bike-Welt, Motoren, China & Angebote",
                 news_cat_ai_news_short: "AI News",
-                news_topic_youtube_video: "YouTube-Video"
+                news_topic_youtube_video: "YouTube-Video",
+                nav_emtb: "eMTB",
+                emtb_badge: "Marathon e-MTB Spezialmodelle 2027",
+                emtb_title: "eMTB Spezialmodelle, Tests & Vergleich",
+                emtb_subtitle: "Übersicht der besten Marathon-Light-e-MTB- und Full-Power-Rennräder mit Punktewertung, technischen Daten, Richtpreisen in CZK & EUR sowie Race-Setup-Tipps.",
+                emtb_btn_jump_compare: "Vergleichsübersicht",
+                emtb_filter_all: "Alle",
+                emtb_cat_light: "Light e-MTB",
+                emtb_cat_full: "Full-Power",
+                emtb_sort_label: "Sortierung:",
+                emtb_sort_featured: "Empfohlen & Bewertung",
+                emtb_sort_score: "Höchste Bewertung",
+                emtb_sort_weight: "Geringstes Gewicht",
+                emtb_sort_price: "Niedrigster Preis",
+                emtb_sort_battery: "Größter Akku",
+                emtb_search_placeholder: "Nach Marke, Modell oder Motor suchen (z. B. Orbea, Scott, DJI Avinox, Bosch SX)…",
+                emtb_compare_title: "Vergleichsübersicht Marathon e-MTB",
+                emtb_compare_subtitle: "Wählen Sie Modelle über „Vergleichen“ auf den Karten aus oder vergleichen Sie alle angezeigten Räder direkt.",
+                emtb_compare_selected_info: "{count} ausgewählte Modelle im direkten Vergleich.",
+                emtb_compare_reset: "Alle anzeigen",
+                emtb_models_unit: "Modelle",
+                emtb_empty_state: "Für den gewählten Filter sind keine veröffentlichten eMTB-Modelle vorhanden.",
+                emtb_featured_badge: "Empfohlen",
+                emtb_score_short: "Wertung",
+                emtb_spec_motor: "Motor",
+                emtb_spec_battery: "Akku",
+                emtb_spec_weight: "Gewicht",
+                emtb_spec_travel: "Federweg",
+                emtb_spec_price: "Richtpreis",
+                emtb_with_extender: "inkl. Range Extender",
+                emtb_integrated_battery: "Integrierter Akku",
+                emtb_no_extender: "Ohne Extender",
+                emtb_travel_front_rear: "Vorne / Hinten",
+                emtb_race_ready: "Rennfertiges Gewicht",
+                emtb_score_climbing: "Klettern / Anstiege",
+                emtb_score_handling: "Handling",
+                emtb_score_over25: "Fahren über 25 km/h",
+                emtb_score_range: "Rennreichweite",
+                emtb_overall_score: "Gesamtwertung",
+                emtb_rating_breakdown: "Detaillierte Punktewertung",
+                emtb_btn_read_review: "Detailtest lesen",
+                emtb_btn_compare: "Vergleichen",
+                emtb_btn_compared: "Im Vergleich",
+                emtb_btn_back: "Zurück zur eMTB-Übersicht",
+                emtb_btn_copy_link: "Link kopieren",
+                emtb_link_copied: "Direktlink zum Test kopiert",
+                emtb_zoom_photo: "Foto vergrößern",
+                emtb_profile_caption: "Seitenprofil",
+                emtb_th_model: "Marke & Modell",
+                emtb_th_category: "Kategorie",
+                emtb_race_setup_title: "Tipp für das Race-Setup",
+                emtb_no_setup_tip: "Noch kein spezifischer Setup-Tipp hinterlegt.",
+                emtb_pros_title: "Pluspunkte",
+                emtb_cons_title: "Minuspunkte",
+                emtb_review_title: "Vollständiger Testbericht",
+                emtb_other_models: "Weitere eMTB-Modelle"
             },
             en: {
                 sub_leaderboards: "Leaderboards (Tours)",
@@ -6304,7 +6887,62 @@
                 news_cat_ebike_short: "E-Bike World",
                 news_cat_ai_news_label: "AI News – E-Bike World, Motors, China & Deals",
                 news_cat_ai_news_short: "AI News",
-                news_topic_youtube_video: "YouTube Video"
+                news_topic_youtube_video: "YouTube Video",
+                nav_emtb: "eMTB",
+                emtb_badge: "Marathon e-MTB Specials 2027",
+                emtb_title: "eMTB Specials, Reviews & Comparison",
+                emtb_subtitle: "Overview of top marathon Light e-MTB and Full-Power race bikes with real score ratings, technical specs, indicative prices in CZK & EUR, and race setup tips.",
+                emtb_btn_jump_compare: "Comparison Overview",
+                emtb_filter_all: "All",
+                emtb_cat_light: "Light e-MTB",
+                emtb_cat_full: "Full-Power",
+                emtb_sort_label: "Sort:",
+                emtb_sort_featured: "Featured & Score",
+                emtb_sort_score: "Highest Score",
+                emtb_sort_weight: "Lowest Weight",
+                emtb_sort_price: "Lowest Price",
+                emtb_sort_battery: "Largest Battery",
+                emtb_search_placeholder: "Search by brand, model or motor (e.g. Orbea, Scott, DJI Avinox, Bosch SX)…",
+                emtb_compare_title: "Marathon e-MTB Comparison Overview",
+                emtb_compare_subtitle: "Select bikes using the “Compare” button on cards above, or compare all displayed models side-by-side.",
+                emtb_compare_selected_info: "Comparing {count} selected models side-by-side.",
+                emtb_compare_reset: "Show All",
+                emtb_models_unit: "models",
+                emtb_empty_state: "No published eMTB models match the current filter.",
+                emtb_featured_badge: "Featured",
+                emtb_score_short: "Score",
+                emtb_spec_motor: "Motor",
+                emtb_spec_battery: "Battery",
+                emtb_spec_weight: "Weight",
+                emtb_spec_travel: "Travel",
+                emtb_spec_price: "Est. Price",
+                emtb_with_extender: "incl. Range Extender",
+                emtb_integrated_battery: "Integrated Battery",
+                emtb_no_extender: "Without Extender",
+                emtb_travel_front_rear: "Front / Rear",
+                emtb_race_ready: "Race-ready weight",
+                emtb_score_climbing: "Climbing",
+                emtb_score_handling: "Handling",
+                emtb_score_over25: "Riding over 25 km/h",
+                emtb_score_range: "Race Range",
+                emtb_overall_score: "Overall Score",
+                emtb_rating_breakdown: "Detailed Score Breakdown",
+                emtb_btn_read_review: "Detailed Review",
+                emtb_btn_compare: "Compare",
+                emtb_btn_compared: "In Comparison",
+                emtb_btn_back: "Back to eMTB Overview",
+                emtb_btn_copy_link: "Copy Link",
+                emtb_link_copied: "Direct review link copied",
+                emtb_zoom_photo: "Zoom Photo",
+                emtb_profile_caption: "Side Profile",
+                emtb_th_model: "Brand & Model",
+                emtb_th_category: "Category",
+                emtb_race_setup_title: "Race Setup Tip",
+                emtb_no_setup_tip: "No specific race setup tip added yet.",
+                emtb_pros_title: "Pros",
+                emtb_cons_title: "Cons",
+                emtb_review_title: "Full Editorial Review",
+                emtb_other_models: "More eMTB Specials"
             }
         };
 
@@ -6342,6 +6980,7 @@
                 leaderboards: { defaults: ['žebříčky (tours)', 'žebříčky'], key: 'sub_leaderboards' },
                 virtual_leaderboards: { defaults: ['žebříčky (virtual)'], key: 'sub_virtual_leaderboards' },
                 race_results: { defaults: ['výsledky dle závodů'], key: 'sub_race_results' },
+                emtb: { defaults: ['emtb', 'emtb (speciály & recenze)'], key: 'nav_emtb' },
                 video: { defaults: ['prezentační video'], key: 'menu_promo_video' }
             };
             if (target === 'registration' && norm === 'registrace') {
@@ -6442,6 +7081,7 @@
                 openGdprPolicyModal(false);
             }
             if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
+            if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
             if (typeof renderHeaderMainMenu === 'function') renderHeaderMainMenu(headerConfig);
         }
 
@@ -6899,6 +7539,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             logoHomeLinkEnabled: true,
             menuItems: [
                 { id: 'hm_registration', label: 'Registrace', type: 'internal', target: 'registration', icon: 'fa-file-pdf' },
+                { id: 'hm_emtb', label: 'eMTB', type: 'internal', target: 'emtb', icon: 'fa-bicycle' },
                 { id: 'hm_rules', label: 'Pravidla bodování', type: 'internal', target: 'rules', icon: 'fa-book-open' },
                 { id: 'hm_admin', label: 'Administrace', type: 'internal', target: 'admin', icon: 'fa-lock' }
             ]
@@ -7247,6 +7888,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             ...data.pdfRegistrationConfig
                         };
                     }
+                    if (Array.isArray(data.emtbModels)) {
+                        emtbModels = data.emtbModels.map((m, i) => normalizeEmtbModel(m, i));
+                    }
                 } else if (window.auth && window.auth.currentUser) {
                     saveData();
                 }
@@ -7269,6 +7913,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderHeader();
                 renderFooter();
                 if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
+                if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
                 if (!document.getElementById('view-admin').classList.contains('hidden')) {
                     const activeEl = document.activeElement;
                     const isEditingIn = (containerId) => {
@@ -7296,6 +7941,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     }
                     if (!isEditingIn('admin-sub-seo')) renderAdminSeoDomainPanel();
                     if (!isEditingIn('admin-sub-pdf') && typeof renderAdminPdfRegistrationPanel === 'function') renderAdminPdfRegistrationPanel();
+                    if (!isEditingIn('admin-sub-emtb') && typeof renderAdminEmtbList === 'function') renderAdminEmtbList();
                 }
             }, (error) => {
                 console.error("Firebase snapshot error:", error);
@@ -7328,6 +7974,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             aiNewsDrafts = [];
             seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
             pdfRegistrationConfig = JSON.parse(JSON.stringify(defaultPdfRegistrationConfig));
+            emtbModels = JSON.parse(JSON.stringify(defaultEmtbModels));
             youtubeVideoId = 'dQw4w9WgXcQ';
             isHeroVideoEnabled = true;
             footerConfig = JSON.parse(JSON.stringify(defaultFooterConfig));
@@ -7350,6 +7997,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             renderHeader();
             renderFooter();
             if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
+            if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
         };
 
         async function saveData() {
@@ -7380,6 +8028,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     aiNewsDrafts,
                     seoDomainConfig,
                     pdfRegistrationConfig,
+                    emtbModels,
                     availableBrands,
                     brandFlags,
                     availableMotors,
@@ -7512,9 +8161,19 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             document.getElementById('view-rules').classList.add('hidden');
             const regView = document.getElementById('view-registration');
             if (regView) regView.classList.add('hidden');
+            const emtbView = document.getElementById('view-emtb');
+            if (emtbView) emtbView.classList.add('hidden');
             document.getElementById('view-public').classList.add('hidden');
             document.getElementById('view-admin').classList.add('hidden');
             document.getElementById('public-subnav').classList.add('hidden');
+
+            if (tab !== 'emtb' && typeof window !== 'undefined' && window.location && /^#\/?emtb\b/i.test(window.location.hash || '')) {
+                try {
+                    if (window.history && typeof window.history.replaceState === 'function') {
+                        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                    }
+                } catch (e) { /* ignore */ }
+            }
 
             ['btn-tab-rules', 'btn-tab-public', 'btn-tab-admin'].forEach(id => {
                 const btn = document.getElementById(id);
@@ -7544,6 +8203,11 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (regView) regView.classList.remove('hidden');
                 if (typeof renderPublicRegistrationView === 'function') {
                     renderPublicRegistrationView();
+                }
+            } else if (tab === 'emtb') {
+                if (emtbView) emtbView.classList.remove('hidden');
+                if (typeof renderPublicEmtbView === 'function') {
+                    renderPublicEmtbView();
                 }
             } else if (tab === 'rules') {
                 document.getElementById('view-rules').classList.remove('hidden');
@@ -7579,6 +8243,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderAdminAiNewsPanel();
                 if (typeof renderAdminPdfRegistrationPanel === 'function') {
                     renderAdminPdfRegistrationPanel();
+                }
+                if (typeof renderAdminEmtbList === 'function') {
+                    populateAdminEmtbCountrySelect();
+                    renderAdminEmtbList();
                 }
                 switchAdminSubTab(currentAdminSubTab);
             }
@@ -7745,7 +8413,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         function switchAdminSubTab(sub) {
             currentAdminSubTab = sub;
             document.querySelectorAll('.admin-sub-content').forEach(el => el.classList.add('hidden'));
-            ['results', 'virtual-lb', 'skills', 'riders', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news', 'seo', 'pdf'].forEach(s => {
+            ['results', 'virtual-lb', 'skills', 'riders', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news', 'seo', 'pdf', 'emtb'].forEach(s => {
                 const btn = document.getElementById(`admin-sub-btn-${s}`);
                 if (btn) {
                     if (s === sub) {
@@ -7793,6 +8461,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             }
             if (sub === 'pdf') {
                 renderAdminPdfRegistrationPanel();
+            }
+            if (sub === 'emtb') {
+                populateAdminEmtbCountrySelect();
+                renderAdminEmtbList();
+                updateAdminEmtbMainImagePreview();
+                renderAdminEmtbGalleryDraft();
             }
             if (sub === 'motors') {
                 renderAdminMotorsTable();
@@ -13474,6 +14148,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
         const footerInternalTargetLabels = {
             registration: 'Registrace (PDF formulář)',
+            emtb: 'eMTB (Speciály & recenze)',
             rules: 'Pravidla bodování',
             leaderboards: 'Žebříčky (Tours)',
             virtual_leaderboards: 'Žebříčky (Virtual)',
@@ -13498,6 +14173,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         function handleFooterInternalLink(target) {
             if (target === 'registration') {
                 switchMainTab('registration');
+            } else if (target === 'emtb') {
+                navigateToEmtbOverview();
+                return;
             } else if (target === 'rules') {
                 switchMainTab('rules');
             } else if (target === 'leaderboards' || target === 'virtual_leaderboards' || target === 'race_results' || target === 'calendar' || target === 'teams' || target === 'news') {
@@ -13881,6 +14559,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (/^fa-[a-z0-9-]+$/i.test(cleaned)) return cleaned;
             const defaultsByTarget = {
                 registration: 'fa-file-pdf',
+                emtb: 'fa-bicycle',
                 rules: 'fa-book-open',
                 admin: 'fa-lock',
                 leaderboards: 'fa-trophy',
@@ -13935,8 +14614,18 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 ];
             }
 
+            if (!items.some(it => it && it.type === 'internal' && it.target === 'emtb')) {
+                const emtbAutoItem = { id: 'hm_emtb_auto', label: 'eMTB', type: 'internal', target: 'emtb', icon: 'fa-bicycle' };
+                const regIdx = items.findIndex(it => it && it.type === 'internal' && it.target === 'registration');
+                if (regIdx >= 0) {
+                    items = [...items.slice(0, regIdx + 1), emtbAutoItem, ...items.slice(regIdx + 1)];
+                } else {
+                    items = [emtbAutoItem, ...items];
+                }
+            }
+
             if (btnEl) {
-                const isMenuSectionActive = (currentMainTab === 'rules' || currentMainTab === 'admin' || currentMainTab === 'registration');
+                const isMenuSectionActive = (currentMainTab === 'rules' || currentMainTab === 'admin' || currentMainTab === 'registration' || currentMainTab === 'emtb');
                 btnEl.className = isMenuSectionActive
                     ? "bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-300 text-[11px] sm:text-xs rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 focus:outline-none font-black flex items-center gap-2 transition shadow-lg shadow-amber-400/20 whitespace-nowrap"
                     : "bg-slate-800/90 hover:bg-slate-800 text-slate-100 border border-slate-700 hover:border-amber-400/60 text-[11px] sm:text-xs rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 focus:outline-none focus:border-amber-400 font-black flex items-center gap-2 transition shadow-sm whitespace-nowrap";
@@ -13972,6 +14661,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         : localizeInternalLabel(item.label, safeTarget);
                     const isActive =
                         (safeTarget === 'registration' && currentMainTab === 'registration') ||
+                        (safeTarget === 'emtb' && currentMainTab === 'emtb') ||
                         (safeTarget === 'rules' && currentMainTab === 'rules') ||
                         (safeTarget === 'admin' && currentMainTab === 'admin') ||
                         (currentMainTab === 'public' && currentPublicSubTab === safeTarget);
@@ -20246,8 +20936,1508 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
             triggerPdfBlobDownload(pdfBytes, 'Registrace_ceemtbtour_2027_ukazka.pdf');
         }
 
+        // ============================================================
+        // eMTB MARATHON SPECIALS & REVIEWS SECTION (#/emtb & #/emtb/<slug>)
+        // ============================================================
+        const defaultEmtbModels = [
+            {
+                id: 'emtb_orbea_rise_lt_m_team',
+                slug: 'orbea-rise-lt-m-team',
+                brand: 'Orbea',
+                country: 'ES',
+                model: 'Rise LT M-Team',
+                year: 2026,
+                category: 'light',
+                motorName: 'Shimano EP801 RS Gen2 MC',
+                motorNm: 85,
+                motorW: 600,
+                batteryWh: 630,
+                rangeExtenderWh: 210,
+                travelFrontMm: 160,
+                travelRearMm: 150,
+                weightKg: 18.9,
+                priceCzk: 279990,
+                priceEur: 10999,
+                accentColor: '#38bdf8',
+                frameColor: '#0f766e',
+                mainImageUrl: '',
+                gallery: [],
+                scoreClimbing: 9.5,
+                scoreHandling: 9.4,
+                scoreOver25: 9.1,
+                scoreRaceRange: 9.3,
+                scoreOverall: 9.3,
+                pros: [
+                    'Skvělý poměr hmotnosti (18,9 kg) a plného krouticího momentu 85 Nm v profilu RS+',
+                    'Velká 630 Wh integrovaná baterie + 210 Wh range extender pro extrémní maratony',
+                    'Velmi tuhý karbonový rám OMR s čistou geometrií pro technické výjezdy i sjezdy',
+                    'Minimální odpor pohonu při šlapání nad hranicí 25 km/h'
+                ],
+                cons: [
+                    'Vyšší pořizovací cena top specifikace M-Team',
+                    'Pevná integrovaná baterie vyžaduje nabíjení přímo v kole'
+                ],
+                raceSetupTip: 'Pro maratony Central Europe e-MTB Tour doporučujeme rychlé 29" pláště 2.4" (např. Maxxis Rekon Race / Forekaster EXO+, 1.45 / 1.65 bar), profil RS s limitem 60 Nm pro rovinaté pasáže a rychlé přepnutí do RS+ (85 Nm) pro prudké KOM prémie.',
+                reviewText: `Orbea Rise LT M-Team posouvá kategorii Light e-MTB na novou úroveň závodní univerzálnosti. Nová generace pohonu Shimano EP801 RS Gen2 MC nabízí dva odlišné světy – jemný, efektivní maratonský režim RS s přirozeným dávkováním síly a plný závodní mód RS+ s 85 Nm, který neztratí dech ani na 22% stojkách.
+
+V dlouhých etapách vyniká mimořádně jisté vedení stopy díky 160/150 mm zdvihům Fox Factory a skvělá trakce zadní stavby. S 630 Wh baterií v rámu a volitelným 210 Wh extenderem zvládne bez kompromisů i královské alpské a krkonošské etapy s převýšením přes 2 200 m. Nad 25 km/h se kolo chová téměř jako klasický trailbike, což z něj dělá jednoho z největších favoritů sezóny 2027.`,
+                published: true,
+                featured: true
+            },
+            {
+                id: 'emtb_scott_lumen_eride_900_sl',
+                slug: 'scott-lumen-eride-900-sl',
+                brand: 'Scott',
+                country: 'CH',
+                model: 'Lumen eRIDE 900 SL',
+                year: 2026,
+                category: 'light',
+                motorName: 'TQ-HPR50 Harmonic Pin Ring',
+                motorNm: 50,
+                motorW: 300,
+                batteryWh: 360,
+                rangeExtenderWh: 160,
+                travelFrontMm: 130,
+                travelRearMm: 130,
+                weightKg: 15.5,
+                priceCzk: 369990,
+                priceEur: 14499,
+                accentColor: '#a78bfa',
+                frameColor: '#334155',
+                mainImageUrl: '',
+                gallery: [],
+                scoreClimbing: 8.6,
+                scoreHandling: 9.8,
+                scoreOver25: 9.9,
+                scoreRaceRange: 8.2,
+                scoreOverall: 9.1,
+                pros: [
+                    'Neuvěřitelná hmotnost 15,5 kg – pocitově k nerozeznání od XC maratonského fullu Spark',
+                    'Nejtišší motor na trhu (TQ-HPR50) a nulový odpor nad 25 km/h',
+                    'Systém TwinLoc 2 pro okamžité zamykání odpružení z řídítek ve sprintech',
+                    'Integrovaný tlumič chráněný před blátem a nečistotami'
+                ],
+                cons: [
+                    '50 Nm a 300 W vyžaduje od jezdce vysoký vlastní výkon ve strmých výjezdech',
+                    'Základní 360 Wh baterie na dlouhé horské maratony vyžaduje 160 Wh range extender',
+                    'Prémiová cena v edici 900 SL'
+                ],
+                raceSetupTip: 'Ideální zbraň na rychlé, jezdivé maratony s velkým podílem úseků nad 25 km/h. Nasaďte 160 Wh TQ extender do košíku, použijte pláště Pirelli Scorpion XC RC 2.4" a využívejte prostřední režim TwinLoc (Traction Control) pro maximální efektivitu šlapání.',
+                reviewText: `Scott Lumen eRIDE 900 SL je čistokrevný XC/maratonský speciál převlečený za lehký e-bike. Díky integraci tlumiče do karbonového rámu HMX a ultra-kompaktnímu motoru TQ-HPR50 váží pouhých 15,5 kg – v technických pasážích, prudkých zatáčkách i při akceleraci ze sedla nemá v pelotonu konkurenci.
+
+Na rychlých maratonských tratích s průměrnou rychlostí nad 27 km/h exceluje naprosto nulovým odporem motoru nad limitem asistence. Proti silnějším full-power speciálům ztrácí jen v extrémních stoupáních nad 18 %, kde potřebuje silné nohy jezdce. Pokud hledáte nekompromisní rychlost, ticho a precizní ovladatelnost švýcarské školy, Lumen je etalonem třídy Light e-MTB.`,
+                published: true,
+                featured: true
+            },
+            {
+                id: 'emtb_amflow_pl_carbon_pro',
+                slug: 'amflow-pl-carbon-pro',
+                brand: 'Amflow',
+                country: 'CN',
+                model: 'PL Carbon Pro',
+                year: 2026,
+                category: 'full',
+                motorName: 'DJI Avinox M1',
+                motorNm: 105,
+                motorW: 850,
+                batteryWh: 800,
+                rangeExtenderWh: 0,
+                travelFrontMm: 160,
+                travelRearMm: 150,
+                weightKg: 19.2,
+                priceCzk: 249990,
+                priceEur: 9799,
+                accentColor: '#fbbf24',
+                frameColor: '#1e293b',
+                mainImageUrl: '',
+                gallery: [],
+                scoreClimbing: 9.9,
+                scoreHandling: 9.3,
+                scoreOver25: 9.0,
+                scoreRaceRange: 9.7,
+                scoreOverall: 9.5,
+                pros: [
+                    'Revoluční motor DJI Avinox M1 – 105 Nm (až 120 Nm Boost) a 850 W (1000 W špička) při hmotnosti jen 2,52 kg',
+                    'Full-power výkon a obří 800 Wh baterie při celkové váze 19,2 kg',
+                    'Bleskové 12A GaN rychlonabíjení (0–75 % za cca 1,5 hodiny)',
+                    'Skvělý OLED displej v horní rámové trubce a inteligentní adaptivní režim Auto'
+                ],
+                cons: [
+                    'Baterie není snadno vyjímatelná bez nářadí',
+                    'Při plném využití režimu Turbo/Boost vyžaduje citlivou práci s trakcí v mokru'
+                ],
+                raceSetupTip: 'V aplikaci Avinox nastavte režim Trail na 75–85 Nm s plynulou odezvou rozjezdu, abyste šetřili trakci zadního kola i baterii, a režim Boost (120 Nm / 1000 W) si nechte na rozhodující KOM prémie a krátké technické stojky. Doporučené pláště 2.4–2.5" s vyztuženou bočnicí.',
+                reviewText: `Amflow PL Carbon Pro s pohonem DJI Avinox M1 způsobil v maratonském i trailovém e-MTB světě doslova zemětřesení. Kombinuje obří 800 Wh baterii a suverénní sílu 105 Nm (krátkodobě až 120 Nm v režimu Boost) s hmotností 19,2 kg, která ještě nedávno patřila výhradně slabším light e-bikům.
+
+V ostrém závodním nasazení je jeho zrychlení ve stoupáních bezkonkurenční – i dlouhé alpské výjezdy vyjíždí s neuvěřitelnou rezervou a stabilním výkonem bez přehřívání. Překvapí i výborná ovladatelnost v rozbitých sjezdech a špičková telemetrie integrovaného OLED displeje. V poměru výkon / váha / dojezd / cena jde aktuálně o absolutní špičku kategorie Full-Power.`,
+                published: true,
+                featured: true
+            },
+            {
+                id: 'emtb_cube_ams_hybrid_one44_slt',
+                slug: 'cube-ams-hybrid-one44-c68x-slt',
+                brand: 'CUBE',
+                country: 'DE',
+                model: 'AMS Hybrid ONE44 C:68X SLT',
+                year: 2026,
+                category: 'light',
+                motorName: 'Bosch Performance Line SX',
+                motorNm: 55,
+                motorW: 600,
+                batteryWh: 400,
+                rangeExtenderWh: 250,
+                travelFrontMm: 140,
+                travelRearMm: 140,
+                weightKg: 16.2,
+                priceCzk: 239990,
+                priceEur: 9499,
+                accentColor: '#34d399',
+                frameColor: '#1f2937',
+                mainImageUrl: '',
+                gallery: [],
+                scoreClimbing: 9.0,
+                scoreHandling: 9.5,
+                scoreOver25: 9.4,
+                scoreRaceRange: 8.8,
+                scoreOverall: 9.2,
+                pros: [
+                    'Špičková hmotnost 16,2 kg s karbonovým rámem C:68X a špičkovou výbavou za férovou cenu',
+                    'Motor Bosch Performance Line SX odměňuje vysokou kadenci špičkovým výkonem 600 W',
+                    'Vyvážených 140/140 mm zdvihu ideálních pro středoevropské maratony i technické traily',
+                    'Možnost doplnit 250 Wh Bosch PowerMore extender (celkem 650 Wh)'
+                ],
+                cons: [
+                    'Bosch SX vyžaduje vyšší kadenci (80–95 ot./min), v nízkých otáčkách táhne méně než Full-Power motory',
+                    'Mírně hlučnější projev pohonu při maximální zátěži ve sprintech'
+                ],
+                raceSetupTip: 'Udržujte vyšší kadenci nad 80 ot./min (menší převodník 32z / 34z), kde Bosch SX dodává plných 600 W. Na závody delší než 55 km přibalte 250 Wh PowerMore extender a v aplikaci Bosch Flow upravte režim Tour+ pro plynulý přechod v rychlých pasážích.',
+                reviewText: `CUBE AMS Hybrid ONE44 C:68X SLT dokazuje, že špičkový maratonský Light e-MTB nemusí stát přes 350 tisíc korun. Ultralehký rám z prémiového karbonu C:68X s hmotností kola 16,2 kg a vyváženou geometrií se 140 mm zdvihu na obou osách působí mimořádně živě, přesně a předvídatelně.
+
+Pohon Bosch Performance Line SX má specifický závodní charakter – pokud jedete sportovní kadencí kolem 85–95 ot./min, odmění vás překvapivě ostrým výkonem až 600 W, který ve stoupáních dokáže držet krok i s výrazně těžšími stroji. Přechod přes 25 km/h je velmi hladký a s 250 Wh extenderem PowerMore nabídne spolehlivý dojezd pro celý maratonský závodní den.`,
+                published: true,
+                featured: false
+            }
+        ];
+
+        let emtbModels = JSON.parse(JSON.stringify(defaultEmtbModels));
+        let currentEmtbCategoryFilter = 'all';
+        let currentEmtbDetailSlug = null;
+        let selectedEmtbCompareIds = [];
+        let adminEmtbGalleryDraft = [];
+
+        function slugifyEmtbText(raw) {
+            return String(raw || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '')
+                .slice(0, 80);
+        }
+
+        function normalizeEmtbModel(item, idx = 0) {
+            const src = (item && typeof item === 'object') ? item : {};
+            const brand = String(src.brand || '').trim() || 'e-MTB';
+            const model = String(src.model || '').trim() || `Model ${idx + 1}`;
+            const year = parseInt(src.year, 10) || 2026;
+            const category = src.category === 'full' ? 'full' : 'light';
+            const slug = slugifyEmtbText(src.slug || `${brand} ${model}`) || `emtb-${idx + 1}`;
+            const clampScore = (v, fb = 8.5) => {
+                const n = Number(v);
+                if (!Number.isFinite(n)) return fb;
+                return Math.round(Math.max(0, Math.min(10, n)) * 10) / 10;
+            };
+            const scoreClimbing = clampScore(src.scoreClimbing, 8.8);
+            const scoreHandling = clampScore(src.scoreHandling, 8.8);
+            const scoreOver25 = clampScore(src.scoreOver25, 8.5);
+            const scoreRaceRange = clampScore(src.scoreRaceRange, 8.6);
+            const autoOverall = Math.round(((scoreClimbing + scoreHandling + scoreOver25 + scoreRaceRange) / 4) * 10) / 10;
+            const scoreOverall = src.scoreOverall !== undefined && src.scoreOverall !== '' && Number.isFinite(Number(src.scoreOverall))
+                ? clampScore(src.scoreOverall, autoOverall)
+                : autoOverall;
+
+            const priceCzk = Math.max(0, Math.round(Number(src.priceCzk) || 0));
+            const priceEur = Math.max(0, Math.round(Number(src.priceEur) || 0));
+            const rawGallery = Array.isArray(src.gallery) ? src.gallery : [];
+            const gallery = rawGallery
+                .map(g => {
+                    if (typeof g === 'string') return { url: g.trim(), caption: '' };
+                    if (g && typeof g === 'object') return { url: String(g.url || '').trim(), caption: String(g.caption || '').trim() };
+                    return null;
+                })
+                .filter(g => g && g.url);
+
+            const pros = Array.isArray(src.pros)
+                ? src.pros.map(p => String(p || '').trim()).filter(Boolean)
+                : String(src.pros || '').split('\n').map(p => p.trim()).filter(Boolean);
+            const cons = Array.isArray(src.cons)
+                ? src.cons.map(c => String(c || '').trim()).filter(Boolean)
+                : String(src.cons || '').split('\n').map(c => c.trim()).filter(Boolean);
+
+            return {
+                id: String(src.id || `emtb_${slug}_${idx}`),
+                slug,
+                brand,
+                country: String(src.country || 'CZ').toUpperCase(),
+                model,
+                year,
+                category,
+                motorName: String(src.motorName || '').trim() || 'e-MTB Drive',
+                motorNm: Math.max(0, Math.round(Number(src.motorNm) || 0)),
+                motorW: Math.max(0, Math.round(Number(src.motorW) || 0)),
+                batteryWh: Math.max(0, Math.round(Number(src.batteryWh) || 0)),
+                rangeExtenderWh: Math.max(0, Math.round(Number(src.rangeExtenderWh) || 0)),
+                travelFrontMm: Math.max(0, Math.round(Number(src.travelFrontMm) || 0)),
+                travelRearMm: Math.max(0, Math.round(Number(src.travelRearMm) || 0)),
+                weightKg: Number.isFinite(Number(src.weightKg)) ? Math.round(Number(src.weightKg) * 10) / 10 : 0,
+                priceCzk,
+                priceEur,
+                accentColor: /^#[0-9a-f]{3,8}$/i.test(String(src.accentColor || '')) ? src.accentColor : (category === 'full' ? '#fbbf24' : '#38bdf8'),
+                frameColor: /^#[0-9a-f]{3,8}$/i.test(String(src.frameColor || '')) ? src.frameColor : '#1e293b',
+                mainImageUrl: String(src.mainImageUrl || '').trim(),
+                gallery,
+                scoreClimbing,
+                scoreHandling,
+                scoreOver25,
+                scoreRaceRange,
+                scoreOverall,
+                pros,
+                cons,
+                raceSetupTip: String(src.raceSetupTip || '').trim(),
+                reviewText: String(src.reviewText || '').trim(),
+                published: src.published !== false,
+                featured: !!src.featured
+            };
+        }
+
+        function getNormalizedEmtbModels() {
+            const src = Array.isArray(emtbModels) ? emtbModels : defaultEmtbModels;
+            return src.map((m, i) => normalizeEmtbModel(m, i));
+        }
+
+        function formatEmtbPrice(priceCzk, priceEur) {
+            const czkNum = Math.round(Number(priceCzk) || 0);
+            const eurNum = Math.round(Number(priceEur) || 0);
+            const fmt = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            const czkStr = czkNum > 0 ? `${fmt(czkNum)} Kč` : '';
+            const eurStr = eurNum > 0 ? `${fmt(eurNum)} €` : '';
+            if (czkStr && eurStr) return { czk: czkStr, eur: eurStr, combined: `${czkStr} / ${eurStr}` };
+            if (czkStr) return { czk: czkStr, eur: '', combined: czkStr };
+            if (eurStr) return { czk: '', eur: eurStr, combined: eurStr };
+            return { czk: '—', eur: '', combined: '—' };
+        }
+
+        function getEmtbCountryDisplayName(code) {
+            const upper = String(code || '').toUpperCase();
+            if (typeof allWorldCountries !== 'undefined' && Array.isArray(allWorldCountries)) {
+                const hit = allWorldCountries.find(c => c.code === upper);
+                if (hit) return hit.name;
+            }
+            return upper || 'EU';
+        }
+
+        function buildEmtbStudioFallbackImage(bike) {
+            const accent = bike.accentColor || (bike.category === 'full' ? '#fbbf24' : '#38bdf8');
+            const frame = bike.frameColor || '#1e293b';
+            const catText = bike.category === 'full' ? 'FULL-POWER MARATHON' : 'LIGHT e-MTB MARATHON';
+            const brandSafe = String(bike.brand || '').toUpperCase().replace(/[<>&"']/g, '');
+            const modelSafe = String(bike.model || '').replace(/[<>&"']/g, '');
+            const specLine = `${bike.motorNm || 0} Nm  •  ${bike.batteryWh || 0}${bike.rangeExtenderWh ? '+' + bike.rangeExtenderWh : ''} Wh  •  ${bike.weightKg || '-'} kg`;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0b1220"/>
+                        <stop offset="55%" stop-color="#111827"/>
+                        <stop offset="100%" stop-color="#090f1c"/>
+                    </linearGradient>
+                    <radialGradient id="glow" cx="52%" cy="55%" r="48%">
+                        <stop offset="0%" stop-color="${accent}" stop-opacity="0.22"/>
+                        <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="frameGrad" x1="0" y1="0" x2="1" y2="0.4">
+                        <stop offset="0%" stop-color="${frame}"/>
+                        <stop offset="55%" stop-color="#334155"/>
+                        <stop offset="100%" stop-color="${accent}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="960" height="560" fill="url(#bg)"/>
+                <ellipse cx="490" cy="315" rx="410" ry="185" fill="url(#glow)"/>
+                <ellipse cx="485" cy="458" rx="340" ry="22" fill="#000000" opacity="0.55"/>
+                <text x="48" y="66" fill="${accent}" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="800" letter-spacing="3">${catText}</text>
+                <text x="48" y="106" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-size="38" font-weight="900">${brandSafe} ${modelSafe}</text>
+                <text x="48" y="136" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="700">${specLine}</text>
+                <g transform="translate(245,350)">
+                    <circle r="102" fill="none" stroke="#1e293b" stroke-width="20"/>
+                    <circle r="102" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="10 7"/>
+                    <circle r="86" fill="none" stroke="${accent}" stroke-width="2.5" opacity="0.7"/>
+                    <circle r="24" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
+                    <circle r="9" fill="${accent}"/>
+                    <g stroke="#475569" stroke-width="1.6" opacity="0.65">
+                        <line x1="-84" y1="0" x2="84" y2="0"/><line x1="0" y1="-84" x2="0" y2="84"/>
+                        <line x1="-60" y1="-60" x2="60" y2="60"/><line x1="-60" y1="60" x2="60" y2="-60"/>
+                    </g>
+                </g>
+                <g transform="translate(715,350)">
+                    <circle r="102" fill="none" stroke="#1e293b" stroke-width="20"/>
+                    <circle r="102" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="10 7"/>
+                    <circle r="86" fill="none" stroke="${accent}" stroke-width="2.5" opacity="0.7"/>
+                    <circle r="20" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
+                    <circle r="9" fill="${accent}"/>
+                    <g stroke="#475569" stroke-width="1.6" opacity="0.65">
+                        <line x1="-84" y1="0" x2="84" y2="0"/><line x1="0" y1="-84" x2="0" y2="84"/>
+                        <line x1="-60" y1="-60" x2="60" y2="60"/><line x1="-60" y1="60" x2="60" y2="-60"/>
+                    </g>
+                </g>
+                <line x1="610" y1="168" x2="715" y2="350" stroke="#94a3b8" stroke-width="13" stroke-linecap="round"/>
+                <line x1="610" y1="168" x2="650" y2="238" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+                <path d="M598 158 L636 146 L658 154" fill="none" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M245 350 L435 356 L396 244 Z" fill="none" stroke="#64748b" stroke-width="11" stroke-linejoin="round"/>
+                <line x1="418" y1="252" x2="495" y2="256" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>
+                <path d="M396 244 L610 182 L622 208 L452 364 L424 358 Z" fill="url(#frameGrad)" stroke="${accent}" stroke-width="3" stroke-linejoin="round"/>
+                <line x1="396" y1="244" x2="365" y2="164" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+                <path d="M326 160 Q365 150 408 164" fill="none" stroke="#f8fafc" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="444" cy="356" r="34" fill="#0f172a" stroke="${accent}" stroke-width="5"/>
+                <circle cx="444" cy="356" r="16" fill="#334155" stroke="#e2e8f0" stroke-width="2.5"/>
+                <line x1="444" y1="356" x2="480" y2="386" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+                ${bike.rangeExtenderWh > 0 ? `<rect x="492" y="274" width="52" height="22" rx="8" transform="rotate(-38 518 285)" fill="#0f172a" stroke="${accent}" stroke-width="2.5"/>` : ''}
+                <text x="515" y="294" transform="rotate(-36 515 294)" fill="#ffffff" opacity="0.88" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="900" letter-spacing="2">${brandSafe}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function buildEmtbDetailFallbackCardSvg(bike, kind) {
+            const accent = bike.accentColor || '#fbbf24';
+            const titles = {
+                motor: { title: bike.motorName, sub: `${bike.motorNm} Nm  •  ${bike.motorW} W`, tag: 'DRIVE UNIT' },
+                battery: { title: `${bike.batteryWh} Wh${bike.rangeExtenderWh ? ` + ${bike.rangeExtenderWh} Wh` : ''}`, sub: bike.rangeExtenderWh ? 'Integrated + Range Extender' : 'High-Capacity Integrated Battery', tag: 'MARATHON RANGE' },
+                chassis: { title: `${bike.travelFrontMm} / ${bike.travelRearMm} mm`, sub: `${bike.weightKg} kg  •  ${bike.category === 'full' ? 'Full-Power' : 'Light e-MTB'}`, tag: 'CHASSIS & SUSPENSION' }
+            };
+            const info = titles[kind] || titles.motor;
+            const escSvg = (s) => String(s || '').replace(/[<>&"']/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0f172a"/>
+                        <stop offset="100%" stop-color="#1e293b"/>
+                    </linearGradient>
+                </defs>
+                <rect width="640" height="400" fill="url(#g)"/>
+                <circle cx="530" cy="80" r="140" fill="${accent}" opacity="0.14"/>
+                <rect x="36" y="36" width="568" height="328" rx="22" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="2"/>
+                <text x="64" y="96" fill="${accent}" font-family="system-ui,sans-serif" font-size="16" font-weight="800" letter-spacing="3">${escSvg(info.tag)}</text>
+                <text x="64" y="176" fill="#ffffff" font-family="system-ui,sans-serif" font-size="34" font-weight="900">${escSvg(info.title)}</text>
+                <text x="64" y="220" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="22" font-weight="700">${escSvg(info.sub)}</text>
+                <text x="64" y="324" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17" font-weight="700">${escSvg(bike.brand)} ${escSvg(bike.model)} (${bike.year})</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function resolveEmtbMainImage(bike) {
+            const safeUrl = normalizeLogoUrl(bike.mainImageUrl);
+            return safeUrl || buildEmtbStudioFallbackImage(bike);
+        }
+
+        function resolveEmtbGalleryItems(bike) {
+            const mainUrl = resolveEmtbMainImage(bike);
+            const items = [{ url: mainUrl, caption: `${bike.brand} ${bike.model} (${bike.year}) – ${t('emtb_profile_caption')}` }];
+            const custom = Array.isArray(bike.gallery) ? bike.gallery : [];
+            if (custom.length > 0) {
+                custom.forEach((g, idx) => {
+                    const safeUrl = normalizeLogoUrl(g.url);
+                    if (safeUrl) {
+                        items.push({ url: safeUrl, caption: g.caption || `${bike.brand} ${bike.model} – Detail #${idx + 1}` });
+                    }
+                });
+            } else {
+                items.push(
+                    { url: buildEmtbDetailFallbackCardSvg(bike, 'motor'), caption: `${t('emtb_spec_motor')}: ${bike.motorName} (${bike.motorNm} Nm / ${bike.motorW} W)` },
+                    { url: buildEmtbDetailFallbackCardSvg(bike, 'battery'), caption: `${t('emtb_spec_battery')}: ${bike.batteryWh} Wh${bike.rangeExtenderWh ? ` + ${bike.rangeExtenderWh} Wh` : ''}` },
+                    { url: buildEmtbDetailFallbackCardSvg(bike, 'chassis'), caption: `${t('emtb_spec_travel')}: ${bike.travelFrontMm}/${bike.travelRearMm} mm • ${bike.weightKg} kg` }
+                );
+            }
+            return items;
+        }
+
+        function getEmtbScoreBarColor(score) {
+            if (score >= 9.2) return 'bg-gradient-to-r from-emerald-400 to-amber-400';
+            if (score >= 8.5) return 'bg-gradient-to-r from-amber-400 to-amber-300';
+            if (score >= 7.5) return 'bg-gradient-to-r from-sky-400 to-cyan-300';
+            return 'bg-slate-400';
+        }
+
+        function renderEmtbScoreBarsHtml(bike, compact = false) {
+            const rows = [
+                { label: t('emtb_score_climbing'), val: bike.scoreClimbing },
+                { label: t('emtb_score_handling'), val: bike.scoreHandling },
+                { label: t('emtb_score_over25'), val: bike.scoreOver25 },
+                { label: t('emtb_score_range'), val: bike.scoreRaceRange }
+            ];
+            return rows.map(r => {
+                const pct = Math.max(0, Math.min(100, Math.round(r.val * 10)));
+                return `
+                    <div class="${compact ? 'space-y-1' : 'space-y-1.5'}">
+                        <div class="flex items-center justify-between gap-2 ${compact ? 'text-[11px]' : 'text-xs'}">
+                            <span class="font-bold text-slate-300 truncate">${escapeHtml(r.label)}</span>
+                            <span class="font-black text-white tabular-nums">${r.val.toFixed(1)}<span class="text-slate-500 font-semibold">/10</span></span>
+                        </div>
+                        <div class="w-full ${compact ? 'h-1.5' : 'h-2'} rounded-full bg-slate-800 overflow-hidden">
+                            <div class="h-full rounded-full ${getEmtbScoreBarColor(r.val)} transition-all duration-500" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateEmtbBrowserHash(hashStr) {
+            if (typeof window === 'undefined' || !window.location) return;
+            try {
+                if (window.location.hash !== hashStr) {
+                    if (window.history && typeof window.history.pushState === 'function') {
+                        window.history.pushState(null, '', hashStr);
+                    } else {
+                        window.location.hash = hashStr;
+                    }
+                }
+            } catch (e) { /* ignore sandbox history errors */ }
+        }
+
+        function navigateToEmtbOverview(options = {}) {
+            currentEmtbDetailSlug = null;
+            if (!options.skipHash) updateEmtbBrowserHash('#/emtb');
+            if (currentMainTab !== 'emtb') {
+                switchMainTab('emtb');
+            } else {
+                renderPublicEmtbView();
+            }
+            if (!options.skipScroll && typeof window.scrollTo === 'function') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function navigateToEmtbDetail(slugOrId, options = {}) {
+            const all = getNormalizedEmtbModels();
+            const found = all.find(m => m.slug === slugOrId || m.id === slugOrId);
+            if (!found) {
+                navigateToEmtbOverview(options);
+                return;
+            }
+            currentEmtbDetailSlug = found.slug;
+            if (!options.skipHash) updateEmtbBrowserHash(`#/emtb/${encodeURIComponent(found.slug)}`);
+            if (currentMainTab !== 'emtb') {
+                switchMainTab('emtb');
+            } else {
+                renderPublicEmtbView();
+            }
+            if (!options.skipScroll && typeof window.scrollTo === 'function') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function applyEmtbHashRoute() {
+            if (typeof window === 'undefined' || !window.location) return false;
+            const rawHash = String(window.location.hash || '').trim();
+            const pathMatch = String(window.location.pathname || '').match(/\/emtb(?:\/([^/?#]+))?\/?$/i);
+            const hashMatch = rawHash.match(/^#\/?emtb(?:\/([^/?#]+))?\/?$/i);
+            const match = hashMatch || pathMatch;
+            if (!match) return false;
+            const slug = match[1] ? decodeURIComponent(match[1]) : null;
+            if (slug) {
+                navigateToEmtbDetail(slug, { skipHash: true, skipScroll: true });
+            } else {
+                navigateToEmtbOverview({ skipHash: true, skipScroll: true });
+            }
+            return true;
+        }
+
+        if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+            window.addEventListener('hashchange', () => {
+                applyEmtbHashRoute();
+            });
+        }
+
+        function switchEmtbCategoryFilter(cat) {
+            currentEmtbCategoryFilter = ['all', 'light', 'full'].includes(cat) ? cat : 'all';
+            const iconColors = { all: '', light: 'text-sky-400', full: 'text-amber-400' };
+            ['all', 'light', 'full'].forEach(k => {
+                const btn = document.getElementById(`emtb-filter-${k}`);
+                if (!btn) return;
+                const isActive = (k === currentEmtbCategoryFilter);
+                btn.className = isActive
+                    ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20 transition whitespace-nowrap'
+                    : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700/90 hover:text-white border border-slate-700/80 transition whitespace-nowrap';
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('text-slate-950', 'text-sky-400', 'text-amber-400');
+                    icon.classList.add(isActive ? 'text-slate-950' : (iconColors[k] || 'text-amber-400'));
+                }
+            });
+            renderPublicEmtbOverview();
+        }
+
+        function handleEmtbSearchInput() {
+            const input = document.getElementById('emtb-search-input');
+            const clearBtn = document.getElementById('emtb-search-clear');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !(input && String(input.value || '').trim()));
+            renderPublicEmtbOverview();
+        }
+
+        function clearEmtbSearch() {
+            const input = document.getElementById('emtb-search-input');
+            const clearBtn = document.getElementById('emtb-search-clear');
+            if (input) {
+                input.value = '';
+                if (typeof input.focus === 'function') input.focus();
+            }
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderPublicEmtbOverview();
+        }
+
+        function toggleEmtbCompare(modelId) {
+            if (!modelId) return;
+            const idx = selectedEmtbCompareIds.indexOf(modelId);
+            if (idx >= 0) {
+                selectedEmtbCompareIds.splice(idx, 1);
+            } else {
+                selectedEmtbCompareIds.push(modelId);
+            }
+            renderPublicEmtbView();
+        }
+
+        function clearEmtbComparison() {
+            selectedEmtbCompareIds = [];
+            renderPublicEmtbView();
+        }
+
+        function scrollToEmtbComparison() {
+            if (currentEmtbDetailSlug) {
+                navigateToEmtbOverview({ skipScroll: true });
+            }
+            const el = document.getElementById('emtb-comparison-section');
+            if (el && typeof el.scrollIntoView === 'function') {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function copyEmtbDetailLink(slug) {
+            const base = (window.location && window.location.origin && window.location.origin !== 'null')
+                ? `${window.location.origin}${window.location.pathname}#/emtb/${encodeURIComponent(slug)}`
+                : `https://ceemtbtour.eu/#/emtb/${encodeURIComponent(slug)}`;
+            if (typeof copyTextToClipboard === 'function') {
+                copyTextToClipboard(base, t('emtb_link_copied'));
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(base).catch(() => {});
+            }
+        }
+
+        function openEmtbLightbox(imgUrl, caption) {
+            const modal = document.getElementById('emtb-lightbox-modal');
+            const img = document.getElementById('emtb-lightbox-img');
+            const cap = document.getElementById('emtb-lightbox-caption');
+            if (!modal || !img) return;
+            img.src = imgUrl;
+            img.alt = caption || 'eMTB';
+            if (cap) cap.textContent = caption || '';
+            modal.classList.remove('hidden');
+        }
+
+        function closeEmtbLightbox() {
+            const modal = document.getElementById('emtb-lightbox-modal');
+            const img = document.getElementById('emtb-lightbox-img');
+            if (img) img.src = '';
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function selectEmtbDetailGalleryPhoto(imgUrl, caption, thumbIdx) {
+            const mainImg = document.getElementById('emtb-detail-main-img');
+            const mainCap = document.getElementById('emtb-detail-main-caption');
+            if (mainImg) {
+                mainImg.src = imgUrl;
+                mainImg.setAttribute('data-caption', caption || '');
+            }
+            if (mainCap) mainCap.textContent = caption || '';
+            document.querySelectorAll('.emtb-gallery-thumb').forEach((el, idx) => {
+                el.classList.toggle('border-amber-400', idx === thumbIdx);
+                el.classList.toggle('border-slate-700', idx !== thumbIdx);
+            });
+        }
+
+        function renderPublicEmtbView() {
+            const overviewEl = document.getElementById('emtb-overview-panel');
+            const detailEl = document.getElementById('emtb-detail-panel');
+            if (!overviewEl || !detailEl) return;
+
+            if (currentEmtbDetailSlug) {
+                const all = getNormalizedEmtbModels();
+                const bike = all.find(m => m.slug === currentEmtbDetailSlug);
+                if (bike) {
+                    overviewEl.classList.add('hidden');
+                    detailEl.classList.remove('hidden');
+                    renderPublicEmtbDetail(bike);
+                    return;
+                }
+                currentEmtbDetailSlug = null;
+            }
+            detailEl.classList.add('hidden');
+            overviewEl.classList.remove('hidden');
+            renderPublicEmtbOverview();
+        }
+
+        function renderPublicEmtbOverview() {
+            const grid = document.getElementById('emtb-cards-grid');
+            const statsPill = document.getElementById('emtb-overview-stats-pill');
+            const compareBadge = document.getElementById('emtb-compare-count-badge');
+            const searchEl = document.getElementById('emtb-search-input');
+            const sortEl = document.getElementById('emtb-sort-select');
+            if (!grid) return;
+
+            const published = getNormalizedEmtbModels().filter(m => m.published);
+            const lightCount = published.filter(m => m.category === 'light').length;
+            const fullCount = published.filter(m => m.category === 'full').length;
+
+            const setCount = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+            setCount('emtb-count-all', published.length);
+            setCount('emtb-count-light', lightCount);
+            setCount('emtb-count-full', fullCount);
+
+            if (statsPill) {
+                statsPill.innerHTML = `<i class="fa-solid fa-layer-group text-amber-400"></i> <span>${published.length} ${escapeHtml(t('emtb_models_unit'))}</span> <span class="text-slate-600">•</span> <span class="text-sky-300">${lightCount} Light</span> <span class="text-slate-600">•</span> <span class="text-amber-300">${fullCount} Full</span>`;
+            }
+
+            selectedEmtbCompareIds = selectedEmtbCompareIds.filter(id => published.some(m => m.id === id));
+            if (compareBadge) {
+                compareBadge.textContent = String(selectedEmtbCompareIds.length);
+                compareBadge.classList.toggle('hidden', selectedEmtbCompareIds.length === 0);
+            }
+
+            const q = normalizeImportText(searchEl ? searchEl.value : '');
+            let filtered = published.filter(m => {
+                if (currentEmtbCategoryFilter !== 'all' && m.category !== currentEmtbCategoryFilter) return false;
+                if (q) {
+                    const hay = normalizeImportText(`${m.brand} ${m.model} ${m.motorName} ${m.year} ${m.country} ${getEmtbCountryDisplayName(m.country)} ${m.category === 'light' ? 'light e-mtb' : 'full-power'}`);
+                    const tokens = q.split(/\s+/).filter(Boolean);
+                    if (!tokens.every(tok => hay.includes(tok))) return false;
+                }
+                return true;
+            });
+
+            const sortMode = sortEl ? sortEl.value : 'featured';
+            filtered.sort((a, b) => {
+                if (sortMode === 'score_desc') return b.scoreOverall - a.scoreOverall || a.weightKg - b.weightKg;
+                if (sortMode === 'weight_asc') return (a.weightKg || 99) - (b.weightKg || 99);
+                if (sortMode === 'price_asc') return (a.priceCzk || a.priceEur * 25 || 9999999) - (b.priceCzk || b.priceEur * 25 || 9999999);
+                if (sortMode === 'battery_desc') return (b.batteryWh + b.rangeExtenderWh) - (a.batteryWh + a.rangeExtenderWh);
+                if (a.featured !== b.featured) return a.featured ? -1 : 1;
+                return b.scoreOverall - a.scoreOverall;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center text-slate-400 italic p-10 bg-[#111827] rounded-2xl border border-slate-800 text-sm">${escapeHtml(t('emtb_empty_state'))}</div>`;
+                renderPublicEmtbComparisonTable([]);
+                return;
+            }
+
+            grid.innerHTML = filtered.map(bike => {
+                const imgUrl = resolveEmtbMainImage(bike);
+                const fallbackImg = buildEmtbStudioFallbackImage(bike);
+                const price = formatEmtbPrice(bike.priceCzk, bike.priceEur);
+                const isLight = bike.category === 'light';
+                const catBadge = isLight
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/40"><i class="fa-solid fa-feather-pointed"></i> ${escapeHtml(t('emtb_cat_light'))}</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/45"><i class="fa-solid fa-bolt"></i> ${escapeHtml(t('emtb_cat_full'))}</span>`;
+                const featuredBadge = bike.featured
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow"><i class="fa-solid fa-star"></i> ${escapeHtml(t('emtb_featured_badge'))}</span>`
+                    : '';
+                const isCompared = selectedEmtbCompareIds.includes(bike.id);
+                const batLabel = bike.rangeExtenderWh > 0 ? `${bike.batteryWh} + ${bike.rangeExtenderWh} Wh` : `${bike.batteryWh} Wh`;
+
+                return `
+                    <article class="group bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0b1120] rounded-2xl sm:rounded-3xl border ${bike.featured ? 'border-amber-400/45 hover:border-amber-400' : 'border-slate-800 hover:border-slate-600'} shadow-2xl overflow-hidden flex flex-col justify-between transition duration-200 hover:-translate-y-0.5">
+                        <div>
+                            <div onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="relative aspect-[16/10] w-full bg-[#090f1c] overflow-hidden cursor-pointer border-b border-slate-800/80">
+                                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300">
+                                <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
+                                    ${catBadge}
+                                    ${featuredBadge}
+                                </div>
+                                <div class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-amber-400/50 backdrop-blur-sm text-center shadow-xl">
+                                    <div class="text-base sm:text-lg font-black text-amber-400 leading-none tabular-nums">${bike.scoreOverall.toFixed(1)}<span class="text-[10px] text-slate-400 font-bold">/10</span></div>
+                                    <div class="text-[9px] uppercase font-black tracking-wider text-slate-400 mt-0.5">${escapeHtml(t('emtb_score_short'))}</div>
+                                </div>
+                                <div class="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-700/80 backdrop-blur-sm text-[11px] font-bold text-slate-200">
+                                    ${getFlagIcon(bike.country)} <span>${escapeHtml(getEmtbCountryDisplayName(bike.country))}</span> <span class="text-slate-500">•</span> <span class="text-amber-300 font-black">${bike.year}</span>
+                                </div>
+                                ${bike.travelFrontMm || bike.travelRearMm ? `<div class="absolute bottom-2.5 right-3 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-700/80 backdrop-blur-sm text-[10px] font-black text-slate-300 tabular-nums">${bike.travelFrontMm}/${bike.travelRearMm} mm</div>` : ''}
+                            </div>
+
+                            <div class="p-4 sm:p-5 space-y-4">
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="text-[11px] font-black uppercase tracking-wider text-amber-400">${escapeHtml(bike.brand)}</div>
+                                        <h3 onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="text-lg sm:text-xl font-black text-white hover:text-amber-300 cursor-pointer transition leading-tight">
+                                            ${escapeHtml(bike.model)}
+                                        </h3>
+                                    </div>
+                                    <div class="sm:text-right shrink-0">
+                                        ${price.czk ? `<div class="text-sm font-black text-emerald-300 tabular-nums">${escapeHtml(price.czk)}</div>` : ''}
+                                        ${price.eur ? `<div class="text-[11px] font-bold text-sky-300 tabular-nums">${escapeHtml(price.eur)}</div>` : ''}
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+                                        <div class="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1"><i class="fa-solid fa-gauge-high text-amber-400"></i> ${escapeHtml(t('emtb_spec_motor'))}</div>
+                                        <div class="text-xs sm:text-sm font-black text-white mt-0.5 tabular-nums">${bike.motorNm} Nm / ${bike.motorW} W</div>
+                                        <div class="text-[10px] text-slate-400 truncate mt-0.5" title="${escapeHtml(bike.motorName)}">${escapeHtml(bike.motorName)}</div>
+                                    </div>
+                                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+                                        <div class="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1"><i class="fa-solid fa-battery-full text-emerald-400"></i> ${escapeHtml(t('emtb_spec_battery'))}</div>
+                                        <div class="text-xs sm:text-sm font-black text-white mt-0.5 tabular-nums">${escapeHtml(batLabel)}</div>
+                                        <div class="text-[10px] text-slate-400 truncate mt-0.5">${bike.rangeExtenderWh > 0 ? escapeHtml(t('emtb_with_extender')) : escapeHtml(t('emtb_integrated_battery'))}</div>
+                                    </div>
+                                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+                                        <div class="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1"><i class="fa-solid fa-weight-hanging text-sky-400"></i> ${escapeHtml(t('emtb_spec_weight'))}</div>
+                                        <div class="text-xs sm:text-sm font-black text-amber-300 mt-0.5 tabular-nums">${bike.weightKg ? `${bike.weightKg.toFixed(1)} kg` : '—'}</div>
+                                        <div class="text-[10px] text-slate-400 truncate mt-0.5">${bike.travelFrontMm}/${bike.travelRearMm} mm</div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-3.5 space-y-2">
+                                    ${renderEmtbScoreBarsHtml(bike, true)}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-4 sm:px-5 pb-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2.5">
+                            <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="flex-1 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs transition inline-flex items-center justify-center gap-2 shadow">
+                                <span>${escapeHtml(t('emtb_btn_read_review'))}</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                            <button type="button" onclick="toggleEmtbCompare('${escapeHtml(bike.id)}')" class="px-3.5 py-2.5 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap border ${isCompared ? 'bg-sky-500 text-slate-950 border-sky-400 shadow' : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'}">
+                                <i class="fa-solid ${isCompared ? 'fa-check' : 'fa-scale-balanced'}"></i>
+                                <span>${escapeHtml(isCompared ? t('emtb_btn_compared') : t('emtb_btn_compare'))}</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            const compareModels = selectedEmtbCompareIds.length > 0
+                ? published.filter(m => selectedEmtbCompareIds.includes(m.id))
+                : filtered;
+            renderPublicEmtbComparisonTable(compareModels);
+        }
+
+        function renderPublicEmtbComparisonTable(models) {
+            const wrap = document.getElementById('emtb-comparison-table-wrap');
+            const clearBtn = document.getElementById('emtb-compare-clear-btn');
+            const subEl = document.getElementById('emtb-compare-subtitle');
+            if (!wrap) return;
+
+            if (clearBtn) clearBtn.classList.toggle('hidden', selectedEmtbCompareIds.length === 0);
+            if (subEl) {
+                subEl.textContent = selectedEmtbCompareIds.length > 0
+                    ? t('emtb_compare_selected_info', { count: selectedEmtbCompareIds.length })
+                    : t('emtb_compare_subtitle');
+            }
+
+            if (!models || models.length === 0) {
+                wrap.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 italic">${escapeHtml(t('emtb_empty_state'))}</div>`;
+                return;
+            }
+
+            const minWeight = Math.min(...models.filter(m => m.weightKg > 0).map(m => m.weightKg));
+            const maxNm = Math.max(...models.map(m => m.motorNm));
+            const maxWh = Math.max(...models.map(m => m.batteryWh + m.rangeExtenderWh));
+            const maxOverall = Math.max(...models.map(m => m.scoreOverall));
+
+            const rowsHtml = models.map(m => {
+                const price = formatEmtbPrice(m.priceCzk, m.priceEur);
+                const totalWh = m.batteryWh + m.rangeExtenderWh;
+                const isLight = m.category === 'light';
+                return `
+                    <tr class="border-t border-slate-800/90 hover:bg-slate-800/40 transition">
+                        <td class="px-3.5 py-3">
+                            <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(m.slug)}')" class="text-left group">
+                                <div class="flex items-center gap-1.5">
+                                    ${getFlagIcon(m.country)}
+                                    <span class="font-black text-white group-hover:text-amber-400 transition whitespace-nowrap">${escapeHtml(m.brand)} ${escapeHtml(m.model)}</span>
+                                </div>
+                                <div class="text-[10px] text-slate-400 mt-0.5">${m.year} • ${escapeHtml(m.motorName)}</div>
+                            </button>
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${isLight ? 'bg-sky-500/20 text-sky-300 border border-sky-400/35' : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'}">${escapeHtml(isLight ? t('emtb_cat_light') : t('emtb_cat_full'))}</span>
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap tabular-nums ${m.motorNm === maxNm && maxNm > 0 ? 'text-amber-300 font-black' : 'text-slate-200 font-bold'}">
+                            ${m.motorNm} Nm / ${m.motorW} W
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap tabular-nums ${totalWh === maxWh && maxWh > 0 ? 'text-emerald-300 font-black' : 'text-slate-200 font-bold'}">
+                            ${m.batteryWh} Wh${m.rangeExtenderWh > 0 ? ` <span class="text-sky-300">+${m.rangeExtenderWh}</span>` : ''}
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap tabular-nums text-slate-300 font-bold">
+                            ${m.travelFrontMm}/${m.travelRearMm} mm
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap tabular-nums ${m.weightKg === minWeight ? 'text-emerald-300 font-black' : 'text-slate-200 font-bold'}">
+                            ${m.weightKg ? `${m.weightKg.toFixed(1)} kg` : '—'}
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap tabular-nums">
+                            ${price.czk ? `<div class="text-xs font-black text-emerald-300">${escapeHtml(price.czk)}</div>` : ''}
+                            ${price.eur ? `<div class="text-[11px] font-bold text-sky-300">${escapeHtml(price.eur)}</div>` : ''}
+                        </td>
+                        <td class="px-3 py-3 text-center whitespace-nowrap tabular-nums">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-black ${m.scoreOverall === maxOverall ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-amber-300 border border-slate-700'}">
+                                ${m.scoreOverall.toFixed(1)}/10
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            wrap.innerHTML = `
+                <table class="w-full text-left text-xs border-collapse min-w-[760px]">
+                    <thead>
+                        <tr class="bg-slate-900/95 text-[10px] uppercase tracking-wider font-black text-slate-400">
+                            <th class="px-3.5 py-3">${escapeHtml(t('emtb_th_model'))}</th>
+                            <th class="px-3 py-3">${escapeHtml(t('emtb_th_category'))}</th>
+                            <th class="px-3 py-3">${escapeHtml(t('emtb_spec_motor'))}</th>
+                            <th class="px-3 py-3">${escapeHtml(t('emtb_spec_battery'))}</th>
+                            <th class="px-3 py-3">${escapeHtml(t('emtb_spec_travel'))}</th>
+                            <th class="px-3 py-3">${escapeHtml(t('emtb_spec_weight'))}</th>
+                            <th class="px-3 py-3">${escapeHtml(t('emtb_spec_price'))}</th>
+                            <th class="px-3 py-3 text-center">${escapeHtml(t('emtb_score_short'))}</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            `;
+        }
+
+        function renderPublicEmtbDetail(bike) {
+            const panel = document.getElementById('emtb-detail-panel');
+            if (!panel || !bike) return;
+
+            const gallery = resolveEmtbGalleryItems(bike);
+            const mainItem = gallery[0];
+            const fallbackImg = buildEmtbStudioFallbackImage(bike);
+            const price = formatEmtbPrice(bike.priceCzk, bike.priceEur);
+            const isLight = bike.category === 'light';
+            const isCompared = selectedEmtbCompareIds.includes(bike.id);
+            const otherModels = getNormalizedEmtbModels().filter(m => m.published && m.id !== bike.id).slice(0, 3);
+
+            panel.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
+                    <button type="button" onclick="navigateToEmtbOverview()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 rounded-xl text-xs font-black transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-left text-amber-400"></i>
+                        <span>${escapeHtml(t('emtb_btn_back'))}</span>
+                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="copyEmtbDetailLink('${escapeHtml(bike.slug)}')" class="px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-link text-sky-400"></i>
+                            <span>${escapeHtml(t('emtb_btn_copy_link'))}</span>
+                        </button>
+                        <button type="button" onclick="toggleEmtbCompare('${escapeHtml(bike.id)}')" class="px-3.5 py-2.5 rounded-xl text-xs font-black transition inline-flex items-center gap-1.5 border ${isCompared ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'}">
+                            <i class="fa-solid ${isCompared ? 'fa-check' : 'fa-scale-balanced'}"></i>
+                            <span>${escapeHtml(isCompared ? t('emtb_btn_compared') : t('emtb_btn_compare'))}</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 space-y-3">
+                        <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#090f1c] border border-slate-800 group cursor-zoom-in" onclick="openEmtbLightbox(document.getElementById('emtb-detail-main-img').src, document.getElementById('emtb-detail-main-img').getAttribute('data-caption'))">
+                            <img id="emtb-detail-main-img" src="${escapeHtml(mainItem.url)}" data-caption="${escapeHtml(mainItem.caption)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" class="w-full h-full object-cover">
+                            <span class="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-xl bg-slate-950/85 text-slate-200 border border-slate-700 text-[11px] font-bold backdrop-blur-sm inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-magnifying-glass-plus text-amber-400"></i> ${escapeHtml(t('emtb_zoom_photo'))}
+                            </span>
+                        </div>
+                        <div id="emtb-detail-main-caption" class="text-[11px] text-slate-400 font-semibold px-1">${escapeHtml(mainItem.caption)}</div>
+                        <div class="grid grid-cols-4 sm:grid-cols-5 gap-2">
+                            ${gallery.map((g, idx) => `
+                                <button type="button" onclick="selectEmtbDetailGalleryPhoto('${escapeHtml(g.url)}', '${escapeHtml(g.caption).replace(/'/g, '&#39;')}', ${idx})" class="emtb-gallery-thumb aspect-[16/10] rounded-xl overflow-hidden bg-slate-950 border-2 ${idx === 0 ? 'border-amber-400' : 'border-slate-700'} hover:border-amber-300 transition">
+                                    <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-cover">
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider ${isLight ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40' : 'bg-amber-400/20 text-amber-300 border border-amber-400/45'}">
+                                    <i class="fa-solid ${isLight ? 'fa-feather-pointed' : 'fa-bolt'}"></i> ${escapeHtml(isLight ? t('emtb_cat_light') : t('emtb_cat_full'))}
+                                </span>
+                                ${bike.featured ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-amber-400 text-slate-950"><i class="fa-solid fa-star"></i> ${escapeHtml(t('emtb_featured_badge'))}</span>` : ''}
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-200 border border-slate-700">
+                                    ${getFlagIcon(bike.country)} ${escapeHtml(getEmtbCountryDisplayName(bike.country))}
+                                </span>
+                            </div>
+
+                            <div>
+                                <div class="text-xs font-black uppercase tracking-widest text-amber-400">${escapeHtml(bike.brand)} • ${bike.year}</div>
+                                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight mt-0.5">${escapeHtml(bike.model)}</h2>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5">
+                                    <div class="text-[10px] uppercase font-black tracking-wider text-slate-400">${escapeHtml(t('emtb_spec_price'))}</div>
+                                    ${price.czk ? `<div class="text-lg font-black text-emerald-300 mt-1 tabular-nums">${escapeHtml(price.czk)}</div>` : ''}
+                                    ${price.eur ? `<div class="text-xs font-bold text-sky-300 mt-0.5 tabular-nums">${escapeHtml(price.eur)}</div>` : ''}
+                                </div>
+                                <div class="bg-gradient-to-br from-amber-500/20 to-slate-900 border border-amber-400/45 rounded-2xl p-3.5 flex flex-col justify-center">
+                                    <div class="text-[10px] uppercase font-black tracking-wider text-amber-300">${escapeHtml(t('emtb_overall_score'))}</div>
+                                    <div class="text-2xl sm:text-3xl font-black text-amber-400 leading-tight mt-0.5 tabular-nums">${bike.scoreOverall.toFixed(1)} <span class="text-sm text-slate-400 font-bold">/ 10</span></div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">${escapeHtml(t('emtb_spec_motor'))}</div>
+                                    <div class="text-xs font-black text-white mt-0.5">${escapeHtml(bike.motorName)}</div>
+                                    <div class="text-[11px] font-bold text-amber-300 mt-0.5 tabular-nums">${bike.motorNm} Nm • ${bike.motorW} W</div>
+                                </div>
+                                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">${escapeHtml(t('emtb_spec_battery'))}</div>
+                                    <div class="text-sm font-black text-white mt-0.5 tabular-nums">${bike.batteryWh} Wh</div>
+                                    <div class="text-[11px] font-bold text-emerald-300 mt-0.5">${bike.rangeExtenderWh > 0 ? `+ ${bike.rangeExtenderWh} Wh Extender` : escapeHtml(t('emtb_no_extender'))}</div>
+                                </div>
+                                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">${escapeHtml(t('emtb_spec_travel'))}</div>
+                                    <div class="text-sm font-black text-white mt-0.5 tabular-nums">${bike.travelFrontMm} / ${bike.travelRearMm} mm</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(t('emtb_travel_front_rear'))}</div>
+                                </div>
+                                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">${escapeHtml(t('emtb_spec_weight'))}</div>
+                                    <div class="text-sm font-black text-amber-300 mt-0.5 tabular-nums">${bike.weightKg ? `${bike.weightKg.toFixed(1)} kg` : '—'}</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(t('emtb_race_ready'))}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-6 bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+                        <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-simple text-amber-400"></i>
+                            <span>${escapeHtml(t('emtb_rating_breakdown'))}</span>
+                        </h3>
+                        <div class="space-y-3.5">
+                            ${renderEmtbScoreBarsHtml(bike, false)}
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-gradient-to-br from-amber-500/15 via-[#111827] to-[#0f172a] border border-amber-400/40 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <h3 class="text-base sm:text-lg font-black text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-wrench text-amber-400"></i>
+                                <span>${escapeHtml(t('emtb_race_setup_title'))}</span>
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(bike.raceSetupTip || t('emtb_no_setup_tip'))}</p>
+                        </div>
+                        <div class="pt-3 border-t border-amber-400/20 flex items-center justify-between gap-2 text-[11px] text-amber-200/80 font-bold">
+                            <span><i class="fa-solid fa-flag-checkered mr-1"></i> Central Europe e-MTB Tour 2027</span>
+                            <button type="button" onclick="scrollToEmtbComparison()" class="underline hover:text-amber-300">${escapeHtml(t('emtb_btn_jump_compare'))} →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-[#111827] border border-emerald-500/30 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl space-y-3">
+                        <h3 class="text-base font-black text-emerald-300 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-plus"></i>
+                            <span>${escapeHtml(t('emtb_pros_title'))}</span>
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                            ${(bike.pros.length ? bike.pros : ['—']).map(p => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-400 mt-1 shrink-0"></i><span>${escapeHtml(p)}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-[#111827] border border-rose-500/30 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl space-y-3">
+                        <h3 class="text-base font-black text-rose-300 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-minus"></i>
+                            <span>${escapeHtml(t('emtb_cons_title'))}</span>
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                            ${(bike.cons.length ? bike.cons : ['—']).map(c => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-xmark text-rose-400 mt-1 shrink-0"></i><span>${escapeHtml(c)}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xl space-y-3">
+                    <h3 class="text-base sm:text-xl font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-file-lines text-amber-400"></i>
+                        <span>${escapeHtml(t('emtb_review_title'))}</span>
+                    </h3>
+                    <div class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(bike.reviewText || '—')}</div>
+                </div>
+
+                ${otherModels.length > 0 ? `
+                    <div class="space-y-3">
+                        <h3 class="text-sm sm:text-base font-black text-slate-300 uppercase tracking-wider">${escapeHtml(t('emtb_other_models'))}</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            ${otherModels.map(o => {
+                                const op = formatEmtbPrice(o.priceCzk, o.priceEur);
+                                return `
+                                    <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(o.slug)}')" class="text-left bg-[#111827] hover:bg-slate-800/80 border border-slate-800 hover:border-amber-400/50 rounded-2xl p-3.5 transition flex items-center justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <div class="text-[10px] font-black uppercase text-amber-400">${escapeHtml(o.brand)}</div>
+                                            <div class="text-sm font-black text-white truncate">${escapeHtml(o.model)}</div>
+                                            <div class="text-[11px] text-slate-400 mt-0.5 tabular-nums">${o.motorNm} Nm • ${o.weightKg} kg • ${escapeHtml(op.czk || op.eur)}</div>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/35 text-xs font-black shrink-0 tabular-nums">${o.scoreOverall.toFixed(1)}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function populateAdminEmtbCountrySelect() {
+            const sel = document.getElementById('admin-emtb-country');
+            if (!sel) return;
+            const prev = sel.value || 'ES';
+            const list = (typeof allWorldCountries !== 'undefined' && Array.isArray(allWorldCountries))
+                ? allWorldCountries
+                : [
+                    { code: 'CZ', name: 'Česká republika' }, { code: 'SK', name: 'Slovensko' },
+                    { code: 'DE', name: 'Německo' }, { code: 'AT', name: 'Rakousko' },
+                    { code: 'CH', name: 'Švýcarsko' }, { code: 'ES', name: 'Španělsko' },
+                    { code: 'IT', name: 'Itálie' }, { code: 'FR', name: 'Francie' },
+                    { code: 'PL', name: 'Polsko' }, { code: 'US', name: 'USA' },
+                    { code: 'CA', name: 'Kanada' }, { code: 'CN', name: 'Čína' },
+                    { code: 'TW', name: 'Tchaj-wan' }, { code: 'GB', name: 'Velká Británie' }
+                ];
+            sel.innerHTML = list.map(c => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.name)} (${escapeHtml(c.code)})</option>`).join('');
+            sel.value = list.some(c => c.code === prev) ? prev : 'DE';
+        }
+
+        function syncAdminEmtbAutoSlug() {
+            const editId = document.getElementById('admin-emtb-edit-id')?.value;
+            const slugEl = document.getElementById('admin-emtb-slug');
+            if (!slugEl || editId) return;
+            const brand = document.getElementById('admin-emtb-brand')?.value || '';
+            const model = document.getElementById('admin-emtb-model')?.value || '';
+            slugEl.value = slugifyEmtbText(`${brand} ${model}`);
+        }
+
+        function convertAdminEmtbPrice(direction) {
+            const czkEl = document.getElementById('admin-emtb-price-czk');
+            const eurEl = document.getElementById('admin-emtb-price-eur');
+            if (!czkEl || !eurEl) return;
+            const rate = 25;
+            if (direction === 'czk2eur') {
+                const czk = Number(czkEl.value) || 0;
+                if (czk > 0) eurEl.value = String(Math.round(czk / rate));
+            } else {
+                const eur = Number(eurEl.value) || 0;
+                if (eur > 0) czkEl.value = String(Math.round((eur * rate) / 10) * 10);
+            }
+        }
+
+        function recalcAdminEmtbOverallScore(isAutoInput = false) {
+            const c = Number(document.getElementById('admin-emtb-score-climbing')?.value) || 0;
+            const h = Number(document.getElementById('admin-emtb-score-handling')?.value) || 0;
+            const o = Number(document.getElementById('admin-emtb-score-over25')?.value) || 0;
+            const r = Number(document.getElementById('admin-emtb-score-range')?.value) || 0;
+            const overallEl = document.getElementById('admin-emtb-score-overall');
+            if (!overallEl) return;
+            const avg = Math.round(((c + h + o + r) / 4) * 10) / 10;
+            if (!isAutoInput || !overallEl.dataset.manual) {
+                overallEl.value = avg.toFixed(1);
+            }
+        }
+
+        function compressEmtbImageFile(file, maxDim = 1280, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Chyba čtení souboru'));
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Nepodporovaný obrázek'));
+                    img.onload = () => {
+                        let w = img.width, h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            const ratio = Math.min(maxDim / w, maxDim / h);
+                            w = Math.round(w * ratio);
+                            h = Math.round(h * ratio);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        let out = canvas.toDataURL('image/webp', quality);
+                        if (!out || !out.startsWith('data:image/webp')) {
+                            out = canvas.toDataURL('image/jpeg', quality);
+                        }
+                        if (out.length > 220000) {
+                            out = canvas.toDataURL('image/jpeg', 0.62);
+                        }
+                        resolve(out);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleAdminEmtbMainImageUpload(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressEmtbImageFile(file, 1280, 0.8);
+                const urlInput = document.getElementById('admin-emtb-main-image-url');
+                if (urlInput) urlInput.value = dataUrl;
+                updateAdminEmtbMainImagePreview();
+            } catch (err) {
+                showModal('Chyba', 'Nepodařilo se zpracovat nahranou fotografii.');
+            } finally {
+                if (event?.target) event.target.value = '';
+            }
+        }
+
+        function updateAdminEmtbMainImagePreview() {
+            const box = document.getElementById('admin-emtb-main-image-preview');
+            if (!box) return;
+            const rawUrl = String(document.getElementById('admin-emtb-main-image-url')?.value || '').trim();
+            const safe = normalizeLogoUrl(rawUrl);
+            if (safe) {
+                box.innerHTML = `<img src="${escapeHtml(safe)}" alt="Preview" class="w-full h-full object-cover">`;
+            } else {
+                const previewBike = normalizeEmtbModel({
+                    brand: document.getElementById('admin-emtb-brand')?.value || 'e-MTB',
+                    model: document.getElementById('admin-emtb-model')?.value || 'Preview',
+                    category: document.getElementById('admin-emtb-category')?.value || 'light',
+                    motorNm: document.getElementById('admin-emtb-motor-nm')?.value || 85,
+                    batteryWh: document.getElementById('admin-emtb-battery-wh')?.value || 600,
+                    weightKg: document.getElementById('admin-emtb-weight-kg')?.value || 18.5
+                });
+                box.innerHTML = `<img src="${escapeHtml(buildEmtbStudioFallbackImage(previewBike))}" alt="Studio preview" class="w-full h-full object-cover">`;
+            }
+        }
+
+        function renderAdminEmtbGalleryDraft() {
+            const listEl = document.getElementById('admin-emtb-gallery-list');
+            if (!listEl) return;
+            if (!adminEmtbGalleryDraft.length) {
+                listEl.innerHTML = `<div class="col-span-full text-[11px] text-slate-500 italic py-4 text-center">Zatím žádné vlastní detailní fotky (použijí se čisté technické karty).</div>`;
+                return;
+            }
+            listEl.innerHTML = adminEmtbGalleryDraft.map((g, idx) => `
+                <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-900 group">
+                    <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption || '')}" class="w-full h-20 object-cover">
+                    <div class="px-1.5 py-1 text-[10px] text-slate-300 truncate bg-slate-950/90">${escapeHtml(g.caption || `Detail #${idx + 1}`)}</div>
+                    <button type="button" onclick="removeAdminEmtbGalleryItem(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-md bg-rose-600/90 hover:bg-rose-500 text-white text-[10px] flex items-center justify-center shadow" title="Smazat fotku">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addAdminEmtbGalleryUrl() {
+            const urlEl = document.getElementById('admin-emtb-gallery-url-input');
+            const capEl = document.getElementById('admin-emtb-gallery-caption-input');
+            const url = normalizeLogoUrl(urlEl ? urlEl.value : '');
+            if (!url) {
+                showModal('Upozornění', 'Zadejte platnou URL adresu detailní fotky.');
+                return;
+            }
+            adminEmtbGalleryDraft.push({ url, caption: String(capEl ? capEl.value : '').trim() });
+            if (urlEl) urlEl.value = '';
+            if (capEl) capEl.value = '';
+            renderAdminEmtbGalleryDraft();
+        }
+
+        async function handleAdminEmtbGalleryUpload(event) {
+            const files = Array.from(event?.target?.files || []);
+            if (!files.length) return;
+            for (const f of files.slice(0, 6)) {
+                try {
+                    const dataUrl = await compressEmtbImageFile(f, 960, 0.72);
+                    adminEmtbGalleryDraft.push({ url: dataUrl, caption: f.name.replace(/\.[^.]+$/, '') });
+                } catch (e) { /* skip invalid */ }
+            }
+            renderAdminEmtbGalleryDraft();
+            if (event?.target) event.target.value = '';
+        }
+
+        function removeAdminEmtbGalleryItem(idx) {
+            adminEmtbGalleryDraft.splice(idx, 1);
+            renderAdminEmtbGalleryDraft();
+        }
+
+        function resetAdminEmtbForm() {
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            setVal('admin-emtb-edit-id', '');
+            setVal('admin-emtb-brand', '');
+            setVal('admin-emtb-model', '');
+            setVal('admin-emtb-year', '2026');
+            setVal('admin-emtb-category', 'light');
+            setVal('admin-emtb-country', 'DE');
+            setVal('admin-emtb-slug', '');
+            setVal('admin-emtb-price-czk', '');
+            setVal('admin-emtb-price-eur', '');
+            setVal('admin-emtb-motor-name', '');
+            setVal('admin-emtb-motor-nm', '');
+            setVal('admin-emtb-motor-w', '');
+            setVal('admin-emtb-battery-wh', '');
+            setVal('admin-emtb-extender-wh', '0');
+            setVal('admin-emtb-travel-front', '150');
+            setVal('admin-emtb-travel-rear', '140');
+            setVal('admin-emtb-weight-kg', '');
+            setVal('admin-emtb-score-climbing', '9.0');
+            setVal('admin-emtb-score-handling', '9.0');
+            setVal('admin-emtb-score-over25', '8.8');
+            setVal('admin-emtb-score-range', '8.8');
+            setVal('admin-emtb-score-overall', '8.9');
+            setVal('admin-emtb-main-image-url', '');
+            setVal('admin-emtb-pros', '');
+            setVal('admin-emtb-cons', '');
+            setVal('admin-emtb-setup-tip', '');
+            setVal('admin-emtb-review', '');
+            const pubEl = document.getElementById('admin-emtb-published');
+            const featEl = document.getElementById('admin-emtb-featured');
+            if (pubEl) pubEl.checked = true;
+            if (featEl) featEl.checked = false;
+            const heading = document.getElementById('admin-emtb-form-heading');
+            if (heading) heading.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Přidat nový maratonský e-MTB speciál';
+            const cancelBtn = document.getElementById('admin-emtb-cancel-edit-btn');
+            if (cancelBtn) cancelBtn.classList.add('hidden');
+            adminEmtbGalleryDraft = [];
+            renderAdminEmtbGalleryDraft();
+            updateAdminEmtbMainImagePreview();
+        }
+
+        function editAdminEmtbModel(modelId) {
+            const list = getNormalizedEmtbModels();
+            const m = list.find(x => x.id === modelId);
+            if (!m) return;
+            populateAdminEmtbCountrySelect();
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
+            setVal('admin-emtb-edit-id', m.id);
+            setVal('admin-emtb-brand', m.brand);
+            setVal('admin-emtb-model', m.model);
+            setVal('admin-emtb-year', m.year);
+            setVal('admin-emtb-category', m.category);
+            setVal('admin-emtb-country', m.country);
+            setVal('admin-emtb-slug', m.slug);
+            setVal('admin-emtb-price-czk', m.priceCzk || '');
+            setVal('admin-emtb-price-eur', m.priceEur || '');
+            setVal('admin-emtb-motor-name', m.motorName);
+            setVal('admin-emtb-motor-nm', m.motorNm || '');
+            setVal('admin-emtb-motor-w', m.motorW || '');
+            setVal('admin-emtb-battery-wh', m.batteryWh || '');
+            setVal('admin-emtb-extender-wh', m.rangeExtenderWh || 0);
+            setVal('admin-emtb-travel-front', m.travelFrontMm || '');
+            setVal('admin-emtb-travel-rear', m.travelRearMm || '');
+            setVal('admin-emtb-weight-kg', m.weightKg || '');
+            setVal('admin-emtb-score-climbing', m.scoreClimbing.toFixed(1));
+            setVal('admin-emtb-score-handling', m.scoreHandling.toFixed(1));
+            setVal('admin-emtb-score-over25', m.scoreOver25.toFixed(1));
+            setVal('admin-emtb-score-range', m.scoreRaceRange.toFixed(1));
+            setVal('admin-emtb-score-overall', m.scoreOverall.toFixed(1));
+            setVal('admin-emtb-main-image-url', m.mainImageUrl || '');
+            setVal('admin-emtb-pros', (m.pros || []).join('\n'));
+            setVal('admin-emtb-cons', (m.cons || []).join('\n'));
+            setVal('admin-emtb-setup-tip', m.raceSetupTip || '');
+            setVal('admin-emtb-review', m.reviewText || '');
+            const pubEl = document.getElementById('admin-emtb-published');
+            const featEl = document.getElementById('admin-emtb-featured');
+            if (pubEl) pubEl.checked = m.published !== false;
+            if (featEl) featEl.checked = !!m.featured;
+            const heading = document.getElementById('admin-emtb-form-heading');
+            if (heading) heading.innerHTML = `<i class="fa-solid fa-pen"></i> Úprava modelu: <span class="text-white">${escapeHtml(m.brand)} ${escapeHtml(m.model)}</span>`;
+            const cancelBtn = document.getElementById('admin-emtb-cancel-edit-btn');
+            if (cancelBtn) cancelBtn.classList.remove('hidden');
+            adminEmtbGalleryDraft = JSON.parse(JSON.stringify(m.gallery || []));
+            renderAdminEmtbGalleryDraft();
+            updateAdminEmtbMainImagePreview();
+            const card = document.getElementById('admin-emtb-form-card');
+            if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function saveAdminEmtbModel() {
+            const brand = String(document.getElementById('admin-emtb-brand')?.value || '').trim();
+            const model = String(document.getElementById('admin-emtb-model')?.value || '').trim();
+            if (!brand || !model) {
+                showModal('Chybějící údaje', 'Vyplňte prosím alespoň značku a název modelu.');
+                return;
+            }
+            const editId = String(document.getElementById('admin-emtb-edit-id')?.value || '').trim();
+            const existing = getNormalizedEmtbModels();
+            const rawSlug = slugifyEmtbText(document.getElementById('admin-emtb-slug')?.value || `${brand} ${model}`) || `emtb-${Date.now()}`;
+            let uniqueSlug = rawSlug;
+            let suffix = 2;
+            while (existing.some(x => x.slug === uniqueSlug && x.id !== editId)) {
+                uniqueSlug = `${rawSlug}-${suffix++}`;
+            }
+
+            const prevObj = existing.find(x => x.id === editId) || {};
+            const entry = normalizeEmtbModel({
+                ...prevObj,
+                id: editId || `emtb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                slug: uniqueSlug,
+                brand,
+                model,
+                year: parseInt(document.getElementById('admin-emtb-year')?.value, 10) || 2026,
+                category: document.getElementById('admin-emtb-category')?.value === 'full' ? 'full' : 'light',
+                country: document.getElementById('admin-emtb-country')?.value || 'DE',
+                priceCzk: Number(document.getElementById('admin-emtb-price-czk')?.value) || 0,
+                priceEur: Number(document.getElementById('admin-emtb-price-eur')?.value) || 0,
+                motorName: String(document.getElementById('admin-emtb-motor-name')?.value || '').trim() || 'e-MTB Drive',
+                motorNm: Number(document.getElementById('admin-emtb-motor-nm')?.value) || 0,
+                motorW: Number(document.getElementById('admin-emtb-motor-w')?.value) || 0,
+                batteryWh: Number(document.getElementById('admin-emtb-battery-wh')?.value) || 0,
+                rangeExtenderWh: Number(document.getElementById('admin-emtb-extender-wh')?.value) || 0,
+                travelFrontMm: Number(document.getElementById('admin-emtb-travel-front')?.value) || 0,
+                travelRearMm: Number(document.getElementById('admin-emtb-travel-rear')?.value) || 0,
+                weightKg: Number(document.getElementById('admin-emtb-weight-kg')?.value) || 0,
+                scoreClimbing: Number(document.getElementById('admin-emtb-score-climbing')?.value),
+                scoreHandling: Number(document.getElementById('admin-emtb-score-handling')?.value),
+                scoreOver25: Number(document.getElementById('admin-emtb-score-over25')?.value),
+                scoreRaceRange: Number(document.getElementById('admin-emtb-score-range')?.value),
+                scoreOverall: Number(document.getElementById('admin-emtb-score-overall')?.value),
+                mainImageUrl: String(document.getElementById('admin-emtb-main-image-url')?.value || '').trim(),
+                gallery: JSON.parse(JSON.stringify(adminEmtbGalleryDraft || [])),
+                pros: String(document.getElementById('admin-emtb-pros')?.value || '').split('\n').map(s => s.trim()).filter(Boolean),
+                cons: String(document.getElementById('admin-emtb-cons')?.value || '').split('\n').map(s => s.trim()).filter(Boolean),
+                raceSetupTip: String(document.getElementById('admin-emtb-setup-tip')?.value || '').trim(),
+                reviewText: String(document.getElementById('admin-emtb-review')?.value || '').trim(),
+                published: !!document.getElementById('admin-emtb-published')?.checked,
+                featured: !!document.getElementById('admin-emtb-featured')?.checked
+            });
+
+            if (editId) {
+                const idx = existing.findIndex(x => x.id === editId);
+                if (idx >= 0) existing[idx] = entry;
+                else existing.unshift(entry);
+            } else {
+                existing.unshift(entry);
+            }
+            emtbModels = existing;
+            saveData();
+            renderAdminEmtbList();
+            renderPublicEmtbView();
+            resetAdminEmtbForm();
+            showModal('Uloženo', `Model ${entry.brand} ${entry.model} byl uložen a ihned propsán na veřejnou stránku eMTB.`);
+        }
+
+        function toggleAdminEmtbFlag(modelId, field) {
+            const list = getNormalizedEmtbModels();
+            const m = list.find(x => x.id === modelId);
+            if (!m || (field !== 'published' && field !== 'featured')) return;
+            m[field] = !m[field];
+            emtbModels = list;
+            saveData();
+            renderAdminEmtbList();
+            renderPublicEmtbView();
+        }
+
+        function duplicateAdminEmtbModel(modelId) {
+            const list = getNormalizedEmtbModels();
+            const src = list.find(x => x.id === modelId);
+            if (!src) return;
+            const copy = normalizeEmtbModel({
+                ...JSON.parse(JSON.stringify(src)),
+                id: `emtb_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                model: `${src.model} (kopie)`,
+                slug: `${src.slug}-copy-${Date.now().toString().slice(-4)}`,
+                published: false,
+                featured: false
+            });
+            list.unshift(copy);
+            emtbModels = list;
+            saveData();
+            renderAdminEmtbList();
+            renderPublicEmtbView();
+            editAdminEmtbModel(copy.id);
+        }
+
+        function deleteAdminEmtbModel(modelId) {
+            const list = getNormalizedEmtbModels();
+            const target = list.find(x => x.id === modelId);
+            if (!target) return;
+            if (typeof confirm === 'function' && !confirm(`Opravdu smazat eMTB model „${target.brand} ${target.model}“?`)) return;
+            emtbModels = list.filter(x => x.id !== modelId);
+            if (currentEmtbDetailSlug === target.slug) currentEmtbDetailSlug = null;
+            saveData();
+            renderAdminEmtbList();
+            renderPublicEmtbView();
+        }
+
+        function resetAdminEmtbDefaults() {
+            if (typeof confirm === 'function' && !confirm('Obnovit 4 výchozí ukázkové eMTB modely? (Všechny vaše aktuální změny v eMTB budou přepsány.)')) return;
+            emtbModels = JSON.parse(JSON.stringify(defaultEmtbModels));
+            saveData();
+            renderAdminEmtbList();
+            renderPublicEmtbView();
+            resetAdminEmtbForm();
+        }
+
+        function renderAdminEmtbList() {
+            const listEl = document.getElementById('admin-emtb-list');
+            const badge = document.getElementById('admin-emtb-count-badge');
+            const list = getNormalizedEmtbModels();
+            if (badge) {
+                const pubCount = list.filter(x => x.published).length;
+                badge.textContent = `${list.length} modelů (${pubCount} publikováno)`;
+            }
+            if (!listEl) return;
+            if (!list.length) {
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 italic bg-slate-900/60 border border-slate-800 rounded-2xl">Zatím nejsou uloženy žádné eMTB modely.</div>`;
+                return;
+            }
+            listEl.innerHTML = list.map(m => {
+                const thumb = resolveEmtbMainImage(m);
+                const price = formatEmtbPrice(m.priceCzk, m.priceEur);
+                const isLight = m.category === 'light';
+                return `
+                    <div class="bg-slate-900/80 border ${m.published ? 'border-slate-800' : 'border-slate-800/60 opacity-70'} rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <img src="${escapeHtml(thumb)}" alt="${escapeHtml(m.model)}" class="w-24 h-16 rounded-xl object-cover bg-slate-950 border border-slate-700 shrink-0">
+                            <div class="min-w-0 space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    ${getFlagIcon(m.country)}
+                                    <span class="text-sm font-black text-white truncate">${escapeHtml(m.brand)} ${escapeHtml(m.model)} (${m.year})</span>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${isLight ? 'bg-sky-500/20 text-sky-300 border border-sky-400/35' : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'}">${isLight ? 'Light e-MTB' : 'Full-Power'}</span>
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-400/15 text-amber-300 border border-amber-400/30 tabular-nums">${m.scoreOverall.toFixed(1)}/10</span>
+                                </div>
+                                <div class="text-[11px] text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                                    <span><strong class="text-slate-200">${escapeHtml(m.motorName)}</strong> (${m.motorNm} Nm / ${m.motorW} W)</span>
+                                    <span>${m.batteryWh}${m.rangeExtenderWh ? `+${m.rangeExtenderWh}` : ''} Wh</span>
+                                    <span>${m.weightKg ? `${m.weightKg.toFixed(1)} kg` : '—'}</span>
+                                    <span class="text-emerald-300 font-bold">${escapeHtml(price.combined)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="toggleAdminEmtbFlag('${escapeHtml(m.id)}', 'published')" class="px-3 py-1.5 rounded-xl text-[11px] font-black border transition inline-flex items-center gap-1.5 ${m.published ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30' : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-white'}">
+                                <i class="fa-solid ${m.published ? 'fa-eye' : 'fa-eye-slash'}"></i> ${m.published ? 'Publikováno' : 'Skryto'}
+                            </button>
+                            <button type="button" onclick="toggleAdminEmtbFlag('${escapeHtml(m.id)}', 'featured')" class="px-3 py-1.5 rounded-xl text-[11px] font-black border transition inline-flex items-center gap-1.5 ${m.featured ? 'bg-amber-400 text-slate-950 border-amber-300' : 'bg-slate-800 text-slate-300 border-slate-700 hover:border-amber-400/50'}">
+                                <i class="fa-solid fa-star"></i> ${m.featured ? 'Zvýrazněno' : 'Zvýraznit'}
+                            </button>
+                            <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(m.slug)}')" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 rounded-xl text-xs font-bold transition" title="Otevřít veřejný detail">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </button>
+                            <button type="button" onclick="editAdminEmtbModel('${escapeHtml(m.id)}')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 rounded-xl text-xs font-bold transition inline-flex items-center gap-1">
+                                <i class="fa-solid fa-pen"></i> Upravit
+                            </button>
+                            <button type="button" onclick="duplicateAdminEmtbModel('${escapeHtml(m.id)}')" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-bold transition" title="Duplikovat">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <button type="button" onclick="deleteAdminEmtbModel('${escapeHtml(m.id)}')" class="px-2.5 py-1.5 bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/35 rounded-xl text-xs font-bold transition" title="Smazat">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig };
+            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -20356,6 +22546,9 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                             ...data.pdfRegistrationConfig
                         };
                     }
+                    if (Array.isArray(data.emtbModels)) {
+                        emtbModels = data.emtbModels.map((m, i) => normalizeEmtbModel(m, i));
+                    }
                     saveData();
                     applySeoAndDomainConfig();
                     updateHeroVideoPlayer();
@@ -20363,6 +22556,7 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                     populateCategorySelects();
                     populateAdminSelects();
                     populateRiderCountrySelect();
+                    populateAdminEmtbCountrySelect();
                     populatePublicRaceResultsSelect();
                     renderAdminCategoriesTable();
                     renderAdminMotorsTable();
@@ -20382,7 +22576,9 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                     renderAdminAiNewsPanel();
                     renderAdminSeoDomainPanel();
                     renderAdminPdfRegistrationPanel();
+                    renderAdminEmtbList();
                     renderPublicRegistrationView();
+                    renderPublicEmtbView();
                     renderCalendar();
                     renderPublicLeaderboards();
                     renderPublicVirtualLeaderboards();
@@ -20426,6 +22622,7 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                 updateSponsorsHoverModeUI();
                 populateCategorySelects();
                 populateRiderCountrySelect();
+                populateAdminEmtbCountrySelect();
                 populateAdminSelects();
                 populateBrandFlagCountrySelect();
                 renderPublicLeaderboards();
@@ -20446,7 +22643,12 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                 renderAdminAiNewsPanel();
                 renderAdminSeoDomainPanel();
                 renderAdminPdfRegistrationPanel();
+                renderAdminEmtbList();
+                updateAdminEmtbMainImagePreview();
+                renderAdminEmtbGalleryDraft();
                 renderPublicRegistrationView();
+                renderPublicEmtbView();
+                applyEmtbHashRoute();
             }, 300);
         };
     </script>
