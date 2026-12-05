@@ -4696,6 +4696,71 @@
                         </div>
                     </div>
 
+                    <!-- AI / Gemini Import Template & Auto-Fill Card -->
+                    <div id="admin-emtb-import-card" class="bg-gradient-to-br from-violet-950/40 via-slate-900/90 to-slate-950/90 border border-violet-400/35 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div>
+                                <h4 class="text-sm sm:text-base font-black text-white flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-xl bg-violet-500/20 border border-violet-400/40 text-violet-300 inline-flex items-center justify-center text-xs shrink-0">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                    </span>
+                                    <span>Rychlý import parametrů z Gemini / JSON šablony (předvyplní formulář před uložením)</span>
+                                </h4>
+                                <p class="text-[11px] text-slate-400 mt-1">
+                                    1) Zadejte název kola a zkopírujte připravený prompt pro <strong>Gemini</strong> • 2) Odpověď z Gemini vložte níže • 3) Klikněte <strong>Doplnit pole formuláře</strong> a po kontrole uložte.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" onclick="copyAdminEmtbJsonTemplate()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/35 rounded-xl text-[11px] font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    <i class="fa-regular fa-copy"></i> Zkopírovat JSON šablonu
+                                </button>
+                                <button type="button" onclick="downloadAdminEmtbJsonTemplate()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-[11px] font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    <i class="fa-solid fa-download text-amber-400"></i> Stáhnout .json šablonu
+                                </button>
+                                <button type="button" onclick="toggleAdminEmtbTemplatePreview()" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-violet-300 border border-violet-400/35 rounded-xl text-[11px] font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    <i class="fa-solid fa-code"></i> Zobrazit prompt &amp; šablonu
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 1: Bike Name + Copy Prompt for Gemini -->
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="text" id="admin-emtb-gemini-bike-query" placeholder="Název e-biku pro Gemini (např. Specialized S-Works Turbo Levo 4 nebo Canyon Neuron:ONfly CF LTD)…" class="flex-1 bg-slate-900/90 border border-slate-700 text-white placeholder-slate-400 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:border-violet-400 outline-none">
+                            <button type="button" onclick="copyAdminEmtbGeminiPrompt()" class="px-4 py-2.5 bg-gradient-to-r from-violet-500 to-indigo-500 hover:from-violet-400 hover:to-indigo-400 text-white font-black rounded-xl text-xs transition inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-lg shadow-violet-500/20">
+                                <i class="fa-solid fa-sparkles"></i> Zkopírovat prompt pro Gemini
+                            </button>
+                        </div>
+
+                        <!-- Optional Collapsible Prompt + Schema Preview -->
+                        <div id="admin-emtb-template-preview" class="hidden bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-violet-300">
+                                <span>Náhled promptu a přesné import šablony pro Gemini:</span>
+                                <button type="button" onclick="toggleAdminEmtbTemplatePreview()" class="text-slate-400 hover:text-white underline">Skrýt</button>
+                            </div>
+                            <pre id="admin-emtb-template-preview-code" class="text-[11px] text-slate-300 font-mono whitespace-pre-wrap max-h-60 overflow-y-auto bg-slate-900/80 p-3 rounded-lg border border-slate-800"></pre>
+                        </div>
+
+                        <!-- Step 2: Paste Gemini Output or Upload JSON -->
+                        <div class="space-y-2.5">
+                            <textarea id="admin-emtb-import-textarea" rows="4" placeholder='Sem vložte JSON odpověď z Gemini (klidně i s ```json ... ``` nebo textem Klíč: Hodnota) a klikněte na „Doplnit pole formuláře“...' class="w-full bg-slate-950/90 border border-slate-700/90 focus:border-amber-400 text-slate-200 placeholder-slate-500 rounded-xl p-3 text-xs font-mono leading-relaxed outline-none"></textarea>
+                            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label class="cursor-pointer px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/35 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-import"></i> Nahrát soubor (.json / .txt)
+                                        <input type="file" id="admin-emtb-import-file" accept=".json,.txt,application/json,text/plain" onchange="handleAdminEmtbImportFileUpload(event)" class="hidden">
+                                    </label>
+                                    <button type="button" onclick="clearAdminEmtbImportBox()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 rounded-xl text-xs font-bold transition">
+                                        <i class="fa-solid fa-eraser mr-1"></i> Vymazat
+                                    </button>
+                                </div>
+                                <button type="button" onclick="importAdminEmtbIntoForm()" class="w-full sm:w-auto px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition inline-flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-bolt"></i> Doplnit pole formuláře (před uložením)
+                                </button>
+                            </div>
+                        </div>
+                        <div id="admin-emtb-import-status" class="hidden"></div>
+                    </div>
+
                     <!-- Editor Card -->
                     <div id="admin-emtb-form-card" class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
@@ -22913,6 +22978,520 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     </div>
                 `;
             }).join('');
+        }
+
+        // ============================================================
+        // ADMIN eMTB: AI / GEMINI IMPORT TEMPLATE & AUTO-FILL ENGINE
+        // ============================================================
+        function buildAdminEmtbJsonTemplateObj() {
+            return {
+                brand: 'Specialized',
+                model: 'S-Works Turbo Levo 4',
+                year: 2026,
+                category: 'full', // "light" (Light e-MTB) nebo "full" (Full-Power)
+                country: 'US', // ISO-2 kód země původu výrobce (např. CZ, DE, CH, ES, US, CN, IT, FR, PL, AT, CA)
+                slug: 'specialized-s-works-turbo-levo-4',
+                priceCzk: 349990,
+                priceEur: 13999,
+                motorName: 'Specialized 3.1 S-Works',
+                motorNm: 111,
+                motorW: 720,
+                batteryWh: 840,
+                rangeExtenderWh: 280,
+                travelFrontMm: 160,
+                travelRearMm: 150,
+                weightKg: 23.6,
+                scoreClimbing: 9.6,
+                scoreHandling: 9.5,
+                scoreOver25: 8.8,
+                scoreRaceRange: 9.6,
+                scoreOverall: 9.4,
+                manufacturerUrl: 'https://www.specialized.com/',
+                mainImageUrl: '',
+                mainImageFlipX: false,
+                gallery: [
+                    { url: '', caption: 'Detail motoru a integrace' }
+                ],
+                pros: [
+                    'Silný a velmi plynulý motor s vysokým krouticím momentem',
+                    'Obrovská kapacita baterie 840 Wh + volitelný 280 Wh extender',
+                    'Špičková geometrie a stabilita v technických sjezdech'
+                ],
+                cons: [
+                    'Vyšší hmotnost oproti lehkým Light e-MTB speciálům',
+                    'Prémiová pořizovací cena verze S-Works'
+                ],
+                raceSetupTip: 'Pro maratony doporučujeme pláště 2.4" s rychlým vzorkem, tlak 1.5 / 1.7 bar a režim MicroTune 45/75 % pro úsporu baterie v dlouhých výjezdech.',
+                reviewText: 'Sem napište 2–3 odstavce detailní závodní recenze zaměřené na maratonské použití, chování motoru ve výjezdech, ovladatelnost, efektivitu nad 25 km/h a reálný dojezd.',
+                published: true,
+                featured: false
+            };
+        }
+
+        function buildAdminEmtbGeminiPrompt(bikeQueryRaw) {
+            const bikeName = String(bikeQueryRaw || '').trim() || '[ZDE NAPIŠ NÁZEV E-BIKU, např. Canyon Neuron:ONfly CF LTD]';
+            const schemaJson = JSON.stringify(buildAdminEmtbJsonTemplateObj(), null, 2);
+            return `Jsi odborný redaktor a závodní tester maratonských elektrokol pro portál Central Europe e-MTB Tour 2027 (https://ceemtbtour.eu/).
+
+Vyhledej co nejpřesnější technické údaje pro model e-biku:
+"${bikeName}"
+
+Vrať odpověď VÝHRADNĚ jako jeden platný JSON objekt v bloku \`\`\`json ... \`\`\` přesně podle této šablony (všechny texty piš česky):
+
+\`\`\`json
+${schemaJson}
+\`\`\`
+
+Pravidla pro vyplnění polí:
+- "category": uveď přesně "light" (pro Light e-MTB) nebo "full" (pro Full-Power e-MTB).
+- "country": 2písmenný ISO kód země původu značky (např. CZ, DE, CH, ES, US, CN, IT, FR, PL, AT, CA, GB, TW).
+- "priceCzk" a "priceEur": pouze celá čísla bez mezer a měny (orientační katalogová cena v Kč i EUR).
+- "motorNm", "motorW", "batteryWh", "rangeExtenderWh", "travelFrontMm", "travelRearMm": pouze čísla (pokud range extender neexistuje, uveď 0).
+- "weightKg": číslo s tečkou (např. 18.9).
+- "scoreClimbing", "scoreHandling", "scoreOver25", "scoreRaceRange", "scoreOverall": realistické maratonské hodnocení 0.0 až 10.0 (s tečkou).
+- "manufacturerUrl": oficiální URL produktové stránky daného modelu u výrobce (pokud znáš).
+- "mainImageUrl": přímá URL produktové fotky kola z boku, nebo ponech prázdné "".
+- "pros" a "cons": pole 2–5 stručných bodů v češtině.
+- "raceSetupTip": praktický tip na maratonský závodní setup (pláště, tlaky, režimy asistence).
+- "reviewText": 2–3 čtivé odstavce redakční a závodní recenze v češtině.
+- Nepřidávej žádný komentář uvnitř JSON, vrať čistý validní JSON.`;
+        }
+
+        function setAdminEmtbImportStatus(htmlMsg, tone = 'info') {
+            const el = document.getElementById('admin-emtb-import-status');
+            if (!el) return;
+            if (!htmlMsg) {
+                el.classList.add('hidden');
+                el.innerHTML = '';
+                return;
+            }
+            const styles = {
+                info: 'bg-sky-500/15 text-sky-200 border-sky-400/35',
+                ok: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/35',
+                warn: 'bg-amber-500/15 text-amber-200 border-amber-400/35',
+                error: 'bg-rose-500/15 text-rose-200 border-rose-400/35'
+            };
+            el.className = `text-xs font-bold rounded-xl px-3.5 py-2.5 border ${styles[tone] || styles.info}`;
+            el.innerHTML = htmlMsg;
+            el.classList.remove('hidden');
+        }
+
+        function copyAdminEmtbGeminiPrompt() {
+            const q = document.getElementById('admin-emtb-gemini-bike-query')?.value || '';
+            const promptText = buildAdminEmtbGeminiPrompt(q);
+            if (typeof copyTextToClipboard === 'function') {
+                copyTextToClipboard(promptText, 'Prompt + šablona pro Gemini zkopírovány!');
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(promptText).catch(() => {});
+            }
+            setAdminEmtbImportStatus('<i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-1.5"></i> Prompt včetně přesné šablony byl zkopírován! Vložte ho do <strong>Gemini</strong>, zkopírujte JSON odpověď a vložte ji do pole níže.', 'ok');
+        }
+
+        function copyAdminEmtbJsonTemplate() {
+            const tpl = JSON.stringify(buildAdminEmtbJsonTemplateObj(), null, 2);
+            if (typeof copyTextToClipboard === 'function') {
+                copyTextToClipboard(tpl, 'JSON import šablona eMTB zkopírována!');
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(tpl).catch(() => {});
+            }
+            setAdminEmtbImportStatus('<i class="fa-regular fa-copy text-sky-400 mr-1.5"></i> Prázdná / ukázková JSON šablona byla zkopírována do schránky.', 'info');
+        }
+
+        function downloadAdminEmtbJsonTemplate() {
+            const tpl = JSON.stringify(buildAdminEmtbJsonTemplateObj(), null, 2);
+            if (typeof downloadGeneratedTextFile === 'function') {
+                downloadGeneratedTextFile('emtb_import_sablona.json', tpl, 'application/json;charset=utf-8');
+            } else {
+                const blob = new Blob([tpl], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'emtb_import_sablona.json';
+                a.click();
+            }
+        }
+
+        function toggleAdminEmtbTemplatePreview() {
+            const box = document.getElementById('admin-emtb-template-preview');
+            const pre = document.getElementById('admin-emtb-template-preview-code');
+            if (!box) return;
+            const willShow = box.classList.contains('hidden');
+            if (willShow && pre) {
+                pre.textContent = buildAdminEmtbGeminiPrompt(document.getElementById('admin-emtb-gemini-bike-query')?.value || '');
+            }
+            box.classList.toggle('hidden', !willShow);
+        }
+
+        function handleAdminEmtbImportFileUpload(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const ta = document.getElementById('admin-emtb-import-textarea');
+                if (ta) ta.value = String(ev.target.result || '');
+                importAdminEmtbIntoForm();
+            };
+            reader.readAsText(file, 'utf-8');
+            if (event?.target) event.target.value = '';
+        }
+
+        function clearAdminEmtbImportBox() {
+            const ta = document.getElementById('admin-emtb-import-textarea');
+            if (ta) ta.value = '';
+            setAdminEmtbImportStatus('');
+        }
+
+        function parseEmtbNumberLoose(val, allowDecimal = false) {
+            if (typeof val === 'number' && Number.isFinite(val)) return val;
+            const str = String(val ?? '').trim();
+            if (!str) return null;
+            // Remove thousand spaces and extract first number (support comma decimal)
+            const cleaned = str.replace(/\u00A0/g, ' ').replace(/(\d)\s+(?=\d{3}\b)/g, '$1').replace(/,/g, '.');
+            const m = cleaned.match(allowDecimal ? /-?\d+(?:\.\d+)?/ : /-?\d+/);
+            if (!m) return null;
+            const n = Number(m[0]);
+            return Number.isFinite(n) ? n : null;
+        }
+
+        function resolveEmtbCountryCodeFromImport(raw) {
+            const val = String(raw || '').trim();
+            if (!val) return '';
+            const upper = val.toUpperCase();
+            if (/^[A-Z]{2}$/.test(upper)) return upper;
+            const parenMatch = val.match(/\(([A-Za-z]{2})\)/);
+            if (parenMatch) return parenMatch[1].toUpperCase();
+            const norm = normalizeImportText(val);
+            const aliases = {
+                cesko: 'CZ', 'ceska republika': 'CZ', czech: 'CZ', czechia: 'CZ',
+                slovensko: 'SK', slovakia: 'SK',
+                nemecko: 'DE', germany: 'DE', deutschland: 'DE',
+                svycarsko: 'CH', switzerland: 'CH', schweiz: 'CH',
+                spanelsko: 'ES', spain: 'ES', espana: 'ES',
+                rakousko: 'AT', austria: 'AT', osterreich: 'AT',
+                polsko: 'PL', poland: 'PL',
+                italie: 'IT', italy: 'IT',
+                francie: 'FR', france: 'FR',
+                cina: 'CN', china: 'CN',
+                tchajwan: 'TW', taiwan: 'TW',
+                usa: 'US', 'spojene staty': 'US', 'united states': 'US',
+                kanada: 'CA', canada: 'CA',
+                'velka britanie': 'GB', uk: 'GB', 'united kingdom': 'GB',
+                nizozemsko: 'NL', netherlands: 'NL',
+                andorra: 'AD', belgie: 'BE', belgium: 'BE'
+            };
+            if (aliases[norm]) return aliases[norm];
+            if (typeof allWorldCountries !== 'undefined' && Array.isArray(allWorldCountries)) {
+                const hit = allWorldCountries.find(c => normalizeImportText(c.name) === norm || normalizeImportText(c.name).includes(norm));
+                if (hit) return hit.code;
+            }
+            return '';
+        }
+
+        function parseAdminEmtbImportPayload(rawText) {
+            const text = String(rawText || '').trim();
+            if (!text) return null;
+
+            let obj = null;
+            // 1. Try fenced JSON block or raw JSON object
+            const candidates = [];
+            const fencedMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+            if (fencedMatch) candidates.push(fencedMatch[1].trim());
+            const firstBrace = text.indexOf('{');
+            const lastBrace = text.lastIndexOf('}');
+            if (firstBrace !== -1 && lastBrace > firstBrace) {
+                candidates.push(text.slice(firstBrace, lastBrace + 1));
+            }
+            candidates.push(text);
+
+            for (const cand of candidates) {
+                try {
+                    // Strip simple // comments outside strings & trailing commas
+                    const cleaned = cand
+                        .replace(/^\s*\/\/.*$/gm, '')
+                        .replace(/,\s*([}\]])/g, '$1');
+                    const parsed = JSON.parse(cleaned);
+                    if (parsed && typeof parsed === 'object') {
+                        obj = Array.isArray(parsed) ? parsed[0] : parsed;
+                        break;
+                    }
+                } catch (e) { /* try next candidate */ }
+            }
+
+            // 2. Fallback: Key: Value plain text parser (in case Gemini answers without JSON)
+            if (!obj) {
+                const kv = {};
+                let currentListKey = null;
+                let currentTextKey = null;
+                text.split(/\r?\n/).forEach(line => {
+                    const trimmed = line.trim();
+                    if (!trimmed) {
+                        if (currentTextKey && kv[currentTextKey]) kv[currentTextKey] += '\n\n';
+                        return;
+                    }
+                    const m = trimmed.match(/^[-*•]?\s*\*{0,2}([^:*]{2,40})\*{0,2}\s*:\s*(.*)$/);
+                    if (m && !/^https?$/i.test(m[1].trim())) {
+                        const keyNorm = normalizeImportText(m[1]);
+                        const val = m[2].trim().replace(/^\*{1,2}|\*{1,2}$/g, '').trim();
+                        currentListKey = null;
+                        currentTextKey = null;
+                        if (['plusy', 'pros', 'vyhody'].includes(keyNorm)) {
+                            kv.pros = val ? [val] : [];
+                            currentListKey = 'pros';
+                        } else if (['minusy', 'cons', 'nevyhody'].includes(keyNorm)) {
+                            kv.cons = val ? [val] : [];
+                            currentListKey = 'cons';
+                        } else if (['recenze', 'text recenze', 'review', 'reviewtext'].includes(keyNorm)) {
+                            kv.reviewText = val;
+                            currentTextKey = 'reviewText';
+                        } else if (['tip na zavodni setup', 'zavodni setup', 'setup', 'racesetuptip'].includes(keyNorm)) {
+                            kv.raceSetupTip = val;
+                            currentTextKey = 'raceSetupTip';
+                        } else {
+                            kv[keyNorm] = val;
+                        }
+                    } else if (currentListKey && /^[-*•+–]\s+/.test(trimmed)) {
+                        kv[currentListKey].push(trimmed.replace(/^[-*•+–]\s+/, '').trim());
+                    } else if (currentTextKey) {
+                        kv[currentTextKey] = (kv[currentTextKey] ? kv[currentTextKey] + '\n' : '') + trimmed;
+                    }
+                });
+                if (Object.keys(kv).length >= 2) obj = kv;
+            }
+
+            if (!obj || typeof obj !== 'object') return null;
+
+            // Normalize key lookup (supports both English schema keys and Czech aliases)
+            const map = {};
+            Object.entries(obj).forEach(([k, v]) => {
+                map[k] = v;
+                map[normalizeImportText(k)] = v;
+            });
+            const pick = (...keys) => {
+                for (const k of keys) {
+                    if (map[k] !== undefined && map[k] !== null && String(map[k]).trim() !== '') return map[k];
+                    const nk = normalizeImportText(k);
+                    if (map[nk] !== undefined && map[nk] !== null && String(map[nk]).trim() !== '') return map[nk];
+                }
+                return undefined;
+            };
+
+            const out = {};
+            const brandVal = pick('brand', 'znacka', 'vyrobce');
+            if (brandVal !== undefined) out.brand = String(brandVal).trim();
+
+            const modelVal = pick('model', 'nazev modelu', 'nazev', 'modelName');
+            if (modelVal !== undefined) out.model = String(modelVal).trim();
+
+            const yearVal = parseEmtbNumberLoose(pick('year', 'rok', 'modelovy rok'), false);
+            if (yearVal && yearVal >= 2018 && yearVal <= 2035) out.year = yearVal;
+
+            const catVal = pick('category', 'kategorie', 'typ');
+            if (catVal !== undefined) {
+                const cNorm = normalizeImportText(catVal);
+                out.category = (cNorm.includes('full') || cNorm.includes('plny') || cNorm.includes('power')) ? 'full' : 'light';
+            }
+
+            const countryCode = resolveEmtbCountryCodeFromImport(pick('country', 'zeme puvodu', 'zeme', 'stat', 'origin'));
+            if (countryCode) out.country = countryCode;
+
+            const slugVal = pick('slug', 'url slug');
+            if (slugVal !== undefined) out.slug = slugifyEmtbText(slugVal);
+
+            const czkVal = parseEmtbNumberLoose(pick('priceCzk', 'cena kc', 'cena czk', 'kc', 'czk'), false);
+            if (czkVal !== null && czkVal >= 0) out.priceCzk = Math.round(czkVal);
+
+            const eurVal = parseEmtbNumberLoose(pick('priceEur', 'cena eur', 'cena euro', 'eur', 'euro'), false);
+            if (eurVal !== null && eurVal >= 0) out.priceEur = Math.round(eurVal);
+
+            // Auto-fill missing currency if only one provided
+            if (out.priceCzk && !out.priceEur) out.priceEur = Math.round(out.priceCzk / 25);
+            if (out.priceEur && !out.priceCzk) out.priceCzk = Math.round((out.priceEur * 25) / 10) * 10;
+
+            const motorNameVal = pick('motorName', 'motor', 'pohon', 'nazev motoru');
+            if (motorNameVal !== undefined) out.motorName = String(motorNameVal).trim();
+
+            const nmVal = parseEmtbNumberLoose(pick('motorNm', 'moment', 'kroutici moment', 'nm', 'torque'), false);
+            if (nmVal !== null && nmVal >= 0) out.motorNm = Math.round(nmVal);
+
+            const wVal = parseEmtbNumberLoose(pick('motorW', 'vykon', 'spickovy vykon', 'w', 'watt', 'power'), false);
+            if (wVal !== null && wVal >= 0) out.motorW = Math.round(wVal);
+
+            const batVal = parseEmtbNumberLoose(pick('batteryWh', 'baterie', 'kapacita baterie', 'wh', 'battery'), false);
+            if (batVal !== null && batVal >= 0) out.batteryWh = Math.round(batVal);
+
+            const extVal = parseEmtbNumberLoose(pick('rangeExtenderWh', 'extender', 'range extender', 'rangeextender'), false);
+            if (extVal !== null && extVal >= 0) out.rangeExtenderWh = Math.round(extVal);
+
+            let tf = parseEmtbNumberLoose(pick('travelFrontMm', 'zdvih predni', 'predni zdvih', 'travelFront'), false);
+            let tr = parseEmtbNumberLoose(pick('travelRearMm', 'zdvih zadni', 'zadni zdvih', 'travelRear'), false);
+            const combinedTravel = pick('travel', 'zdvihy', 'zdvihy p/z');
+            if ((tf === null || tr === null) && combinedTravel !== undefined) {
+                const tm = String(combinedTravel).match(/(\d{2,3})\s*[/\-]\s*(\d{2,3})/);
+                if (tm) {
+                    if (tf === null) tf = parseInt(tm[1], 10);
+                    if (tr === null) tr = parseInt(tm[2], 10);
+                }
+            }
+            if (tf !== null && tf >= 0) out.travelFrontMm = Math.round(tf);
+            if (tr !== null && tr >= 0) out.travelRearMm = Math.round(tr);
+
+            const wKg = parseEmtbNumberLoose(pick('weightKg', 'hmotnost', 'vaha', 'weight'), true);
+            if (wKg !== null && wKg > 0) out.weightKg = Math.round(wKg * 10) / 10;
+
+            const clamp10 = (v) => {
+                const n = parseEmtbNumberLoose(v, true);
+                if (n === null) return null;
+                return Math.round(Math.max(0, Math.min(10, n)) * 10) / 10;
+            };
+            const sClimb = clamp10(pick('scoreClimbing', 'vyjezdy', 'climbing'));
+            const sHand = clamp10(pick('scoreHandling', 'ovladatelnost', 'handling'));
+            const sOver = clamp10(pick('scoreOver25', 'jizda nad 25', 'jizda nad 25 km/h', 'nad 25', 'over25'));
+            const sRange = clamp10(pick('scoreRaceRange', 'zavodni dojezd', 'dojezd', 'range'));
+            const sAll = clamp10(pick('scoreOverall', 'celkove skore', 'skore', 'overall'));
+            if (sClimb !== null) out.scoreClimbing = sClimb;
+            if (sHand !== null) out.scoreHandling = sHand;
+            if (sOver !== null) out.scoreOver25 = sOver;
+            if (sRange !== null) out.scoreRaceRange = sRange;
+            if (sAll !== null) out.scoreOverall = sAll;
+
+            const mfrUrlVal = pick('manufacturerUrl', 'web vyrobce', 'url vyrobce', 'odkaz', 'website');
+            if (mfrUrlVal !== undefined) out.manufacturerUrl = String(mfrUrlVal).trim();
+
+            const imgUrlVal = pick('mainImageUrl', 'hlavni fotka', 'fotka', 'image', 'imageUrl');
+            if (imgUrlVal !== undefined) out.mainImageUrl = String(imgUrlVal).trim();
+
+            const flipVal = pick('mainImageFlipX', 'zrcadlit');
+            if (typeof flipVal === 'boolean') out.mainImageFlipX = flipVal;
+
+            const galVal = pick('gallery', 'galerie');
+            if (Array.isArray(galVal)) {
+                out.gallery = galVal
+                    .map(g => typeof g === 'string' ? { url: g.trim(), caption: '' } : (g && g.url ? { url: String(g.url).trim(), caption: String(g.caption || '').trim() } : null))
+                    .filter(g => g && g.url);
+            }
+
+            const toLines = (v) => Array.isArray(v)
+                ? v.map(x => String(x || '').trim()).filter(Boolean)
+                : String(v || '').split(/\r?\n/).map(x => x.replace(/^[-*•+–]\s*/, '').trim()).filter(Boolean);
+
+            const prosVal = pick('pros', 'plusy', 'vyhody');
+            if (prosVal !== undefined) out.pros = toLines(prosVal);
+
+            const consVal = pick('cons', 'minusy', 'nevyhody');
+            if (consVal !== undefined) out.cons = toLines(consVal);
+
+            const tipVal = pick('raceSetupTip', 'tip na zavodni setup', 'zavodni setup', 'setup');
+            if (tipVal !== undefined) out.raceSetupTip = String(tipVal).trim();
+
+            const revVal = pick('reviewText', 'recenze', 'text recenze', 'review');
+            if (revVal !== undefined) out.reviewText = String(revVal).trim();
+
+            const pubVal = pick('published', 'publikovano');
+            if (typeof pubVal === 'boolean') out.published = pubVal;
+
+            const featVal = pick('featured', 'zvyrazneno', 'doporuceno');
+            if (typeof featVal === 'boolean') out.featured = featVal;
+
+            return Object.keys(out).length > 0 ? out : null;
+        }
+
+        function importAdminEmtbIntoForm() {
+            const ta = document.getElementById('admin-emtb-import-textarea');
+            const raw = ta ? ta.value : '';
+            if (!String(raw || '').trim()) {
+                setAdminEmtbImportStatus('<i class="fa-solid fa-circle-info mr-1.5"></i> Nejprve vložte JSON nebo text vygenerovaný z Gemini (případně nahrajte soubor).', 'warn');
+                return;
+            }
+            const parsed = parseAdminEmtbImportPayload(raw);
+            if (!parsed) {
+                setAdminEmtbImportStatus('<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Nepodařilo se rozpoznat data e-biku. Zkontrolujte prosím, že text odpovídá JSON šabloně pro Gemini.', 'error');
+                return;
+            }
+
+            populateAdminEmtbCountrySelect();
+            let filledCount = 0;
+            const setVal = (id, v) => {
+                if (v === undefined || v === null || v === '') return;
+                const el = document.getElementById(id);
+                if (el) {
+                    el.value = String(v);
+                    filledCount++;
+                }
+            };
+
+            setVal('admin-emtb-brand', parsed.brand);
+            setVal('admin-emtb-model', parsed.model);
+            setVal('admin-emtb-year', parsed.year);
+            setVal('admin-emtb-category', parsed.category);
+            setVal('admin-emtb-country', parsed.country);
+            if (parsed.slug) {
+                setVal('admin-emtb-slug', parsed.slug);
+            } else if (parsed.brand || parsed.model) {
+                syncAdminEmtbAutoSlug();
+            }
+            setVal('admin-emtb-price-czk', parsed.priceCzk);
+            setVal('admin-emtb-price-eur', parsed.priceEur);
+            setVal('admin-emtb-motor-name', parsed.motorName);
+            setVal('admin-emtb-motor-nm', parsed.motorNm);
+            setVal('admin-emtb-motor-w', parsed.motorW);
+            setVal('admin-emtb-battery-wh', parsed.batteryWh);
+            if (parsed.rangeExtenderWh !== undefined) setVal('admin-emtb-extender-wh', parsed.rangeExtenderWh);
+            setVal('admin-emtb-travel-front', parsed.travelFrontMm);
+            setVal('admin-emtb-travel-rear', parsed.travelRearMm);
+            setVal('admin-emtb-weight-kg', parsed.weightKg);
+
+            if (parsed.scoreClimbing !== undefined) setVal('admin-emtb-score-climbing', parsed.scoreClimbing.toFixed(1));
+            if (parsed.scoreHandling !== undefined) setVal('admin-emtb-score-handling', parsed.scoreHandling.toFixed(1));
+            if (parsed.scoreOver25 !== undefined) setVal('admin-emtb-score-over25', parsed.scoreOver25.toFixed(1));
+            if (parsed.scoreRaceRange !== undefined) setVal('admin-emtb-score-range', parsed.scoreRaceRange.toFixed(1));
+            if (parsed.scoreOverall !== undefined) {
+                setVal('admin-emtb-score-overall', parsed.scoreOverall.toFixed(1));
+            } else {
+                recalcAdminEmtbOverallScore();
+            }
+
+            if (parsed.manufacturerUrl) setVal('admin-emtb-manufacturer-url', parsed.manufacturerUrl);
+            if (parsed.mainImageUrl) setVal('admin-emtb-main-image-url', parsed.mainImageUrl);
+            if (typeof parsed.mainImageFlipX === 'boolean') {
+                const flipEl = document.getElementById('admin-emtb-main-image-flip');
+                if (flipEl) flipEl.checked = parsed.mainImageFlipX;
+            }
+            if (Array.isArray(parsed.gallery) && parsed.gallery.length > 0) {
+                adminEmtbGalleryDraft = JSON.parse(JSON.stringify(parsed.gallery));
+                renderAdminEmtbGalleryDraft();
+                filledCount++;
+            }
+
+            if (Array.isArray(parsed.pros) && parsed.pros.length > 0) setVal('admin-emtb-pros', parsed.pros.join('\n'));
+            if (Array.isArray(parsed.cons) && parsed.cons.length > 0) setVal('admin-emtb-cons', parsed.cons.join('\n'));
+            setVal('admin-emtb-setup-tip', parsed.raceSetupTip);
+            setVal('admin-emtb-review', parsed.reviewText);
+
+            if (typeof parsed.published === 'boolean') {
+                const pubEl = document.getElementById('admin-emtb-published');
+                if (pubEl) pubEl.checked = parsed.published;
+            }
+            if (typeof parsed.featured === 'boolean') {
+                const featEl = document.getElementById('admin-emtb-featured');
+                if (featEl) featEl.checked = parsed.featured;
+            }
+
+            // Pick best photo source mode based on imported fields
+            if (parsed.mainImageUrl && isLikelyDirectImageUrl(parsed.mainImageUrl)) {
+                setAdminEmtbImageSourceMode('direct');
+            } else if (parsed.manufacturerUrl) {
+                setAdminEmtbImageSourceMode('manufacturer');
+            } else {
+                updateAdminEmtbMainImagePreview();
+            }
+
+            const titleLabel = [parsed.brand, parsed.model].filter(Boolean).join(' ') || 'e-MTB model';
+            setAdminEmtbImportStatus(`<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Úspěšně předvyplněno <strong>${filledCount} polí</strong> pro <strong>${escapeHtml(titleLabel)}</strong>! Zkontrolujte údaje ve formuláři níže${parsed.manufacturerUrl && !parsed.mainImageUrl ? ' (můžete rovnou kliknout na <em>Načíst fotky</em> z webu výrobce)' : ''} a klikněte na <strong>Uložit eMTB model</strong>.`, 'ok');
+
+            const card = document.getElementById('admin-emtb-form-card');
+            if (card && typeof card.scrollIntoView === 'function') {
+                card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
         function exportJSONData() {
