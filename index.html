@@ -130,6 +130,11 @@
             transform: translateY(0);
             pointer-events: auto;
         }
+        .partner-slider-hide-caption-always .partner-slider-caption,
+        .partner-slider-hide-caption-always:hover .partner-slider-caption,
+        .partner-slider-hide-caption-always:focus-within .partner-slider-caption {
+            display: none !important;
+        }
         .news-header-caption {
             max-height: 180px;
             opacity: 1;
@@ -2849,6 +2854,27 @@
                         </div>
                         <button type="button" id="btn-toggle-web-partners-hover-mode" onclick="toggleWebPartnersHoverCaptionMode()" class="w-full md:w-auto shrink-0 px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow">
                             <i class="fa-solid fa-eye-slash"></i> Aktivovat skrytí popisku
+                        </button>
+                    </div>
+
+                    <!-- Special Slider Mode Toggle: Never Show Caption Even On Hover (Logos Only) -->
+                    <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <h4 class="text-sm font-black text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-ban text-amber-400"></i>
+                                    Speciální funkce slideru: Nezobrazovat popisek ani při najetí myší (pouze běžící loga)
+                                </h4>
+                                <span id="web-partners-hide-caption-always-status" class="text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+                                    Neaktivní
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Při zapnutí této funkce se textový popisek nad běžícím sliderem <strong class="text-slate-200">vůbec nezobrazuje – ani po najetí šipkou myši</strong>. Divákům tak neustále běží <strong class="text-amber-300">pouze čistá loga partnerů</strong> bez vyskakujícího textu (platí pro horní i spodní slider).
+                            </p>
+                        </div>
+                        <button type="button" id="btn-toggle-web-partners-hide-caption-always" onclick="toggleWebPartnersHideCaptionCompletely()" class="w-full md:w-auto shrink-0 px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow">
+                            <i class="fa-solid fa-eye-slash"></i> Vypnout popisek při najetí myší
                         </button>
                     </div>
 
@@ -8261,6 +8287,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         let partnersSectionEnabled = false;
         let projectPartners = [];
         let webPartnersHideCaptionUntilHover = false;
+        let webPartnersHideCaptionCompletely = false;
         let webPartnersShowTopSlider = false;
         const webPartnersSliderSections = [
             { key: 'news', label: 'News', icon: 'fa-newspaper' },
@@ -8602,6 +8629,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (typeof data.webPartnersHideCaptionUntilHover === 'boolean') {
                         webPartnersHideCaptionUntilHover = data.webPartnersHideCaptionUntilHover;
                     }
+                    if (typeof data.webPartnersHideCaptionCompletely === 'boolean') {
+                        webPartnersHideCaptionCompletely = data.webPartnersHideCaptionCompletely;
+                    }
                     if (typeof data.webPartnersShowTopSlider === 'boolean') {
                         webPartnersShowTopSlider = data.webPartnersShowTopSlider;
                     }
@@ -8768,6 +8798,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             partnersSectionEnabled = false;
             projectPartners = [];
             webPartnersHideCaptionUntilHover = false;
+            webPartnersHideCaptionCompletely = false;
             webPartnersShowTopSlider = false;
             webPartnersSliderVisibility = createDefaultWebPartnersSliderVisibility(false, true);
             sponsorsHideBadgesUntilHover = false;
@@ -8830,6 +8861,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     partnersSectionEnabled,
                     projectPartners,
                     webPartnersHideCaptionUntilHover,
+                    webPartnersHideCaptionCompletely,
                     webPartnersShowTopSlider,
                     webPartnersSliderVisibility,
                     sponsorsHideBadgesUntilHover,
@@ -14752,16 +14784,24 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const previewCard = document.getElementById('admin-web-partners-preview-card');
             const statusEl = document.getElementById('web-partners-hover-mode-status');
             const btnEl = document.getElementById('btn-toggle-web-partners-hover-mode');
+            const alwaysStatusEl = document.getElementById('web-partners-hide-caption-always-status');
+            const alwaysBtnEl = document.getElementById('btn-toggle-web-partners-hide-caption-always');
             const hintEl = document.getElementById('admin-web-partners-preview-hint');
 
+            const hideAlways = !!webPartnersHideCaptionCompletely;
+            const hideUntilHover = !hideAlways && !!webPartnersHideCaptionUntilHover;
+
             if (publicSection) {
-                publicSection.classList.toggle('partner-slider-hover-caption', !!webPartnersHideCaptionUntilHover);
+                publicSection.classList.toggle('partner-slider-hide-caption-always', hideAlways);
+                publicSection.classList.toggle('partner-slider-hover-caption', hideUntilHover);
             }
             if (publicTopSection) {
-                publicTopSection.classList.toggle('partner-slider-hover-caption', !!webPartnersHideCaptionUntilHover);
+                publicTopSection.classList.toggle('partner-slider-hide-caption-always', hideAlways);
+                publicTopSection.classList.toggle('partner-slider-hover-caption', hideUntilHover);
             }
             if (previewCard) {
-                previewCard.classList.toggle('partner-slider-hover-caption', !!webPartnersHideCaptionUntilHover);
+                previewCard.classList.toggle('partner-slider-hide-caption-always', hideAlways);
+                previewCard.classList.toggle('partner-slider-hover-caption', hideUntilHover);
             }
             if (statusEl) {
                 if (webPartnersHideCaptionUntilHover) {
@@ -14781,10 +14821,30 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     btnEl.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Aktivovat skrytí popisku';
                 }
             }
+            if (alwaysStatusEl) {
+                if (hideAlways) {
+                    alwaysStatusEl.textContent = 'Aktivní – pouze loga';
+                    alwaysStatusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                } else {
+                    alwaysStatusEl.textContent = 'Neaktivní';
+                    alwaysStatusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+                }
+            }
+            if (alwaysBtnEl) {
+                if (hideAlways) {
+                    alwaysBtnEl.className = 'w-full md:w-auto shrink-0 px-5 py-3 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow';
+                    alwaysBtnEl.innerHTML = '<i class="fa-solid fa-eye"></i> Povolit popisek při najetí myší';
+                } else {
+                    alwaysBtnEl.className = 'w-full md:w-auto shrink-0 px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow';
+                    alwaysBtnEl.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Vypnout popisek při najetí myší';
+                }
+            }
             if (hintEl) {
-                hintEl.textContent = webPartnersHideCaptionUntilHover
-                    ? 'Speciální režim AKTIVNÍ – najetím myší na náhled zobrazíte textový popisek'
-                    : 'Takto uvidí loga diváci na spodu webu pod žebříčky';
+                hintEl.textContent = hideAlways
+                    ? 'Režim ČISTÁ LOGA AKTIVNÍ – textový popisek se nezobrazí ani po najetí myší'
+                    : (webPartnersHideCaptionUntilHover
+                        ? 'Speciální režim AKTIVNÍ – najetím myší na náhled zobrazíte textový popisek'
+                        : 'Takto uvidí loga diváci na spodu webu pod žebříčky');
             }
         }
 
@@ -14916,6 +14976,25 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 );
             } else {
                 webPartnersHideCaptionUntilHover = prevState;
+                updateWebPartnersHoverCaptionUI();
+                showModal("Chyba databáze Firebase", `Změna nastavení slideru se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function toggleWebPartnersHideCaptionCompletely() {
+            const prevState = webPartnersHideCaptionCompletely;
+            webPartnersHideCaptionCompletely = !webPartnersHideCaptionCompletely;
+            updateWebPartnersHoverCaptionUI();
+            const res = await saveData();
+            if (res.ok) {
+                showModal(
+                    "Nastavení slideru uloženo",
+                    webPartnersHideCaptionCompletely
+                        ? "Funkce byla ZAPNUTA. Textový popisek nad běžícím sliderem log partnerů se nyní nezobrazuje ani při najetí myší – divákům běží čistě jen loga."
+                        : "Funkce byla VYPNUTA. Textový popisek nad běžícím sliderem se opět řídí standardním nastavením (nebo zobrazením při najetí myší)."
+                );
+            } else {
+                webPartnersHideCaptionCompletely = prevState;
                 updateWebPartnersHoverCaptionUI();
                 showModal("Chyba databáze Firebase", `Změna nastavení slideru se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
             }
@@ -26416,7 +26495,7 @@ Pravidla:
         }
 
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
+            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -26445,6 +26524,9 @@ Pravidla:
                     }
                     if (typeof data.webPartnersHideCaptionUntilHover === 'boolean') {
                         webPartnersHideCaptionUntilHover = data.webPartnersHideCaptionUntilHover;
+                    }
+                    if (typeof data.webPartnersHideCaptionCompletely === 'boolean') {
+                        webPartnersHideCaptionCompletely = data.webPartnersHideCaptionCompletely;
                     }
                     if (typeof data.webPartnersShowTopSlider === 'boolean') {
                         webPartnersShowTopSlider = data.webPartnersShowTopSlider;
