@@ -1006,6 +1006,29 @@
             <div id="emtb-detail-panel" class="hidden space-y-5 sm:space-y-6"></div>
         </section>
 
+        <!-- VIEW: PUBLIC PARTNERS (General Partners & Project Supporters) -->
+        <section id="view-partners" class="hidden space-y-6 sm:space-y-8">
+            <div class="bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0f172a] rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl border border-amber-400/30 relative overflow-hidden">
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="space-y-2.5 max-w-3xl">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[11px] font-black uppercase tracking-wider">
+                            <i class="fa-solid fa-handshake"></i>
+                            <span data-i18n="partners_page_badge">Oficiální podpora seriálu 2027</span>
+                        </span>
+                        <h2 class="text-xl sm:text-3xl font-black text-white tracking-tight" data-i18n="partners_page_title">
+                            Partneři
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="partners_page_subtitle">
+                            Generální partneři, oficiální partneři a podporovatelé projektu Central Europe e-MTB Tour 2027.
+                        </p>
+                    </div>
+                    <div id="public-partners-stats-pill" class="flex flex-wrap items-center gap-2 shrink-0"></div>
+                </div>
+            </div>
+
+            <div id="public-partners-content" class="space-y-8"></div>
+        </section>
+
         <!-- VIEW: PUBLIC -->
         <section id="view-public" class="space-y-4">
             <!-- Public Top Running Website Partners Logo Slider (Left to Right, Optional Toggle) -->
@@ -2920,6 +2943,137 @@
                         </div>
                         <div id="admin-web-partners-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                     </div>
+
+                    <!-- NEW FEATURE: Dedicated Public "Partneři" Section under Main Menu (General Partners + Classic Supporters) -->
+                    <div id="admin-project-partners-module" class="pt-6 mt-4 border-t-2 border-amber-400/25 space-y-5">
+                        <!-- Activation / Deactivation Bar -->
+                        <div class="bg-gradient-to-br from-amber-950/25 via-[#0f172a] to-slate-950 border border-amber-400/35 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <h4 class="text-sm sm:text-base font-black text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-handshake text-amber-400"></i>
+                                        Nová sekce pro diváky: „Partneři“ pod Hlavním menu (Generální &amp; klasický partner)
+                                    </h4>
+                                    <span id="partners-section-enabled-status" class="text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+                                        Neaktivní
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Po aktivaci se divákům pod tlačítkem <strong class="text-amber-300">☰ Hlavní menu</strong> automaticky zobrazí nová sekce <strong class="text-white">Partneři</strong>. První uvidí výrazně prezentovaného <strong class="text-amber-300">Generálního partnera</strong> a hned pod ním postupně seřazené ostatní <strong class="text-sky-300">partnery a podporovatele projektu</strong> včetně prokliků na jejich weby.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button type="button" onclick="switchMainTab('partners')" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/35 font-black rounded-xl text-xs uppercase tracking-wider transition inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-eye"></i> Náhled sekce Partneři
+                                </button>
+                                <button type="button" id="btn-toggle-partners-section-enabled" onclick="togglePartnersSectionEnabled()" class="px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow">
+                                    <i class="fa-solid fa-power-off"></i> Aktivovat sekci Partneři
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Add / Edit General or Classic Partner Form -->
+                        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h5 class="text-sm font-black text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-crown text-amber-400"></i>
+                                    Přidat nebo upravit partnera pro sekci „Partneři“
+                                </h5>
+                                <span id="project-partner-edit-badge" class="hidden text-xs font-black bg-amber-400/20 text-amber-300 border border-amber-400/40 px-3 py-1 rounded-full">
+                                    Režim úpravy partnera
+                                </span>
+                            </div>
+
+                            <input type="hidden" id="edit-project-partner-id" value="">
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div>
+                                    <label for="new-project-partner-tier" class="block text-xs uppercase font-black text-amber-300 mb-1.5">Úroveň partnera *</label>
+                                    <select id="new-project-partner-tier" onchange="updateProjectPartnerLogoPreview()" class="w-full bg-slate-800 border border-amber-400/45 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                        <option value="general">★ Generální partner (první nahoře)</option>
+                                        <option value="partner" selected>Partner / podporovatel projektu</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="new-project-partner-name" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Název partnera *</label>
+                                    <input type="text" id="new-project-partner-name" oninput="updateProjectPartnerLogoPreview()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. Bosch eBike Systems, Crussis">
+                                </div>
+                                <div>
+                                    <label for="new-project-partner-website" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Odkaz na web partnera</label>
+                                    <input type="url" id="new-project-partner-website" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-medium focus:border-amber-400 outline-none" placeholder="https://www.partner.cz">
+                                </div>
+                                <div>
+                                    <label for="new-project-partner-bg" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Pozadí karty loga</label>
+                                    <select id="new-project-partner-bg" onchange="updateProjectPartnerLogoPreview()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
+                                        <option value="dark">Tmavé pozadí (pro světlá / barevná loga)</option>
+                                        <option value="light">Světlé / bílé pozadí (pro tmavá / černá loga)</option>
+                                    </select>
+                                </div>
+
+                                <div class="md:col-span-2 lg:col-span-4">
+                                    <label for="new-project-partner-desc" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Krátký popisek / role podpory (volitelné)</label>
+                                    <input type="text" id="new-project-partner-desc" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-medium focus:border-amber-400 outline-none" placeholder="např. Generální partner seriálu Central Europe e-MTB Tour 2027 • Oficiální technologický partner">
+                                </div>
+
+                                <div class="md:col-span-2 lg:col-span-3 space-y-2">
+                                    <label for="new-project-partner-logo-url" class="block text-xs uppercase font-black text-slate-400">URL obrázku loga NEBO nahrajte logo z disku *</label>
+                                    <input type="text" id="new-project-partner-logo-url" oninput="updateProjectPartnerLogoPreview()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-medium focus:border-amber-400 outline-none" placeholder="https://... (PNG, SVG, WebP, JPG) nebo použijte tlačítko Nahrát logo níže">
+                                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                                        <label class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 font-black rounded-xl text-xs transition flex items-center gap-2 cursor-pointer shadow-sm">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i> Nahrát logo ze souboru
+                                            <input type="file" id="new-project-partner-file" accept="image/*" onchange="handleProjectPartnerFileUpload(event)" class="hidden">
+                                        </label>
+                                        <span id="new-project-partner-file-info" class="text-[11px] text-slate-400 font-medium">Podporuje SVG, PNG, WebP i JPG – automatická optimalizace pro Firebase.</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col justify-between">
+                                    <label class="block text-xs uppercase font-black text-slate-400 mb-1.5">Náhled loga</label>
+                                    <div id="new-project-partner-preview" class="h-24 rounded-2xl border border-dashed border-slate-700 bg-slate-900/70 flex items-center justify-center p-3 overflow-hidden">
+                                        <span class="text-xs text-slate-500 italic">Zde se zobrazí náhled loga</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <button type="button" onclick="addOrUpdateProjectPartner()" id="btn-save-project-partner" class="w-full sm:w-auto px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition">
+                                    Přidat partnera do sekce Partneři
+                                </button>
+                                <button type="button" onclick="cancelEditProjectPartner()" id="btn-cancel-edit-project-partner" class="hidden w-full sm:w-auto px-5 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs uppercase tracking-wider transition">
+                                    Zrušit úpravu
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Grouped List of General Partners & Classic Supporters -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <h5 class="text-sm font-black text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-layer-group text-amber-400"></i>
+                                    Správa partnerů v sekci „Partneři“ (pořadí zobrazení divákům)
+                                </h5>
+                                <span id="admin-project-partners-count" class="text-xs font-bold text-slate-400"></span>
+                            </div>
+
+                            <!-- Tier 1: General Partners -->
+                            <div class="space-y-2.5">
+                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-amber-300">
+                                    <i class="fa-solid fa-crown"></i>
+                                    <span>1. Generální partneři (zobrazeni jako první nahoře)</span>
+                                </div>
+                                <div id="admin-project-partners-general-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                            </div>
+
+                            <!-- Tier 2: Classic Partners & Supporters -->
+                            <div class="space-y-2.5 pt-2">
+                                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-sky-300">
+                                    <i class="fa-solid fa-handshake"></i>
+                                    <span>2. Ostatní partneři &amp; podporovatelé projektu (řazeni postupně pod generálním partnerem)</span>
+                                </div>
+                                <div id="admin-project-partners-supporters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Admin Sub-Content: Manage Calendar -->
@@ -3130,6 +3284,7 @@
                                 <select id="new-footer-link-internal" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
                                     <option value="registration">Registrace (PDF formulář)</option>
                                     <option value="emtb">eMTB (Speciály &amp; recenze)</option>
+                                    <option value="partners">Partneři (Generální &amp; podporovatelé)</option>
                                     <option value="rules">Pravidla bodování</option>
                                     <option value="news">News &amp; Novinky</option>
                                     <option value="leaderboards">Žebříčky (Tours)</option>
@@ -3365,6 +3520,7 @@
                                     <select id="new-header-menu-internal" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none">
                                         <option value="registration">Registrace (PDF formulář)</option>
                                         <option value="emtb">eMTB (Speciály &amp; recenze)</option>
+                                        <option value="partners">Partneři (Generální &amp; podporovatelé)</option>
                                         <option value="rules">Pravidla bodování</option>
                                         <option value="admin">Administrace</option>
                                         <option value="news">News &amp; Novinky</option>
@@ -6273,7 +6429,20 @@
                 emtb_mode_stock_badge: "Sériový",
                 emtb_mode_tuned_badge: "Závodní tuning",
                 emtb_tuned_no_data: "Sériový základ (tuning zatím nebyl zadán)",
-                emtb_no_extender_rule: "Hodnocení bez extenderu • na závodech zakázány"
+                emtb_no_extender_rule: "Hodnocení bez extenderu • na závodech zakázány",
+                nav_partners: "Partneři",
+                partners_page_badge: "Oficiální podpora seriálu 2027",
+                partners_page_title: "Partneři",
+                partners_page_subtitle: "Generální partneři, oficiální partneři a podporovatelé projektu Central Europe e-MTB Tour 2027.",
+                partners_general_title_single: "Generální partner",
+                partners_general_title_plural: "Generální partneři",
+                partners_general_badge: "Generální partner",
+                partners_supporters_title: "Partneři a podporovatelé projektu",
+                partners_supporters_badge: "Partner projektu",
+                partners_visit_website: "Navštívit web partnera",
+                partners_empty_state: "Sekce Partneři se právě připravuje. Již brzy zde představíme generálního partnera a podporovatele projektu.",
+                partners_count_general: "{count}× Generální partner",
+                partners_count_supporters: "{count}× Partner projektu"
             },
             sk: {
                 sub_leaderboards: "Rebríčky (Tours)",
@@ -6571,7 +6740,20 @@
                 emtb_mode_stock_badge: "Sériový",
                 emtb_mode_tuned_badge: "Závodný tuning",
                 emtb_tuned_no_data: "Sériový základ (tuning zatiaľ nebol zadaný)",
-                emtb_no_extender_rule: "Hodnotenie bez extenderu • na pretekoch zakázané"
+                emtb_no_extender_rule: "Hodnotenie bez extenderu • na pretekoch zakázané",
+                nav_partners: "Partneri",
+                partners_page_badge: "Oficiálna podpora seriálu 2027",
+                partners_page_title: "Partneri",
+                partners_page_subtitle: "Generálni partneri, oficiálni partneri a podporovatelia projektu Central Europe e-MTB Tour 2027.",
+                partners_general_title_single: "Generálny partner",
+                partners_general_title_plural: "Generálni partneri",
+                partners_general_badge: "Generálny partner",
+                partners_supporters_title: "Partneri a podporovatelia projektu",
+                partners_supporters_badge: "Partner projektu",
+                partners_visit_website: "Navštíviť web partnera",
+                partners_empty_state: "Sekcia Partneri sa práve pripravuje. Už čoskoro tu predstavíme generálneho partnera a podporovateľov projektu.",
+                partners_count_general: "{count}× Generálny partner",
+                partners_count_supporters: "{count}× Partner projektu"
             },
             pl: {
                 sub_leaderboards: "Rankingi (Tours)",
@@ -6882,7 +7064,20 @@
                 emtb_mode_stock_badge: "Seryjny",
                 emtb_mode_tuned_badge: "Tuning wyścigowy",
                 emtb_tuned_no_data: "Wersja seryjna (brak wprowadzonego tuningu)",
-                emtb_no_extender_rule: "Ocena bez extendera • zakazane na wyścigach"
+                emtb_no_extender_rule: "Ocena bez extendera • zakazane na wyścigach",
+                nav_partners: "Partnerzy",
+                partners_page_badge: "Oficjalne wsparcie cyklu 2027",
+                partners_page_title: "Partnerzy",
+                partners_page_subtitle: "Partnerzy generalni, oficjalni partnerzy i podmioty wspierające projekt Central Europe e-MTB Tour 2027.",
+                partners_general_title_single: "Partner generalny",
+                partners_general_title_plural: "Partnerzy generalni",
+                partners_general_badge: "Partner generalny",
+                partners_supporters_title: "Partnerzy i wspierający projekt",
+                partners_supporters_badge: "Partner projektu",
+                partners_visit_website: "Odwiedź stronę partnera",
+                partners_empty_state: "Sekcja Partnerzy jest w przygotowaniu. Wkrótce zaprezentujemy tu partnera generalnego i wspierających projekt.",
+                partners_count_general: "{count}× Partner generalny",
+                partners_count_supporters: "{count}× Partner projektu"
             },
             de: {
                 sub_leaderboards: "Ranglisten (Tours)",
@@ -7193,7 +7388,20 @@
                 emtb_mode_stock_badge: "Serie",
                 emtb_mode_tuned_badge: "Race-Tuning",
                 emtb_tuned_no_data: "Serienzustand (noch kein Race-Tuning hinterlegt)",
-                emtb_no_extender_rule: "Bewertung ohne Extender • im Rennen verboten"
+                emtb_no_extender_rule: "Bewertung ohne Extender • im Rennen verboten",
+                nav_partners: "Partner",
+                partners_page_badge: "Offizielle Serien-Unterstützung 2027",
+                partners_page_title: "Partner",
+                partners_page_subtitle: "Generalpartner, offizielle Partner und Unterstützer des Projekts Central Europe e-MTB Tour 2027.",
+                partners_general_title_single: "Generalpartner",
+                partners_general_title_plural: "Generalpartner",
+                partners_general_badge: "Generalpartner",
+                partners_supporters_title: "Partner & Projektunterstützer",
+                partners_supporters_badge: "Projektpartner",
+                partners_visit_website: "Partner-Website besuchen",
+                partners_empty_state: "Der Bereich Partner wird gerade vorbereitet. In Kürze stellen wir hier unseren Generalpartner und die Projektunterstützer vor.",
+                partners_count_general: "{count}× Generalpartner",
+                partners_count_supporters: "{count}× Projektpartner"
             },
             en: {
                 sub_leaderboards: "Leaderboards (Tours)",
@@ -7504,7 +7712,20 @@
                 emtb_mode_stock_badge: "Stock",
                 emtb_mode_tuned_badge: "Race Tuning",
                 emtb_tuned_no_data: "Stock spec (no race tuning entered yet)",
-                emtb_no_extender_rule: "Rated without extender • banned in races"
+                emtb_no_extender_rule: "Rated without extender • banned in races",
+                nav_partners: "Partners",
+                partners_page_badge: "Official Series Support 2027",
+                partners_page_title: "Partners",
+                partners_page_subtitle: "General partners, official partners, and project supporters of Central Europe e-MTB Tour 2027.",
+                partners_general_title_single: "General Partner",
+                partners_general_title_plural: "General Partners",
+                partners_general_badge: "General Partner",
+                partners_supporters_title: "Partners & Project Supporters",
+                partners_supporters_badge: "Project Partner",
+                partners_visit_website: "Visit partner website",
+                partners_empty_state: "The Partners section is currently being prepared. Our General Partner and project supporters will be introduced here soon.",
+                partners_count_general: "{count}× General Partner",
+                partners_count_supporters: "{count}× Project Partner"
             }
         };
 
@@ -7543,6 +7764,7 @@
                 virtual_leaderboards: { defaults: ['žebříčky (virtual)'], key: 'sub_virtual_leaderboards' },
                 race_results: { defaults: ['výsledky dle závodů'], key: 'sub_race_results' },
                 emtb: { defaults: ['emtb', 'emtb (speciály & recenze)'], key: 'nav_emtb' },
+                partners: { defaults: ['partneři', 'partneri', 'partneři (generální & podporovatelé)', 'partneři projektu'], key: 'nav_partners' },
                 video: { defaults: ['prezentační video'], key: 'menu_promo_video' }
             };
             if (target === 'registration' && norm === 'registrace') {
@@ -7644,6 +7866,7 @@
             }
             if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
             if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
+            if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
             if (typeof renderHeaderMainMenu === 'function') renderHeaderMainMenu(headerConfig);
         }
 
@@ -8035,6 +8258,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         let calendar = defaultCalendar;
         let ageCategories = defaultAgeCategories.map(c => ({ ...c }));
         let webPartners = [];
+        let partnersSectionEnabled = false;
+        let projectPartners = [];
         let webPartnersHideCaptionUntilHover = false;
         let webPartnersShowTopSlider = false;
         const webPartnersSliderSections = [
@@ -8368,6 +8593,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (data.calendar && Array.isArray(data.calendar)) calendar = data.calendar;
                     if (Array.isArray(data.ageCategories)) ageCategories = data.ageCategories;
                     if (Array.isArray(data.webPartners)) webPartners = data.webPartners;
+                    if (typeof data.partnersSectionEnabled === 'boolean') {
+                        partnersSectionEnabled = data.partnersSectionEnabled;
+                    }
+                    if (Array.isArray(data.projectPartners)) {
+                        projectPartners = data.projectPartners;
+                    }
                     if (typeof data.webPartnersHideCaptionUntilHover === 'boolean') {
                         webPartnersHideCaptionUntilHover = data.webPartnersHideCaptionUntilHover;
                     }
@@ -8486,6 +8717,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderFooter();
                 if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
                 if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
+                if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
                 if (!document.getElementById('view-admin').classList.contains('hidden')) {
                     const activeEl = document.activeElement;
                     const isEditingIn = (containerId) => {
@@ -8504,6 +8736,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (!isEditingIn('admin-sponsors-teams-grid')) renderAdminSponsorsTeams();
                     if (!isEditingIn('admin-sponsors-riders-grid')) renderAdminSponsorsRiders();
                     renderAdminWebPartnersGrid();
+                    if (!isEditingIn('admin-project-partners-module') && typeof renderAdminProjectPartnersPanel === 'function') renderAdminProjectPartnersPanel();
                     if (!isEditingIn('admin-sub-header')) renderAdminHeaderEditor();
                     if (!isEditingIn('admin-sub-footer')) renderAdminFooterEditor();
                     if (!isEditingIn('admin-sub-background')) renderAdminBackgroundEditor();
@@ -8532,6 +8765,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             calendar = defaultCalendar.map(c => ({ ...c }));
             ageCategories = defaultAgeCategories.map(c => ({ ...c }));
             webPartners = [];
+            partnersSectionEnabled = false;
+            projectPartners = [];
             webPartnersHideCaptionUntilHover = false;
             webPartnersShowTopSlider = false;
             webPartnersSliderVisibility = createDefaultWebPartnersSliderVisibility(false, true);
@@ -8574,6 +8809,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             renderFooter();
             if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
             if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
+            if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
         };
 
         async function saveData() {
@@ -8591,6 +8827,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     calendar,
                     ageCategories,
                     webPartners,
+                    partnersSectionEnabled,
+                    projectPartners,
                     webPartnersHideCaptionUntilHover,
                     webPartnersShowTopSlider,
                     webPartnersSliderVisibility,
@@ -8740,6 +8978,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (regView) regView.classList.add('hidden');
             const emtbView = document.getElementById('view-emtb');
             if (emtbView) emtbView.classList.add('hidden');
+            const partnersView = document.getElementById('view-partners');
+            if (partnersView) partnersView.classList.add('hidden');
             document.getElementById('view-public').classList.add('hidden');
             document.getElementById('view-admin').classList.add('hidden');
             document.getElementById('public-subnav').classList.add('hidden');
@@ -8786,6 +9026,11 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (typeof renderPublicEmtbView === 'function') {
                     renderPublicEmtbView();
                 }
+            } else if (tab === 'partners') {
+                if (partnersView) partnersView.classList.remove('hidden');
+                if (typeof renderPublicPartnersView === 'function') {
+                    renderPublicPartnersView();
+                }
             } else if (tab === 'rules') {
                 document.getElementById('view-rules').classList.remove('hidden');
                 setActiveMainBtn('btn-tab-rules');
@@ -8812,6 +9057,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderAdminTeamsGrid();
                 renderAdminSponsorsSection();
                 renderAdminWebPartnersGrid();
+                if (typeof renderAdminProjectPartnersPanel === 'function') {
+                    renderAdminProjectPartnersPanel();
+                }
                 renderAdminBrandFlagsTable();
                 renderAdminHeaderEditor();
                 renderAdminFooterEditor();
@@ -9021,6 +9269,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (sub === 'web-partners') {
                 renderAdminWebPartnersGrid();
                 renderWebPartnersSlider();
+                if (typeof renderAdminProjectPartnersPanel === 'function') renderAdminProjectPartnersPanel();
             }
             if (sub === 'calendar') renderAdminCalendarTable();
             if (sub === 'video') updateHeroVideoPlayer();
@@ -14737,9 +14986,569 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             }
         }
 
+        // ============================================================
+        // PROJECT PARTNERS SECTION (Main Menu "Partneři": General Partners + Classic Supporters)
+        // ============================================================
+        function normalizeProjectPartnerItem(item, idx = 0) {
+            const src = (item && typeof item === 'object') ? item : {};
+            return {
+                id: String(src.id || `pp_${Date.now()}_${idx}`),
+                tier: src.tier === 'general' ? 'general' : 'partner',
+                name: String(src.name || '').trim() || `Partner ${idx + 1}`,
+                logoUrl: normalizeLogoUrl(src.logoUrl || ''),
+                website: normalizeRaceWebsiteUrl(src.website || ''),
+                description: String(src.description || '').trim(),
+                bgStyle: src.bgStyle === 'light' ? 'light' : 'dark'
+            };
+        }
+
+        function getSortedProjectPartners() {
+            const list = Array.isArray(projectPartners)
+                ? projectPartners.map((item, idx) => normalizeProjectPartnerItem(item, idx))
+                : [];
+            const general = list.filter(p => p.tier === 'general');
+            const supporters = list.filter(p => p.tier !== 'general');
+            return { general, supporters, all: [...general, ...supporters] };
+        }
+
+        function handleProjectPartnerFileUpload(event) {
+            const file = event.target?.files?.[0];
+            if (!file) return;
+            if (!file.type || !file.type.startsWith('image/')) {
+                showModal("Chyba", "Vyberte prosím platný obrázek loga (PNG, JPG, WebP nebo SVG).");
+                event.target.value = '';
+                return;
+            }
+
+            const infoEl = document.getElementById('new-project-partner-file-info');
+            const urlInput = document.getElementById('new-project-partner-logo-url');
+            if (infoEl) infoEl.textContent = `Optimalizuji logo "${file.name}"…`;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const rawDataUrl = e.target.result;
+                if (file.type === 'image/svg+xml' && rawDataUrl.length <= 75000) {
+                    if (urlInput) urlInput.value = rawDataUrl;
+                    if (infoEl) infoEl.textContent = `Načteno SVG logo (${Math.round(rawDataUrl.length / 1024)} KB) ✓`;
+                    updateProjectPartnerLogoPreview();
+                    event.target.value = '';
+                    return;
+                }
+
+                const img = new Image();
+                img.onload = function() {
+                    const maxW = 640;
+                    const maxH = 280;
+                    const scale = Math.min(1, maxW / img.width, maxH / img.height);
+                    const targetW = Math.max(1, Math.round(img.width * scale));
+                    const targetH = Math.max(1, Math.round(img.height * scale));
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, targetW, targetH);
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                    let optimized = canvas.toDataURL('image/webp', 0.88);
+                    if (!optimized.startsWith('data:image/webp')) {
+                        optimized = canvas.toDataURL('image/png');
+                    }
+                    if (optimized.length > 160000) {
+                        optimized = canvas.toDataURL('image/webp', 0.68);
+                    }
+                    if (urlInput) urlInput.value = optimized;
+                    if (infoEl) {
+                        const kb = Math.max(1, Math.round((optimized.length * 0.75) / 1024));
+                        infoEl.textContent = `Logo optimalizováno (${targetW}×${targetH} px, cca ${kb} KB) ✓`;
+                    }
+                    updateProjectPartnerLogoPreview();
+                    event.target.value = '';
+                };
+                img.onerror = function() {
+                    showModal("Chyba", "Nepodařilo se načíst vybraný obrázek loga.");
+                    event.target.value = '';
+                };
+                img.src = rawDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateProjectPartnerLogoPreview() {
+            const previewEl = document.getElementById('new-project-partner-preview');
+            if (!previewEl) return;
+            const nameVal = (document.getElementById('new-project-partner-name')?.value || '').trim() || 'Partner';
+            const rawUrl = document.getElementById('new-project-partner-logo-url')?.value || '';
+            const bgStyle = document.getElementById('new-project-partner-bg')?.value || 'dark';
+            const tier = document.getElementById('new-project-partner-tier')?.value || 'partner';
+            const safeLogo = normalizeLogoUrl(rawUrl);
+
+            const borderClass = tier === 'general' ? 'border-amber-400/70 ring-1 ring-amber-400/30' : (bgStyle === 'light' ? 'border-slate-300' : 'border-slate-700');
+            previewEl.className = bgStyle === 'light'
+                ? `h-24 rounded-2xl border ${borderClass} bg-white flex items-center justify-center p-2 overflow-hidden shadow-inner`
+                : `h-24 rounded-2xl border ${borderClass} bg-slate-900/90 flex items-center justify-center p-2 overflow-hidden shadow-inner`;
+
+            if (!safeLogo) {
+                previewEl.innerHTML = `<span class="text-xs text-slate-500 italic">Zde se zobrazí náhled loga</span>`;
+                return;
+            }
+            previewEl.innerHTML = `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(nameVal)}" class="w-full h-full object-contain rounded-xl" onerror="this.outerHTML='<span class=&quot;text-xs text-red-400 font-bold&quot;>Obrázek se nepodařilo načíst</span>'">`;
+        }
+
+        function updatePartnersSectionToggleUI() {
+            const statusEl = document.getElementById('partners-section-enabled-status');
+            const btnEl = document.getElementById('btn-toggle-partners-section-enabled');
+            const isActive = !!partnersSectionEnabled;
+
+            if (statusEl) {
+                if (isActive) {
+                    statusEl.textContent = 'Aktivní v Hlavním menu';
+                    statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                } else {
+                    statusEl.textContent = 'Neaktivní';
+                    statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+                }
+            }
+            if (btnEl) {
+                if (isActive) {
+                    btnEl.className = 'px-5 py-3 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow';
+                    btnEl.innerHTML = '<i class="fa-solid fa-power-off"></i> Deaktivovat sekci Partneři';
+                } else {
+                    btnEl.className = 'px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow';
+                    btnEl.innerHTML = '<i class="fa-solid fa-power-off"></i> Aktivovat sekci Partneři';
+                }
+            }
+        }
+
+        async function togglePartnersSectionEnabled() {
+            const prevState = !!partnersSectionEnabled;
+            partnersSectionEnabled = !prevState;
+            updatePartnersSectionToggleUI();
+            if (typeof renderHeaderMainMenu === 'function') renderHeaderMainMenu(headerConfig);
+            renderPublicPartnersView();
+
+            const res = await saveData();
+            if (res.ok) {
+                showModal(
+                    "Nastavení sekce Partneři uloženo",
+                    partnersSectionEnabled
+                        ? "Sekce „Partneři“ byla AKTIVOVÁNA. Diváci ji nyní najdou pod tlačítkem ☰ Hlavní menu (první Generální partner, pod ním ostatní partneři projektu)."
+                        : "Sekce „Partneři“ byla DEAKTIVOVÁNA a skryta z tlačítka ☰ Hlavní menu. Vaše uložená loga partnerů zůstávají zachována."
+                );
+            } else {
+                partnersSectionEnabled = prevState;
+                updatePartnersSectionToggleUI();
+                if (typeof renderHeaderMainMenu === 'function') renderHeaderMainMenu(headerConfig);
+                showModal("Chyba databáze Firebase", `Změna aktivace sekce Partneři se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function addOrUpdateProjectPartner() {
+            const editIdEl = document.getElementById('edit-project-partner-id');
+            const tierEl = document.getElementById('new-project-partner-tier');
+            const nameEl = document.getElementById('new-project-partner-name');
+            const websiteEl = document.getElementById('new-project-partner-website');
+            const bgEl = document.getElementById('new-project-partner-bg');
+            const descEl = document.getElementById('new-project-partner-desc');
+            const logoUrlEl = document.getElementById('new-project-partner-logo-url');
+
+            const editId = editIdEl ? editIdEl.value.trim() : '';
+            const tier = tierEl && tierEl.value === 'general' ? 'general' : 'partner';
+            const name = nameEl ? nameEl.value.trim() : '';
+            const website = websiteEl ? normalizeRaceWebsiteUrl(websiteEl.value) : '';
+            const bgStyle = bgEl && bgEl.value === 'light' ? 'light' : 'dark';
+            const description = descEl ? descEl.value.trim() : '';
+            const logoUrl = logoUrlEl ? normalizeLogoUrl(logoUrlEl.value) : '';
+
+            if (!name) {
+                showModal("Chyba", "Zadejte prosím název partnera!");
+                return;
+            }
+            if (!logoUrl) {
+                showModal("Chyba", "Nahrajte prosím obrázek loga nebo vložte platnou URL adresu obrázku!");
+                return;
+            }
+
+            if (!Array.isArray(projectPartners)) projectPartners = [];
+            const prevList = projectPartners.map(p => ({ ...p }));
+
+            if (editId) {
+                const existing = projectPartners.find(p => p.id === editId);
+                if (existing) {
+                    existing.tier = tier;
+                    existing.name = name;
+                    existing.website = website;
+                    existing.bgStyle = bgStyle;
+                    existing.description = description;
+                    existing.logoUrl = logoUrl;
+                }
+            } else {
+                projectPartners.push({
+                    id: 'pp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    tier,
+                    name,
+                    website,
+                    bgStyle,
+                    description,
+                    logoUrl
+                });
+            }
+
+            const estimatedBytes = JSON.stringify({ teams, riders, calendar, ageCategories, webPartners, projectPartners, raceResults }).length;
+            if (estimatedBytes > 920000) {
+                projectPartners = prevList;
+                showModal("Limit velikosti Firebase", "Celková velikost nahraných obrázků se blíží limitu databáze (1 MB). Pro další loga prosím použijte URL odkaz na obrázek.");
+                return;
+            }
+
+            cancelEditProjectPartner();
+            renderAdminProjectPartnersPanel();
+            renderPublicPartnersView();
+            const res = await saveData();
+            if (res.ok) {
+                const tierLabel = tier === 'general' ? 'Generální partner' : 'Partner projektu';
+                showModal("Úspěch", editId ? `${tierLabel} „${name}“ byl aktualizován a uložen!` : `${tierLabel} „${name}“ byl přidán do sekce Partneři!`);
+            } else {
+                projectPartners = prevList;
+                renderAdminProjectPartnersPanel();
+                renderPublicPartnersView();
+                showModal("Chyba databáze Firebase", `Změna partnera se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        function editProjectPartner(id) {
+            const list = Array.isArray(projectPartners) ? projectPartners : [];
+            const p = list.find(item => item && item.id === id);
+            if (!p) return;
+            const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v ?? ''; };
+            setVal('edit-project-partner-id', p.id);
+            setVal('new-project-partner-tier', p.tier === 'general' ? 'general' : 'partner');
+            setVal('new-project-partner-name', p.name || '');
+            setVal('new-project-partner-website', p.website || '');
+            setVal('new-project-partner-bg', p.bgStyle === 'light' ? 'light' : 'dark');
+            setVal('new-project-partner-desc', p.description || '');
+            setVal('new-project-partner-logo-url', p.logoUrl || '');
+            const infoEl = document.getElementById('new-project-partner-file-info');
+            if (infoEl) infoEl.textContent = 'Můžete nahrát nové logo, změnit URL nebo ponechat stávající.';
+            updateProjectPartnerLogoPreview();
+
+            const btnSave = document.getElementById('btn-save-project-partner');
+            const btnCancel = document.getElementById('btn-cancel-edit-project-partner');
+            const badge = document.getElementById('project-partner-edit-badge');
+            if (btnSave) btnSave.textContent = 'Uložit změny partnera';
+            if (btnCancel) btnCancel.classList.remove('hidden');
+            if (badge) badge.classList.remove('hidden');
+            const nameEl = document.getElementById('new-project-partner-name');
+            if (nameEl) nameEl.focus();
+        }
+
+        function cancelEditProjectPartner() {
+            const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v; };
+            setVal('edit-project-partner-id', '');
+            setVal('new-project-partner-tier', 'partner');
+            setVal('new-project-partner-name', '');
+            setVal('new-project-partner-website', '');
+            setVal('new-project-partner-bg', 'dark');
+            setVal('new-project-partner-desc', '');
+            setVal('new-project-partner-logo-url', '');
+            setVal('new-project-partner-file', '');
+            const infoEl = document.getElementById('new-project-partner-file-info');
+            if (infoEl) infoEl.textContent = 'Podporuje SVG, PNG, WebP i JPG – automatická optimalizace pro Firebase.';
+            const btnSave = document.getElementById('btn-save-project-partner');
+            const btnCancel = document.getElementById('btn-cancel-edit-project-partner');
+            const badge = document.getElementById('project-partner-edit-badge');
+            if (btnSave) btnSave.textContent = 'Přidat partnera do sekce Partneři';
+            if (btnCancel) btnCancel.classList.add('hidden');
+            if (badge) badge.classList.add('hidden');
+            updateProjectPartnerLogoPreview();
+        }
+
+        async function moveProjectPartner(id, direction) {
+            const sorted = getSortedProjectPartners();
+            const isGeneral = sorted.general.some(p => p.id === id);
+            const group = isGeneral ? sorted.general : sorted.supporters;
+            const idx = group.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            const targetIdx = idx + direction;
+            if (targetIdx < 0 || targetIdx >= group.length) return;
+            const prevList = projectPartners.map(p => ({ ...p }));
+            const tmp = group[idx];
+            group[idx] = group[targetIdx];
+            group[targetIdx] = tmp;
+            projectPartners = [...sorted.general, ...sorted.supporters];
+            renderAdminProjectPartnersPanel();
+            renderPublicPartnersView();
+            const res = await saveData();
+            if (!res.ok) {
+                projectPartners = prevList;
+                renderAdminProjectPartnersPanel();
+                renderPublicPartnersView();
+                showModal("Chyba databáze Firebase", `Změna pořadí partnerů se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function toggleProjectPartnerTier(id) {
+            if (!Array.isArray(projectPartners)) return;
+            const prevList = projectPartners.map(p => ({ ...p }));
+            const target = projectPartners.find(p => p && p.id === id);
+            if (!target) return;
+            target.tier = target.tier === 'general' ? 'partner' : 'general';
+            renderAdminProjectPartnersPanel();
+            renderPublicPartnersView();
+            const res = await saveData();
+            if (!res.ok) {
+                projectPartners = prevList;
+                renderAdminProjectPartnersPanel();
+                renderPublicPartnersView();
+                showModal("Chyba databáze Firebase", `Změna úrovně partnera se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function deleteProjectPartner(id) {
+            if (!Array.isArray(projectPartners)) return;
+            const p = projectPartners.find(item => item && item.id === id);
+            if (!p) return;
+            if (typeof confirm === 'function' && !confirm(`Opravdu chcete odstranit partnera „${p.name}“ ze sekce Partneři?`)) return;
+            const prevList = projectPartners.map(item => ({ ...item }));
+            if (document.getElementById('edit-project-partner-id')?.value === id) {
+                cancelEditProjectPartner();
+            }
+            projectPartners = projectPartners.filter(item => item && item.id !== id);
+            renderAdminProjectPartnersPanel();
+            renderPublicPartnersView();
+            const res = await saveData();
+            if (!res.ok) {
+                projectPartners = prevList;
+                renderAdminProjectPartnersPanel();
+                renderPublicPartnersView();
+                showModal("Chyba databáze Firebase", `Smazání partnera se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        function renderAdminProjectPartnersPanel() {
+            updatePartnersSectionToggleUI();
+            const countEl = document.getElementById('admin-project-partners-count');
+            const generalGrid = document.getElementById('admin-project-partners-general-grid');
+            const supportersGrid = document.getElementById('admin-project-partners-supporters-grid');
+            const { general, supporters, all } = getSortedProjectPartners();
+
+            if (countEl) {
+                countEl.textContent = `Celkem: ${all.length} (${general.length}× generální • ${supporters.length}× ostatní)`;
+            }
+
+            const renderTierCards = (gridEl, items, isGeneralTier) => {
+                if (!gridEl) return;
+                if (items.length === 0) {
+                    gridEl.innerHTML = isGeneralTier
+                        ? '<div class="col-span-full text-center text-xs text-slate-500 italic p-5 bg-[#0f172a] rounded-2xl border border-dashed border-amber-400/25">Zatím není vložen žádný generální partner. Vyberte výše úroveň „★ Generální partner“ a přidejte ho.</div>'
+                        : '<div class="col-span-full text-center text-xs text-slate-500 italic p-5 bg-[#0f172a] rounded-2xl border border-dashed border-slate-800">Zatím nejsou vloženi žádní další partneři a podporovatelé projektu.</div>';
+                    return;
+                }
+                gridEl.innerHTML = items.map((p, idx) => {
+                    const logoBoxClass = p.bgStyle === 'light'
+                        ? 'bg-white border-slate-300'
+                        : 'bg-slate-900/90 border-slate-700/80';
+                    const cardBorder = isGeneralTier
+                        ? 'border-amber-400/45 bg-gradient-to-br from-amber-950/20 via-[#0f172a] to-slate-950'
+                        : 'border-slate-800 bg-[#0f172a]';
+                    return `
+                        <div class="border ${cardBorder} rounded-2xl p-4 shadow-xl space-y-3 flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <div class="h-24 rounded-xl border ${logoBoxClass} flex items-center justify-center p-2 overflow-hidden">
+                                    ${p.logoUrl
+                                        ? `<img src="${escapeHtml(p.logoUrl)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain rounded-lg">`
+                                        : `<span class="text-xs font-black text-amber-400">${escapeHtml(p.name)}</span>`}
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <h6 class="font-black text-white text-sm truncate">${idx + 1}. ${escapeHtml(p.name)}</h6>
+                                        <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-lg border shrink-0 ${isGeneralTier ? 'bg-amber-400/20 text-amber-300 border-amber-400/40' : 'bg-sky-500/15 text-sky-300 border-sky-400/35'}">
+                                            ${isGeneralTier ? '★ Generální' : 'Partner'}
+                                        </span>
+                                    </div>
+                                    ${p.description ? `<p class="text-[11px] text-slate-400 line-clamp-2">${escapeHtml(p.description)}</p>` : ''}
+                                    ${p.website
+                                        ? `<a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1 truncate"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ${escapeHtml(p.website)}</a>`
+                                        : `<span class="text-[11px] text-slate-500 italic block">Bez odkazu na web</span>`}
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+                                <div class="flex items-center gap-1">
+                                    <button type="button" onclick="moveProjectPartner('${escapeHtml(p.id)}', -1)" ${idx === 0 ? 'disabled' : ''} title="Posunout dříve" class="px-2 py-1.5 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-35 disabled:cursor-not-allowed transition">
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                    </button>
+                                    <button type="button" onclick="moveProjectPartner('${escapeHtml(p.id)}', 1)" ${idx === items.length - 1 ? 'disabled' : ''} title="Posunout později" class="px-2 py-1.5 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 disabled:opacity-35 disabled:cursor-not-allowed transition">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                    <button type="button" onclick="toggleProjectPartnerTier('${escapeHtml(p.id)}')" title="${isGeneralTier ? 'Přesunout mezi klasické partnery' : 'Povýšit na Generálního partnera'}" class="px-2 py-1.5 rounded-lg text-[10px] font-black border ${isGeneralTier ? 'border-slate-700 bg-slate-800 text-slate-300 hover:text-white' : 'border-amber-400/35 bg-amber-400/10 text-amber-300 hover:bg-amber-400/20'} transition">
+                                        <i class="fa-solid ${isGeneralTier ? 'fa-arrow-down' : 'fa-crown'}"></i>
+                                    </button>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="editProjectPartner('${escapeHtml(p.id)}')" class="px-3 py-1.5 bg-amber-400/20 text-amber-300 rounded-xl hover:bg-amber-400/30 transition font-bold text-xs border border-amber-400/30">Upravit</button>
+                                    <button type="button" onclick="deleteProjectPartner('${escapeHtml(p.id)}')" class="px-3 py-1.5 bg-red-500/20 text-red-400 rounded-xl hover:bg-red-500/30 transition font-bold text-xs border border-red-500/30">Smazat</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            };
+
+            renderTierCards(generalGrid, general, true);
+            renderTierCards(supportersGrid, supporters, false);
+        }
+
+        function renderPublicPartnersView() {
+            const container = document.getElementById('public-partners-content');
+            const statsEl = document.getElementById('public-partners-stats-pill');
+            if (!container) return;
+
+            const { general, supporters, all } = getSortedProjectPartners();
+
+            if (statsEl) {
+                const pills = [];
+                if (general.length > 0) {
+                    pills.push(`<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-black"><i class="fa-solid fa-crown"></i> ${escapeHtml(t('partners_count_general', { count: general.length }))}</span>`);
+                }
+                if (supporters.length > 0) {
+                    pills.push(`<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-black"><i class="fa-solid fa-handshake"></i> ${escapeHtml(t('partners_count_supporters', { count: supporters.length }))}</span>`);
+                }
+                statsEl.innerHTML = pills.join('');
+            }
+
+            if (all.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-[#111827] border border-slate-800 rounded-3xl p-10 text-center space-y-3 shadow-2xl">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400/10 border border-amber-400/30 text-amber-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <p class="text-sm text-slate-400 max-w-xl mx-auto leading-relaxed">${escapeHtml(t('partners_empty_state'))}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const blocks = [];
+
+            // 1. General Partner(s) ALWAYS FIRST and visually flagship
+            if (general.length > 0) {
+                const generalHeading = general.length === 1
+                    ? t('partners_general_title_single')
+                    : t('partners_general_title_plural');
+                const gridCols = general.length === 1
+                    ? 'grid-cols-1 max-w-3xl mx-auto'
+                    : 'grid-cols-1 lg:grid-cols-2';
+                const generalCardsHtml = general.map(p => {
+                    const logoBoxClass = p.bgStyle === 'light'
+                        ? 'bg-white border-amber-300/60'
+                        : 'bg-[#090f1c] border-slate-700/80';
+                    const logoContent = p.logoUrl
+                        ? `<img src="${escapeHtml(p.logoUrl)}" alt="${escapeHtml(p.name)}" loading="lazy" class="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-[1.03]">`
+                        : `<span class="text-xl sm:text-2xl font-black text-amber-300">${escapeHtml(p.name)}</span>`;
+                    const logoWrap = p.website
+                        ? `<a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer" class="group h-44 sm:h-52 w-full rounded-2xl border ${logoBoxClass} flex items-center justify-center p-5 sm:p-7 overflow-hidden shadow-inner hover:border-amber-400 transition">${logoContent}</a>`
+                        : `<div class="group h-44 sm:h-52 w-full rounded-2xl border ${logoBoxClass} flex items-center justify-center p-5 sm:p-7 overflow-hidden shadow-inner">${logoContent}</div>`;
+                    return `
+                        <article class="bg-gradient-to-br from-amber-950/30 via-[#111827] to-[#0b1120] border-2 border-amber-400/50 hover:border-amber-300 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-amber-500/10 flex flex-col justify-between gap-5 transition">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
+                                        <i class="fa-solid fa-crown"></i> ${escapeHtml(t('partners_general_badge'))}
+                                    </span>
+                                </div>
+                                ${logoWrap}
+                                <div class="space-y-1.5 text-center sm:text-left">
+                                    <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight">${escapeHtml(p.name)}</h3>
+                                    ${p.description ? `<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(p.description)}</p>` : ''}
+                                </div>
+                            </div>
+                            ${p.website ? `
+                                <div class="pt-2 border-t border-amber-400/20 flex justify-center sm:justify-end">
+                                    <a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg shadow-amber-400/20 transition">
+                                        <span>${escapeHtml(t('partners_visit_website'))}</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                                    </a>
+                                </div>
+                            ` : ''}
+                        </article>
+                    `;
+                }).join('');
+
+                blocks.push(`
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-2xl bg-amber-400/20 border border-amber-400/45 text-amber-300 flex items-center justify-center shadow">
+                                <i class="fa-solid fa-crown"></i>
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-black text-amber-300 uppercase tracking-wider">${escapeHtml(generalHeading)}</h3>
+                        </div>
+                        <div class="grid ${gridCols} gap-5">
+                            ${generalCardsHtml}
+                        </div>
+                    </div>
+                `);
+            }
+
+            // 2. Classic Partners & Project Supporters ORDERED BELOW
+            if (supporters.length > 0) {
+                const supporterCardsHtml = supporters.map(p => {
+                    const logoBoxClass = p.bgStyle === 'light'
+                        ? 'bg-white border-slate-200'
+                        : 'bg-[#090f1c] border-slate-800';
+                    const logoContent = p.logoUrl
+                        ? `<img src="${escapeHtml(p.logoUrl)}" alt="${escapeHtml(p.name)}" loading="lazy" class="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-[1.04]">`
+                        : `<span class="text-base font-black text-amber-300">${escapeHtml(p.name)}</span>`;
+                    const logoWrap = p.website
+                        ? `<a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer" class="group h-32 w-full rounded-2xl border ${logoBoxClass} flex items-center justify-center p-4 overflow-hidden shadow-inner hover:border-amber-400/70 transition">${logoContent}</a>`
+                        : `<div class="group h-32 w-full rounded-2xl border ${logoBoxClass} flex items-center justify-center p-4 overflow-hidden shadow-inner">${logoContent}</div>`;
+                    return `
+                        <article class="bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0b1120] border border-slate-800 hover:border-slate-600 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition hover:-translate-y-0.5">
+                            <div class="space-y-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-400/35 text-[10px] font-black uppercase tracking-wider">
+                                        <i class="fa-solid fa-handshake text-[9px]"></i> ${escapeHtml(t('partners_supporters_badge'))}
+                                    </span>
+                                </div>
+                                ${logoWrap}
+                                <div class="space-y-1">
+                                    <h4 class="text-base font-black text-white leading-tight">${escapeHtml(p.name)}</h4>
+                                    ${p.description ? `<p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(p.description)}</p>` : ''}
+                                </div>
+                            </div>
+                            ${p.website ? `
+                                <div class="pt-3 border-t border-slate-800/90">
+                                    <a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-amber-400 text-slate-200 hover:text-slate-950 border border-slate-700 hover:border-amber-300 font-black text-xs transition">
+                                        <span>${escapeHtml(t('partners_visit_website'))}</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
+                                </div>
+                            ` : ''}
+                        </article>
+                    `;
+                }).join('');
+
+                blocks.push(`
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-9 h-9 rounded-2xl bg-sky-500/15 border border-sky-400/35 text-sky-300 flex items-center justify-center shadow">
+                                <i class="fa-solid fa-handshake"></i>
+                            </span>
+                            <h3 class="text-base sm:text-lg font-black text-white uppercase tracking-wider">${escapeHtml(t('partners_supporters_title'))}</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${supporterCardsHtml}
+                        </div>
+                    </div>
+                `);
+            }
+
+            container.innerHTML = blocks.join('');
+        }
+
         const footerInternalTargetLabels = {
             registration: 'Registrace (PDF formulář)',
             emtb: 'eMTB (Speciály & recenze)',
+            partners: 'Partneři (Generální & podporovatelé)',
             rules: 'Pravidla bodování',
             leaderboards: 'Žebříčky (Tours)',
             virtual_leaderboards: 'Žebříčky (Virtual)',
@@ -14767,6 +15576,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             } else if (target === 'emtb') {
                 navigateToEmtbOverview();
                 return;
+            } else if (target === 'partners') {
+                switchMainTab('partners');
             } else if (target === 'rules') {
                 switchMainTab('rules');
             } else if (target === 'leaderboards' || target === 'virtual_leaderboards' || target === 'race_results' || target === 'calendar' || target === 'teams' || target === 'news') {
@@ -15151,6 +15962,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const defaultsByTarget = {
                 registration: 'fa-file-pdf',
                 emtb: 'fa-bicycle',
+                partners: 'fa-handshake',
                 rules: 'fa-book-open',
                 admin: 'fa-lock',
                 leaderboards: 'fa-trophy',
@@ -15184,10 +15996,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const effectiveRegLabel = (String(pdfCfg.menuLabel || '').trim() === 'Registrace' && typeof currentLang !== 'undefined' && currentLang !== 'cs')
                 ? pdfUi.menuLabel
                 : (pdfCfg.menuLabel || pdfUi.menuLabel || 'Registrace');
+            const isPartnersMenuActive = typeof partnersSectionEnabled !== 'undefined' && !!partnersSectionEnabled;
 
             let items = rawItems.filter(it => {
                 if (!it) return false;
                 if (it.type === 'internal' && it.target === 'registration' && pdfCfg.enabledInMainMenu === false) {
+                    return false;
+                }
+                if (it.type === 'internal' && it.target === 'partners' && !isPartnersMenuActive) {
                     return false;
                 }
                 return true;
@@ -15215,8 +16031,18 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 }
             }
 
+            if (isPartnersMenuActive && !items.some(it => it && it.type === 'internal' && it.target === 'partners')) {
+                const partnersAutoItem = { id: 'hm_partners_auto', label: 'Partneři', type: 'internal', target: 'partners', icon: 'fa-handshake' };
+                const emtbIdx = items.findIndex(it => it && it.type === 'internal' && it.target === 'emtb');
+                if (emtbIdx >= 0) {
+                    items = [...items.slice(0, emtbIdx + 1), partnersAutoItem, ...items.slice(emtbIdx + 1)];
+                } else {
+                    items = [partnersAutoItem, ...items];
+                }
+            }
+
             if (btnEl) {
-                const isMenuSectionActive = (currentMainTab === 'rules' || currentMainTab === 'admin' || currentMainTab === 'registration' || currentMainTab === 'emtb');
+                const isMenuSectionActive = (currentMainTab === 'rules' || currentMainTab === 'admin' || currentMainTab === 'registration' || currentMainTab === 'emtb' || currentMainTab === 'partners');
                 btnEl.className = isMenuSectionActive
                     ? "bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-300 text-[11px] sm:text-xs rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 focus:outline-none font-black flex items-center gap-2 transition shadow-lg shadow-amber-400/20 whitespace-nowrap"
                     : "bg-slate-800/90 hover:bg-slate-800 text-slate-100 border border-slate-700 hover:border-amber-400/60 text-[11px] sm:text-xs rounded-xl px-3 sm:px-4 py-2 sm:py-2.5 focus:outline-none focus:border-amber-400 font-black flex items-center gap-2 transition shadow-sm whitespace-nowrap";
@@ -15253,6 +16079,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     const isActive =
                         (safeTarget === 'registration' && currentMainTab === 'registration') ||
                         (safeTarget === 'emtb' && currentMainTab === 'emtb') ||
+                        (safeTarget === 'partners' && currentMainTab === 'partners') ||
                         (safeTarget === 'rules' && currentMainTab === 'rules') ||
                         (safeTarget === 'admin' && currentMainTab === 'admin') ||
                         (currentMainTab === 'public' && currentPublicSubTab === safeTarget);
@@ -25589,7 +26416,7 @@ Pravidla:
         }
 
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
+            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -25610,6 +26437,12 @@ Pravidla:
                     if (data.calendar) calendar = data.calendar;
                     if (data.ageCategories && Array.isArray(data.ageCategories)) ageCategories = data.ageCategories;
                     if (data.webPartners && Array.isArray(data.webPartners)) webPartners = data.webPartners;
+                    if (typeof data.partnersSectionEnabled === 'boolean') {
+                        partnersSectionEnabled = data.partnersSectionEnabled;
+                    }
+                    if (Array.isArray(data.projectPartners)) {
+                        projectPartners = data.projectPartners;
+                    }
                     if (typeof data.webPartnersHideCaptionUntilHover === 'boolean') {
                         webPartnersHideCaptionUntilHover = data.webPartnersHideCaptionUntilHover;
                     }
@@ -25727,6 +26560,7 @@ Pravidla:
                     renderAdminTeamsGrid();
                     renderAdminSponsorsSection();
                     renderAdminWebPartnersGrid();
+                    if (typeof renderAdminProjectPartnersPanel === 'function') renderAdminProjectPartnersPanel();
                     renderAdminHeaderEditor();
                     renderAdminFooterEditor();
                     renderAdminBackgroundEditor();
@@ -25738,6 +26572,7 @@ Pravidla:
                     renderAdminEmtbPriceWatchPanel();
                     renderPublicRegistrationView();
                     renderPublicEmtbView();
+                    if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
                     renderCalendar();
                     renderPublicLeaderboards();
                     renderPublicVirtualLeaderboards();
