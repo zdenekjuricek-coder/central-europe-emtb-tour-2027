@@ -891,10 +891,16 @@
                 <div class="bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0f172a] rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl border border-amber-400/30 relative overflow-hidden">
                     <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                         <div class="space-y-2.5 max-w-3xl">
-                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[11px] font-black uppercase tracking-wider">
-                                <i class="fa-solid fa-bicycle"></i>
-                                <span data-i18n="emtb_badge">Maratonské e-MTB speciály 2027</span>
-                            </span>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[11px] font-black uppercase tracking-wider">
+                                    <i class="fa-solid fa-bicycle"></i>
+                                    <span data-i18n="emtb_badge">Maratonské e-MTB speciály 2027</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-200 text-[11px] font-black uppercase tracking-wider">
+                                    <i class="fa-solid fa-ban text-rose-400"></i>
+                                    <span data-i18n="emtb_no_extender_rule">Hodnocení bez extenderu • na závodech zakázány</span>
+                                </span>
+                            </div>
                             <h2 class="text-xl sm:text-3xl font-black text-white tracking-tight" data-i18n="emtb_title">
                                 eMTB speciály, recenze &amp; srovnání
                             </h2>
@@ -4994,8 +5000,8 @@
                             </div>
                         </div>
 
-                        <!-- Row 3: Motor, Battery, Suspension & Weight -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-3">
+                        <!-- Row 3: Motor, Battery (no extender), Suspension & Weight -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
                             <div class="lg:col-span-2">
                                 <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Motor (název) *</label>
                                 <input type="text" id="admin-emtb-motor-name" placeholder="např. Shimano EP801 RS Gen2" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
@@ -5009,12 +5015,8 @@
                                 <input type="number" id="admin-emtb-motor-w" min="0" max="2000" placeholder="600" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
                             </div>
                             <div>
-                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Baterie (Wh)</label>
+                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1" title="Pouze integrovaná baterie – extendery jsou na závodech zakázané">Baterie (Wh) <span class="text-rose-400 normal-case font-bold">(bez ext.)</span></label>
                                 <input type="number" id="admin-emtb-battery-wh" min="0" max="2000" placeholder="630" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Extender (Wh)</label>
-                                <input type="number" id="admin-emtb-extender-wh" min="0" max="1000" placeholder="210" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2.5 text-sm font-bold focus:border-amber-400 outline-none">
                             </div>
                             <div>
                                 <label class="block text-[11px] uppercase font-black text-slate-400 mb-1">Zdvihy P/Z (mm)</label>
@@ -5032,8 +5034,9 @@
                         <!-- Row 4: Ratings (0..10) -->
                         <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                                <span class="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5 flex-wrap">
                                     <i class="fa-solid fa-star"></i> Bodové hodnocení (0 – 10)
+                                    <span class="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-400/30 text-rose-300 text-[10px] font-bold normal-case tracking-normal"><i class="fa-solid fa-ban mr-1"></i>Dojezd hodnocen bez extenderu (na závodech zakázány)</span>
                                 </span>
                                 <button type="button" onclick="recalcAdminEmtbOverallScore()" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 rounded-lg text-[11px] font-bold transition">
                                     <i class="fa-solid fa-calculator mr-1"></i> Spočítat průměr celkového skóre
@@ -5053,7 +5056,7 @@
                                     <input type="number" id="admin-emtb-score-over25" min="0" max="10" step="0.1" value="8.5" oninput="recalcAdminEmtbOverallScore(true)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-sm font-black focus:border-amber-400 outline-none">
                                 </div>
                                 <div>
-                                    <label class="block text-[11px] font-bold text-slate-400 mb-1">Závodní dojezd</label>
+                                    <label class="block text-[11px] font-bold text-slate-400 mb-1">Závodní dojezd <span class="text-rose-400 font-semibold">(bez ext.)</span></label>
                                     <input type="number" id="admin-emtb-score-range" min="0" max="10" step="0.1" value="8.8" oninput="recalcAdminEmtbOverallScore(true)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-sm font-black focus:border-amber-400 outline-none">
                                 </div>
                                 <div class="col-span-2 sm:col-span-1">
@@ -5164,7 +5167,7 @@
                             </div>
                             <div>
                                 <label class="block text-[11px] uppercase font-black text-rose-300 mb-1">Mínusy (jeden bod na řádek)</label>
-                                <textarea id="admin-emtb-cons" rows="4" placeholder="Vyšší pořizovací cena&#10;Na dlouhé maratony nutný range extender" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-amber-400 outline-none"></textarea>
+                                <textarea id="admin-emtb-cons" rows="4" placeholder="Vyšší pořizovací cena&#10;Menší integrovaná baterie na nejdelší horské maratony" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-amber-400 outline-none"></textarea>
                             </div>
                         </div>
 
@@ -6269,7 +6272,8 @@
                 emtb_tuned_card_highlights: "Hlavní přínosy závodního tuningu",
                 emtb_mode_stock_badge: "Sériový",
                 emtb_mode_tuned_badge: "Závodní tuning",
-                emtb_tuned_no_data: "Sériový základ (tuning zatím nebyl zadán)"
+                emtb_tuned_no_data: "Sériový základ (tuning zatím nebyl zadán)",
+                emtb_no_extender_rule: "Hodnocení bez extenderu • na závodech zakázány"
             },
             sk: {
                 sub_leaderboards: "Rebríčky (Tours)",
@@ -6566,7 +6570,8 @@
                 emtb_tuned_card_highlights: "Hlavné prínosy závodného tuningu",
                 emtb_mode_stock_badge: "Sériový",
                 emtb_mode_tuned_badge: "Závodný tuning",
-                emtb_tuned_no_data: "Sériový základ (tuning zatiaľ nebol zadaný)"
+                emtb_tuned_no_data: "Sériový základ (tuning zatiaľ nebol zadaný)",
+                emtb_no_extender_rule: "Hodnotenie bez extenderu • na pretekoch zakázané"
             },
             pl: {
                 sub_leaderboards: "Rankingi (Tours)",
@@ -6876,7 +6881,8 @@
                 emtb_tuned_card_highlights: "Główne ulepszenia tuningu wyścigowego",
                 emtb_mode_stock_badge: "Seryjny",
                 emtb_mode_tuned_badge: "Tuning wyścigowy",
-                emtb_tuned_no_data: "Wersja seryjna (brak wprowadzonego tuningu)"
+                emtb_tuned_no_data: "Wersja seryjna (brak wprowadzonego tuningu)",
+                emtb_no_extender_rule: "Ocena bez extendera • zakazane na wyścigach"
             },
             de: {
                 sub_leaderboards: "Ranglisten (Tours)",
@@ -7186,7 +7192,8 @@
                 emtb_tuned_card_highlights: "Wichtigste Race-Tuning-Upgrades",
                 emtb_mode_stock_badge: "Serie",
                 emtb_mode_tuned_badge: "Race-Tuning",
-                emtb_tuned_no_data: "Serienzustand (noch kein Race-Tuning hinterlegt)"
+                emtb_tuned_no_data: "Serienzustand (noch kein Race-Tuning hinterlegt)",
+                emtb_no_extender_rule: "Bewertung ohne Extender • im Rennen verboten"
             },
             en: {
                 sub_leaderboards: "Leaderboards (Tours)",
@@ -7496,7 +7503,8 @@
                 emtb_tuned_card_highlights: "Key Race Tuning Gains",
                 emtb_mode_stock_badge: "Stock",
                 emtb_mode_tuned_badge: "Race Tuning",
-                emtb_tuned_no_data: "Stock spec (no race tuning entered yet)"
+                emtb_tuned_no_data: "Stock spec (no race tuning entered yet)",
+                emtb_no_extender_rule: "Rated without extender • banned in races"
             }
         };
 
@@ -21535,7 +21543,7 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                 motorNm: 85,
                 motorW: 600,
                 batteryWh: 630,
-                rangeExtenderWh: 210,
+                rangeExtenderWh: 0,
                 travelFrontMm: 160,
                 travelRearMm: 150,
                 weightKg: 18.9,
@@ -21550,11 +21558,11 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                 scoreClimbing: 9.5,
                 scoreHandling: 9.4,
                 scoreOver25: 9.1,
-                scoreRaceRange: 9.3,
-                scoreOverall: 9.3,
+                scoreRaceRange: 8.8,
+                scoreOverall: 9.2,
                 pros: [
                     'Skvělý poměr hmotnosti (18,9 kg) a plného krouticího momentu 85 Nm v profilu RS+',
-                    'Velká 630 Wh integrovaná baterie + 210 Wh range extender pro extrémní maratony',
+                    'Velká 630 Wh integrovaná baterie zvládne i náročné horské maratony bez extenderu',
                     'Velmi tuhý karbonový rám OMR s čistou geometrií pro technické výjezdy i sjezdy',
                     'Minimální odpor pohonu při šlapání nad hranicí 25 km/h'
                 ],
@@ -21568,7 +21576,7 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                 raceUpgradeRiding: 'Přepnout v aplikaci Shimano E-Tube profil 1 na maratonský RS (60 Nm, jemný rozjezd) a profil 2 na RS+ (85 Nm) pro prudké výjezdy\nVětší převodník 34z nebo 36z zlepší šlapání v rychlých pasážích nad 25 km/h\nNastavení SAG 22 % vpředu / 25 % vzadu + 1 token do vidlice Fox 36 pro ostřejší akceleraci ze sedla\nDvoudílné 180/180 mm Ice-Tech Freeza kotouče drží stabilní brzdný účinek v dlouhých alpských sjezdech',
                 reviewText: `Orbea Rise LT M-Team posouvá kategorii Light e-MTB na novou úroveň závodní univerzálnosti. Nová generace pohonu Shimano EP801 RS Gen2 MC nabízí dva odlišné světy – jemný, efektivní maratonský režim RS s přirozeným dávkováním síly a plný závodní mód RS+ s 85 Nm, který neztratí dech ani na 22% stojkách.
 
-V dlouhých etapách vyniká mimořádně jisté vedení stopy díky 160/150 mm zdvihům Fox Factory a skvělá trakce zadní stavby. S 630 Wh baterií v rámu a volitelným 210 Wh extenderem zvládne bez kompromisů i královské alpské a krkonošské etapy s převýšením přes 2 200 m. Nad 25 km/h se kolo chová téměř jako klasický trailbike, což z něj dělá jednoho z největších favoritů sezóny 2027.`,
+V dlouhých etapách vyniká mimořádně jisté vedení stopy díky 160/150 mm zdvihům Fox Factory a skvělá trakce zadní stavby. Díky velké 630 Wh integrované baterii v rámu má oproti konkurenčním lehkým e-bikům zásadní výhodu na závodech, kde jsou externí extendery zakázané, a zvládne i královské etapy s převýšením přes 2 000 m. Nad 25 km/h se kolo chová téměř jako klasický trailbike, což z něj dělá jednoho z největších favoritů sezóny 2027.`,
                 published: true,
                 featured: true
             },
@@ -21584,7 +21592,7 @@ V dlouhých etapách vyniká mimořádně jisté vedení stopy díky 160/150 mm 
                 motorNm: 50,
                 motorW: 300,
                 batteryWh: 360,
-                rangeExtenderWh: 160,
+                rangeExtenderWh: 0,
                 travelFrontMm: 130,
                 travelRearMm: 130,
                 weightKg: 15.5,
@@ -21599,8 +21607,8 @@ V dlouhých etapách vyniká mimořádně jisté vedení stopy díky 160/150 mm 
                 scoreClimbing: 8.6,
                 scoreHandling: 9.8,
                 scoreOver25: 9.9,
-                scoreRaceRange: 8.2,
-                scoreOverall: 9.1,
+                scoreRaceRange: 6.4,
+                scoreOverall: 8.7,
                 pros: [
                     'Neuvěřitelná hmotnost 15,5 kg – pocitově k nerozeznání od XC maratonského fullu Spark',
                     'Nejtišší motor na trhu (TQ-HPR50) a nulový odpor nad 25 km/h',
@@ -21609,16 +21617,16 @@ V dlouhých etapách vyniká mimořádně jisté vedení stopy díky 160/150 mm 
                 ],
                 cons: [
                     '50 Nm a 300 W vyžaduje od jezdce vysoký vlastní výkon ve strmých výjezdech',
-                    'Základní 360 Wh baterie na dlouhé horské maratony vyžaduje 160 Wh range extender',
+                    'Integrovaná 360 Wh baterie omezuje dojezd v dlouhých horských maratonech (extendery jsou na závodech zakázané)',
                     'Prémiová cena v edici 900 SL'
                 ],
-                raceSetupTip: 'Ideální zbraň na rychlé, jezdivé maratony s velkým podílem úseků nad 25 km/h. Nasaďte 160 Wh TQ extender do košíku, použijte pláště Pirelli Scorpion XC RC 2.4" a využívejte prostřední režim TwinLoc (Traction Control) pro maximální efektivitu šlapání.',
+                raceSetupTip: 'Ideální zbraň na rychlé, jezdivé maratony s velkým podílem úseků nad 25 km/h. Protože jsou na závodech extendery zakázané, naplánujte v aplikaci TQ úsporný ECO režim (100–120 W) pro rovinaté úseky, použijte rychlé pláště Pirelli Scorpion XC RC 2.4" a využívejte prostřední režim TwinLoc (Traction Control) pro maximální efektivitu šlapání.',
                 raceTargetWeightKg: 14.6,
                 raceUpgradeWeight: 'Ultralehké XC pláště Pirelli Scorpion XC RC Lite / Schwalbe Thunder Burt 2.35" (-240 g)\nKarbonové sedlo Selle Italia SLR Boost Kit Carbonio + pěnové gripy (-130 g)\nOdlehčené brzdové kotouče Galfer Wave 180/160 mm + titanové šrouby (-140 g)\nUltralehká teleskopická sedlovka DT Swiss D 232 ONE Carbon (-190 g)\nKazeta SRAM XX SL 10–52z + voskovaný řetěz (-180 g)',
                 raceUpgradeRiding: 'V aplikaci TQ doladit režim ECO na 110 W (úspora baterie na 70+ km) a HIGH na plných 300 W pro nástupy v kopcích\nOtočením hlavového složení (0,6° úhel) zvolit strmější XC geometrii pro rychlejší reakce v technických výjezdech\nPřevodník 36z dovolí naplno využít nulový odpor TQ-HPR50 na rovinách nad 30 km/h\nDůsledně využívat 3polohový TwinLoc – v prostřední poloze zkracuje zdvih a zvedá střed kola ve výjezdech',
                 reviewText: `Scott Lumen eRIDE 900 SL je čistokrevný XC/maratonský speciál převlečený za lehký e-bike. Díky integraci tlumiče do karbonového rámu HMX a ultra-kompaktnímu motoru TQ-HPR50 váží pouhých 15,5 kg – v technických pasážích, prudkých zatáčkách i při akceleraci ze sedla nemá v pelotonu konkurenci.
 
-Na rychlých maratonských tratích s průměrnou rychlostí nad 27 km/h exceluje naprosto nulovým odporem motoru nad limitem asistence. Proti silnějším full-power speciálům ztrácí jen v extrémních stoupáních nad 18 %, kde potřebuje silné nohy jezdce. Pokud hledáte nekompromisní rychlost, ticho a precizní ovladatelnost švýcarské školy, Lumen je etalonem třídy Light e-MTB.`,
+Na rychlých maratonských tratích s průměrnou rychlostí nad 27 km/h exceluje naprosto nulovým odporem motoru nad limitem asistence. Při závodním hodnocení bez extenderu je hlavním limitem 360 Wh integrovaná baterie, která v dlouhých horských etapách vyžaduje silné nohy jezdce a disciplinované hospodaření s asistencí. Pokud hledáte nekompromisní rychlost, ticho a precizní ovladatelnost švýcarské školy, Lumen je etalonem třídy Light e-MTB.`,
                 published: true,
                 featured: true
             },
@@ -21653,7 +21661,7 @@ Na rychlých maratonských tratích s průměrnou rychlostí nad 27 km/h exceluj
                 scoreOverall: 9.5,
                 pros: [
                     'Revoluční motor DJI Avinox M1 – 105 Nm (až 120 Nm Boost) a 850 W (1000 W špička) při hmotnosti jen 2,52 kg',
-                    'Full-power výkon a obří 800 Wh baterie při celkové váze 19,2 kg',
+                    'Full-power výkon a obří 800 Wh integrovaná baterie při celkové váze 19,2 kg',
                     'Bleskové 12A GaN rychlonabíjení (0–75 % za cca 1,5 hodiny)',
                     'Skvělý OLED displej v horní rámové trubce a inteligentní adaptivní režim Auto'
                 ],
@@ -21665,9 +21673,9 @@ Na rychlých maratonských tratích s průměrnou rychlostí nad 27 km/h exceluj
                 raceTargetWeightKg: 17.8,
                 raceUpgradeWeight: 'Lehčí bezdušové maratonské pláště 2.4" (např. Schwalbe Wicked Will / Racing Ralph Super Ground) místo trailových (-460 g)\nKarbonový jednodílný kokpit + lehké lock-on / pěnové gripy (-210 g)\nUltralehká karbonová sedlovka / sedlo Ergon SR Pro Carbon (-230 g)\nLehká 12rychlostní kazeta SRAM XX SL T-Type + řetěz (-190 g)\nKarbonová kola 1450 g + titanové šrouby a lehké 200mm kotouče (-310 g)',
                 raceUpgradeRiding: 'V aplikaci DJI Avinox omezit počáteční točivý moment v režimu Auto/Trail pro čistou trakci zadního kola bez prokluzu na mokrých kořenech\nOsadit převodník 36z (nebo 38z pro rychlé tratě), aby při šlapání nad 25 km/h zůstala optimální kadence\nPřidat 1–2 objemové tokeny do zadního tlumiče a nastavit pevnější nízkorychlostní kompresi pro stabilitu pod 850W zátahem\nVyužít vložky do zadního pláště (např. Tubolight EVO SL, jen 55 g) pro nižší tlak 1.55 bar bez rizika proražení ráfku',
-                reviewText: `Amflow PL Carbon Pro s pohonem DJI Avinox M1 způsobil v maratonském i trailovém e-MTB světě doslova zemětřesení. Kombinuje obří 800 Wh baterii a suverénní sílu 105 Nm (krátkodobě až 120 Nm v režimu Boost) s hmotností 19,2 kg, která ještě nedávno patřila výhradně slabším light e-bikům.
+                reviewText: `Amflow PL Carbon Pro s pohonem DJI Avinox M1 způsobil v maratonském i trailovém e-MTB světě doslova zemětřesení. Kombinuje obří 800 Wh integrovanou baterii a suverénní sílu 105 Nm (krátkodobě až 120 Nm v režimu Boost) s hmotností 19,2 kg, která ještě nedávno patřila výhradně slabším light e-bikům.
 
-V ostrém závodním nasazení je jeho zrychlení ve stoupáních bezkonkurenční – i dlouhé alpské výjezdy vyjíždí s neuvěřitelnou rezervou a stabilním výkonem bez přehřívání. Překvapí i výborná ovladatelnost v rozbitých sjezdech a špičková telemetrie integrovaného OLED displeje. V poměru výkon / váha / dojezd / cena jde aktuálně o absolutní špičku kategorie Full-Power.`,
+V ostrém závodním nasazení bez možnosti extenderů je jeho 800 Wh kapacita a zrychlení ve stoupáních bezkonkurenční – i dlouhé alpské výjezdy vyjíždí s neuvěřitelnou rezervou a stabilním výkonem bez přehřívání. Překvapí i výborná ovladatelnost v rozbitých sjezdech a špičková telemetrie integrovaného OLED displeje. V poměru výkon / váha / dojezd / cena jde aktuálně o absolutní špičku kategorie Full-Power.`,
                 published: true,
                 featured: true
             },
@@ -21683,7 +21691,7 @@ V ostrém závodním nasazení je jeho zrychlení ve stoupáních bezkonkurenčn
                 motorNm: 55,
                 motorW: 600,
                 batteryWh: 400,
-                rangeExtenderWh: 250,
+                rangeExtenderWh: 0,
                 travelFrontMm: 140,
                 travelRearMm: 140,
                 weightKg: 16.2,
@@ -21698,25 +21706,26 @@ V ostrém závodním nasazení je jeho zrychlení ve stoupáních bezkonkurenčn
                 scoreClimbing: 9.0,
                 scoreHandling: 9.5,
                 scoreOver25: 9.4,
-                scoreRaceRange: 8.8,
-                scoreOverall: 9.2,
+                scoreRaceRange: 6.9,
+                scoreOverall: 8.7,
                 pros: [
                     'Špičková hmotnost 16,2 kg s karbonovým rámem C:68X a špičkovou výbavou za férovou cenu',
                     'Motor Bosch Performance Line SX odměňuje vysokou kadenci špičkovým výkonem 600 W',
                     'Vyvážených 140/140 mm zdvihu ideálních pro středoevropské maratony i technické traily',
-                    'Možnost doplnit 250 Wh Bosch PowerMore extender (celkem 650 Wh)'
+                    'Nízká hmotnost a hladký chod nad 25 km/h pomáhají šetřit energii na rovinatých pasážích'
                 ],
                 cons: [
                     'Bosch SX vyžaduje vyšší kadenci (80–95 ot./min), v nízkých otáčkách táhne méně než Full-Power motory',
+                    'Integrovaná 400 Wh baterie vyžaduje pečlivé dávkování asistence v dlouhých horských etapách (bez extenderu)',
                     'Mírně hlučnější projev pohonu při maximální zátěži ve sprintech'
                 ],
-                raceSetupTip: 'Udržujte vyšší kadenci nad 80 ot./min (menší převodník 32z / 34z), kde Bosch SX dodává plných 600 W. Na závody delší než 55 km přibalte 250 Wh PowerMore extender a v aplikaci Bosch Flow upravte režim Tour+ pro plynulý přechod v rychlých pasážích.',
+                raceSetupTip: 'Udržujte vyšší kadenci nad 80 ot./min (menší převodník 32z / 34z), kde Bosch SX dodává plných 600 W. Protože na závodech nelze použít extender, v aplikaci Bosch Flow upravte režim Eco a Tour+ na úspornější dynamiku a režim Sprint si šetřete na klíčové prudké výjezdy.',
                 raceTargetWeightKg: 15.1,
                 raceUpgradeWeight: 'Ultralehké maratonské pláště Schwalbe Racing Ray / Racing Ralph 2.35" Super Race (-320 g)\nKarbonová kola Newmen Phase 30 Light Vonoa (-280 g)\nOdlehčená sedlovka a karbonové sedlo (-220 g)\nKazeta SRAM XX SL / XTR + lehké kotouče Galfer Shark (-180 g)\nSilikonové gripy a titanový spojovací materiál (-100 g)',
                 raceUpgradeRiding: 'V aplikaci Bosch Flow nastavit dynamiku režimu Sprint na +3 pro okamžité zrychlení za zatáčkami a ve strmých nájezdech\nVolit lehčí převodník 32z (u kopcovitých tratí), aby jezdec snadno držel optimální kadenci 85–95 ot./min pro plných 600 W\nNastavit misky hlavového složení do strmější polohy pro mrštnější vedení v maratonských singletrailech\nZkontrolovat přesný SAG 25 % a rychlý odskok pro efektivní kopírování kořenů bez ztráty rychlosti',
                 reviewText: `CUBE AMS Hybrid ONE44 C:68X SLT dokazuje, že špičkový maratonský Light e-MTB nemusí stát přes 350 tisíc korun. Ultralehký rám z prémiového karbonu C:68X s hmotností kola 16,2 kg a vyváženou geometrií se 140 mm zdvihu na obou osách působí mimořádně živě, přesně a předvídatelně.
 
-Pohon Bosch Performance Line SX má specifický závodní charakter – pokud jedete sportovní kadencí kolem 85–95 ot./min, odmění vás překvapivě ostrým výkonem až 600 W, který ve stoupáních dokáže držet krok i s výrazně těžšími stroji. Přechod přes 25 km/h je velmi hladký a s 250 Wh extenderem PowerMore nabídne spolehlivý dojezd pro celý maratonský závodní den.`,
+Pohon Bosch Performance Line SX má specifický závodní charakter – pokud jedete sportovní kadencí kolem 85–95 ot./min, odmění vás překvapivě ostrým výkonem až 600 W, který ve stoupáních dokáže držet krok i s výrazně těžšími stroji. Přechod přes 25 km/h je velmi hladký; při závodním hodnocení bez extenderu je ale potřeba u 400 Wh integrované baterie chytře pracovat s režimy Eco a Tour+ v delších horských etapách.`,
                 published: true,
                 featured: false
             }
@@ -21739,6 +21748,18 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 .slice(0, 80);
         }
 
+        function getEmtbNoExtenderRangeCap(batteryWh, category = 'light') {
+            const wh = Number(batteryWh) || 0;
+            if (wh <= 0) return 10;
+            const isFull = category === 'full';
+            if (wh >= 750) return 10.0;
+            if (wh >= 600) return isFull ? 8.9 : 9.1;
+            if (wh >= 500) return isFull ? 7.9 : 8.2;
+            if (wh >= 400) return isFull ? 6.9 : 7.3;
+            if (wh >= 320) return isFull ? 6.2 : 6.6;
+            return isFull ? 5.5 : 5.8;
+        }
+
         function normalizeEmtbModel(item, idx = 0) {
             const src = (item && typeof item === 'object') ? item : {};
             const brand = String(src.brand || '').trim() || 'e-MTB';
@@ -21746,6 +21767,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const year = parseInt(src.year, 10) || 2026;
             const category = src.category === 'full' ? 'full' : 'light';
             const slug = slugifyEmtbText(src.slug || `${brand} ${model}`) || `emtb-${idx + 1}`;
+            const batteryWh = Math.max(0, Math.round(Number(src.batteryWh) || 0));
+            const hadLegacyExtender = (Number(src.rangeExtenderWh) || 0) > 0;
             const clampScore = (v, fb = 8.5) => {
                 const n = Number(v);
                 if (!Number.isFinite(n)) return fb;
@@ -21754,9 +21777,13 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const scoreClimbing = clampScore(src.scoreClimbing, 8.8);
             const scoreHandling = clampScore(src.scoreHandling, 8.8);
             const scoreOver25 = clampScore(src.scoreOver25, 8.5);
-            const scoreRaceRange = clampScore(src.scoreRaceRange, 8.6);
+            const rawScoreRaceRange = clampScore(src.scoreRaceRange, 8.6);
+            const noExtenderCap = getEmtbNoExtenderRangeCap(batteryWh, category);
+            // Range extenders are banned in races: evaluate race range strictly on internal battery only
+            const scoreRaceRange = Math.round(Math.min(rawScoreRaceRange, noExtenderCap) * 10) / 10;
+            const rangeWasAdjusted = scoreRaceRange < rawScoreRaceRange || hadLegacyExtender;
             const autoOverall = Math.round(((scoreClimbing + scoreHandling + scoreOver25 + scoreRaceRange) / 4) * 10) / 10;
-            const scoreOverall = src.scoreOverall !== undefined && src.scoreOverall !== '' && Number.isFinite(Number(src.scoreOverall))
+            const scoreOverall = (!rangeWasAdjusted && src.scoreOverall !== undefined && src.scoreOverall !== '' && Number.isFinite(Number(src.scoreOverall)))
                 ? clampScore(src.scoreOverall, autoOverall)
                 : autoOverall;
 
@@ -21796,8 +21823,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 motorName: String(src.motorName || '').trim() || 'e-MTB Drive',
                 motorNm: Math.max(0, Math.round(Number(src.motorNm) || 0)),
                 motorW: Math.max(0, Math.round(Number(src.motorW) || 0)),
-                batteryWh: Math.max(0, Math.round(Number(src.batteryWh) || 0)),
-                rangeExtenderWh: Math.max(0, Math.round(Number(src.rangeExtenderWh) || 0)),
+                batteryWh,
+                rangeExtenderWh: 0,
                 travelFrontMm: Math.max(0, Math.round(Number(src.travelFrontMm) || 0)),
                 travelRearMm: Math.max(0, Math.round(Number(src.travelRearMm) || 0)),
                 weightKg: Number.isFinite(Number(src.weightKg)) ? Math.round(Number(src.weightKg) * 10) / 10 : 0,
@@ -21881,7 +21908,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const catText = bike.category === 'full' ? 'FULL-POWER MARATHON' : 'LIGHT e-MTB MARATHON';
             const brandSafe = String(bike.brand || '').toUpperCase().replace(/[<>&"']/g, '');
             const modelSafe = String(bike.model || '').replace(/[<>&"']/g, '');
-            const specLine = `${bike.motorNm || 0} Nm  •  ${bike.batteryWh || 0}${bike.rangeExtenderWh ? '+' + bike.rangeExtenderWh : ''} Wh  •  ${bike.weightKg || '-'} kg`;
+            const specLine = `${bike.motorNm || 0} Nm  •  ${bike.batteryWh || 0} Wh  •  ${bike.weightKg || '-'} kg`;
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
                 <defs>
                     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -21938,7 +21965,6 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 <circle cx="444" cy="356" r="34" fill="#0f172a" stroke="${accent}" stroke-width="5"/>
                 <circle cx="444" cy="356" r="16" fill="#334155" stroke="#e2e8f0" stroke-width="2.5"/>
                 <line x1="444" y1="356" x2="480" y2="386" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
-                ${bike.rangeExtenderWh > 0 ? `<rect x="492" y="274" width="52" height="22" rx="8" transform="rotate(-38 518 285)" fill="#0f172a" stroke="${accent}" stroke-width="2.5"/>` : ''}
                 <text x="515" y="294" transform="rotate(-36 515 294)" fill="#ffffff" opacity="0.88" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="900" letter-spacing="2">${brandSafe}</text>
             </svg>`;
             return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
@@ -21948,7 +21974,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const accent = bike.accentColor || '#fbbf24';
             const titles = {
                 motor: { title: bike.motorName, sub: `${bike.motorNm} Nm  •  ${bike.motorW} W`, tag: t('emtb_spec_motor').toUpperCase() },
-                battery: { title: `${bike.batteryWh} Wh${bike.rangeExtenderWh ? ` + ${bike.rangeExtenderWh} Wh` : ''}`, sub: bike.rangeExtenderWh ? t('emtb_with_extender') : t('emtb_integrated_battery'), tag: t('emtb_spec_battery').toUpperCase() },
+                battery: { title: `${bike.batteryWh} Wh`, sub: `${t('emtb_integrated_battery')} • ${t('emtb_no_extender')}`, tag: t('emtb_spec_battery').toUpperCase() },
                 chassis: { title: `${bike.travelFrontMm} / ${bike.travelRearMm} mm`, sub: `${bike.weightKg} kg  •  ${bike.category === 'full' ? t('emtb_cat_full') : t('emtb_cat_light')}`, tag: t('emtb_spec_travel').toUpperCase() }
             };
             const info = titles[kind] || titles.motor;
@@ -21991,7 +22017,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             } else {
                 items.push(
                     { url: buildEmtbDetailFallbackCardSvg(bike, 'motor'), caption: `${t('emtb_spec_motor')}: ${bike.motorName} (${bike.motorNm} Nm / ${bike.motorW} W)` },
-                    { url: buildEmtbDetailFallbackCardSvg(bike, 'battery'), caption: `${t('emtb_spec_battery')}: ${bike.batteryWh} Wh${bike.rangeExtenderWh ? ` + ${bike.rangeExtenderWh} Wh` : ''}` },
+                    { url: buildEmtbDetailFallbackCardSvg(bike, 'battery'), caption: `${t('emtb_spec_battery')}: ${bike.batteryWh} Wh (${t('emtb_no_extender')})` },
                     { url: buildEmtbDetailFallbackCardSvg(bike, 'chassis'), caption: `${t('emtb_spec_travel')}: ${bike.travelFrontMm}/${bike.travelRearMm} mm • ${bike.weightKg} kg` }
                 );
             }
@@ -22018,7 +22044,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const baseClimbing = Number(bike && bike.scoreClimbing) || 0;
             const baseHandling = Number(bike && bike.scoreHandling) || 0;
             const baseOver25 = Number(bike && bike.scoreOver25) || 0;
-            const baseRange = Number(bike && bike.scoreRaceRange) || 0;
+            const noExtCap = getEmtbNoExtenderRangeCap(bike && bike.batteryWh, bike && bike.category);
+            const baseRange = Math.round(Math.min(Number(bike && bike.scoreRaceRange) || 0, noExtCap) * 10) / 10;
             const baseOverall = Number(bike && bike.scoreOverall) || 0;
 
             if (mode !== 'tuned' || !hasTuning) {
@@ -22041,9 +22068,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             }
 
             const round1 = (n) => Math.round(n * 10) / 10;
-            const boost = (base, rawGain, maxGain) => {
+            const boost = (base, rawGain, maxGain, ceiling = 10) => {
                 const effGain = Math.min(maxGain, rawGain);
-                const next = round1(Math.min(10, base + effGain));
+                const next = round1(Math.min(ceiling, Math.max(base, base + effGain)));
                 return { val: next, delta: round1(Math.max(0, next - base)) };
             };
 
@@ -22051,7 +22078,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const c = boost(baseClimbing, wFactor * 0.25 + (hasRidingTuning ? 0.15 : 0), 0.6);
             const h = boost(baseHandling, wFactor * 0.22 + (hasRidingTuning ? 0.25 : 0), 0.6);
             const o = boost(baseOver25, wFactor * 0.28 + (hasRidingTuning ? 0.25 : 0), 0.7);
-            const r = boost(baseRange, wFactor * 0.20 + (hasRidingTuning ? 0.20 : 0), 0.5);
+            // Tuning improves internal-battery range slightly via lower weight & rolling resistance (no extenders allowed in races)
+            const tunedRangeCeiling = Math.min(10, round1(noExtCap + 0.4));
+            const r = boost(baseRange, wFactor * 0.18 + (hasRidingTuning ? 0.15 : 0), 0.4, tunedRangeCeiling);
             const avgNext = round1(Math.min(10, Math.max(baseOverall, (c.val + h.val + o.val + r.val) / 4)));
             const deltaOverall = round1(Math.max(0, avgNext - baseOverall));
 
@@ -22397,7 +22426,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 if (sortMode === 'score_desc') return db.scoreOverall - da.scoreOverall || (da.weightKg || 99) - (db.weightKg || 99);
                 if (sortMode === 'weight_asc') return (da.weightKg || 99) - (db.weightKg || 99);
                 if (sortMode === 'price_asc') return getEffectivePriceCzk(a) - getEffectivePriceCzk(b);
-                if (sortMode === 'battery_desc') return (b.batteryWh + b.rangeExtenderWh) - (a.batteryWh + a.rangeExtenderWh);
+                if (sortMode === 'battery_desc') return b.batteryWh - a.batteryWh;
                 if (a.featured !== b.featured) return a.featured ? -1 : 1;
                 return db.scoreOverall - da.scoreOverall;
             });
@@ -22440,7 +22469,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     ? `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-red-600/90 text-white shadow"><i class="fa-brands fa-youtube"></i> Video</span>`
                     : '';
                 const isCompared = selectedEmtbCompareIds.includes(bike.id);
-                const batLabel = bike.rangeExtenderWh > 0 ? `${bike.batteryWh} + ${bike.rangeExtenderWh} Wh` : `${bike.batteryWh} Wh`;
+                const batLabel = `${bike.batteryWh} Wh`;
                 const shouldFlipCard = !!(bike.mainImageFlipX && bike.mainImageSource !== 'studio' && normalizeLogoUrl(bike.mainImageUrl));
 
                 // Extract concise tuning highlights for Tuned mode card comparison
@@ -22503,7 +22532,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                     <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
                                         <div class="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1"><i class="fa-solid fa-battery-full text-emerald-400"></i> ${escapeHtml(t('emtb_spec_battery'))}</div>
                                         <div class="text-xs sm:text-sm font-black text-white mt-0.5 tabular-nums">${escapeHtml(batLabel)}</div>
-                                        <div class="text-[10px] text-slate-400 truncate mt-0.5">${bike.rangeExtenderWh > 0 ? escapeHtml(t('emtb_with_extender')) : escapeHtml(t('emtb_integrated_battery'))}</div>
+                                        <div class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(t('emtb_no_extender'))}</div>
                                     </div>
                                     <div class="${isTunedCard && disp.weightSavedKg > 0 ? 'bg-emerald-950/40 border-emerald-500/45' : 'bg-slate-900/90 border-slate-800'} border rounded-xl p-2.5">
                                         <div class="text-[10px] uppercase font-bold ${isTunedCard && disp.weightSavedKg > 0 ? 'text-emerald-300' : 'text-slate-400'} flex items-center gap-1"><i class="fa-solid fa-weight-hanging ${isTunedCard && disp.weightSavedKg > 0 ? 'text-emerald-400' : 'text-sky-400'}"></i> ${escapeHtml(t('emtb_spec_weight'))}</div>
@@ -22597,7 +22626,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const withMetrics = models.map(m => ({ m, disp: getEmtbDisplayMetrics(m, currentEmtbSpecMode) }));
             const minWeight = Math.min(...withMetrics.filter(x => x.disp.weightKg > 0).map(x => x.disp.weightKg));
             const maxNm = Math.max(...models.map(m => m.motorNm));
-            const maxWh = Math.max(...models.map(m => m.batteryWh + m.rangeExtenderWh));
+            const maxWh = Math.max(...models.map(m => m.batteryWh));
             const maxOverall = Math.max(...withMetrics.map(x => x.disp.scoreOverall));
 
             const rowsHtml = withMetrics.map(({ m, disp }) => {
@@ -22606,7 +22635,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 const hasSale = !!(m.isOnSale && (dealPrice.czk || dealPrice.eur));
                 const safeDealUrl = normalizeFooterExternalUrl(m.bestDealUrl);
                 const ytId = typeof extractYouTubeVideoId === 'function' ? extractYouTubeVideoId(m.youtubeReviewUrl) : '';
-                const totalWh = m.batteryWh + m.rangeExtenderWh;
+                const totalWh = m.batteryWh;
                 const isLight = m.category === 'light';
                 const showTunedRow = isTunedMode && disp.hasTuning;
                 return `
@@ -22629,7 +22658,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                             ${m.motorNm} Nm / ${m.motorW} W
                         </td>
                         <td class="px-3 py-3 whitespace-nowrap tabular-nums ${totalWh === maxWh && maxWh > 0 ? 'text-emerald-300 font-black' : 'text-slate-200 font-bold'}">
-                            ${m.batteryWh} Wh${m.rangeExtenderWh > 0 ? ` <span class="text-sky-300">+${m.rangeExtenderWh}</span>` : ''}
+                            ${m.batteryWh} Wh
                         </td>
                         <td class="px-3 py-3 whitespace-nowrap tabular-nums text-slate-300 font-bold">
                             ${m.travelFrontMm}/${m.travelRearMm} mm
@@ -23274,7 +23303,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                 <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
                                     <div class="text-[10px] uppercase font-bold text-slate-400">${escapeHtml(t('emtb_spec_battery'))}</div>
                                     <div class="text-sm font-black text-white mt-0.5 tabular-nums">${bike.batteryWh} Wh</div>
-                                    <div class="text-[11px] font-bold text-emerald-300 mt-0.5">${bike.rangeExtenderWh > 0 ? `+ ${bike.rangeExtenderWh} Wh ${escapeHtml(t('emtb_extender_short'))}` : escapeHtml(t('emtb_no_extender'))}</div>
+                                    <div class="text-[11px] font-bold text-emerald-300 mt-0.5">${escapeHtml(t('emtb_no_extender'))}</div>
                                 </div>
                                 <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
                                     <div class="text-[10px] uppercase font-bold text-slate-400">${escapeHtml(t('emtb_spec_travel'))}</div>
@@ -24029,7 +24058,6 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             setVal('admin-emtb-motor-nm', '');
             setVal('admin-emtb-motor-w', '');
             setVal('admin-emtb-battery-wh', '');
-            setVal('admin-emtb-extender-wh', '0');
             setVal('admin-emtb-travel-front', '150');
             setVal('admin-emtb-travel-rear', '140');
             setVal('admin-emtb-weight-kg', '');
@@ -24096,7 +24124,6 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             setVal('admin-emtb-motor-nm', m.motorNm || '');
             setVal('admin-emtb-motor-w', m.motorW || '');
             setVal('admin-emtb-battery-wh', m.batteryWh || '');
-            setVal('admin-emtb-extender-wh', m.rangeExtenderWh || 0);
             setVal('admin-emtb-travel-front', m.travelFrontMm || '');
             setVal('admin-emtb-travel-rear', m.travelRearMm || '');
             setVal('admin-emtb-weight-kg', m.weightKg || '');
@@ -24179,7 +24206,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 motorNm: Number(document.getElementById('admin-emtb-motor-nm')?.value) || 0,
                 motorW: Number(document.getElementById('admin-emtb-motor-w')?.value) || 0,
                 batteryWh: Number(document.getElementById('admin-emtb-battery-wh')?.value) || 0,
-                rangeExtenderWh: Number(document.getElementById('admin-emtb-extender-wh')?.value) || 0,
+                rangeExtenderWh: 0,
                 travelFrontMm: Number(document.getElementById('admin-emtb-travel-front')?.value) || 0,
                 travelRearMm: Number(document.getElementById('admin-emtb-travel-rear')?.value) || 0,
                 weightKg: Number(document.getElementById('admin-emtb-weight-kg')?.value) || 0,
@@ -24307,7 +24334,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                 </div>
                                 <div class="text-[11px] text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                                     <span><strong class="text-slate-200">${escapeHtml(m.motorName)}</strong> (${m.motorNm} Nm / ${m.motorW} W)</span>
-                                    <span>${m.batteryWh}${m.rangeExtenderWh ? `+${m.rangeExtenderWh}` : ''} Wh</span>
+                                    <span>${m.batteryWh} Wh</span>
                                     <span>${m.weightKg ? `${m.weightKg.toFixed(1)} kg` : '—'}</span>
                                     ${m.isOnSale && dealPrice.combined
                                         ? `<span class="line-through text-slate-500">${escapeHtml(price.combined)}</span> <span class="text-rose-300 font-black">${escapeHtml(dealPrice.combined)}</span>`
@@ -24359,7 +24386,6 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 motorNm: 111,
                 motorW: 720,
                 batteryWh: 840,
-                rangeExtenderWh: 280,
                 travelFrontMm: 160,
                 travelRearMm: 150,
                 weightKg: 23.6,
@@ -24381,7 +24407,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 ],
                 pros: [
                     'Silný a velmi plynulý motor s vysokým krouticím momentem',
-                    'Obrovská kapacita baterie 840 Wh + volitelný 280 Wh extender',
+                    'Obrovská integrovaná baterie 840 Wh zvládne i nejdelší maratony bez extenderu',
                     'Špičková geometrie a stabilita v technických sjezdech'
                 ],
                 cons: [
@@ -24392,7 +24418,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 raceTargetWeightKg: 21.8,
                 raceUpgradeWeight: 'Karbonová zapletená kola 1450 g (-480 g)\nKazeta SRAM XX SL T-Type + lehký převodník (-140 g)\nIntegrovaný karbonový kokpit + lehké gripy (-170 g)\nKarbonové sedlo + titanové šrouby brzd (-130 g)\nBezdušové XC/marathon pláště 2.4" + lehký tmel (-350 g)',
                 raceUpgradeRiding: 'Větší převodník 36z zlepší plynulost šlapání v rychlých rovinách nad 25 km/h\nNastavení SAG 25 % vpředu / 28 % vzadu + 1 token do vidlice pro oporu v rychlých sjezdech\nV aplikaci doladit odezvu rozjezdu (Shuttle / Acceleration) na střední úroveň pro lepší trakci v kořenech\n200mm dvoudílné brzdové kotouče s metalickými destičkami proti vadnutí v alpských sjezdech',
-                reviewText: 'Sem napište 2–3 odstavce detailní závodní recenze zaměřené na maratonské použití, chování motoru ve výjezdech, ovladatelnost, efektivitu nad 25 km/h a reálný dojezd.',
+                reviewText: 'Sem napište 2–3 odstavce detailní závodní recenze zaměřené na maratonské použití, chování motoru ve výjezdech, ovladatelnost, efektivitu nad 25 km/h a reálný dojezd na integrovanou baterii bez extenderu.',
                 published: true,
                 featured: false
             };
@@ -24406,6 +24432,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
 Vyhledej co nejpřesnější technické údaje pro model e-biku:
 "${bikeName}"
 
+DŮLEŽITÉ ZÁVODNÍ PRAVIDLO: Na závodech jsou přídavné baterie (Range Extendery) ZAKÁZANÉ! Proto uváděj POUZE kapacitu hlavní integrované baterie a hodnocení závodního dojezdu, plusy/mínusy, tip na setup i recenzi vyhodnoť VÝHRADNĚ BEZ EXTENDERU.
+
 Vrať odpověď VÝHRADNĚ jako jeden platný JSON objekt v bloku \`\`\`json ... \`\`\` přesně podle této šablony (všechny texty piš česky):
 
 \`\`\`json
@@ -24418,17 +24446,17 @@ Pravidla pro vyplnění polí:
 - "priceCzk" a "priceEur": pouze celá čísla bez mezer a měny (orientační katalogová cena v Kč i EUR).
 - "bestDealPriceCzk", "bestDealPriceEur", "bestDealShopName", "bestDealUrl": pokud je kolo aktuálně ve slevě na ověřeném e-shopu, uveď akční cenu, název e-shopu a přímý odkaz (jinak 0 a "").
 - "youtubeReviewUrl": odkaz na kvalitní YouTube video recenzi tohoto modelu (pokud znáš, jinak "").
-- "motorNm", "motorW", "batteryWh", "rangeExtenderWh", "travelFrontMm", "travelRearMm": pouze čísla (pokud range extender neexistuje, uveď 0).
+- "motorNm", "motorW", "batteryWh", "travelFrontMm", "travelRearMm": pouze čísla ("batteryWh" je POUZE hlavní integrovaná baterie bez range extenderu!).
 - "weightKg": číslo s tečkou (např. 18.9).
-- "scoreClimbing", "scoreHandling", "scoreOver25", "scoreRaceRange", "scoreOverall": realistické maratonské hodnocení 0.0 až 10.0 (s tečkou).
+- "scoreClimbing", "scoreHandling", "scoreOver25", "scoreRaceRange", "scoreOverall": realistické maratonské hodnocení 0.0 až 10.0 (s tečkou). "scoreRaceRange" hodnoť PŘÍSNĚ BEZ EXTENDERU (jen podle integrované baterie, např. 360–400 Wh max cca 6.4–7.3, 600+ Wh kolem 8.5–9.1, 750+ Wh 9.4–9.8).
 - "manufacturerUrl": oficiální URL produktové stránky daného modelu u výrobce (pokud znáš).
 - "mainImageUrl": přímá URL produktové fotky kola z boku, nebo ponech prázdné "".
-- "pros" a "cons": pole 2–5 stručných bodů v češtině.
-- "raceSetupTip": praktický tip na maratonský závodní setup (pláště, tlaky, režimy asistence).
+- "pros" a "cons": pole 2–5 stručných bodů v češtině (neuváděj range extender jako výhodu ani doporučení).
+- "raceSetupTip": praktický tip na maratonský závodní setup (pláště, tlaky, režimy asistence – bez range extenderu).
 - "raceTargetWeightKg": realistická cílová závodní hmotnost po odlehčení (číslo s tečkou, např. 17.3).
 - "raceUpgradeWeight": 4–6 konkrétních tipů na odlehčení tohoto kola s úsporou v gramech (jeden bod na řádek).
 - "raceUpgradeRiding": 4–6 konkrétních vylepšení jízdních vlastností, efektivity nad 25 km/h, odpružení a brzd pro e-MTB maratony (jeden bod na řádek).
-- "reviewText": 2–3 čtivé odstavce redakční a závodní recenze v češtině.
+- "reviewText": 2–3 čtivé odstavce redakční a závodní recenze v češtině (bez extenderu).
 - Nepřidávej žádný komentář uvnitř JSON, vrať čistý validní JSON.`;
         }
 
@@ -24700,9 +24728,6 @@ Pravidla pro vyplnění polí:
             const batVal = parseEmtbNumberLoose(pick('batteryWh', 'baterie', 'kapacita baterie', 'wh', 'battery'), false);
             if (batVal !== null && batVal >= 0) out.batteryWh = Math.round(batVal);
 
-            const extVal = parseEmtbNumberLoose(pick('rangeExtenderWh', 'extender', 'range extender', 'rangeextender'), false);
-            if (extVal !== null && extVal >= 0) out.rangeExtenderWh = Math.round(extVal);
-
             let tf = parseEmtbNumberLoose(pick('travelFrontMm', 'zdvih predni', 'predni zdvih', 'travelFront'), false);
             let tr = parseEmtbNumberLoose(pick('travelRearMm', 'zdvih zadni', 'zadni zdvih', 'travelRear'), false);
             const combinedTravel = pick('travel', 'zdvihy', 'zdvihy p/z');
@@ -24727,13 +24752,22 @@ Pravidla pro vyplnění polí:
             const sClimb = clamp10(pick('scoreClimbing', 'vyjezdy', 'climbing'));
             const sHand = clamp10(pick('scoreHandling', 'ovladatelnost', 'handling'));
             const sOver = clamp10(pick('scoreOver25', 'jizda nad 25', 'jizda nad 25 km/h', 'nad 25', 'over25'));
-            const sRange = clamp10(pick('scoreRaceRange', 'zavodni dojezd', 'dojezd', 'range'));
+            const sRangeRaw = clamp10(pick('scoreRaceRange', 'zavodni dojezd', 'dojezd', 'range'));
             const sAll = clamp10(pick('scoreOverall', 'celkove skore', 'skore', 'overall'));
             if (sClimb !== null) out.scoreClimbing = sClimb;
             if (sHand !== null) out.scoreHandling = sHand;
             if (sOver !== null) out.scoreOver25 = sOver;
-            if (sRange !== null) out.scoreRaceRange = sRange;
-            if (sAll !== null) out.scoreOverall = sAll;
+            if (sRangeRaw !== null) {
+                const cap = getEmtbNoExtenderRangeCap(out.batteryWh || 0, out.category || 'light');
+                out.scoreRaceRange = Math.round(Math.min(sRangeRaw, cap) * 10) / 10;
+            }
+            if (sAll !== null) {
+                if (sRangeRaw !== null && out.scoreRaceRange < sRangeRaw && sClimb !== null && sHand !== null && sOver !== null) {
+                    out.scoreOverall = Math.round(((sClimb + sHand + sOver + out.scoreRaceRange) / 4) * 10) / 10;
+                } else {
+                    out.scoreOverall = sAll;
+                }
+            }
 
             const mfrUrlVal = pick('manufacturerUrl', 'web vyrobce', 'url vyrobce', 'odkaz', 'website');
             if (mfrUrlVal !== undefined) out.manufacturerUrl = String(mfrUrlVal).trim();
@@ -24814,7 +24848,6 @@ Pravidla pro vyplnění polí:
             const nm = val('admin-emtb-motor-nm') || '?';
             const w = val('admin-emtb-motor-w') || '?';
             const bat = val('admin-emtb-battery-wh') || '?';
-            const ext = Number(val('admin-emtb-extender-wh')) || 0;
             const tf = val('admin-emtb-travel-front') || '?';
             const tr = val('admin-emtb-travel-rear') || '?';
             const weight = Number(val('admin-emtb-weight-kg')) || 0;
@@ -24846,7 +24879,7 @@ Připrav konkrétní, technicky přesný a praktický návod na vylepšení (tun
 - Model: ${brand} ${model} (${year})
 - Kategorie: ${cat}
 - Motor: ${motor} (${nm} Nm / ${w} W)
-- Baterie: ${bat} Wh${ext > 0 ? ` + ${ext} Wh range extender` : ''}
+- Baterie: ${bat} Wh (POUZE integrovaná baterie – přídavné baterie / range extendery jsou na závodech ZAKÁZANÉ!)
 - Zdvihy P/Z: ${tf}/${tr} mm
 - Sériová hmotnost: ${weight > 0 ? `${weight} kg` : 'nevyplněna (použij reálnou sériovou hmotnost tohoto modelu)'}
 
@@ -24857,10 +24890,11 @@ ${schema}
 \`\`\`
 
 Pravidla:
+- DŮLEŽITÉ: Na závodech jsou přídavné baterie (Range Extendery) zakázané – NIKDY nedoporučuj použití extenderu! Místo toho poraď chytré hospodaření s integrovanou baterií přes mapy motoru, kadenci a nízký valivý odpor plášťů.
 - "raceSetupTip": 2–4 věty hlavního maratonského setupu (konkrétní modely plášťů, tlaky v barech, nastavení režimů tohoto motoru a odpružení).
 - "raceTargetWeightKg": realistická dosažitelná závodní hmotnost v kg po doporučeném odlehčení (pouze číslo s tečkou, nižší než sériová hmotnost).
 - "raceUpgradeWeight": pole 4–6 konkrétních dílů pro snížení hmotnosti s realistickou úsporou v gramech (např. "-350 g") vhodných pro maratonské nasazení (bez obětování spolehlivosti).
-- "raceUpgradeRiding": pole 4–6 konkrétních úprav pro lepší jízdní vlastnosti, efektivitu jízdy nad 25 km/h, trakci ve výjezdech, ovladatelnost ve sjezdech a hospodaření s baterií.
+- "raceUpgradeRiding": pole 4–6 konkrétních úprav pro lepší jízdní vlastnosti, efektivitu jízdy nad 25 km/h, trakci ve výjezdech, ovladatelnost ve sjezdech a hospodaření s integrovanou baterií bez extenderu.
 - Nevkládej žádné komentáře dovnitř JSON.`;
         }
 
@@ -25032,7 +25066,6 @@ Pravidla:
             setVal('admin-emtb-motor-nm', parsed.motorNm);
             setVal('admin-emtb-motor-w', parsed.motorW);
             setVal('admin-emtb-battery-wh', parsed.batteryWh);
-            if (parsed.rangeExtenderWh !== undefined) setVal('admin-emtb-extender-wh', parsed.rangeExtenderWh);
             setVal('admin-emtb-travel-front', parsed.travelFrontMm);
             setVal('admin-emtb-travel-rear', parsed.travelRearMm);
             setVal('admin-emtb-weight-kg', parsed.weightKg);
