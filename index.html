@@ -915,7 +915,7 @@
 
                 <!-- Filters & Single-Row Search Bar -->
                 <div class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-xl space-y-3.5">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div class="flex items-center gap-2 flex-wrap">
                             <button type="button" id="emtb-filter-all" onclick="switchEmtbCategoryFilter('all')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 shadow-md shadow-amber-400/20 transition whitespace-nowrap">
                                 <i class="fa-solid fa-border-all text-slate-950"></i>
@@ -933,17 +933,36 @@
                                 <span id="emtb-count-full" class="px-1.5 py-0.5 rounded-md bg-slate-950/50 text-[10px] font-black tabular-nums">0</span>
                             </button>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <label for="emtb-sort-select" class="text-[11px] font-bold text-slate-400 whitespace-nowrap" data-i18n="emtb_sort_label">Řazení:</label>
-                            <select id="emtb-sort-select" onchange="renderPublicEmtbOverview()" class="bg-slate-900 border border-slate-700 text-slate-200 rounded-xl px-3 py-2 text-xs font-bold focus:border-amber-400 outline-none">
-                                <option value="featured" data-i18n="emtb_sort_featured">Doporučené &amp; skóre</option>
-                                <option value="score_desc" data-i18n="emtb_sort_score">Nejvyšší skóre</option>
-                                <option value="weight_asc" data-i18n="emtb_sort_weight">Nejnižší hmotnost</option>
-                                <option value="price_asc" data-i18n="emtb_sort_price">Nejnižší cena</option>
-                                <option value="battery_desc" data-i18n="emtb_sort_battery">Největší baterie</option>
-                            </select>
+
+                        <!-- Stock vs Race Tuning Mode Filter -->
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="inline-flex items-center gap-1.5 bg-slate-950/80 border border-slate-800 p-1 rounded-2xl">
+                                <span class="hidden sm:inline text-[10px] uppercase font-black tracking-wider text-slate-400 pl-2 pr-1" data-i18n="emtb_mode_label">Konfigurace:</span>
+                                <button type="button" id="emtb-spec-stock" onclick="switchEmtbSpecMode('stock')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-950 shadow transition whitespace-nowrap">
+                                    <i class="fa-solid fa-industry"></i>
+                                    <span data-i18n="emtb_mode_stock">Sériový</span>
+                                </button>
+                                <button type="button" id="emtb-spec-tuned" onclick="switchEmtbSpecMode('tuned')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/60 border border-emerald-500/40 transition whitespace-nowrap">
+                                    <i class="fa-solid fa-wrench"></i>
+                                    <span data-i18n="emtb_mode_tuned">Závodní tuning</span>
+                                    <span id="emtb-count-tuned" class="px-1.5 py-0.5 rounded-md bg-slate-950/35 text-[10px] font-black tabular-nums">0</span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <label for="emtb-sort-select" class="text-[11px] font-bold text-slate-400 whitespace-nowrap" data-i18n="emtb_sort_label">Řazení:</label>
+                                <select id="emtb-sort-select" onchange="renderPublicEmtbOverview()" class="bg-slate-900 border border-slate-700 text-slate-200 rounded-xl px-3 py-2 text-xs font-bold focus:border-amber-400 outline-none">
+                                    <option value="featured" data-i18n="emtb_sort_featured">Doporučené &amp; skóre</option>
+                                    <option value="score_desc" data-i18n="emtb_sort_score">Nejvyšší skóre</option>
+                                    <option value="weight_asc" data-i18n="emtb_sort_weight">Nejnižší hmotnost</option>
+                                    <option value="price_asc" data-i18n="emtb_sort_price">Nejnižší cena</option>
+                                    <option value="battery_desc" data-i18n="emtb_sort_battery">Největší baterie</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
+
+                    <div id="emtb-spec-mode-banner" class="rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-[11px] text-slate-400 flex items-center gap-2 font-semibold"></div>
 
                     <div class="relative w-full">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
@@ -6241,7 +6260,16 @@
                 emtb_upgrade_weight_title: "Úspora hmotnosti & váhový tuning",
                 emtb_upgrade_riding_title: "Vylepšení jízdních vlastností na maratony",
                 emtb_upgrade_target_weight: "Potenciál odlehčení",
-                emtb_upgrade_savings: "úspora -{kg} kg"
+                emtb_upgrade_savings: "úspora -{kg} kg",
+                emtb_mode_label: "Konfigurace:",
+                emtb_mode_stock: "Sériový",
+                emtb_mode_tuned: "Závodní tuning",
+                emtb_mode_stock_hint: "Zobrazeny základní tovární parametry a hodnocení sériově vyrobeného e-biku.",
+                emtb_mode_tuned_hint: "Zobrazena odlehčená závodní hmotnost a vylepšené jízdní vlastnosti po maratonském tuningu (porovnání tuningů mezi koly).",
+                emtb_tuned_card_highlights: "Hlavní přínosy závodního tuningu",
+                emtb_mode_stock_badge: "Sériový",
+                emtb_mode_tuned_badge: "Závodní tuning",
+                emtb_tuned_no_data: "Sériový základ (tuning zatím nebyl zadán)"
             },
             sk: {
                 sub_leaderboards: "Rebríčky (Tours)",
@@ -6529,7 +6557,16 @@
                 emtb_upgrade_weight_title: "Úspora hmotnosti & váhový tuning",
                 emtb_upgrade_riding_title: "Vylepšenie jazdných vlastností na maratóny",
                 emtb_upgrade_target_weight: "Potenciál odľahčenia",
-                emtb_upgrade_savings: "úspora -{kg} kg"
+                emtb_upgrade_savings: "úspora -{kg} kg",
+                emtb_mode_label: "Konfigurácia:",
+                emtb_mode_stock: "Sériový",
+                emtb_mode_tuned: "Závodný tuning",
+                emtb_mode_stock_hint: "Zobrazené základné továrenské parametre a hodnotenie sériovo vyrobeného e-biku.",
+                emtb_mode_tuned_hint: "Zobrazená odľahčená závodná hmotnosť a vylepšené jazdné vlastnosti po maratónskom tuningu (porovnanie tuningov medzi bicyklami).",
+                emtb_tuned_card_highlights: "Hlavné prínosy závodného tuningu",
+                emtb_mode_stock_badge: "Sériový",
+                emtb_mode_tuned_badge: "Závodný tuning",
+                emtb_tuned_no_data: "Sériový základ (tuning zatiaľ nebol zadaný)"
             },
             pl: {
                 sub_leaderboards: "Rankingi (Tours)",
@@ -6830,7 +6867,16 @@
                 emtb_upgrade_weight_title: "Redukcja wagi i tuning lekkości",
                 emtb_upgrade_riding_title: "Ulepszenia właściwości jezdnych na maratony",
                 emtb_upgrade_target_weight: "Potencjał odchudzenia",
-                emtb_upgrade_savings: "oszczędność -{kg} kg"
+                emtb_upgrade_savings: "oszczędność -{kg} kg",
+                emtb_mode_label: "Konfiguracja:",
+                emtb_mode_stock: "Seryjny",
+                emtb_mode_tuned: "Tuning wyścigowy",
+                emtb_mode_stock_hint: "Wyświetlane są fabryczne parametry i oceny seryjnie produkowanego e-bike'a.",
+                emtb_mode_tuned_hint: "Wyświetlana jest obniżona waga wyścigowa oraz ulepszone właściwości jezdne po tuningu maratonowym (porównanie tuningów).",
+                emtb_tuned_card_highlights: "Główne ulepszenia tuningu wyścigowego",
+                emtb_mode_stock_badge: "Seryjny",
+                emtb_mode_tuned_badge: "Tuning wyścigowy",
+                emtb_tuned_no_data: "Wersja seryjna (brak wprowadzonego tuningu)"
             },
             de: {
                 sub_leaderboards: "Ranglisten (Tours)",
@@ -7131,7 +7177,16 @@
                 emtb_upgrade_weight_title: "Gewichtsersparnis & Leichtbau-Tuning",
                 emtb_upgrade_riding_title: "Fahrverhalten-Upgrades für Marathons",
                 emtb_upgrade_target_weight: "Zielgewicht nach Tuning",
-                emtb_upgrade_savings: "Ersparnis -{kg} kg"
+                emtb_upgrade_savings: "Ersparnis -{kg} kg",
+                emtb_mode_label: "Konfiguration:",
+                emtb_mode_stock: "Serie",
+                emtb_mode_tuned: "Race-Tuning",
+                emtb_mode_stock_hint: "Angezeigt werden die serienmäßigen Werksdaten und Bewertungen ab Werk.",
+                emtb_mode_tuned_hint: "Angezeigt werden das reduzierte Renngewicht und verbesserte Marathon-Fahreigenschaften nach dem Tuning (direkter Tuning-Vergleich).",
+                emtb_tuned_card_highlights: "Wichtigste Race-Tuning-Upgrades",
+                emtb_mode_stock_badge: "Serie",
+                emtb_mode_tuned_badge: "Race-Tuning",
+                emtb_tuned_no_data: "Serienzustand (noch kein Race-Tuning hinterlegt)"
             },
             en: {
                 sub_leaderboards: "Leaderboards (Tours)",
@@ -7432,7 +7487,16 @@
                 emtb_upgrade_weight_title: "Weight Reduction & Component Tuning",
                 emtb_upgrade_riding_title: "Marathon Riding & Performance Upgrades",
                 emtb_upgrade_target_weight: "Tuned race weight",
-                emtb_upgrade_savings: "save -{kg} kg"
+                emtb_upgrade_savings: "save -{kg} kg",
+                emtb_mode_label: "Setup mode:",
+                emtb_mode_stock: "Stock",
+                emtb_mode_tuned: "Race Tuning",
+                emtb_mode_stock_hint: "Showing factory stock specifications and ratings of the standard production e-bike.",
+                emtb_mode_tuned_hint: "Showing reduced race weight and upgraded marathon riding ratings after tuning (compare tuned builds side-by-side).",
+                emtb_tuned_card_highlights: "Key Race Tuning Gains",
+                emtb_mode_stock_badge: "Stock",
+                emtb_mode_tuned_badge: "Race Tuning",
+                emtb_tuned_no_data: "Stock spec (no race tuning entered yet)"
             }
         };
 
@@ -21660,6 +21724,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
 
         let emtbModels = JSON.parse(JSON.stringify(defaultEmtbModels));
         let currentEmtbCategoryFilter = 'all';
+        let currentEmtbSpecMode = 'stock';
         let currentEmtbDetailSlug = null;
         let selectedEmtbCompareIds = [];
         let adminEmtbGalleryDraft = [];
@@ -21940,23 +22005,99 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             return 'bg-slate-400';
         }
 
-        function renderEmtbScoreBarsHtml(bike, compact = false) {
+        function getEmtbDisplayMetrics(bike, mode = currentEmtbSpecMode) {
+            const stockWeight = Number(bike && bike.weightKg) || 0;
+            const targetWeight = Number(bike && bike.raceTargetWeightKg) || 0;
+            const weightSavedKg = (stockWeight > 0 && targetWeight > 0 && targetWeight < stockWeight)
+                ? Math.round((stockWeight - targetWeight) * 10) / 10
+                : 0;
+            const hasWeightTuning = weightSavedKg > 0 || Boolean(String(bike && bike.raceUpgradeWeight || '').trim());
+            const hasRidingTuning = Boolean(String(bike && bike.raceUpgradeRiding || '').trim());
+            const hasTuning = hasWeightTuning || hasRidingTuning;
+
+            const baseClimbing = Number(bike && bike.scoreClimbing) || 0;
+            const baseHandling = Number(bike && bike.scoreHandling) || 0;
+            const baseOver25 = Number(bike && bike.scoreOver25) || 0;
+            const baseRange = Number(bike && bike.scoreRaceRange) || 0;
+            const baseOverall = Number(bike && bike.scoreOverall) || 0;
+
+            if (mode !== 'tuned' || !hasTuning) {
+                return {
+                    mode: 'stock',
+                    hasTuning,
+                    weightKg: stockWeight,
+                    weightSavedKg: 0,
+                    scoreClimbing: baseClimbing,
+                    scoreHandling: baseHandling,
+                    scoreOver25: baseOver25,
+                    scoreRaceRange: baseRange,
+                    scoreOverall: baseOverall,
+                    deltaClimbing: 0,
+                    deltaHandling: 0,
+                    deltaOver25: 0,
+                    deltaRange: 0,
+                    deltaOverall: 0
+                };
+            }
+
+            const round1 = (n) => Math.round(n * 10) / 10;
+            const boost = (base, rawGain, maxGain) => {
+                const effGain = Math.min(maxGain, rawGain);
+                const next = round1(Math.min(10, base + effGain));
+                return { val: next, delta: round1(Math.max(0, next - base)) };
+            };
+
+            const wFactor = weightSavedKg > 0 ? weightSavedKg : (hasWeightTuning ? 0.9 : 0);
+            const c = boost(baseClimbing, wFactor * 0.25 + (hasRidingTuning ? 0.15 : 0), 0.6);
+            const h = boost(baseHandling, wFactor * 0.22 + (hasRidingTuning ? 0.25 : 0), 0.6);
+            const o = boost(baseOver25, wFactor * 0.28 + (hasRidingTuning ? 0.25 : 0), 0.7);
+            const r = boost(baseRange, wFactor * 0.20 + (hasRidingTuning ? 0.20 : 0), 0.5);
+            const avgNext = round1(Math.min(10, Math.max(baseOverall, (c.val + h.val + o.val + r.val) / 4)));
+            const deltaOverall = round1(Math.max(0, avgNext - baseOverall));
+
+            return {
+                mode: 'tuned',
+                hasTuning,
+                weightKg: weightSavedKg > 0 ? targetWeight : stockWeight,
+                weightSavedKg,
+                scoreClimbing: c.val,
+                scoreHandling: h.val,
+                scoreOver25: o.val,
+                scoreRaceRange: r.val,
+                scoreOverall: avgNext,
+                deltaClimbing: c.delta,
+                deltaHandling: h.delta,
+                deltaOver25: o.delta,
+                deltaRange: r.delta,
+                deltaOverall
+            };
+        }
+
+        function renderEmtbScoreBarsHtml(bike, compact = false, mode = currentEmtbSpecMode) {
+            const disp = getEmtbDisplayMetrics(bike, mode);
+            const isTuned = mode === 'tuned' && disp.hasTuning;
             const rows = [
-                { label: t('emtb_score_climbing'), val: bike.scoreClimbing },
-                { label: t('emtb_score_handling'), val: bike.scoreHandling },
-                { label: t('emtb_score_over25'), val: bike.scoreOver25 },
-                { label: t('emtb_score_range'), val: bike.scoreRaceRange }
+                { label: t('emtb_score_climbing'), base: bike.scoreClimbing, val: disp.scoreClimbing, delta: disp.deltaClimbing },
+                { label: t('emtb_score_handling'), base: bike.scoreHandling, val: disp.scoreHandling, delta: disp.deltaHandling },
+                { label: t('emtb_score_over25'), base: bike.scoreOver25, val: disp.scoreOver25, delta: disp.deltaOver25 },
+                { label: t('emtb_score_range'), base: bike.scoreRaceRange, val: disp.scoreRaceRange, delta: disp.deltaRange }
             ];
             return rows.map(r => {
+                const basePct = Math.max(0, Math.min(100, Math.round(r.base * 10)));
                 const pct = Math.max(0, Math.min(100, Math.round(r.val * 10)));
+                const gainPct = isTuned && r.delta > 0 ? Math.max(0, pct - basePct) : 0;
                 return `
                     <div class="${compact ? 'space-y-1' : 'space-y-1.5'}">
                         <div class="flex items-center justify-between gap-2 ${compact ? 'text-[11px]' : 'text-xs'}">
                             <span class="font-bold text-slate-300 truncate">${escapeHtml(r.label)}</span>
-                            <span class="font-black text-white tabular-nums">${r.val.toFixed(1)}<span class="text-slate-500 font-semibold">/10</span></span>
+                            <span class="font-black text-white tabular-nums shrink-0">
+                                ${r.val.toFixed(1)}<span class="text-slate-500 font-semibold">/10</span>
+                                ${isTuned && r.delta > 0 ? `<span class="ml-1 text-[10px] font-black text-emerald-400">(+${r.delta.toFixed(1)})</span>` : ''}
+                            </span>
                         </div>
-                        <div class="w-full ${compact ? 'h-1.5' : 'h-2'} rounded-full bg-slate-800 overflow-hidden">
-                            <div class="h-full rounded-full ${getEmtbScoreBarColor(r.val)} transition-all duration-500" style="width:${pct}%"></div>
+                        <div class="w-full ${compact ? 'h-1.5' : 'h-2'} rounded-full bg-slate-800 overflow-hidden flex">
+                            <div class="h-full ${gainPct > 0 ? 'rounded-l-full' : 'rounded-full'} ${getEmtbScoreBarColor(r.base)} transition-all duration-500" style="width:${gainPct > 0 ? basePct : pct}%"></div>
+                            ${gainPct > 0 ? `<div class="h-full rounded-r-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] transition-all duration-500" style="width:${gainPct}%"></div>` : ''}
                         </div>
                     </div>
                 `;
@@ -22059,6 +22200,28 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 }
             });
             renderPublicEmtbOverview();
+        }
+
+        function syncEmtbSpecModeButtonsUI() {
+            const stockBtn = document.getElementById('emtb-spec-stock');
+            const tunedBtn = document.getElementById('emtb-spec-tuned');
+            const isTuned = currentEmtbSpecMode === 'tuned';
+            if (stockBtn) {
+                stockBtn.className = !isTuned
+                    ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-950 shadow transition whitespace-nowrap'
+                    : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/80 transition whitespace-nowrap';
+            }
+            if (tunedBtn) {
+                tunedBtn.className = isTuned
+                    ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 shadow-md shadow-emerald-400/25 transition whitespace-nowrap'
+                    : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-950/40 text-emerald-300 hover:bg-emerald-900/60 border border-emerald-500/40 transition whitespace-nowrap';
+            }
+        }
+
+        function switchEmtbSpecMode(mode) {
+            currentEmtbSpecMode = mode === 'tuned' ? 'tuned' : 'stock';
+            syncEmtbSpecModeButtonsUI();
+            renderPublicEmtbView();
         }
 
         function handleEmtbSearchInput() {
@@ -22180,11 +22343,25 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const published = getNormalizedEmtbModels().filter(m => m.published);
             const lightCount = published.filter(m => m.category === 'light').length;
             const fullCount = published.filter(m => m.category === 'full').length;
+            const tunedCount = published.filter(m => getEmtbDisplayMetrics(m, 'tuned').hasTuning).length;
 
             const setCount = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
             setCount('emtb-count-all', published.length);
             setCount('emtb-count-light', lightCount);
             setCount('emtb-count-full', fullCount);
+            setCount('emtb-count-tuned', tunedCount);
+            syncEmtbSpecModeButtonsUI();
+
+            const modeBanner = document.getElementById('emtb-spec-mode-banner');
+            if (modeBanner) {
+                if (currentEmtbSpecMode === 'tuned') {
+                    modeBanner.className = 'rounded-xl border border-emerald-400/40 bg-emerald-500/10 px-3.5 py-2 text-xs text-emerald-200 flex items-center gap-2 font-semibold';
+                    modeBanner.innerHTML = `<i class="fa-solid fa-wrench text-emerald-400 shrink-0"></i><span>${escapeHtml(t('emtb_mode_tuned_hint'))}</span>`;
+                } else {
+                    modeBanner.className = 'rounded-xl border border-slate-800 bg-slate-900/60 px-3.5 py-2 text-[11px] text-slate-400 flex items-center gap-2 font-semibold';
+                    modeBanner.innerHTML = `<i class="fa-solid fa-industry text-slate-400 shrink-0"></i><span>${escapeHtml(t('emtb_mode_stock_hint'))}</span>`;
+                }
+            }
 
             if (statsPill) {
                 statsPill.innerHTML = `<i class="fa-solid fa-layer-group text-amber-400"></i> <span>${published.length} ${escapeHtml(t('emtb_models_unit'))}</span> <span class="text-slate-600">•</span> <span class="text-sky-300">${lightCount} Light</span> <span class="text-slate-600">•</span> <span class="text-amber-300">${fullCount} Full</span>`;
@@ -22215,12 +22392,14 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 return m.priceCzk || m.priceEur * 25 || 9999999;
             };
             filtered.sort((a, b) => {
-                if (sortMode === 'score_desc') return b.scoreOverall - a.scoreOverall || a.weightKg - b.weightKg;
-                if (sortMode === 'weight_asc') return (a.weightKg || 99) - (b.weightKg || 99);
+                const da = getEmtbDisplayMetrics(a, currentEmtbSpecMode);
+                const db = getEmtbDisplayMetrics(b, currentEmtbSpecMode);
+                if (sortMode === 'score_desc') return db.scoreOverall - da.scoreOverall || (da.weightKg || 99) - (db.weightKg || 99);
+                if (sortMode === 'weight_asc') return (da.weightKg || 99) - (db.weightKg || 99);
                 if (sortMode === 'price_asc') return getEffectivePriceCzk(a) - getEffectivePriceCzk(b);
                 if (sortMode === 'battery_desc') return (b.batteryWh + b.rangeExtenderWh) - (a.batteryWh + a.rangeExtenderWh);
                 if (a.featured !== b.featured) return a.featured ? -1 : 1;
-                return b.scoreOverall - a.scoreOverall;
+                return db.scoreOverall - da.scoreOverall;
             });
 
             if (filtered.length === 0) {
@@ -22230,7 +22409,11 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             }
 
             const tourStandingsSnapshot = typeof getEmtbTourStandingsSnapshot === 'function' ? getEmtbTourStandingsSnapshot() : [];
-            grid.innerHTML = filtered.map(bike => {
+            const activeLang = String(currentLang || 'cs').toLowerCase().trim() || 'cs';
+            grid.innerHTML = filtered.map(rawBike => {
+                const bike = typeof getTranslatedPublicEmtbBike === 'function' ? getTranslatedPublicEmtbBike(rawBike, activeLang) : rawBike;
+                const disp = getEmtbDisplayMetrics(bike, currentEmtbSpecMode);
+                const isTunedCard = currentEmtbSpecMode === 'tuned' && disp.hasTuning;
                 const imgUrl = resolveEmtbMainImage(bike);
                 const fallbackImg = buildEmtbStudioFallbackImage(bike);
                 const price = formatEmtbPrice(bike.priceCzk, bike.priceEur);
@@ -22244,6 +22427,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 const catBadge = isLight
                     ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-400/40"><i class="fa-solid fa-feather-pointed"></i> ${escapeHtml(t('emtb_cat_light'))}</span>`
                     : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/45"><i class="fa-solid fa-bolt"></i> ${escapeHtml(t('emtb_cat_full'))}</span>`;
+                const specBadge = isTunedCard
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-emerald-400 text-slate-950 shadow"><i class="fa-solid fa-wrench"></i> ${escapeHtml(t('emtb_mode_tuned_badge'))}</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-slate-900/90 text-slate-300 border border-slate-700/90"><i class="fa-solid fa-industry text-[9px]"></i> ${escapeHtml(t('emtb_mode_stock_badge'))}</span>`;
                 const featuredBadge = bike.featured
                     ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-amber-400 text-slate-950 shadow"><i class="fa-solid fa-star"></i> ${escapeHtml(t('emtb_featured_badge'))}</span>`
                     : '';
@@ -22255,23 +22441,31 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     : '';
                 const isCompared = selectedEmtbCompareIds.includes(bike.id);
                 const batLabel = bike.rangeExtenderWh > 0 ? `${bike.batteryWh} + ${bike.rangeExtenderWh} Wh` : `${bike.batteryWh} Wh`;
-
                 const shouldFlipCard = !!(bike.mainImageFlipX && bike.mainImageSource !== 'studio' && normalizeLogoUrl(bike.mainImageUrl));
 
+                // Extract concise tuning highlights for Tuned mode card comparison
+                const parseFirstLines = (raw, n) => String(raw || '').split(/\r?\n/).map(s => s.replace(/^[-*•+–]\s*/, '').trim()).filter(Boolean).slice(0, n);
+                const tunedWeightPreview = isTunedCard ? parseFirstLines(bike.raceUpgradeWeight, 2) : [];
+                const tunedRidingPreview = isTunedCard ? parseFirstLines(bike.raceUpgradeRiding, 2) : [];
+
                 return `
-                    <article class="group bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0b1120] rounded-2xl sm:rounded-3xl border ${bike.featured ? 'border-amber-400/45 hover:border-amber-400' : (hasSale ? 'border-rose-500/40 hover:border-rose-400' : 'border-slate-800 hover:border-slate-600')} shadow-2xl overflow-hidden flex flex-col justify-between transition duration-200 hover:-translate-y-0.5">
+                    <article class="group bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0b1120] rounded-2xl sm:rounded-3xl border ${isTunedCard ? 'border-emerald-400/55 hover:border-emerald-300' : (bike.featured ? 'border-amber-400/45 hover:border-amber-400' : (hasSale ? 'border-rose-500/40 hover:border-rose-400' : 'border-slate-800 hover:border-slate-600'))} shadow-2xl overflow-hidden flex flex-col justify-between transition duration-200 hover:-translate-y-0.5">
                         <div>
                             <div onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="relative aspect-[16/10] w-full bg-[#090f1c] overflow-hidden cursor-pointer border-b border-slate-800/80">
                                 <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" loading="lazy" class="w-full h-full object-cover ${shouldFlipCard ? '-scale-x-100' : 'group-hover:scale-[1.03]'} transition duration-300">
                                 <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 max-w-[72%]">
                                     ${catBadge}
+                                    ${specBadge}
                                     ${featuredBadge}
                                     ${saleBadge}
                                     ${ytBadge}
                                 </div>
-                                <div class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-amber-400/50 backdrop-blur-sm text-center shadow-xl">
-                                    <div class="text-base sm:text-lg font-black text-amber-400 leading-none tabular-nums">${bike.scoreOverall.toFixed(1)}<span class="text-[10px] text-slate-400 font-bold">/10</span></div>
-                                    <div class="text-[9px] uppercase font-black tracking-wider text-slate-400 mt-0.5">${escapeHtml(t('emtb_score_short'))}</div>
+                                <div class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-slate-950/90 border ${isTunedCard ? 'border-emerald-400/65' : 'border-amber-400/50'} backdrop-blur-sm text-center shadow-xl">
+                                    <div class="text-base sm:text-lg font-black ${isTunedCard ? 'text-emerald-300' : 'text-amber-400'} leading-none tabular-nums">${disp.scoreOverall.toFixed(1)}<span class="text-[10px] text-slate-400 font-bold">/10</span></div>
+                                    ${isTunedCard && disp.deltaOverall > 0
+                                        ? `<div class="text-[9px] font-black text-emerald-400 mt-0.5 tabular-nums">▲ +${disp.deltaOverall.toFixed(1)}</div>`
+                                        : `<div class="text-[9px] uppercase font-black tracking-wider text-slate-400 mt-0.5">${escapeHtml(t('emtb_score_short'))}</div>`
+                                    }
                                 </div>
                                 <div class="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-700/80 backdrop-blur-sm text-[11px] font-bold text-slate-200">
                                     ${getFlagIcon(bike.country)} <span>${escapeHtml(getEmtbCountryDisplayName(bike.country))}</span> <span class="text-slate-500">•</span> <span class="text-amber-300 font-black">${bike.year}</span>
@@ -22311,16 +22505,38 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                         <div class="text-xs sm:text-sm font-black text-white mt-0.5 tabular-nums">${escapeHtml(batLabel)}</div>
                                         <div class="text-[10px] text-slate-400 truncate mt-0.5">${bike.rangeExtenderWh > 0 ? escapeHtml(t('emtb_with_extender')) : escapeHtml(t('emtb_integrated_battery'))}</div>
                                     </div>
-                                    <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
-                                        <div class="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1"><i class="fa-solid fa-weight-hanging text-sky-400"></i> ${escapeHtml(t('emtb_spec_weight'))}</div>
-                                        <div class="text-xs sm:text-sm font-black text-amber-300 mt-0.5 tabular-nums">${bike.weightKg ? `${bike.weightKg.toFixed(1)} kg` : '—'}</div>
-                                        <div class="text-[10px] text-slate-400 truncate mt-0.5">${bike.travelFrontMm}/${bike.travelRearMm} mm</div>
+                                    <div class="${isTunedCard && disp.weightSavedKg > 0 ? 'bg-emerald-950/40 border-emerald-500/45' : 'bg-slate-900/90 border-slate-800'} border rounded-xl p-2.5">
+                                        <div class="text-[10px] uppercase font-bold ${isTunedCard && disp.weightSavedKg > 0 ? 'text-emerald-300' : 'text-slate-400'} flex items-center gap-1"><i class="fa-solid fa-weight-hanging ${isTunedCard && disp.weightSavedKg > 0 ? 'text-emerald-400' : 'text-sky-400'}"></i> ${escapeHtml(t('emtb_spec_weight'))}</div>
+                                        ${isTunedCard && disp.weightSavedKg > 0 ? `
+                                            <div class="text-xs sm:text-sm font-black text-emerald-300 mt-0.5 tabular-nums">${disp.weightKg.toFixed(1)} kg</div>
+                                            <div class="text-[10px] font-black text-emerald-400 truncate mt-0.5 tabular-nums"><span class="line-through text-slate-500 font-semibold mr-1">${bike.weightKg.toFixed(1)}</span>-${disp.weightSavedKg.toFixed(1)} kg</div>
+                                        ` : `
+                                            <div class="text-xs sm:text-sm font-black text-amber-300 mt-0.5 tabular-nums">${bike.weightKg ? `${bike.weightKg.toFixed(1)} kg` : '—'}</div>
+                                            <div class="text-[10px] text-slate-400 truncate mt-0.5">${bike.travelFrontMm}/${bike.travelRearMm} mm</div>
+                                        `}
                                     </div>
                                 </div>
 
-                                <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-3.5 space-y-2">
-                                    ${renderEmtbScoreBarsHtml(bike, true)}
+                                <div class="bg-slate-950/60 border ${isTunedCard ? 'border-emerald-500/30' : 'border-slate-800/80'} rounded-2xl p-3.5 space-y-2">
+                                    ${renderEmtbScoreBarsHtml(bike, true, currentEmtbSpecMode)}
                                 </div>
+
+                                ${isTunedCard && (tunedWeightPreview.length > 0 || tunedRidingPreview.length > 0) ? `
+                                    <div class="bg-gradient-to-br from-emerald-950/40 to-slate-950/80 border border-emerald-500/35 rounded-2xl p-3 space-y-1.5">
+                                        <div class="text-[10px] uppercase font-black tracking-wider text-emerald-300 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-wrench text-emerald-400"></i>
+                                            <span>${escapeHtml(t('emtb_tuned_card_highlights'))}</span>
+                                        </div>
+                                        <ul class="space-y-1 text-[11px] text-slate-200 leading-snug">
+                                            ${tunedWeightPreview.map(line => `<li class="flex items-start gap-1.5"><i class="fa-solid fa-feather text-emerald-400 text-[9px] mt-1 shrink-0"></i><span class="line-clamp-1">${escapeHtml(line)}</span></li>`).join('')}
+                                            ${tunedRidingPreview.map(line => `<li class="flex items-start gap-1.5"><i class="fa-solid fa-bolt text-sky-400 text-[9px] mt-1 shrink-0"></i><span class="line-clamp-1">${escapeHtml(line)}</span></li>`).join('')}
+                                        </ul>
+                                    </div>
+                                ` : (currentEmtbSpecMode === 'tuned' && !disp.hasTuning ? `
+                                    <div class="px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-400 italic">
+                                        <i class="fa-solid fa-circle-info mr-1"></i> ${escapeHtml(t('emtb_tuned_no_data'))}
+                                    </div>
+                                ` : '')}
 
                                 ${topLeaderEntry ? `
                                     <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="w-full text-left px-3 py-2 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/35 text-[11px] font-bold text-amber-200 transition flex items-center justify-between gap-2">
@@ -22335,7 +22551,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                         </div>
 
                         <div class="px-4 sm:px-5 pb-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                            <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="flex-1 px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs transition inline-flex items-center justify-center gap-2 shadow">
+                            <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="flex-1 px-4 py-2.5 ${isTunedCard ? 'bg-emerald-400 hover:bg-emerald-300' : 'bg-amber-400 hover:bg-amber-300'} text-slate-950 font-black rounded-xl text-xs transition inline-flex items-center justify-center gap-2 shadow">
                                 <span>${escapeHtml(t('emtb_btn_read_review'))}</span>
                                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </button>
@@ -22377,12 +22593,14 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 return;
             }
 
-            const minWeight = Math.min(...models.filter(m => m.weightKg > 0).map(m => m.weightKg));
+            const isTunedMode = currentEmtbSpecMode === 'tuned';
+            const withMetrics = models.map(m => ({ m, disp: getEmtbDisplayMetrics(m, currentEmtbSpecMode) }));
+            const minWeight = Math.min(...withMetrics.filter(x => x.disp.weightKg > 0).map(x => x.disp.weightKg));
             const maxNm = Math.max(...models.map(m => m.motorNm));
             const maxWh = Math.max(...models.map(m => m.batteryWh + m.rangeExtenderWh));
-            const maxOverall = Math.max(...models.map(m => m.scoreOverall));
+            const maxOverall = Math.max(...withMetrics.map(x => x.disp.scoreOverall));
 
-            const rowsHtml = models.map(m => {
+            const rowsHtml = withMetrics.map(({ m, disp }) => {
                 const price = formatEmtbPrice(m.priceCzk, m.priceEur);
                 const dealPrice = formatEmtbPrice(m.bestDealPriceCzk, m.bestDealPriceEur);
                 const hasSale = !!(m.isOnSale && (dealPrice.czk || dealPrice.eur));
@@ -22390,6 +22608,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 const ytId = typeof extractYouTubeVideoId === 'function' ? extractYouTubeVideoId(m.youtubeReviewUrl) : '';
                 const totalWh = m.batteryWh + m.rangeExtenderWh;
                 const isLight = m.category === 'light';
+                const showTunedRow = isTunedMode && disp.hasTuning;
                 return `
                     <tr class="border-t border-slate-800/90 hover:bg-slate-800/40 transition">
                         <td class="px-3.5 py-3">
@@ -22397,6 +22616,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                 <div class="flex items-center gap-1.5">
                                     ${getFlagIcon(m.country)}
                                     <span class="font-black text-white group-hover:text-amber-400 transition whitespace-nowrap">${escapeHtml(m.brand)} ${escapeHtml(m.model)}</span>
+                                    ${showTunedRow ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[9px] font-black uppercase">Tuning</span>` : ''}
                                     ${ytId ? `<i class="fa-brands fa-youtube text-red-500 text-xs" title="YouTube"></i>` : ''}
                                 </div>
                                 <div class="text-[10px] text-slate-400 mt-0.5">${m.year} • ${escapeHtml(m.motorName)}</div>
@@ -22414,8 +22634,14 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                         <td class="px-3 py-3 whitespace-nowrap tabular-nums text-slate-300 font-bold">
                             ${m.travelFrontMm}/${m.travelRearMm} mm
                         </td>
-                        <td class="px-3 py-3 whitespace-nowrap tabular-nums ${m.weightKg === minWeight ? 'text-emerald-300 font-black' : 'text-slate-200 font-bold'}">
-                            ${m.weightKg ? `${m.weightKg.toFixed(1)} kg` : '—'}
+                        <td class="px-3 py-3 whitespace-nowrap tabular-nums ${disp.weightKg === minWeight ? 'text-emerald-300 font-black' : 'text-slate-200 font-bold'}">
+                            ${showTunedRow && disp.weightSavedKg > 0 ? `
+                                <div class="flex items-center gap-1.5">
+                                    <span>${disp.weightKg.toFixed(1)} kg</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 text-[9px] font-black">-${disp.weightSavedKg.toFixed(1)} kg</span>
+                                </div>
+                                <div class="text-[10px] text-slate-500 line-through font-semibold">${m.weightKg.toFixed(1)} kg</div>
+                            ` : (disp.weightKg ? `${disp.weightKg.toFixed(1)} kg` : '—')}
                         </td>
                         <td class="px-3 py-3 whitespace-nowrap tabular-nums">
                             ${hasSale ? `
@@ -22432,9 +22658,10 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                             ${safeDealUrl ? `<a href="${escapeHtml(safeDealUrl)}" target="_blank" rel="noopener noreferrer" class="mt-0.5 inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300 hover:text-emerald-200 underline"><i class="fa-solid fa-cart-shopping text-[9px]"></i> ${escapeHtml(m.bestDealShopName || t('emtb_btn_buy_best_price'))}</a>` : ''}
                         </td>
                         <td class="px-3 py-3 text-center whitespace-nowrap tabular-nums">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-black ${m.scoreOverall === maxOverall ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-amber-300 border border-slate-700'}">
-                                ${m.scoreOverall.toFixed(1)}/10
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-black ${disp.scoreOverall === maxOverall ? (showTunedRow ? 'bg-emerald-400 text-slate-950' : 'bg-amber-400 text-slate-950') : 'bg-slate-800 text-amber-300 border border-slate-700'}">
+                                ${disp.scoreOverall.toFixed(1)}/10
                             </span>
+                            ${showTunedRow && disp.deltaOverall > 0 ? `<div class="text-[9px] font-black text-emerald-400 mt-0.5">▲ +${disp.deltaOverall.toFixed(1)}</div>` : ''}
                         </td>
                     </tr>
                 `;
@@ -22444,7 +22671,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 <table class="w-full text-left text-xs border-collapse min-w-[760px]">
                     <thead>
                         <tr class="bg-slate-900/95 text-[10px] uppercase tracking-wider font-black text-slate-400">
-                            <th class="px-3.5 py-3">${escapeHtml(t('emtb_th_model'))}</th>
+                            <th class="px-3.5 py-3">${escapeHtml(t('emtb_th_model'))} <span class="ml-1 px-1.5 py-0.5 rounded ${isTunedMode ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-300'}">${escapeHtml(isTunedMode ? t('emtb_mode_tuned') : t('emtb_mode_stock'))}</span></th>
                             <th class="px-3 py-3">${escapeHtml(t('emtb_th_category'))}</th>
                             <th class="px-3 py-3">${escapeHtml(t('emtb_spec_motor'))}</th>
                             <th class="px-3 py-3">${escapeHtml(t('emtb_spec_battery'))}</th>
@@ -22939,6 +23166,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const isCompared = selectedEmtbCompareIds.includes(bike.id);
             const otherModels = getNormalizedEmtbModels().filter(m => m.published && m.id !== bike.id).slice(0, 3);
 
+            const disp = getEmtbDisplayMetrics(bike, currentEmtbSpecMode);
+            const isTunedView = currentEmtbSpecMode === 'tuned' && disp.hasTuning;
             const safeMfrUrl = normalizeFooterExternalUrl(bike.manufacturerUrl);
             const shouldFlipMain = !!(bike.mainImageFlipX && bike.mainImageSource !== 'studio' && normalizeLogoUrl(bike.mainImageUrl));
 
@@ -22964,7 +23193,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
 
                 <div id="emtb-detail-translate-banner" class="hidden"></div>
 
-                <div class="bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="bg-[#111827] border ${isTunedView ? 'border-emerald-400/45' : 'border-slate-800'} rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-7 space-y-3">
                         <div class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#090f1c] border border-slate-800 group cursor-zoom-in" onclick="openEmtbLightbox(document.getElementById('emtb-detail-main-img').src, document.getElementById('emtb-detail-main-img').getAttribute('data-caption'))">
                             <img id="emtb-detail-main-img" src="${escapeHtml(mainItem.url)}" data-caption="${escapeHtml(mainItem.caption)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" class="w-full h-full object-cover ${shouldFlipMain ? '-scale-x-100' : ''}">
@@ -22988,6 +23217,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider ${isLight ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40' : 'bg-amber-400/20 text-amber-300 border border-amber-400/45'}">
                                     <i class="fa-solid ${isLight ? 'fa-feather-pointed' : 'fa-bolt'}"></i> ${escapeHtml(isLight ? t('emtb_cat_light') : t('emtb_cat_full'))}
+                                </span>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-black uppercase ${isTunedView ? 'bg-emerald-500 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 border border-slate-700'}">
+                                    <i class="fa-solid ${isTunedView ? 'fa-wrench' : 'fa-industry'}"></i> ${escapeHtml(isTunedView ? t('emtb_mode_tuned_badge') : t('emtb_mode_stock_badge'))}
                                 </span>
                                 ${bike.featured ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-amber-400 text-slate-950"><i class="fa-solid fa-star"></i> ${escapeHtml(t('emtb_featured_badge'))}</span>` : ''}
                                 ${hasSale ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-black uppercase bg-rose-600 text-white shadow"><i class="fa-solid fa-tag"></i> ${escapeHtml(t('emtb_sale_badge'))} -${bike.discountPercent}%</span>` : ''}
@@ -23014,9 +23246,12 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                     `}
                                     ${bike.priceUpdatedAt ? `<div class="text-[9px] text-slate-400 mt-1"><i class="fa-regular fa-clock mr-0.5"></i> ${escapeHtml(t('emtb_price_checked_at'))}: ${escapeHtml(bike.priceUpdatedAt)}</div>` : ''}
                                 </div>
-                                <div class="bg-gradient-to-br from-amber-500/20 to-slate-900 border border-amber-400/45 rounded-2xl p-3.5 flex flex-col justify-center">
-                                    <div class="text-[10px] uppercase font-black tracking-wider text-amber-300">${escapeHtml(t('emtb_overall_score'))}</div>
-                                    <div class="text-2xl sm:text-3xl font-black text-amber-400 leading-tight mt-0.5 tabular-nums">${bike.scoreOverall.toFixed(1)} <span class="text-sm text-slate-400 font-bold">/ 10</span></div>
+                                <div class="${isTunedView ? 'bg-gradient-to-br from-emerald-500/20 to-slate-900 border-emerald-400/50' : 'bg-gradient-to-br from-amber-500/20 to-slate-900 border-amber-400/45'} border rounded-2xl p-3.5 flex flex-col justify-center">
+                                    <div class="text-[10px] uppercase font-black tracking-wider ${isTunedView ? 'text-emerald-300' : 'text-amber-300'}">${escapeHtml(t('emtb_overall_score'))}</div>
+                                    <div class="text-2xl sm:text-3xl font-black ${isTunedView ? 'text-emerald-300' : 'text-amber-400'} leading-tight mt-0.5 tabular-nums">
+                                        ${disp.scoreOverall.toFixed(1)} <span class="text-sm text-slate-400 font-bold">/ 10</span>
+                                    </div>
+                                    ${isTunedView && disp.deltaOverall > 0 ? `<div class="text-[10px] font-black text-emerald-300 mt-0.5 tabular-nums">▲ +${disp.deltaOverall.toFixed(1)} (${escapeHtml(t('emtb_mode_stock'))}: ${bike.scoreOverall.toFixed(1)})</div>` : ''}
                                 </div>
                             </div>
 
@@ -23046,10 +23281,18 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                     <div class="text-sm font-black text-white mt-0.5 tabular-nums">${bike.travelFrontMm} / ${bike.travelRearMm} mm</div>
                                     <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(t('emtb_travel_front_rear'))}</div>
                                 </div>
-                                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-                                    <div class="text-[10px] uppercase font-bold text-slate-400">${escapeHtml(t('emtb_spec_weight'))}</div>
-                                    <div class="text-sm font-black text-amber-300 mt-0.5 tabular-nums">${bike.weightKg ? `${bike.weightKg.toFixed(1)} kg` : '—'}</div>
-                                    <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(t('emtb_race_ready'))}</div>
+                                <div class="${isTunedView && disp.weightSavedKg > 0 ? 'bg-emerald-950/40 border-emerald-500/40' : 'bg-slate-900/80 border-slate-800'} border rounded-xl p-3">
+                                    <div class="text-[10px] uppercase font-bold ${isTunedView && disp.weightSavedKg > 0 ? 'text-emerald-300' : 'text-slate-400'}">${escapeHtml(t('emtb_spec_weight'))}</div>
+                                    ${isTunedView && disp.weightSavedKg > 0 ? `
+                                        <div class="flex items-baseline gap-1.5 mt-0.5 tabular-nums">
+                                            <span class="text-sm font-black text-emerald-300">${disp.weightKg.toFixed(1)} kg</span>
+                                            <span class="text-[11px] text-slate-500 line-through">${bike.weightKg.toFixed(1)} kg</span>
+                                        </div>
+                                        <div class="text-[10px] font-black text-emerald-400 mt-0.5 tabular-nums">${escapeHtml(t('emtb_upgrade_savings', { kg: disp.weightSavedKg.toFixed(1) }))}</div>
+                                    ` : `
+                                        <div class="text-sm font-black text-amber-300 mt-0.5 tabular-nums">${bike.weightKg ? `${bike.weightKg.toFixed(1)} kg` : '—'}</div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(t('emtb_race_ready'))}</div>
+                                    `}
                                 </div>
                             </div>
                         </div>
@@ -23059,13 +23302,25 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 ${renderEmtbTopTourRidersSectionHtml(bike)}
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <div class="${(bike.raceUpgradeWeight || bike.raceUpgradeRiding) ? 'lg:col-span-12' : 'lg:col-span-6'} bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-                        <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                            <i class="fa-solid fa-chart-simple text-amber-400"></i>
-                            <span>${escapeHtml(t('emtb_rating_breakdown'))}</span>
-                        </h3>
+                    <div class="${(bike.raceUpgradeWeight || bike.raceUpgradeRiding) ? 'lg:col-span-12' : 'lg:col-span-6'} bg-[#111827] border ${isTunedView ? 'border-emerald-500/40' : 'border-slate-800'} rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                                <i class="fa-solid fa-chart-simple ${isTunedView ? 'text-emerald-400' : 'text-amber-400'}"></i>
+                                <span>${escapeHtml(t('emtb_rating_breakdown'))}</span>
+                            </h3>
+                            <div class="inline-flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 gap-1">
+                                <button type="button" onclick="switchEmtbSpecMode('stock')" class="px-3 py-1.5 rounded-lg text-[11px] font-black transition inline-flex items-center gap-1.5 ${currentEmtbSpecMode === 'stock' ? 'bg-slate-200 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}">
+                                    <i class="fa-solid fa-industry text-[10px]"></i>
+                                    <span>${escapeHtml(t('emtb_mode_stock'))}</span>
+                                </button>
+                                <button type="button" onclick="switchEmtbSpecMode('tuned')" class="px-3 py-1.5 rounded-lg text-[11px] font-black transition inline-flex items-center gap-1.5 ${currentEmtbSpecMode === 'tuned' ? 'bg-emerald-400 text-slate-950 shadow' : 'text-emerald-300 hover:bg-emerald-500/15'}">
+                                    <i class="fa-solid fa-wrench text-[10px]"></i>
+                                    <span>${escapeHtml(t('emtb_mode_tuned'))}</span>
+                                </button>
+                            </div>
+                        </div>
                         <div class="${(bike.raceUpgradeWeight || bike.raceUpgradeRiding) ? 'grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3.5' : 'space-y-3.5'}">
-                            ${renderEmtbScoreBarsHtml(bike, false)}
+                            ${renderEmtbScoreBarsHtml(bike, false, currentEmtbSpecMode)}
                         </div>
                     </div>
 
