@@ -135,6 +135,33 @@
         .partner-slider-hide-caption-always:focus-within .partner-slider-caption {
             display: none !important;
         }
+        @keyframes news-ticker-rtl {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .news-ticker-viewport {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+        }
+        .news-ticker-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: news-ticker-rtl var(--ticker-duration, 26s) linear infinite;
+            will-change: transform;
+        }
+        .news-ticker-viewport:hover .news-ticker-track {
+            animation-play-state: paused;
+        }
+        .news-ticker-group {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            padding-right: 2rem;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
         .news-header-caption {
             max-height: 180px;
             opacity: 1;
@@ -1765,6 +1792,21 @@
                                     <button type="button" id="public-news-search-clear" onclick="clearPublicNewsSearch()" class="hidden absolute right-2.5 w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs transition" title="Vymazat hledání" aria-label="Vymazat hledání" data-i18n-title="btn_clear_search">
                                         <i class="fa-solid fa-xmark"></i>
                                     </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Optional Running Info Ticker (Visible ONLY in News section, directly below search bar) -->
+                        <div id="public-news-ticker-bar" class="hidden rounded-2xl border border-amber-400/40 bg-gradient-to-r from-[#172036] via-[#111827] to-[#172036] shadow-lg shadow-amber-500/5 overflow-hidden">
+                            <div class="flex items-center">
+                                <div id="public-news-ticker-badge" class="shrink-0 px-3 sm:px-4 py-2.5 bg-amber-400 text-slate-950 font-black text-[10px] sm:text-xs uppercase tracking-wider flex items-center gap-1.5 z-20 shadow-md">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                    <span id="public-news-ticker-badge-text">Nejbližší závod</span>
+                                </div>
+                                <div class="news-ticker-viewport flex-1 py-2.5 px-2">
+                                    <div class="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-10 bg-gradient-to-r from-[#131c31] to-transparent z-10"></div>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-10 bg-gradient-to-l from-[#131c31] to-transparent z-10"></div>
+                                    <div id="public-news-ticker-track" class="news-ticker-track text-xs sm:text-sm font-bold text-slate-100"></div>
                                 </div>
                             </div>
                         </div>
@@ -4032,6 +4074,90 @@
                             </div>
                             <button type="button" id="btn-toggle-news-hide-header-always" onclick="toggleNewsHideHeaderCompletely()" class="w-full md:w-auto shrink-0 px-5 py-3 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow">
                                 <i class="fa-solid fa-eye-slash"></i> Vypnout text (nevyjíždí na myš)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Running Info Text Ticker for News Section (Below Search Bar) -->
+                    <div id="admin-news-ticker-panel" class="bg-gradient-to-br from-amber-950/20 via-[#0f172a] to-slate-950 border border-amber-400/35 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <h4 class="text-sm sm:text-base font-black text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-bullhorn text-amber-400"></i>
+                                        Informační běžící textový řádek v sekci News (pod vyhledáváním)
+                                    </h4>
+                                    <span id="news-ticker-enabled-status" class="text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+                                        Vypnuto
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Po zapnutí se divákům zobrazuje <strong class="text-amber-300">pouze v sekci News přímo pod vyhledávacím polem</strong> běžící informační řádek. Automaticky upozorní na <strong class="text-white">den, datum a místo nejbližšího závodu z Kalendáře 2027</strong>, a/nebo zobrazí libovolný <strong class="text-sky-300">vlastní ručně zadaný text</strong>.
+                                </p>
+                            </div>
+                            <button type="button" id="btn-toggle-news-ticker-enabled" onclick="toggleNewsTickerEnabled()" class="w-full md:w-auto shrink-0 px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow">
+                                <i class="fa-solid fa-power-off"></i> Zapnout běžící řádek
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 pt-3 border-t border-slate-800/90">
+                            <div class="lg:col-span-2">
+                                <label for="admin-news-ticker-mode" class="block text-[11px] uppercase font-black text-amber-300 mb-1.5">Obsah běžícího informačního řádku</label>
+                                <select id="admin-news-ticker-mode" onchange="updateAdminNewsTickerPreview()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-xs sm:text-sm font-bold focus:border-amber-400 outline-none">
+                                    <option value="auto">Automaticky: Nejbližší závod z Kalendáře 2027 (den, datum a místo)</option>
+                                    <option value="both">Kombinovaně: Nejbližší závod z Kalendáře 2027 + ruční text</option>
+                                    <option value="custom">Pouze vlastní ruční text pro diváky</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="admin-news-ticker-speed" class="block text-[11px] uppercase font-black text-slate-400 mb-1.5">Rychlost běhu textu</label>
+                                <select id="admin-news-ticker-speed" onchange="updateAdminNewsTickerPreview()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-xs sm:text-sm font-bold focus:border-amber-400 outline-none">
+                                    <option value="38">Pomalá (38 s)</option>
+                                    <option value="26" selected>Střední – doporučená (26 s)</option>
+                                    <option value="18">Rychlejší (18 s)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Auto-detected Nearest Race Banner -->
+                        <div id="admin-news-ticker-nearest-race-info" class="rounded-xl bg-slate-900/90 border border-slate-800 px-3.5 py-2.5 text-xs text-slate-300 flex items-center gap-2 flex-wrap"></div>
+
+                        <!-- Custom Manual Text Input -->
+                        <div class="space-y-1.5">
+                            <label for="admin-news-ticker-custom-text" class="block text-[11px] uppercase font-black text-slate-400">
+                                Vlastní ruční text pro diváky (volitelné – více zpráv můžete oddělit novým řádkem nebo znakem <code class="text-amber-300">|</code>)
+                            </label>
+                            <textarea id="admin-news-ticker-custom-text" rows="2" oninput="updateAdminNewsTickerPreview()" placeholder="např. Registrace na sezónu 2027 jsou otevřené! | Sledujte živé výsledky a videa v sekci News." class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-xs sm:text-sm font-medium focus:border-amber-400 outline-none"></textarea>
+                        </div>
+
+                        <!-- Live Preview inside Admin -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <span class="text-[11px] uppercase tracking-wider font-black text-amber-300 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-eye"></i> Živý náhled běžícího řádku (najetím myší pozastavíte)
+                                </span>
+                                <span id="admin-news-ticker-preview-note" class="text-[11px] text-slate-400">Zobrazí se divákům v sekci News pod vyhledávacím polem</span>
+                            </div>
+                            <div class="rounded-xl border border-amber-400/35 bg-[#0b1222] overflow-hidden">
+                                <div class="flex items-center">
+                                    <div class="shrink-0 px-3 py-2 bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-wider flex items-center gap-1.5">
+                                        <i class="fa-solid fa-bullhorn"></i>
+                                        <span id="admin-news-ticker-preview-badge">Nejbližší závod</span>
+                                    </div>
+                                    <div class="news-ticker-viewport flex-1 py-2 px-2">
+                                        <div id="admin-news-ticker-preview-track" class="news-ticker-track text-xs font-bold text-slate-100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <span class="text-[11px] text-slate-400">
+                                <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>
+                                Při změně Kalendáře 2027 se nejbližší závod v řádku aktualizuje automaticky.
+                            </span>
+                            <button type="button" onclick="saveAdminNewsTickerConfig()" class="w-full sm:w-auto px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> Uložit nastavení běžícího řádku
                             </button>
                         </div>
                     </div>
@@ -6468,7 +6594,13 @@
                 partners_visit_website: "Navštívit web partnera",
                 partners_empty_state: "Sekce Partneři se právě připravuje. Již brzy zde představíme generálního partnera a podporovatele projektu.",
                 partners_count_general: "{count}× Generální partner",
-                partners_count_supporters: "{count}× Partner projektu"
+                partners_count_supporters: "{count}× Partner projektu",
+                news_ticker_badge_race: "Nejbližší závod",
+                news_ticker_badge_info: "Info",
+                news_ticker_next_race_prefix: "Nejbližší závod Kalendáře 2027:",
+                news_ticker_today: "DNES!",
+                news_ticker_tomorrow: "ZÍTRA!",
+                news_ticker_in_days: "za {days} dní"
             },
             sk: {
                 sub_leaderboards: "Rebríčky (Tours)",
@@ -6779,7 +6911,13 @@
                 partners_visit_website: "Navštíviť web partnera",
                 partners_empty_state: "Sekcia Partneri sa práve pripravuje. Už čoskoro tu predstavíme generálneho partnera a podporovateľov projektu.",
                 partners_count_general: "{count}× Generálny partner",
-                partners_count_supporters: "{count}× Partner projektu"
+                partners_count_supporters: "{count}× Partner projektu",
+                news_ticker_badge_race: "Najbližšie preteky",
+                news_ticker_badge_info: "Info",
+                news_ticker_next_race_prefix: "Najbližšie preteky Kalendára 2027:",
+                news_ticker_today: "DNES!",
+                news_ticker_tomorrow: "ZAJTRA!",
+                news_ticker_in_days: "o {days} dní"
             },
             pl: {
                 sub_leaderboards: "Rankingi (Tours)",
@@ -7103,7 +7241,13 @@
                 partners_visit_website: "Odwiedź stronę partnera",
                 partners_empty_state: "Sekcja Partnerzy jest w przygotowaniu. Wkrótce zaprezentujemy tu partnera generalnego i wspierających projekt.",
                 partners_count_general: "{count}× Partner generalny",
-                partners_count_supporters: "{count}× Partner projektu"
+                partners_count_supporters: "{count}× Partner projektu",
+                news_ticker_badge_race: "Najbliższy wyścig",
+                news_ticker_badge_info: "Info",
+                news_ticker_next_race_prefix: "Najbliższy wyścig Kalendarza 2027:",
+                news_ticker_today: "DZIŚ!",
+                news_ticker_tomorrow: "JUTRO!",
+                news_ticker_in_days: "za {days} dni"
             },
             de: {
                 sub_leaderboards: "Ranglisten (Tours)",
@@ -7427,7 +7571,13 @@
                 partners_visit_website: "Partner-Website besuchen",
                 partners_empty_state: "Der Bereich Partner wird gerade vorbereitet. In Kürze stellen wir hier unseren Generalpartner und die Projektunterstützer vor.",
                 partners_count_general: "{count}× Generalpartner",
-                partners_count_supporters: "{count}× Projektpartner"
+                partners_count_supporters: "{count}× Projektpartner",
+                news_ticker_badge_race: "Nächstes Rennen",
+                news_ticker_badge_info: "Info",
+                news_ticker_next_race_prefix: "Nächstes Rennen im Kalender 2027:",
+                news_ticker_today: "HEUTE!",
+                news_ticker_tomorrow: "MORGEN!",
+                news_ticker_in_days: "in {days} Tagen"
             },
             en: {
                 sub_leaderboards: "Leaderboards (Tours)",
@@ -7751,7 +7901,13 @@
                 partners_visit_website: "Visit partner website",
                 partners_empty_state: "The Partners section is currently being prepared. Our General Partner and project supporters will be introduced here soon.",
                 partners_count_general: "{count}× General Partner",
-                partners_count_supporters: "{count}× Project Partner"
+                partners_count_supporters: "{count}× Project Partner",
+                news_ticker_badge_race: "Next Race",
+                news_ticker_badge_info: "Info",
+                news_ticker_next_race_prefix: "Next race on Calendar 2027:",
+                news_ticker_today: "TODAY!",
+                news_ticker_tomorrow: "TOMORROW!",
+                news_ticker_in_days: "in {days} days"
             }
         };
 
@@ -7877,6 +8033,7 @@
             if (typeof updateSponsorsHoverModeUI === 'function') updateSponsorsHoverModeUI();
             if (typeof renderTeamsAndRidersView === 'function') renderTeamsAndRidersView();
             if (typeof renderPublicNews === 'function') renderPublicNews();
+            if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
             if (typeof activeNewsDetailModalId !== 'undefined' && activeNewsDetailModalId) {
                 const newsModal = document.getElementById('news-detail-modal');
                 if (newsModal && !newsModal.classList.contains('hidden') && typeof openNewsDetailModal === 'function') {
@@ -8193,6 +8350,13 @@
         let newsItems = JSON.parse(JSON.stringify(defaultNewsItems));
         let newsHideCaptionUntilHover = false;
         let newsHideHeaderCompletely = false;
+        const defaultNewsTickerConfig = {
+            enabled: false,
+            mode: 'auto', // 'auto' | 'both' | 'custom'
+            customText: '',
+            speedSec: 26
+        };
+        let newsTickerConfig = JSON.parse(JSON.stringify(defaultNewsTickerConfig));
         const AI_NEWS_LOCAL_KEY_STORAGE = 'ce_emtb_ai_news_gemini_key';
         const defaultAiNewsConfig = {
             model: 'gemini-3.8-flash',
@@ -8690,6 +8854,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (typeof data.newsHideHeaderCompletely === 'boolean') {
                         newsHideHeaderCompletely = data.newsHideHeaderCompletely;
                     }
+                    if (data.newsTickerConfig && typeof data.newsTickerConfig === 'object') {
+                        newsTickerConfig = {
+                            ...JSON.parse(JSON.stringify(defaultNewsTickerConfig)),
+                            ...data.newsTickerConfig
+                        };
+                    }
                     if (data.aiNewsConfig && typeof data.aiNewsConfig === 'object') {
                         aiNewsConfig = {
                             ...JSON.parse(JSON.stringify(defaultAiNewsConfig)),
@@ -8741,6 +8911,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderTeamsAndRidersView();
                 renderPublicNews();
                 updateNewsHoverCaptionUI();
+                if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
                 renderWebPartnersSlider();
                 renderSiteBackground();
                 renderHeader();
@@ -8773,6 +8944,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (!isEditingIn('admin-sub-news')) {
                         renderAdminNewsList();
                         renderAdminAiNewsPanel();
+                        if (typeof renderAdminNewsTickerPanel === 'function') renderAdminNewsTickerPanel();
                     }
                     if (!isEditingIn('admin-sub-seo')) renderAdminSeoDomainPanel();
                     if (!isEditingIn('admin-sub-pdf') && typeof renderAdminPdfRegistrationPanel === 'function') renderAdminPdfRegistrationPanel();
@@ -8811,6 +8983,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             newsItems = JSON.parse(JSON.stringify(defaultNewsItems));
             newsHideCaptionUntilHover = false;
             newsHideHeaderCompletely = false;
+            newsTickerConfig = JSON.parse(JSON.stringify(defaultNewsTickerConfig));
             aiNewsConfig = JSON.parse(JSON.stringify(defaultAiNewsConfig));
             aiNewsDrafts = [];
             seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
@@ -8834,6 +9007,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             renderCalendar();
             renderPublicNews();
             updateNewsHoverCaptionUI();
+            if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
             renderWebPartnersSlider();
             renderSiteBackground();
             renderHeader();
@@ -8870,6 +9044,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     newsItems,
                     newsHideCaptionUntilHover,
                     newsHideHeaderCompletely,
+                    newsTickerConfig,
                     aiNewsConfig,
                     aiNewsDrafts,
                     seoDomainConfig,
@@ -9098,6 +9273,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderAdminBackgroundEditor();
                 renderAdminNewsList();
                 renderAdminAiNewsPanel();
+                if (typeof renderAdminNewsTickerPanel === 'function') renderAdminNewsTickerPanel();
                 if (typeof renderAdminPdfRegistrationPanel === 'function') {
                     renderAdminPdfRegistrationPanel();
                 }
@@ -9312,6 +9488,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 initAdminNewsDefaultDate();
                 renderAdminNewsList();
                 renderAdminAiNewsPanel();
+                if (typeof renderAdminNewsTickerPanel === 'function') renderAdminNewsTickerPanel();
                 updateAdminNewsPreview();
             }
             if (sub === 'seo') {
@@ -10293,6 +10470,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         }
 
         function renderCalendar() {
+            if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
+            if (typeof updateAdminNewsTickerPreview === 'function') updateAdminNewsTickerPreview();
             const grid = document.getElementById('calendar-grid');
             const countEl = document.getElementById('calendar-races-count');
             if (!grid) return;
@@ -18008,6 +18187,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         }
 
         function renderPublicNews(options = {}) {
+            if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
             const featuredWrap = document.getElementById('public-news-featured-wrap');
             const featuredGrid = document.getElementById('public-news-featured-grid');
             const grid = document.getElementById('public-news-grid');
@@ -18471,6 +18651,349 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 newsHideHeaderCompletely = prevState;
                 updateNewsHoverCaptionUI();
                 showModal("Chyba databáze Firebase", `Změna nastavení News se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        // ============================================================
+        // NEWS RUNNING INFO TICKER (Nearest Calendar 2027 Race + Manual Text)
+        // ============================================================
+        function getNormalizedNewsTickerConfig(overrideCfg) {
+            const src = (overrideCfg && typeof overrideCfg === 'object')
+                ? overrideCfg
+                : (newsTickerConfig && typeof newsTickerConfig === 'object' ? newsTickerConfig : defaultNewsTickerConfig);
+            const mode = ['auto', 'both', 'custom'].includes(src.mode) ? src.mode : 'auto';
+            const speedNum = Number(src.speedSec);
+            const speedSec = Number.isFinite(speedNum) ? Math.max(12, Math.min(60, Math.round(speedNum))) : 26;
+            return {
+                enabled: !!src.enabled,
+                mode,
+                customText: String(src.customText || '').trim(),
+                speedSec
+            };
+        }
+
+        function getNewsTickerLocale(lang) {
+            const map = { cs: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', de: 'de-DE', en: 'en-GB' };
+            return map[String(lang || currentLang || 'cs').toLowerCase()] || 'cs-CZ';
+        }
+
+        function parseCalendarRaceLocalDate(dateStr) {
+            const m = String(dateStr || '').trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (!m) return null;
+            const y = parseInt(m[1], 10);
+            const mo = parseInt(m[2], 10);
+            const d = parseInt(m[3], 10);
+            const dt = new Date(y, mo - 1, d);
+            return Number.isNaN(dt.getTime()) ? null : dt;
+        }
+
+        function formatCalendarRaceDayAndDate(dateStr, lang) {
+            const dt = parseCalendarRaceLocalDate(dateStr);
+            if (!dt) return String(dateStr || '');
+            const locale = getNewsTickerLocale(lang);
+            try {
+                const weekdayRaw = new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(dt);
+                const weekday = weekdayRaw ? weekdayRaw.charAt(0).toUpperCase() + weekdayRaw.slice(1) : '';
+                const dateFormatted = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'numeric', year: 'numeric' }).format(dt);
+                return `${weekday} ${dateFormatted}`.trim();
+            } catch (e) {
+                return `${dt.getDate()}.${dt.getMonth() + 1}.${dt.getFullYear()}`;
+            }
+        }
+
+        function getNearestUpcomingCalendarRace(nowDate = new Date()) {
+            const list = Array.isArray(calendar) && calendar.length > 0
+                ? calendar
+                : (Array.isArray(defaultCalendar) ? defaultCalendar : []);
+            if (list.length === 0) return null;
+
+            const today = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
+            const parsed = list
+                .map(r => {
+                    const dt = parseCalendarRaceLocalDate(r && r.date);
+                    if (!dt) return null;
+                    const daysUntil = Math.round((dt.getTime() - today.getTime()) / 86400000);
+                    return { race: r, dateObj: dt, daysUntil };
+                })
+                .filter(Boolean)
+                .sort((a, b) => a.dateObj.getTime() - b.dateObj.getTime() || String(a.race.startTime || '').localeCompare(String(b.race.startTime || '')));
+
+            if (parsed.length === 0) return null;
+            const upcoming = parsed.find(x => x.daysUntil >= 0);
+            if (upcoming) return { ...upcoming, isPast: false };
+            return { ...parsed[parsed.length - 1], isPast: true };
+        }
+
+        function buildNewsTickerSegments(cfgRaw, lang = currentLang, isPreview = false) {
+            const cfg = getNormalizedNewsTickerConfig(cfgRaw);
+            const segments = [];
+
+            if (cfg.mode === 'auto' || cfg.mode === 'both') {
+                const nearest = getNearestUpcomingCalendarRace();
+                if (nearest && nearest.race) {
+                    const r = nearest.race;
+                    const dayDate = formatCalendarRaceDayAndDate(r.date, lang);
+                    const timePart = String(r.startTime || '').trim() ? ` (${String(r.startTime).trim()})` : '';
+                    const locPart = String(r.location || '').trim();
+                    const paramsPart = String(r.params || '').trim();
+                    let countdownPill = '';
+                    if (!nearest.isPast) {
+                        if (nearest.daysUntil === 0) {
+                            countdownPill = `<span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-black uppercase tracking-wider">${escapeHtml(t('news_ticker_today'))}</span>`;
+                        } else if (nearest.daysUntil === 1) {
+                            countdownPill = `<span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider">${escapeHtml(t('news_ticker_tomorrow'))}</span>`;
+                        } else {
+                            countdownPill = `<span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[10px] font-black">${escapeHtml(t('news_ticker_in_days', { days: nearest.daysUntil }))}</span>`;
+                        }
+                    }
+
+                    const innerHtml = `
+                        <span class="inline-flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-days text-amber-400"></i>
+                            <span class="text-amber-300 font-black">${escapeHtml(t('news_ticker_next_race_prefix'))}</span>
+                            <span class="text-white font-black">${escapeHtml(dayDate)}${escapeHtml(timePart)}</span>
+                            <span class="text-slate-500">•</span>
+                            <span class="text-amber-200 font-black">${escapeHtml(r.name || '')}</span>
+                            ${locPart ? `<span class="text-slate-500">•</span><span class="inline-flex items-center gap-1 text-sky-300 font-bold"><i class="fa-solid fa-location-dot text-[11px]"></i> ${escapeHtml(locPart)}</span>` : ''}
+                            ${paramsPart ? `<span class="text-slate-500">•</span><span class="text-slate-300 font-semibold">${escapeHtml(paramsPart)}</span>` : ''}
+                            ${countdownPill}
+                        </span>
+                    `;
+                    segments.push(
+                        isPreview
+                            ? innerHtml
+                            : `<button type="button" onclick="switchPublicSubTab('calendar')" class="hover:opacity-90 transition cursor-pointer inline-flex items-center">${innerHtml}</button>`
+                    );
+                }
+            }
+
+            if (cfg.mode === 'custom' || cfg.mode === 'both') {
+                const customParts = String(cfg.customText || '')
+                    .split(/\r?\n|\|/)
+                    .map(s => s.trim())
+                    .filter(Boolean);
+                customParts.forEach(part => {
+                    segments.push(`
+                        <span class="inline-flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-sky-400"></i>
+                            <span class="text-slate-100 font-bold">${escapeHtml(part)}</span>
+                        </span>
+                    `);
+                });
+            }
+
+            return segments;
+        }
+
+        function buildNewsTickerTrackHtml(segments) {
+            if (!Array.isArray(segments) || segments.length === 0) return '';
+            const sep = '<span class="text-amber-400/60 select-none">◆</span>';
+            const repeatCount = segments.length === 1 ? 3 : 2;
+            const items = [];
+            for (let i = 0; i < repeatCount; i++) {
+                segments.forEach(seg => {
+                    items.push(seg);
+                    items.push(sep);
+                });
+            }
+            const groupHtml = `<div class="news-ticker-group">${items.join('')}</div>`;
+            return groupHtml + groupHtml;
+        }
+
+        function renderPublicNewsTicker() {
+            const barEl = document.getElementById('public-news-ticker-bar');
+            const trackEl = document.getElementById('public-news-ticker-track');
+            const badgeTextEl = document.getElementById('public-news-ticker-badge-text');
+            if (!barEl || !trackEl) return;
+
+            const cfg = getNormalizedNewsTickerConfig();
+            if (!cfg.enabled) {
+                barEl.classList.add('hidden');
+                trackEl.innerHTML = '';
+                return;
+            }
+
+            const segments = buildNewsTickerSegments(cfg, currentLang, false);
+            if (segments.length === 0) {
+                barEl.classList.add('hidden');
+                trackEl.innerHTML = '';
+                return;
+            }
+
+            if (badgeTextEl) {
+                badgeTextEl.textContent = cfg.mode === 'custom'
+                    ? t('news_ticker_badge_info')
+                    : t('news_ticker_badge_race');
+            }
+            barEl.classList.remove('hidden');
+            trackEl.style.setProperty('--ticker-duration', `${cfg.speedSec}s`);
+            trackEl.innerHTML = buildNewsTickerTrackHtml(segments);
+        }
+
+        function updateNewsTickerToggleUI() {
+            const cfg = getNormalizedNewsTickerConfig();
+            const statusEl = document.getElementById('news-ticker-enabled-status');
+            const btnEl = document.getElementById('btn-toggle-news-ticker-enabled');
+
+            if (statusEl) {
+                if (cfg.enabled) {
+                    statusEl.textContent = 'Zapnuto (viditelné v News)';
+                    statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                } else {
+                    statusEl.textContent = 'Vypnuto';
+                    statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+                }
+            }
+            if (btnEl) {
+                if (cfg.enabled) {
+                    btnEl.className = 'w-full md:w-auto shrink-0 px-5 py-3 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow';
+                    btnEl.innerHTML = '<i class="fa-solid fa-power-off"></i> Vypnout běžící řádek';
+                } else {
+                    btnEl.className = 'w-full md:w-auto shrink-0 px-5 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow';
+                    btnEl.innerHTML = '<i class="fa-solid fa-power-off"></i> Zapnout běžící řádek';
+                }
+            }
+        }
+
+        function updateAdminNewsTickerPreview() {
+            const modeEl = document.getElementById('admin-news-ticker-mode');
+            const speedEl = document.getElementById('admin-news-ticker-speed');
+            const textEl = document.getElementById('admin-news-ticker-custom-text');
+            const trackEl = document.getElementById('admin-news-ticker-preview-track');
+            const badgeEl = document.getElementById('admin-news-ticker-preview-badge');
+            const nearestInfoEl = document.getElementById('admin-news-ticker-nearest-race-info');
+
+            const draftCfg = getNormalizedNewsTickerConfig({
+                enabled: newsTickerConfig.enabled,
+                mode: modeEl ? modeEl.value : newsTickerConfig.mode,
+                speedSec: speedEl ? Number(speedEl.value) : newsTickerConfig.speedSec,
+                customText: textEl ? textEl.value : newsTickerConfig.customText
+            });
+
+            if (nearestInfoEl) {
+                const nearest = getNearestUpcomingCalendarRace();
+                if (nearest && nearest.race) {
+                    const dayDate = formatCalendarRaceDayAndDate(nearest.race.date, 'cs');
+                    const timePart = nearest.race.startTime ? ` (${nearest.race.startTime})` : '';
+                    const locPart = nearest.race.location ? ` • ${nearest.race.location}` : '';
+                    const dayInfo = nearest.isPast
+                        ? 'poslední závod v kalendáři'
+                        : (nearest.daysUntil === 0 ? 'DNES!' : (nearest.daysUntil === 1 ? 'ZÍTRA!' : `za ${nearest.daysUntil} dní`));
+                    nearestInfoEl.innerHTML = `
+                        <i class="fa-solid fa-calendar-check text-emerald-400 shrink-0"></i>
+                        <span class="font-bold text-slate-400">Automaticky vybraný nejbližší závod z Kalendáře 2027:</span>
+                        <strong class="text-white">${escapeHtml(dayDate)}${escapeHtml(timePart)}</strong>
+                        <span class="text-amber-300 font-black">${escapeHtml(nearest.race.name || '')}</span>
+                        <span class="text-sky-300 font-semibold">${escapeHtml(locPart)}</span>
+                        <span class="px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300 border border-amber-400/35 text-[10px] font-black">${escapeHtml(dayInfo)}</span>
+                    `;
+                } else {
+                    nearestInfoEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400"></i> <span>V Kalendáři 2027 zatím není žádný závod s datem.</span>`;
+                }
+            }
+
+            if (badgeEl) {
+                badgeEl.textContent = draftCfg.mode === 'custom' ? 'Info' : 'Nejbližší závod';
+            }
+            if (trackEl) {
+                const segments = buildNewsTickerSegments(draftCfg, 'cs', true);
+                if (segments.length === 0) {
+                    trackEl.style.setProperty('--ticker-duration', '26s');
+                    trackEl.innerHTML = `<div class="news-ticker-group"><span class="text-slate-500 italic">Zadejte prosím vlastní ruční text výše nebo zvolte režim s Kalendářem 2027…</span></div>`;
+                } else {
+                    trackEl.style.setProperty('--ticker-duration', `${draftCfg.speedSec}s`);
+                    trackEl.innerHTML = buildNewsTickerTrackHtml(segments);
+                }
+            }
+        }
+
+        function renderAdminNewsTickerPanel() {
+            const cfg = getNormalizedNewsTickerConfig();
+            const modeEl = document.getElementById('admin-news-ticker-mode');
+            const speedEl = document.getElementById('admin-news-ticker-speed');
+            const textEl = document.getElementById('admin-news-ticker-custom-text');
+            if (modeEl) modeEl.value = cfg.mode;
+            if (speedEl) speedEl.value = String(cfg.speedSec);
+            if (textEl) textEl.value = cfg.customText;
+            updateNewsTickerToggleUI();
+            updateAdminNewsTickerPreview();
+        }
+
+        async function toggleNewsTickerEnabled() {
+            const prevCfg = JSON.parse(JSON.stringify(getNormalizedNewsTickerConfig()));
+            const modeEl = document.getElementById('admin-news-ticker-mode');
+            const speedEl = document.getElementById('admin-news-ticker-speed');
+            const textEl = document.getElementById('admin-news-ticker-custom-text');
+
+            newsTickerConfig = getNormalizedNewsTickerConfig({
+                enabled: !prevCfg.enabled,
+                mode: modeEl ? modeEl.value : prevCfg.mode,
+                speedSec: speedEl ? Number(speedEl.value) : prevCfg.speedSec,
+                customText: textEl ? textEl.value : prevCfg.customText
+            });
+
+            if (newsTickerConfig.enabled && newsTickerConfig.mode === 'custom' && !newsTickerConfig.customText) {
+                newsTickerConfig = prevCfg;
+                showModal("Chybí text", "V režimu „Pouze vlastní ruční text“ prosím nejprve napište zprávu pro diváky (nebo přepněte režim na Nejbližší závod z Kalendáře 2027).");
+                return;
+            }
+
+            updateNewsTickerToggleUI();
+            updateAdminNewsTickerPreview();
+            renderPublicNewsTicker();
+
+            const res = await saveData();
+            if (res.ok) {
+                showModal(
+                    "Běžící řádek v sekci News",
+                    newsTickerConfig.enabled
+                        ? "Informační běžící textový řádek byl ZAPNUT a zobrazuje se divákům v sekci News přímo pod vyhledávacím polem."
+                        : "Informační běžící textový řádek byl VYPNUT a skryt z veřejné sekce News."
+                );
+            } else {
+                newsTickerConfig = prevCfg;
+                updateNewsTickerToggleUI();
+                renderPublicNewsTicker();
+                showModal("Chyba databáze Firebase", `Změna běžícího řádku se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function saveAdminNewsTickerConfig() {
+            const prevCfg = JSON.parse(JSON.stringify(getNormalizedNewsTickerConfig()));
+            const modeEl = document.getElementById('admin-news-ticker-mode');
+            const speedEl = document.getElementById('admin-news-ticker-speed');
+            const textEl = document.getElementById('admin-news-ticker-custom-text');
+
+            const nextCfg = getNormalizedNewsTickerConfig({
+                enabled: prevCfg.enabled,
+                mode: modeEl ? modeEl.value : prevCfg.mode,
+                speedSec: speedEl ? Number(speedEl.value) : prevCfg.speedSec,
+                customText: textEl ? textEl.value : prevCfg.customText
+            });
+
+            if (nextCfg.mode === 'custom' && !nextCfg.customText) {
+                showModal("Chybí ruční text", "Pro režim „Pouze vlastní ruční text“ zadejte prosím alespoň jednu zprávu pro diváky.");
+                return;
+            }
+
+            newsTickerConfig = nextCfg;
+            updateNewsTickerToggleUI();
+            updateAdminNewsTickerPreview();
+            renderPublicNewsTicker();
+
+            const res = await saveData();
+            if (res.ok) {
+                showModal(
+                    "Uloženo",
+                    newsTickerConfig.enabled
+                        ? "Nastavení běžícího informačního řádku bylo uloženo a ihned aktualizováno pro diváky v sekci News."
+                        : "Nastavení běžícího informačního řádku bylo uloženo. Pro zobrazení divákům klikněte na „Zapnout běžící řádek“."
+                );
+            } else {
+                newsTickerConfig = prevCfg;
+                renderAdminNewsTickerPanel();
+                renderPublicNewsTicker();
+                showModal("Chyba databáze Firebase", `Nastavení běžícího řádku se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
             }
         }
 
@@ -26495,7 +27018,7 @@ Pravidla:
         }
 
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
+            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, newsTickerConfig, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -26588,6 +27111,12 @@ Pravidla:
                     if (typeof data.newsHideHeaderCompletely === 'boolean') {
                         newsHideHeaderCompletely = data.newsHideHeaderCompletely;
                     }
+                    if (data.newsTickerConfig && typeof data.newsTickerConfig === 'object') {
+                        newsTickerConfig = {
+                            ...JSON.parse(JSON.stringify(defaultNewsTickerConfig)),
+                            ...data.newsTickerConfig
+                        };
+                    }
                     if (data.aiNewsConfig && typeof data.aiNewsConfig === 'object') {
                         aiNewsConfig = {
                             ...JSON.parse(JSON.stringify(defaultAiNewsConfig)),
@@ -26648,6 +27177,8 @@ Pravidla:
                     renderAdminBackgroundEditor();
                     renderAdminNewsList();
                     renderAdminAiNewsPanel();
+                    if (typeof renderAdminNewsTickerPanel === 'function') renderAdminNewsTickerPanel();
+                    if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
                     renderAdminSeoDomainPanel();
                     renderAdminPdfRegistrationPanel();
                     renderAdminEmtbList();
