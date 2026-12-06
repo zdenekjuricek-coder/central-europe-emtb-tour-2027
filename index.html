@@ -5149,9 +5149,78 @@
                             </div>
                         </div>
 
-                        <div>
-                            <label class="block text-[11px] uppercase font-black text-amber-300 mb-1">Tip na závodní setup</label>
-                            <textarea id="admin-emtb-setup-tip" rows="2" placeholder="Doporučené pláště, tlaky, nastavení asistence motoru pro maratonské tratě…" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-amber-400 outline-none"></textarea>
+                        <!-- Race Setup Tip & Marathon Tuning / Weight Reduction (with Gemini Prompt) -->
+                        <div class="bg-gradient-to-br from-amber-950/25 via-slate-950/80 to-emerald-950/20 border border-amber-400/35 rounded-2xl p-4 space-y-3.5">
+                            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                                <div>
+                                    <label for="admin-emtb-setup-tip" class="text-xs font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-wrench text-amber-400"></i> Tip na závodní setup &amp; vylepšení e-biku (váha + jízdní vlastnosti na maratony)
+                                    </label>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">
+                                        Všechny tyto údaje se divákům zobrazí v okně <strong>Tip na závodní setup</strong> v detailní recenzi (včetně automatického překladu do všech 5 jazyků).
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                    <button type="button" onclick="copyAdminEmtbSetupGeminiPrompt()" class="px-3 py-1.5 bg-gradient-to-r from-violet-500 to-indigo-500 hover:from-violet-400 hover:to-indigo-400 text-white rounded-xl text-[11px] font-black transition inline-flex items-center gap-1.5 shadow">
+                                        <i class="fa-solid fa-sparkles"></i> Zkopírovat Gemini prompt (tuning)
+                                    </button>
+                                    <button type="button" id="admin-emtb-setup-ai-btn" onclick="generateAdminEmtbSetupViaGemini()" class="px-3 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-400/45 rounded-xl text-[11px] font-black transition inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i> Vygenerovat přes Gemini API
+                                    </button>
+                                    <button type="button" onclick="toggleAdminEmtbSetupPromptPreview()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/35 rounded-xl text-[11px] font-bold transition inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-code"></i> Náhled promptu
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Collapsible Gemini Setup Prompt Preview -->
+                            <div id="admin-emtb-setup-prompt-preview" class="hidden bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2">
+                                <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-violet-300">
+                                    <span>Připravený prompt pro Gemini (odlehčení kola + vylepšení jízdních vlastností na maratony):</span>
+                                    <button type="button" onclick="toggleAdminEmtbSetupPromptPreview()" class="text-slate-400 hover:text-white underline">Skrýt</button>
+                                </div>
+                                <pre id="admin-emtb-setup-prompt-code" class="text-[11px] text-slate-300 font-mono whitespace-pre-wrap max-h-56 overflow-y-auto bg-slate-900/80 p-3 rounded-lg border border-slate-800"></pre>
+                            </div>
+
+                            <!-- Quick Paste Gemini Output for Race Setup & Upgrades -->
+                            <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-2.5 space-y-2">
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <textarea id="admin-emtb-setup-ai-paste" rows="2" placeholder='Sem vložte JSON odpověď z Gemini pro závodní setup / odlehčení a klikněte na „Doplnit do polí níže“...' class="flex-1 bg-slate-950/90 border border-slate-700 text-slate-200 placeholder-slate-500 rounded-xl p-2 text-[11px] font-mono leading-relaxed focus:border-violet-400 outline-none"></textarea>
+                                    <button type="button" onclick="importAdminEmtbSetupAiFromTextarea()" class="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-[11px] transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 shadow">
+                                        <i class="fa-solid fa-bolt"></i> Doplnit do polí níže
+                                    </button>
+                                </div>
+                                <div id="admin-emtb-setup-ai-status" class="hidden"></div>
+                            </div>
+
+                            <!-- Main Setup Tip + Target Tuned Weight -->
+                            <div class="grid grid-cols-1 lg:grid-cols-4 gap-3">
+                                <div class="lg:col-span-3">
+                                    <label for="admin-emtb-setup-tip" class="block text-[10px] uppercase font-black text-amber-300 mb-1">Hlavní tip na závodní setup (pláště, tlaky, režimy motoru, odpružení)</label>
+                                    <textarea id="admin-emtb-setup-tip" rows="3" placeholder="Doporučené pláště, tlaky, nastavení asistence motoru a odpružení pro maratonské tratě…" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-amber-400 outline-none"></textarea>
+                                </div>
+                                <div>
+                                    <label for="admin-emtb-upgrade-target-weight" class="block text-[10px] uppercase font-black text-emerald-300 mb-1">Cílová závodní váha po tuningu (kg)</label>
+                                    <input type="number" id="admin-emtb-upgrade-target-weight" min="8" max="35" step="0.1" placeholder="např. 17.5" class="w-full bg-slate-800 border border-emerald-500/40 text-emerald-200 rounded-xl p-2.5 text-sm font-black focus:border-emerald-400 outline-none">
+                                    <p class="text-[10px] text-slate-400 mt-1.5 leading-snug">Zobrazí divákům potenciál odlehčení (např. 18.9 kg → 17.5 kg, úspora -1.4 kg).</p>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Weight Reduction & Riding Performance Upgrades -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                                <div>
+                                    <label for="admin-emtb-upgrade-weight" class="block text-[10px] uppercase font-black text-emerald-300 mb-1">
+                                        <i class="fa-solid fa-weight-scale mr-1"></i> Úspora hmotnosti / odlehčení kola (jeden tip na řádek)
+                                    </label>
+                                    <textarea id="admin-emtb-upgrade-weight" rows="4" placeholder="Karbonová kola 1450 g (-400 g)&#10;Bezdušové maratonské pláště 2.4&quot; (-320 g)&#10;Integrovaný karbonový kokpit (-180 g)&#10;Karbonové sedlo + kazeta XX SL / XTR (-240 g)" class="w-full bg-slate-800 border border-emerald-500/30 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-emerald-400 outline-none"></textarea>
+                                </div>
+                                <div>
+                                    <label for="admin-emtb-upgrade-riding" class="block text-[10px] uppercase font-black text-sky-300 mb-1">
+                                        <i class="fa-solid fa-gauge-high mr-1"></i> Vylepšení jízdních vlastností pro maratony (jeden tip na řádek)
+                                    </label>
+                                    <textarea id="admin-emtb-upgrade-riding" rows="4" placeholder="Převodník 34z / 36z pro plynulejší jízdu nad 25 km/h&#10;Nastavení SAG + tokeny ve vidlici pro oporu v rychlých sjezdech&#10;Doladění mapy motoru v aplikaci pro trakci v kořenech&#10;Dvoudílné brzdové kotouče 180/200 mm proti vadnutí v alpských sjezdech" class="w-full bg-slate-800 border border-sky-500/30 text-slate-200 rounded-xl p-3 text-xs leading-relaxed focus:border-sky-400 outline-none"></textarea>
+                                </div>
+                            </div>
                         </div>
 
                         <div>
@@ -6168,7 +6237,11 @@
                 emtb_top_riders_more_count: "+{count} další",
                 emtb_translating_detail: "Automaticky překládám detailní recenzi do češtiny…",
                 emtb_translated_badge: "Text recenze byl automaticky přeložen ({lang})",
-                emtb_extender_short: "Extender"
+                emtb_extender_short: "Extender",
+                emtb_upgrade_weight_title: "Úspora hmotnosti & váhový tuning",
+                emtb_upgrade_riding_title: "Vylepšení jízdních vlastností na maratony",
+                emtb_upgrade_target_weight: "Potenciál odlehčení",
+                emtb_upgrade_savings: "úspora -{kg} kg"
             },
             sk: {
                 sub_leaderboards: "Rebríčky (Tours)",
@@ -6452,7 +6525,11 @@
                 emtb_top_riders_more_count: "+{count} ďalší",
                 emtb_translating_detail: "Automaticky prekladám detailnú recenziu do slovenčiny…",
                 emtb_translated_badge: "Text recenzie bol automaticky preložený ({lang})",
-                emtb_extender_short: "Extender"
+                emtb_extender_short: "Extender",
+                emtb_upgrade_weight_title: "Úspora hmotnosti & váhový tuning",
+                emtb_upgrade_riding_title: "Vylepšenie jazdných vlastností na maratóny",
+                emtb_upgrade_target_weight: "Potenciál odľahčenia",
+                emtb_upgrade_savings: "úspora -{kg} kg"
             },
             pl: {
                 sub_leaderboards: "Rankingi (Tours)",
@@ -6749,7 +6826,11 @@
                 emtb_top_riders_more_count: "+{count} inni",
                 emtb_translating_detail: "Automatyczne tłumaczenie recenzji na język polski…",
                 emtb_translated_badge: "Recenzja została automatycznie przetłumaczona ({lang})",
-                emtb_extender_short: "Range Extender"
+                emtb_extender_short: "Range Extender",
+                emtb_upgrade_weight_title: "Redukcja wagi i tuning lekkości",
+                emtb_upgrade_riding_title: "Ulepszenia właściwości jezdnych na maratony",
+                emtb_upgrade_target_weight: "Potencjał odchudzenia",
+                emtb_upgrade_savings: "oszczędność -{kg} kg"
             },
             de: {
                 sub_leaderboards: "Ranglisten (Tours)",
@@ -7046,7 +7127,11 @@
                 emtb_top_riders_more_count: "+{count} weitere",
                 emtb_translating_detail: "Automatische Übersetzung des Testberichts ins Deutsche…",
                 emtb_translated_badge: "Testbericht automatisch übersetzt ({lang})",
-                emtb_extender_short: "Range Extender"
+                emtb_extender_short: "Range Extender",
+                emtb_upgrade_weight_title: "Gewichtsersparnis & Leichtbau-Tuning",
+                emtb_upgrade_riding_title: "Fahrverhalten-Upgrades für Marathons",
+                emtb_upgrade_target_weight: "Zielgewicht nach Tuning",
+                emtb_upgrade_savings: "Ersparnis -{kg} kg"
             },
             en: {
                 sub_leaderboards: "Leaderboards (Tours)",
@@ -7343,7 +7428,11 @@
                 emtb_top_riders_more_count: "+{count} more",
                 emtb_translating_detail: "Automatically translating the full review into English…",
                 emtb_translated_badge: "Review automatically translated ({lang})",
-                emtb_extender_short: "Range Extender"
+                emtb_extender_short: "Range Extender",
+                emtb_upgrade_weight_title: "Weight Reduction & Component Tuning",
+                emtb_upgrade_riding_title: "Marathon Riding & Performance Upgrades",
+                emtb_upgrade_target_weight: "Tuned race weight",
+                emtb_upgrade_savings: "save -{kg} kg"
             }
         };
 
@@ -21410,6 +21499,9 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                     'Pevná integrovaná baterie vyžaduje nabíjení přímo v kole'
                 ],
                 raceSetupTip: 'Pro maratony Central Europe e-MTB Tour doporučujeme rychlé 29" pláště 2.4" (např. Maxxis Rekon Race / Forekaster EXO+, 1.45 / 1.65 bar), profil RS s limitem 60 Nm pro rovinaté pasáže a rychlé přepnutí do RS+ (85 Nm) pro prudké KOM prémie.',
+                raceTargetWeightKg: 17.5,
+                raceUpgradeWeight: 'Ultralehká karbonová kola Oquo / DT Swiss XRC 1200 (-380 g)\nBezdušové maratonské pláště Maxxis Rekon Race 2.4" WT + tmel (-340 g)\nIntegrovaný karbonový kokpit + silikonové gripy ESI (-180 g)\nKarbonové sedlo + kazeta Shimano XTR 10–51z (-260 g)\nLehčí kliky e*thirteen e*spec Race Carbon + titanové šrouby (-220 g)',
+                raceUpgradeRiding: 'Přepnout v aplikaci Shimano E-Tube profil 1 na maratonský RS (60 Nm, jemný rozjezd) a profil 2 na RS+ (85 Nm) pro prudké výjezdy\nVětší převodník 34z nebo 36z zlepší šlapání v rychlých pasážích nad 25 km/h\nNastavení SAG 22 % vpředu / 25 % vzadu + 1 token do vidlice Fox 36 pro ostřejší akceleraci ze sedla\nDvoudílné 180/180 mm Ice-Tech Freeza kotouče drží stabilní brzdný účinek v dlouhých alpských sjezdech',
                 reviewText: `Orbea Rise LT M-Team posouvá kategorii Light e-MTB na novou úroveň závodní univerzálnosti. Nová generace pohonu Shimano EP801 RS Gen2 MC nabízí dva odlišné světy – jemný, efektivní maratonský režim RS s přirozeným dávkováním síly a plný závodní mód RS+ s 85 Nm, který neztratí dech ani na 22% stojkách.
 
 V dlouhých etapách vyniká mimořádně jisté vedení stopy díky 160/150 mm zdvihům Fox Factory a skvělá trakce zadní stavby. S 630 Wh baterií v rámu a volitelným 210 Wh extenderem zvládne bez kompromisů i královské alpské a krkonošské etapy s převýšením přes 2 200 m. Nad 25 km/h se kolo chová téměř jako klasický trailbike, což z něj dělá jednoho z největších favoritů sezóny 2027.`,
@@ -21457,6 +21549,9 @@ V dlouhých etapách vyniká mimořádně jisté vedení stopy díky 160/150 mm 
                     'Prémiová cena v edici 900 SL'
                 ],
                 raceSetupTip: 'Ideální zbraň na rychlé, jezdivé maratony s velkým podílem úseků nad 25 km/h. Nasaďte 160 Wh TQ extender do košíku, použijte pláště Pirelli Scorpion XC RC 2.4" a využívejte prostřední režim TwinLoc (Traction Control) pro maximální efektivitu šlapání.',
+                raceTargetWeightKg: 14.6,
+                raceUpgradeWeight: 'Ultralehké XC pláště Pirelli Scorpion XC RC Lite / Schwalbe Thunder Burt 2.35" (-240 g)\nKarbonové sedlo Selle Italia SLR Boost Kit Carbonio + pěnové gripy (-130 g)\nOdlehčené brzdové kotouče Galfer Wave 180/160 mm + titanové šrouby (-140 g)\nUltralehká teleskopická sedlovka DT Swiss D 232 ONE Carbon (-190 g)\nKazeta SRAM XX SL 10–52z + voskovaný řetěz (-180 g)',
+                raceUpgradeRiding: 'V aplikaci TQ doladit režim ECO na 110 W (úspora baterie na 70+ km) a HIGH na plných 300 W pro nástupy v kopcích\nOtočením hlavového složení (0,6° úhel) zvolit strmější XC geometrii pro rychlejší reakce v technických výjezdech\nPřevodník 36z dovolí naplno využít nulový odpor TQ-HPR50 na rovinách nad 30 km/h\nDůsledně využívat 3polohový TwinLoc – v prostřední poloze zkracuje zdvih a zvedá střed kola ve výjezdech',
                 reviewText: `Scott Lumen eRIDE 900 SL je čistokrevný XC/maratonský speciál převlečený za lehký e-bike. Díky integraci tlumiče do karbonového rámu HMX a ultra-kompaktnímu motoru TQ-HPR50 váží pouhých 15,5 kg – v technických pasážích, prudkých zatáčkách i při akceleraci ze sedla nemá v pelotonu konkurenci.
 
 Na rychlých maratonských tratích s průměrnou rychlostí nad 27 km/h exceluje naprosto nulovým odporem motoru nad limitem asistence. Proti silnějším full-power speciálům ztrácí jen v extrémních stoupáních nad 18 %, kde potřebuje silné nohy jezdce. Pokud hledáte nekompromisní rychlost, ticho a precizní ovladatelnost švýcarské školy, Lumen je etalonem třídy Light e-MTB.`,
@@ -21503,6 +21598,9 @@ Na rychlých maratonských tratích s průměrnou rychlostí nad 27 km/h exceluj
                     'Při plném využití režimu Turbo/Boost vyžaduje citlivou práci s trakcí v mokru'
                 ],
                 raceSetupTip: 'V aplikaci Avinox nastavte režim Trail na 75–85 Nm s plynulou odezvou rozjezdu, abyste šetřili trakci zadního kola i baterii, a režim Boost (120 Nm / 1000 W) si nechte na rozhodující KOM prémie a krátké technické stojky. Doporučené pláště 2.4–2.5" s vyztuženou bočnicí.',
+                raceTargetWeightKg: 17.8,
+                raceUpgradeWeight: 'Lehčí bezdušové maratonské pláště 2.4" (např. Schwalbe Wicked Will / Racing Ralph Super Ground) místo trailových (-460 g)\nKarbonový jednodílný kokpit + lehké lock-on / pěnové gripy (-210 g)\nUltralehká karbonová sedlovka / sedlo Ergon SR Pro Carbon (-230 g)\nLehká 12rychlostní kazeta SRAM XX SL T-Type + řetěz (-190 g)\nKarbonová kola 1450 g + titanové šrouby a lehké 200mm kotouče (-310 g)',
+                raceUpgradeRiding: 'V aplikaci DJI Avinox omezit počáteční točivý moment v režimu Auto/Trail pro čistou trakci zadního kola bez prokluzu na mokrých kořenech\nOsadit převodník 36z (nebo 38z pro rychlé tratě), aby při šlapání nad 25 km/h zůstala optimální kadence\nPřidat 1–2 objemové tokeny do zadního tlumiče a nastavit pevnější nízkorychlostní kompresi pro stabilitu pod 850W zátahem\nVyužít vložky do zadního pláště (např. Tubolight EVO SL, jen 55 g) pro nižší tlak 1.55 bar bez rizika proražení ráfku',
                 reviewText: `Amflow PL Carbon Pro s pohonem DJI Avinox M1 způsobil v maratonském i trailovém e-MTB světě doslova zemětřesení. Kombinuje obří 800 Wh baterii a suverénní sílu 105 Nm (krátkodobě až 120 Nm v režimu Boost) s hmotností 19,2 kg, která ještě nedávno patřila výhradně slabším light e-bikům.
 
 V ostrém závodním nasazení je jeho zrychlení ve stoupáních bezkonkurenční – i dlouhé alpské výjezdy vyjíždí s neuvěřitelnou rezervou a stabilním výkonem bez přehřívání. Překvapí i výborná ovladatelnost v rozbitých sjezdech a špičková telemetrie integrovaného OLED displeje. V poměru výkon / váha / dojezd / cena jde aktuálně o absolutní špičku kategorie Full-Power.`,
@@ -21549,6 +21647,9 @@ V ostrém závodním nasazení je jeho zrychlení ve stoupáních bezkonkurenčn
                     'Mírně hlučnější projev pohonu při maximální zátěži ve sprintech'
                 ],
                 raceSetupTip: 'Udržujte vyšší kadenci nad 80 ot./min (menší převodník 32z / 34z), kde Bosch SX dodává plných 600 W. Na závody delší než 55 km přibalte 250 Wh PowerMore extender a v aplikaci Bosch Flow upravte režim Tour+ pro plynulý přechod v rychlých pasážích.',
+                raceTargetWeightKg: 15.1,
+                raceUpgradeWeight: 'Ultralehké maratonské pláště Schwalbe Racing Ray / Racing Ralph 2.35" Super Race (-320 g)\nKarbonová kola Newmen Phase 30 Light Vonoa (-280 g)\nOdlehčená sedlovka a karbonové sedlo (-220 g)\nKazeta SRAM XX SL / XTR + lehké kotouče Galfer Shark (-180 g)\nSilikonové gripy a titanový spojovací materiál (-100 g)',
+                raceUpgradeRiding: 'V aplikaci Bosch Flow nastavit dynamiku režimu Sprint na +3 pro okamžité zrychlení za zatáčkami a ve strmých nájezdech\nVolit lehčí převodník 32z (u kopcovitých tratí), aby jezdec snadno držel optimální kadenci 85–95 ot./min pro plných 600 W\nNastavit misky hlavového složení do strmější polohy pro mrštnější vedení v maratonských singletrailech\nZkontrolovat přesný SAG 25 % a rychlý odskok pro efektivní kopírování kořenů bez ztráty rychlosti',
                 reviewText: `CUBE AMS Hybrid ONE44 C:68X SLT dokazuje, že špičkový maratonský Light e-MTB nemusí stát přes 350 tisíc korun. Ultralehký rám z prémiového karbonu C:68X s hmotností kola 16,2 kg a vyváženou geometrií se 140 mm zdvihu na obou osách působí mimořádně živě, přesně a předvídatelně.
 
 Pohon Bosch Performance Line SX má specifický závodní charakter – pokud jedete sportovní kadencí kolem 85–95 ot./min, odmění vás překvapivě ostrým výkonem až 600 W, který ve stoupáních dokáže držet krok i s výrazně těžšími stroji. Přechod přes 25 km/h je velmi hladký a s 250 Wh extenderem PowerMore nabídne spolehlivý dojezd pro celý maratonský závodní den.`,
@@ -21660,6 +21761,11 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 pros,
                 cons,
                 raceSetupTip: String(src.raceSetupTip || '').trim(),
+                raceTargetWeightKg: Number.isFinite(Number(src.raceTargetWeightKg)) && Number(src.raceTargetWeightKg) > 0
+                    ? Math.round(Number(src.raceTargetWeightKg) * 10) / 10
+                    : 0,
+                raceUpgradeWeight: String(src.raceUpgradeWeight || '').trim(),
+                raceUpgradeRiding: String(src.raceUpgradeRiding || '').trim(),
                 reviewText: String(src.reviewText || '').trim(),
                 published: src.published !== false,
                 featured: !!src.featured
@@ -22590,12 +22696,23 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             } catch (e) { /* ignore quota errors */ }
         }
 
+        function renderEmtbUpgradeLinesHtml(rawText, iconClasses = 'fa-check text-amber-400') {
+            const lines = String(rawText || '')
+                .split(/\r?\n/)
+                .map(s => s.replace(/^[-*•+–]\s*/, '').trim())
+                .filter(Boolean);
+            if (!lines.length) return '';
+            return lines.map(line => `<li class="flex items-start gap-2"><i class="fa-solid ${iconClasses} mt-1 text-[10px] shrink-0"></i><span>${escapeHtml(line)}</span></li>`).join('');
+        }
+
         function computeEmtbTranslationSig(bike) {
             if (!bike) return '0';
             const galleryCaps = Array.isArray(bike.gallery) ? bike.gallery.map(g => String(g && g.caption || '')).join('\u001e') : '';
             const raw = [
                 String(bike.reviewText || ''),
                 String(bike.raceSetupTip || ''),
+                String(bike.raceUpgradeWeight || ''),
+                String(bike.raceUpgradeRiding || ''),
                 Array.isArray(bike.pros) ? bike.pros.join('\u001e') : '',
                 Array.isArray(bike.cons) ? bike.cons.join('\u001e') : '',
                 galleryCaps
@@ -22628,6 +22745,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 ...bike,
                 reviewText: cached.reviewText || bike.reviewText,
                 raceSetupTip: cached.raceSetupTip || bike.raceSetupTip,
+                raceUpgradeWeight: cached.raceUpgradeWeight || bike.raceUpgradeWeight,
+                raceUpgradeRiding: cached.raceUpgradeRiding || bike.raceUpgradeRiding,
                 pros: Array.isArray(cached.pros) && cached.pros.length ? cached.pros : bike.pros,
                 cons: Array.isArray(cached.cons) && cached.cons.length ? cached.cons : bike.cons,
                 gallery: translatedGallery,
@@ -22644,6 +22763,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const sample = [
                 bike.reviewText || '',
                 bike.raceSetupTip || '',
+                bike.raceUpgradeWeight || '',
+                bike.raceUpgradeRiding || '',
                 ...(Array.isArray(bike.pros) ? bike.pros : []),
                 ...(Array.isArray(bike.cons) ? bike.cons : []),
                 ...(Array.isArray(bike.gallery) ? bike.gallery.map(g => g && g.caption || '') : [])
@@ -22673,6 +22794,16 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const bike = getTranslatedPublicEmtbBike(bikeRaw, lang);
             const setupEl = document.getElementById('emtb-detail-setup-tip');
             if (setupEl) setupEl.textContent = bike.raceSetupTip || t('emtb_no_setup_tip');
+
+            const upWeightEl = document.getElementById('emtb-detail-upgrade-weight-list');
+            if (upWeightEl && bike.raceUpgradeWeight) {
+                upWeightEl.innerHTML = renderEmtbUpgradeLinesHtml(bike.raceUpgradeWeight, 'fa-feather text-emerald-400');
+            }
+
+            const upRidingEl = document.getElementById('emtb-detail-upgrade-riding-list');
+            if (upRidingEl && bike.raceUpgradeRiding) {
+                upRidingEl.innerHTML = renderEmtbUpgradeLinesHtml(bike.raceUpgradeRiding, 'fa-bolt text-sky-400');
+            }
 
             const prosEl = document.getElementById('emtb-detail-pros-list');
             if (prosEl) {
@@ -22731,6 +22862,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
 
             const rawReview = String(bikeRaw.reviewText || '').trim();
             const rawSetup = String(bikeRaw.raceSetupTip || '').trim();
+            const rawUpWeightLines = String(bikeRaw.raceUpgradeWeight || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            const rawUpRidingLines = String(bikeRaw.raceUpgradeRiding || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
             const rawPros = Array.isArray(bikeRaw.pros) ? bikeRaw.pros : [];
             const rawCons = Array.isArray(bikeRaw.cons) ? bikeRaw.cons : [];
             const rawGalCaps = Array.isArray(bikeRaw.gallery) ? bikeRaw.gallery.map(g => String(g && g.caption || '').trim()) : [];
@@ -22739,9 +22872,11 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 ? translateTextFreeToLang(txt, tl).catch(() => ({ text: txt, translated: false }))
                 : Promise.resolve({ text: '', translated: false });
 
-            const [reviewRes, setupRes, prosResList, consResList, galCapResList] = await Promise.all([
+            const [reviewRes, setupRes, upWeightResList, upRidingResList, prosResList, consResList, galCapResList] = await Promise.all([
                 trOne(rawReview),
                 trOne(rawSetup),
+                Promise.all(rawUpWeightLines.map(trOne)),
+                Promise.all(rawUpRidingLines.map(trOne)),
                 Promise.all(rawPros.map(trOne)),
                 Promise.all(rawCons.map(trOne)),
                 Promise.all(rawGalCaps.map(trOne))
@@ -22750,6 +22885,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const anyTranslated = !!(
                 reviewRes.translated ||
                 setupRes.translated ||
+                upWeightResList.some(r => r.translated) ||
+                upRidingResList.some(r => r.translated) ||
                 prosResList.some(r => r.translated) ||
                 consResList.some(r => r.translated) ||
                 galCapResList.some(r => r.translated)
@@ -22759,6 +22896,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 publicEmtbTranslationCache.set(key, {
                     reviewText: reviewRes.text || rawReview,
                     raceSetupTip: setupRes.text || rawSetup,
+                    raceUpgradeWeight: upWeightResList.map((r, i) => r.text || rawUpWeightLines[i]).join('\n'),
+                    raceUpgradeRiding: upRidingResList.map((r, i) => r.text || rawUpRidingLines[i]).join('\n'),
                     pros: prosResList.map((r, i) => r.text || rawPros[i]),
                     cons: consResList.map((r, i) => r.text || rawCons[i]),
                     galleryCaptions: galCapResList.map((r, i) => r.text || rawGalCaps[i]),
@@ -22920,23 +23059,64 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 ${renderEmtbTopTourRidersSectionHtml(bike)}
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <div class="lg:col-span-6 bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+                    <div class="${(bike.raceUpgradeWeight || bike.raceUpgradeRiding) ? 'lg:col-span-12' : 'lg:col-span-6'} bg-[#111827] border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
                         <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
                             <i class="fa-solid fa-chart-simple text-amber-400"></i>
                             <span>${escapeHtml(t('emtb_rating_breakdown'))}</span>
                         </h3>
-                        <div class="space-y-3.5">
+                        <div class="${(bike.raceUpgradeWeight || bike.raceUpgradeRiding) ? 'grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3.5' : 'space-y-3.5'}">
                             ${renderEmtbScoreBarsHtml(bike, false)}
                         </div>
                     </div>
 
-                    <div class="lg:col-span-6 bg-gradient-to-br from-amber-500/15 via-[#111827] to-[#0f172a] border border-amber-400/40 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl space-y-3 flex flex-col justify-between">
-                        <div class="space-y-2.5">
-                            <h3 class="text-base sm:text-lg font-black text-amber-300 flex items-center gap-2">
-                                <i class="fa-solid fa-wrench text-amber-400"></i>
-                                <span>${escapeHtml(t('emtb_race_setup_title'))}</span>
-                            </h3>
+                    <div class="${(bike.raceUpgradeWeight || bike.raceUpgradeRiding) ? 'lg:col-span-12' : 'lg:col-span-6'} bg-gradient-to-br from-amber-500/15 via-[#111827] to-[#0f172a] border border-amber-400/40 rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-xl space-y-4 flex flex-col justify-between">
+                        <div class="space-y-3.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                                <h3 class="text-base sm:text-xl font-black text-amber-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-wrench text-amber-400"></i>
+                                    <span>${escapeHtml(t('emtb_race_setup_title'))}</span>
+                                </h3>
+                                ${bike.raceTargetWeightKg > 0 && bike.weightKg > 0 && bike.raceTargetWeightKg < bike.weightKg ? `
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 text-[11px] font-black tabular-nums shadow">
+                                        <i class="fa-solid fa-feather text-emerald-400"></i>
+                                        <span>${escapeHtml(t('emtb_upgrade_target_weight'))}: ${bike.weightKg.toFixed(1)} kg → ${bike.raceTargetWeightKg.toFixed(1)} kg (${escapeHtml(t('emtb_upgrade_savings', { kg: (bike.weightKg - bike.raceTargetWeightKg).toFixed(1) }))})</span>
+                                    </span>
+                                ` : (bike.raceTargetWeightKg > 0 ? `
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 text-[11px] font-black tabular-nums">
+                                        <i class="fa-solid fa-feather text-emerald-400"></i>
+                                        <span>${escapeHtml(t('emtb_upgrade_target_weight'))}: ${bike.raceTargetWeightKg.toFixed(1)} kg</span>
+                                    </span>
+                                ` : '')}
+                            </div>
+
                             <p id="emtb-detail-setup-tip" class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">${escapeHtml(bike.raceSetupTip || t('emtb_no_setup_tip'))}</p>
+
+                            ${(bike.raceUpgradeWeight || bike.raceUpgradeRiding) ? `
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                                    ${bike.raceUpgradeWeight ? `
+                                        <div id="emtb-detail-upgrade-weight-wrap" class="bg-slate-950/75 border border-emerald-500/30 rounded-2xl p-4 space-y-2.5">
+                                            <h4 class="text-xs sm:text-sm font-black text-emerald-300 flex items-center gap-2">
+                                                <i class="fa-solid fa-weight-scale text-emerald-400"></i>
+                                                <span>${escapeHtml(t('emtb_upgrade_weight_title'))}</span>
+                                            </h4>
+                                            <ul id="emtb-detail-upgrade-weight-list" class="space-y-1.5 text-xs text-slate-200 leading-relaxed">
+                                                ${renderEmtbUpgradeLinesHtml(bike.raceUpgradeWeight, 'fa-feather text-emerald-400')}
+                                            </ul>
+                                        </div>
+                                    ` : ''}
+                                    ${bike.raceUpgradeRiding ? `
+                                        <div id="emtb-detail-upgrade-riding-wrap" class="bg-slate-950/75 border border-sky-500/30 rounded-2xl p-4 space-y-2.5">
+                                            <h4 class="text-xs sm:text-sm font-black text-sky-300 flex items-center gap-2">
+                                                <i class="fa-solid fa-gauge-high text-sky-400"></i>
+                                                <span>${escapeHtml(t('emtb_upgrade_riding_title'))}</span>
+                                            </h4>
+                                            <ul id="emtb-detail-upgrade-riding-list" class="space-y-1.5 text-xs text-slate-200 leading-relaxed">
+                                                ${renderEmtbUpgradeLinesHtml(bike.raceUpgradeRiding, 'fa-bolt text-sky-400')}
+                                            </ul>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            ` : ''}
                         </div>
                         <div class="pt-3 border-t border-amber-400/20 flex items-center justify-between gap-2 text-[11px] text-amber-200/80 font-bold">
                             <span><i class="fa-solid fa-flag-checkered mr-1"></i> Central Europe e-MTB Tour 2027</span>
@@ -23609,7 +23789,14 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             setVal('admin-emtb-pros', '');
             setVal('admin-emtb-cons', '');
             setVal('admin-emtb-setup-tip', '');
+            setVal('admin-emtb-upgrade-target-weight', '');
+            setVal('admin-emtb-upgrade-weight', '');
+            setVal('admin-emtb-upgrade-riding', '');
+            setVal('admin-emtb-setup-ai-paste', '');
             setVal('admin-emtb-review', '');
+            const setupPrevBox = document.getElementById('admin-emtb-setup-prompt-preview');
+            if (setupPrevBox) setupPrevBox.classList.add('hidden');
+            if (typeof setAdminEmtbSetupAiStatus === 'function') setAdminEmtbSetupAiStatus('');
             const flipEl = document.getElementById('admin-emtb-main-image-flip');
             if (flipEl) flipEl.checked = false;
             const pubEl = document.getElementById('admin-emtb-published');
@@ -23669,7 +23856,14 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             setVal('admin-emtb-pros', (m.pros || []).join('\n'));
             setVal('admin-emtb-cons', (m.cons || []).join('\n'));
             setVal('admin-emtb-setup-tip', m.raceSetupTip || '');
+            setVal('admin-emtb-upgrade-target-weight', m.raceTargetWeightKg || '');
+            setVal('admin-emtb-upgrade-weight', m.raceUpgradeWeight || '');
+            setVal('admin-emtb-upgrade-riding', m.raceUpgradeRiding || '');
+            setVal('admin-emtb-setup-ai-paste', '');
             setVal('admin-emtb-review', m.reviewText || '');
+            const setupPrevBox = document.getElementById('admin-emtb-setup-prompt-preview');
+            if (setupPrevBox) setupPrevBox.classList.add('hidden');
+            if (typeof setAdminEmtbSetupAiStatus === 'function') setAdminEmtbSetupAiStatus('');
             const flipEl = document.getElementById('admin-emtb-main-image-flip');
             if (flipEl) flipEl.checked = !!m.mainImageFlipX;
             const pubEl = document.getElementById('admin-emtb-published');
@@ -23748,6 +23942,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 pros: String(document.getElementById('admin-emtb-pros')?.value || '').split('\n').map(s => s.trim()).filter(Boolean),
                 cons: String(document.getElementById('admin-emtb-cons')?.value || '').split('\n').map(s => s.trim()).filter(Boolean),
                 raceSetupTip: String(document.getElementById('admin-emtb-setup-tip')?.value || '').trim(),
+                raceTargetWeightKg: Number(document.getElementById('admin-emtb-upgrade-target-weight')?.value) || 0,
+                raceUpgradeWeight: String(document.getElementById('admin-emtb-upgrade-weight')?.value || '').trim(),
+                raceUpgradeRiding: String(document.getElementById('admin-emtb-upgrade-riding')?.value || '').trim(),
                 reviewText: String(document.getElementById('admin-emtb-review')?.value || '').trim(),
                 published: !!document.getElementById('admin-emtb-published')?.checked,
                 featured: !!document.getElementById('admin-emtb-featured')?.checked
@@ -23937,6 +24134,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     'Prémiová pořizovací cena verze S-Works'
                 ],
                 raceSetupTip: 'Pro maratony doporučujeme pláště 2.4" s rychlým vzorkem, tlak 1.5 / 1.7 bar a režim MicroTune 45/75 % pro úsporu baterie v dlouhých výjezdech.',
+                raceTargetWeightKg: 21.8,
+                raceUpgradeWeight: 'Karbonová zapletená kola 1450 g (-480 g)\nKazeta SRAM XX SL T-Type + lehký převodník (-140 g)\nIntegrovaný karbonový kokpit + lehké gripy (-170 g)\nKarbonové sedlo + titanové šrouby brzd (-130 g)\nBezdušové XC/marathon pláště 2.4" + lehký tmel (-350 g)',
+                raceUpgradeRiding: 'Větší převodník 36z zlepší plynulost šlapání v rychlých rovinách nad 25 km/h\nNastavení SAG 25 % vpředu / 28 % vzadu + 1 token do vidlice pro oporu v rychlých sjezdech\nV aplikaci doladit odezvu rozjezdu (Shuttle / Acceleration) na střední úroveň pro lepší trakci v kořenech\n200mm dvoudílné brzdové kotouče s metalickými destičkami proti vadnutí v alpských sjezdech',
                 reviewText: 'Sem napište 2–3 odstavce detailní závodní recenze zaměřené na maratonské použití, chování motoru ve výjezdech, ovladatelnost, efektivitu nad 25 km/h a reálný dojezd.',
                 published: true,
                 featured: false
@@ -23970,6 +24170,9 @@ Pravidla pro vyplnění polí:
 - "mainImageUrl": přímá URL produktové fotky kola z boku, nebo ponech prázdné "".
 - "pros" a "cons": pole 2–5 stručných bodů v češtině.
 - "raceSetupTip": praktický tip na maratonský závodní setup (pláště, tlaky, režimy asistence).
+- "raceTargetWeightKg": realistická cílová závodní hmotnost po odlehčení (číslo s tečkou, např. 17.3).
+- "raceUpgradeWeight": 4–6 konkrétních tipů na odlehčení tohoto kola s úsporou v gramech (jeden bod na řádek).
+- "raceUpgradeRiding": 4–6 konkrétních vylepšení jízdních vlastností, efektivity nad 25 km/h, odpružení a brzd pro e-MTB maratony (jeden bod na řádek).
 - "reviewText": 2–3 čtivé odstavce redakční a závodní recenze v češtině.
 - Nepřidávej žádný komentář uvnitř JSON, vrať čistý validní JSON.`;
         }
@@ -24145,7 +24348,7 @@ Pravidla pro vyplnění polí:
                         if (currentTextKey && kv[currentTextKey]) kv[currentTextKey] += '\n\n';
                         return;
                     }
-                    const m = trimmed.match(/^[-*•]?\s*\*{0,2}([^:*]{2,40})\*{0,2}\s*:\s*(.*)$/);
+                    const m = trimmed.match(/^[-*•]?\s*\*{0,2}([^:*]{2,55})\*{0,2}\s*:\s*(.*)$/);
                     if (m && !/^https?$/i.test(m[1].trim())) {
                         const keyNorm = normalizeImportText(m[1]);
                         const val = m[2].trim().replace(/^\*{1,2}|\*{1,2}$/g, '').trim();
@@ -24163,6 +24366,12 @@ Pravidla pro vyplnění polí:
                         } else if (['tip na zavodni setup', 'zavodni setup', 'setup', 'racesetuptip'].includes(keyNorm)) {
                             kv.raceSetupTip = val;
                             currentTextKey = 'raceSetupTip';
+                        } else if (['uspora hmotnosti', 'vahovy tuning', 'odlehceni', 'snizeni vahy', 'raceupgradeweight', 'uspora vahy'].includes(keyNorm)) {
+                            kv.raceUpgradeWeight = val;
+                            currentTextKey = 'raceUpgradeWeight';
+                        } else if (['vylepseni jizdnich vlastnosti', 'jizdni vlastnosti', 'tuning jizdnich vlastnosti', 'vylepseni pro maratony', 'raceupgraderiding'].includes(keyNorm)) {
+                            kv.raceUpgradeRiding = val;
+                            currentTextKey = 'raceUpgradeRiding';
                         } else {
                             kv[keyNorm] = val;
                         }
@@ -24172,7 +24381,7 @@ Pravidla pro vyplnění polí:
                         kv[currentTextKey] = (kv[currentTextKey] ? kv[currentTextKey] + '\n' : '') + trimmed;
                     }
                 });
-                if (Object.keys(kv).length >= 2) obj = kv;
+                if (Object.keys(kv).length >= 1) obj = kv;
             }
 
             if (!obj || typeof obj !== 'object') return null;
@@ -24306,6 +24515,10 @@ Pravidla pro vyplnění polí:
                 ? v.map(x => String(x || '').trim()).filter(Boolean)
                 : String(v || '').split(/\r?\n/).map(x => x.replace(/^[-*•+–]\s*/, '').trim()).filter(Boolean);
 
+            const toMultilineText = (v) => Array.isArray(v)
+                ? v.map(x => String(x || '').trim()).filter(Boolean).join('\n')
+                : String(v || '').trim();
+
             const prosVal = pick('pros', 'plusy', 'vyhody');
             if (prosVal !== undefined) out.pros = toLines(prosVal);
 
@@ -24313,7 +24526,16 @@ Pravidla pro vyplnění polí:
             if (consVal !== undefined) out.cons = toLines(consVal);
 
             const tipVal = pick('raceSetupTip', 'tip na zavodni setup', 'zavodni setup', 'setup');
-            if (tipVal !== undefined) out.raceSetupTip = String(tipVal).trim();
+            if (tipVal !== undefined) out.raceSetupTip = toMultilineText(tipVal);
+
+            const targetWVal = parseEmtbNumberLoose(pick('raceTargetWeightKg', 'cilova hmotnost', 'cilova vaha', 'vaha po tuningu', 'targetWeightKg'), true);
+            if (targetWVal !== null && targetWVal > 0 && targetWVal < 40) out.raceTargetWeightKg = Math.round(targetWVal * 10) / 10;
+
+            const upWeightVal = pick('raceUpgradeWeight', 'uspora hmotnosti', 'vahovy tuning', 'odlehceni', 'snizeni vahy', 'uspora vahy', 'weightUpgrades');
+            if (upWeightVal !== undefined) out.raceUpgradeWeight = toMultilineText(upWeightVal);
+
+            const upRidingVal = pick('raceUpgradeRiding', 'vylepseni jizdnich vlastnosti', 'jizdni vlastnosti', 'tuning jizdnich vlastnosti', 'vylepseni pro maratony', 'ridingUpgrades');
+            if (upRidingVal !== undefined) out.raceUpgradeRiding = toMultilineText(upRidingVal);
 
             const revVal = pick('reviewText', 'recenze', 'text recenze', 'review');
             if (revVal !== undefined) out.reviewText = String(revVal).trim();
@@ -24325,6 +24547,187 @@ Pravidla pro vyplnění polí:
             if (typeof featVal === 'boolean') out.featured = featVal;
 
             return Object.keys(out).length > 0 ? out : null;
+        }
+
+        function buildAdminEmtbSetupGeminiPrompt() {
+            const val = (id) => String(document.getElementById(id)?.value || '').trim();
+            const brand = val('admin-emtb-brand') || '[Značka e-biku]';
+            const model = val('admin-emtb-model') || '[Název modelu]';
+            const year = val('admin-emtb-year') || '2026';
+            const cat = val('admin-emtb-category') === 'full' ? 'Full-Power e-MTB' : 'Light e-MTB';
+            const motor = val('admin-emtb-motor-name') || 'nevyplněno';
+            const nm = val('admin-emtb-motor-nm') || '?';
+            const w = val('admin-emtb-motor-w') || '?';
+            const bat = val('admin-emtb-battery-wh') || '?';
+            const ext = Number(val('admin-emtb-extender-wh')) || 0;
+            const tf = val('admin-emtb-travel-front') || '?';
+            const tr = val('admin-emtb-travel-rear') || '?';
+            const weight = Number(val('admin-emtb-weight-kg')) || 0;
+            const targetSample = weight > 10 ? Math.round((weight - 1.4) * 10) / 10 : 17.4;
+
+            const schema = JSON.stringify({
+                raceSetupTip: 'Hlavní závodní nastavení pro maratony: konkrétní pláště + tlaky (bar), doporučené profily/mapy motoru a základní nastavení odpružení (SAG).',
+                raceTargetWeightKg: targetSample,
+                raceUpgradeWeight: [
+                    'Karbonová zapletená kola 1450–1550 g (-420 g)',
+                    'Lehká závodní kazeta a převodník (-130 g)',
+                    'Integrovaný karbonový kokpit + pěnové/silikonové gripy (-160 g)',
+                    'Karbonové sedlo + lehké bezdušové maratonské pláště (-380 g)',
+                    'Titanové šrouby, lehké kotouče a odlehčené osy (-120 g)'
+                ],
+                raceUpgradeRiding: [
+                    'Převodník 34z / 36z pro vyšší maximální kadenci a efektivitu na rovinách nad 25 km/h',
+                    'Optimalizace odpružení (SAG, tokeny, zamykání / komprese) pro minimální pohupování v dlouhých výjezdech',
+                    'Individuální naladění křivky asistence motoru v aplikaci pro plynulou trakci v technických stojkách a úsporu baterie',
+                    'Ergonomie kokpitu (užší řídítka, negativní představec, delší teleskopka) pro agresivní maratonský posed',
+                    'Brzdy a chlazení (dvoudílné kotouče, správná směs destiček) pro jistotu v dlouhých alpských sjezdech'
+                ]
+            }, null, 2);
+
+            return `Jsi špičkový závodní mechanik a specialista na maratonský tuning e-MTB kol pro seriál Central Europe e-MTB Tour 2027 (https://ceemtbtour.eu/).
+
+Připrav konkrétní, technicky přesný a praktický návod na vylepšení (tuning / upgrade) tohoto konkrétního závodního e-biku pro středoevropské e-MTB maratony (50–85 km, 1 500–2 500 m převýšení, kombinace prudkých výjezdů, technických pasáží a rychlých rovin nad 25 km/h):
+
+- Model: ${brand} ${model} (${year})
+- Kategorie: ${cat}
+- Motor: ${motor} (${nm} Nm / ${w} W)
+- Baterie: ${bat} Wh${ext > 0 ? ` + ${ext} Wh range extender` : ''}
+- Zdvihy P/Z: ${tf}/${tr} mm
+- Sériová hmotnost: ${weight > 0 ? `${weight} kg` : 'nevyplněna (použij reálnou sériovou hmotnost tohoto modelu)'}
+
+Vrať odpověď VÝHRADNĚ jako jeden platný JSON objekt v bloku \`\`\`json ... \`\`\` (všechny texty piš srozumitelně česky pro závodníky a diváky):
+
+\`\`\`json
+${schema}
+\`\`\`
+
+Pravidla:
+- "raceSetupTip": 2–4 věty hlavního maratonského setupu (konkrétní modely plášťů, tlaky v barech, nastavení režimů tohoto motoru a odpružení).
+- "raceTargetWeightKg": realistická dosažitelná závodní hmotnost v kg po doporučeném odlehčení (pouze číslo s tečkou, nižší než sériová hmotnost).
+- "raceUpgradeWeight": pole 4–6 konkrétních dílů pro snížení hmotnosti s realistickou úsporou v gramech (např. "-350 g") vhodných pro maratonské nasazení (bez obětování spolehlivosti).
+- "raceUpgradeRiding": pole 4–6 konkrétních úprav pro lepší jízdní vlastnosti, efektivitu jízdy nad 25 km/h, trakci ve výjezdech, ovladatelnost ve sjezdech a hospodaření s baterií.
+- Nevkládej žádné komentáře dovnitř JSON.`;
+        }
+
+        function setAdminEmtbSetupAiStatus(htmlMsg, tone = 'info') {
+            const el = document.getElementById('admin-emtb-setup-ai-status');
+            if (!el) return;
+            if (!htmlMsg) {
+                el.classList.add('hidden');
+                el.innerHTML = '';
+                return;
+            }
+            const styles = {
+                info: 'bg-sky-500/15 text-sky-200 border-sky-400/35',
+                ok: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/35',
+                warn: 'bg-amber-500/15 text-amber-200 border-amber-400/35',
+                error: 'bg-rose-500/15 text-rose-200 border-rose-400/35'
+            };
+            el.className = `text-[11px] font-bold rounded-xl px-3 py-2 border ${styles[tone] || styles.info}`;
+            el.innerHTML = htmlMsg;
+            el.classList.remove('hidden');
+        }
+
+        function copyAdminEmtbSetupGeminiPrompt() {
+            const promptText = buildAdminEmtbSetupGeminiPrompt();
+            if (typeof copyTextToClipboard === 'function') {
+                copyTextToClipboard(promptText, 'Gemini prompt pro závodní tuning a odlehčení zkopírován!');
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(promptText).catch(() => {});
+            }
+            setAdminEmtbSetupAiStatus('<i class="fa-solid fa-sparkles text-amber-400 mr-1.5"></i> Prompt pro <strong>Gemini</strong> (odlehčení + jízdní vlastnosti) byl zkopírován! Vložte ho do Gemini a odpověď nakopírujte do pole níže.', 'ok');
+        }
+
+        function toggleAdminEmtbSetupPromptPreview() {
+            const box = document.getElementById('admin-emtb-setup-prompt-preview');
+            const pre = document.getElementById('admin-emtb-setup-prompt-code');
+            if (!box) return;
+            const willShow = box.classList.contains('hidden');
+            if (willShow && pre) pre.textContent = buildAdminEmtbSetupGeminiPrompt();
+            box.classList.toggle('hidden', !willShow);
+        }
+
+        function applyAdminEmtbSetupAiPayload(parsed) {
+            if (!parsed || typeof parsed !== 'object') return 0;
+            let count = 0;
+            const setVal = (id, v) => {
+                if (v === undefined || v === null || v === '') return;
+                const el = document.getElementById(id);
+                if (el) { el.value = String(v); count++; }
+            };
+            setVal('admin-emtb-setup-tip', parsed.raceSetupTip);
+            if (parsed.raceTargetWeightKg !== undefined && parsed.raceTargetWeightKg > 0) {
+                setVal('admin-emtb-upgrade-target-weight', parsed.raceTargetWeightKg);
+            }
+            setVal('admin-emtb-upgrade-weight', parsed.raceUpgradeWeight);
+            setVal('admin-emtb-upgrade-riding', parsed.raceUpgradeRiding);
+            return count;
+        }
+
+        function importAdminEmtbSetupAiFromTextarea() {
+            const ta = document.getElementById('admin-emtb-setup-ai-paste');
+            const raw = ta ? ta.value : '';
+            if (!String(raw || '').trim()) {
+                setAdminEmtbSetupAiStatus('<i class="fa-solid fa-circle-info mr-1.5"></i> Nejprve vložte JSON nebo text z Gemini do pole výše.', 'warn');
+                return;
+            }
+            const parsed = parseAdminEmtbImportPayload(raw);
+            const filled = applyAdminEmtbSetupAiPayload(parsed);
+            if (filled > 0) {
+                if (ta) ta.value = '';
+                setAdminEmtbSetupAiStatus(`<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Hotovo! Doplněno <strong>${filled} tuningových polí</strong> pro závodní setup a odlehčení. Zkontrolujte texty a uložte model.`, 'ok');
+            } else {
+                setAdminEmtbSetupAiStatus('<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Nepodařilo se rozpoznat pole <code>raceSetupTip</code>, <code>raceUpgradeWeight</code> nebo <code>raceUpgradeRiding</code>. Zkopírujte prosím celou JSON odpověď z Gemini.', 'error');
+            }
+        }
+
+        async function generateAdminEmtbSetupViaGemini() {
+            const brand = String(document.getElementById('admin-emtb-brand')?.value || '').trim();
+            const model = String(document.getElementById('admin-emtb-model')?.value || '').trim();
+            if (!brand && !model) {
+                setAdminEmtbSetupAiStatus('<i class="fa-solid fa-circle-info mr-1.5"></i> Vyplňte nejprve alespoň značku a název modelu kola výše.', 'warn');
+                return;
+            }
+            const apiKey = typeof getEmtbPriceWatchApiKey === 'function' ? getEmtbPriceWatchApiKey() : '';
+            if (!apiKey) {
+                copyAdminEmtbSetupGeminiPrompt();
+                setAdminEmtbSetupAiStatus('<i class="fa-solid fa-key text-amber-400 mr-1.5"></i> Gemini API klíč není nastaven (lze vložit výše v sekci Cenový hlídač) – <strong>prompt jsme rovnou zkopírovali do schránky</strong>, stačí ho vložit do Gemini a odpověď vložit níže.', 'warn');
+                return;
+            }
+            const btn = document.getElementById('admin-emtb-setup-ai-btn');
+            if (btn) btn.disabled = true;
+            setAdminEmtbSetupAiStatus('<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Gemini právě sestavuje detailní plán odlehčení a maratonského tuningu pro tento e-bike…', 'info');
+            try {
+                const prompt = buildAdminEmtbSetupGeminiPrompt();
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+                const resp = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: { temperature: 0.3 }
+                    })
+                });
+                if (!resp.ok) {
+                    const errTxt = await resp.text().catch(() => '');
+                    throw new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 120)}`);
+                }
+                const data = await resp.json();
+                const parts = data?.candidates?.[0]?.content?.parts || [];
+                const textOut = parts.map(p => p.text || '').join('\n').trim();
+                const parsed = parseAdminEmtbImportPayload(textOut);
+                const filled = applyAdminEmtbSetupAiPayload(parsed);
+                if (filled === 0) {
+                    const ta = document.getElementById('admin-emtb-setup-ai-paste');
+                    if (ta) ta.value = textOut;
+                    throw new Error('Odpověď nešla přímo naparsovat – text byl vložen do pole níže ke kontrole.');
+                }
+                setAdminEmtbSetupAiStatus(`<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> Gemini doplnil <strong>${filled} polí závodního tuningu a odlehčení</strong>! Zkontrolujte je a klikněte na Uložit eMTB model.`, 'ok');
+            } catch (err) {
+                setAdminEmtbSetupAiStatus(`<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Chyba při volání Gemini API (${escapeHtml(err.message || 'chyba')}). Můžete použít tlačítko <strong>Zkopírovat Gemini prompt</strong>.`, 'error');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
         }
 
         function importAdminEmtbIntoForm() {
@@ -24405,6 +24808,9 @@ Pravidla pro vyplnění polí:
             if (Array.isArray(parsed.pros) && parsed.pros.length > 0) setVal('admin-emtb-pros', parsed.pros.join('\n'));
             if (Array.isArray(parsed.cons) && parsed.cons.length > 0) setVal('admin-emtb-cons', parsed.cons.join('\n'));
             setVal('admin-emtb-setup-tip', parsed.raceSetupTip);
+            setVal('admin-emtb-upgrade-target-weight', parsed.raceTargetWeightKg);
+            setVal('admin-emtb-upgrade-weight', parsed.raceUpgradeWeight);
+            setVal('admin-emtb-upgrade-riding', parsed.raceUpgradeRiding);
             setVal('admin-emtb-review', parsed.reviewText);
 
             if (typeof parsed.published === 'boolean') {
