@@ -33,7 +33,7 @@
     <!-- Firebase SDKs (Modular) & Auth Binding -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
         const firebaseConfig = {
@@ -55,7 +55,7 @@
             window.db = db;
             window.auth = auth;
             window.appId = appId;
-            window.firebaseModules = { doc, setDoc, onSnapshot, collection, signInWithEmailAndPassword, signOut, onAuthStateChanged };
+            window.firebaseModules = { doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, signInWithEmailAndPassword, signOut, onAuthStateChanged };
 
             console.log("Firebase & Auth initialized successfully.");
             if (typeof initFirebaseSync === 'function') initFirebaseSync();
@@ -8885,7 +8885,22 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             ...data.pdfRegistrationConfig
                         };
                     }
-                    if (Array.isArray(data.emtbModels)) {
+                    if (data.emtbModelsStorageMode === 'sharded' && Number(data.emtbModelsShardCount) > 0) {
+                        const incomingShardCount = Math.max(1, Math.min(200, Math.round(Number(data.emtbModelsShardCount) || 0)));
+                        const incomingRev = Number(data.emtbModelsShardRev) || 0;
+                        const needShardFetch = (
+                            emtbStorageMeta.mode !== 'sharded' ||
+                            emtbStorageMeta.shardCount !== incomingShardCount ||
+                            emtbStorageMeta.rev !== incomingRev ||
+                            !Array.isArray(emtbModels) ||
+                            emtbModels.length === 0
+                        );
+                        emtbStorageMeta = { mode: 'sharded', shardCount: incomingShardCount, rev: incomingRev };
+                        if (needShardFetch && typeof loadEmtbShardsFromFirestore === 'function') {
+                            loadEmtbShardsFromFirestore(incomingShardCount, incomingRev);
+                        }
+                    } else if (Array.isArray(data.emtbModels)) {
+                        emtbStorageMeta = { mode: 'inline', shardCount: 0, rev: Number(data.emtbModelsShardRev) || 0 };
                         emtbModels = data.emtbModels.map((m, i) => normalizeEmtbModel(m, i));
                     }
                     if (data.emtbPriceWatchConfig && typeof data.emtbPriceWatchConfig === 'object') {
@@ -8989,6 +9004,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
             pdfRegistrationConfig = JSON.parse(JSON.stringify(defaultPdfRegistrationConfig));
             emtbModels = JSON.parse(JSON.stringify(defaultEmtbModels));
+            emtbStorageMeta = { mode: 'inline', shardCount: 0, rev: 0 };
             emtbPriceWatchConfig = JSON.parse(JSON.stringify(defaultEmtbPriceWatchConfig));
             youtubeVideoId = 'dQw4w9WgXcQ';
             isHeroVideoEnabled = true;
@@ -9017,16 +9033,165 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
         };
 
+        // ============================================================
+        // UNLIMITED eMTB FIRESTORE SHARDED STORAGE (Bypasses 1 MiB Single-Doc Limit)
+        // ============================================================
+        let emtbStorageMeta = { mode: 'inline', shardCount: 0, rev: 0 };
+        let emtbShardLoadSeq = 0;
+
+        function estimateJsonByteSize(obj) {
+            try {
+                const str = typeof obj === 'string' ? obj : JSON.stringify(obj);
+                if (typeof TextEncoder !== 'undefined') {
+                    return new TextEncoder().encode(str).length;
+                }
+                return Math.ceil(str.length * 1.15);
+            } catch (e) {
+                return 0;
+            }
+        }
+
+        function getEmtbShardDocId(shardIdx) {
+            return `${window.appId}__emtb_${shardIdx}`;
+        }
+
+        function packEmtbModelsIntoShards(models, maxShardBytes = 460000) {
+            const list = Array.isArray(models) ? models : [];
+            const shards = [];
+            let current = [];
+            let currentBytes = 128;
+
+            list.forEach(item => {
+                const itemBytes = estimateJsonByteSize(item) + 16;
+                if (current.length > 0 && (currentBytes + itemBytes) > maxShardBytes) {
+                    shards.push(current);
+                    current = [item];
+                    currentBytes = 128 + itemBytes;
+                } else {
+                    current.push(item);
+                    currentBytes += itemBytes;
+                }
+            });
+            if (current.length > 0) shards.push(current);
+            return shards;
+        }
+
+        function recompressEmtbDataUrl(dataUrl, maxDim = 760, maxChars = 55000) {
+            return new Promise((resolve) => {
+                if (typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/') || dataUrl.startsWith('data:image/svg+xml') || dataUrl.length <= maxChars) {
+                    resolve(dataUrl);
+                    return;
+                }
+                if (typeof Image === 'undefined' || typeof document === 'undefined') {
+                    resolve(dataUrl);
+                    return;
+                }
+                let settled = false;
+                const done = (val) => {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    resolve(val);
+                };
+                const timer = setTimeout(() => done(dataUrl), 4000);
+                const img = new Image();
+                img.onerror = () => done(dataUrl);
+                img.onload = () => {
+                    try {
+                        let w = img.width || maxDim;
+                        let h = img.height || maxDim;
+                        if (w > maxDim || h > maxDim) {
+                            const ratio = Math.min(maxDim / w, maxDim / h);
+                            w = Math.max(1, Math.round(w * ratio));
+                            h = Math.max(1, Math.round(h * ratio));
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) { done(dataUrl); return; }
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const qualities = [0.68, 0.56, 0.45, 0.36];
+                        let best = dataUrl;
+                        for (const q of qualities) {
+                            let out = canvas.toDataURL('image/webp', q);
+                            if (!out || !out.startsWith('data:image/webp')) {
+                                out = canvas.toDataURL('image/jpeg', q);
+                            }
+                            if (out && out.length < best.length) best = out;
+                            if (best.length <= maxChars) break;
+                        }
+                        done(best);
+                    } catch (e) {
+                        done(dataUrl);
+                    }
+                };
+                img.src = dataUrl;
+            });
+        }
+
+        async function recompressOversizedEmtbDataUrlsInPlace(models, maxChars = 60000) {
+            if (!Array.isArray(models)) return;
+            for (const m of models) {
+                if (!m || typeof m !== 'object') continue;
+                if (typeof m.mainImageUrl === 'string' && m.mainImageUrl.startsWith('data:image/') && m.mainImageUrl.length > maxChars) {
+                    m.mainImageUrl = await recompressEmtbDataUrl(m.mainImageUrl, 760, maxChars);
+                }
+                if (Array.isArray(m.gallery)) {
+                    for (const g of m.gallery) {
+                        if (g && typeof g.url === 'string' && g.url.startsWith('data:image/') && g.url.length > maxChars) {
+                            g.url = await recompressEmtbDataUrl(g.url, 720, Math.round(maxChars * 0.8));
+                        }
+                    }
+                }
+            }
+        }
+
+        async function loadEmtbShardsFromFirestore(shardCount, expectedRev) {
+            if (!window.db || !window.firebaseModules || typeof window.firebaseModules.getDoc !== 'function') return;
+            const seq = ++emtbShardLoadSeq;
+            const { doc, getDoc } = window.firebaseModules;
+            try {
+                const snaps = await Promise.all(
+                    Array.from({ length: shardCount }, (_, i) => getDoc(doc(window.db, 'artifacts', getEmtbShardDocId(i))))
+                );
+                if (seq !== emtbShardLoadSeq) return;
+                const merged = [];
+                snaps.forEach(s => {
+                    if (s && s.exists()) {
+                        const sd = s.data();
+                        if (sd && Array.isArray(sd.models)) {
+                            sd.models.forEach(m => merged.push(m));
+                        }
+                    }
+                });
+                emtbModels = merged.map((m, i) => normalizeEmtbModel(m, i));
+                emtbStorageMeta = { mode: 'sharded', shardCount, rev: expectedRev };
+                if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
+                const adminView = document.getElementById('view-admin');
+                if (adminView && !adminView.classList.contains('hidden')) {
+                    if (typeof renderAdminEmtbList === 'function') renderAdminEmtbList();
+                    if (typeof renderAdminEmtbPriceWatchPanel === 'function') renderAdminEmtbPriceWatchPanel();
+                }
+            } catch (err) {
+                console.error("Error loading eMTB shards from Firestore:", err);
+            }
+        }
+
         async function saveData() {
             if (!window.db || !window.firebaseModules) {
                 setFirebaseStatus('Chyba: Firebase není připojena', 'error');
                 return { ok: false, error: new Error('Databáze Firebase není inicializována.') };
             }
+            const prevMeta = { ...emtbStorageMeta };
             try {
                 setFirebaseStatus('Firebase: Ukládám…', 'pending');
-                const { doc, setDoc } = window.firebaseModules;
+                const { doc, setDoc, deleteDoc, getDoc } = window.firebaseModules;
                 const docRef = doc(window.db, 'artifacts', window.appId);
-                const payload = JSON.parse(JSON.stringify({
+                const normalizedEmtb = Array.isArray(emtbModels) ? emtbModels : [];
+                const nextRev = Date.now();
+
+                const buildBasePayload = (inlineEmtbList, storageMode, shardCount) => JSON.parse(JSON.stringify({
                     teams,
                     riders,
                     calendar,
@@ -9049,7 +9214,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     aiNewsDrafts,
                     seoDomainConfig,
                     pdfRegistrationConfig,
-                    emtbModels,
+                    emtbModels: inlineEmtbList,
+                    emtbModelsStorageMode: storageMode,
+                    emtbModelsShardCount: shardCount,
+                    emtbModelsShardRev: nextRev,
                     emtbPriceWatchConfig,
                     availableBrands,
                     brandFlags,
@@ -9062,11 +9230,87 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     footerConfig,
                     backgroundConfig
                 }));
-                await setDoc(docRef, payload, { merge: true });
+
+                const inlineProbe = buildBasePayload(normalizedEmtb, 'inline', 0);
+                const inlineBytes = estimateJsonByteSize(inlineProbe);
+                const canShard = typeof getDoc === 'function' && normalizedEmtb.length > 0;
+                const shouldShard = canShard && (
+                    emtbStorageMeta.mode === 'sharded' ||
+                    inlineBytes > 580000 ||
+                    normalizedEmtb.length >= 6
+                );
+
+                if (shouldShard) {
+                    const shards = packEmtbModelsIntoShards(normalizedEmtb, 460000);
+                    let shardWriteOk = false;
+                    let shardErr = null;
+                    try {
+                        for (let i = 0; i < shards.length; i++) {
+                            const shardPayload = JSON.parse(JSON.stringify({
+                                shardIndex: i,
+                                shardCount: shards.length,
+                                rev: nextRev,
+                                models: shards[i]
+                            }));
+                            // If a single model still exceeds ~920 KB (e.g. many huge gallery base64 photos), auto-recompress it
+                            if (estimateJsonByteSize(shardPayload) > 920000) {
+                                await recompressOversizedEmtbDataUrlsInPlace(shards[i], 55000);
+                                shardPayload.models = JSON.parse(JSON.stringify(shards[i]));
+                            }
+                            await setDoc(doc(window.db, 'artifacts', getEmtbShardDocId(i)), shardPayload);
+                        }
+                        if (typeof deleteDoc === 'function' && prevMeta.shardCount > shards.length) {
+                            for (let j = shards.length; j < prevMeta.shardCount; j++) {
+                                await deleteDoc(doc(window.db, 'artifacts', getEmtbShardDocId(j))).catch(() => {});
+                            }
+                        }
+                        shardWriteOk = true;
+                    } catch (sErr) {
+                        shardErr = sErr;
+                        console.warn("Sharded eMTB write failed, falling back to inline single-doc storage:", sErr);
+                    }
+
+                    if (shardWriteOk) {
+                        emtbStorageMeta = { mode: 'sharded', shardCount: shards.length, rev: nextRev };
+                        const mainPayload = buildBasePayload([], 'sharded', shards.length);
+                        await setDoc(docRef, mainPayload, { merge: true });
+                        console.log(`Data successfully saved to Firebase Firestore (${normalizedEmtb.length} eMTB models across ${shards.length} shards).`);
+                        setFirebaseStatus('Firebase: Uloženo ✓', 'ok');
+                        return { ok: true, storageMode: 'sharded', shardCount: shards.length };
+                    }
+
+                    // Fallback to inline mode if shard docs are blocked by Firestore Security Rules
+                    if (inlineBytes > 950000) {
+                        await recompressOversizedEmtbDataUrlsInPlace(normalizedEmtb, 48000);
+                    }
+                    const fallbackPayload = buildBasePayload(normalizedEmtb, 'inline', 0);
+                    const fallbackBytes = estimateJsonByteSize(fallbackPayload);
+                    if (fallbackBytes > 1015000) {
+                        const errMsg = shardErr && shardErr.code === 'permission-denied'
+                            ? `Databáze Firebase překročila limit 1 MB na jeden dokument (${Math.round(fallbackBytes / 1024)} KB) a pravidla Firestore zablokovala uložení do více bloků (permission-denied). Povolte prosím ve Firebase Rules zápis do celé kolekce /artifacts/{docId} nebo u fotek e-biků použijte URL odkaz místo nahrávání z disku.`
+                            : `Databáze Firebase překročila limit 1 MB (${Math.round(fallbackBytes / 1024)} KB). U fotek e-biků použijte URL odkaz od výrobce místo nahrávání z disku.`;
+                        throw new Error(errMsg);
+                    }
+                    emtbStorageMeta = { mode: 'inline', shardCount: 0, rev: nextRev };
+                    await setDoc(docRef, fallbackPayload, { merge: true });
+                    console.log("Data saved inline to Firebase Firestore (fallback mode).");
+                    setFirebaseStatus('Firebase: Uloženo ✓', 'ok');
+                    return { ok: true, storageMode: 'inline', shardCount: 0 };
+                }
+
+                // Inline save path (small catalog < 6 models and < 580 KB)
+                if (typeof deleteDoc === 'function' && prevMeta.shardCount > 0 && normalizedEmtb.length === 0) {
+                    for (let j = 0; j < prevMeta.shardCount; j++) {
+                        await deleteDoc(doc(window.db, 'artifacts', getEmtbShardDocId(j))).catch(() => {});
+                    }
+                }
+                emtbStorageMeta = { mode: 'inline', shardCount: 0, rev: nextRev };
+                await setDoc(docRef, inlineProbe, { merge: true });
                 console.log("Data successfully saved to Firebase Firestore.");
                 setFirebaseStatus('Firebase: Uloženo ✓', 'ok');
-                return { ok: true };
+                return { ok: true, storageMode: 'inline', shardCount: 0 };
             } catch (err) {
+                emtbStorageMeta = prevMeta;
                 console.error("Error saving data to Firestore:", err);
                 setFirebaseStatus(`Chyba ukládání (${err.code || 'error'})`, 'error');
                 return { ok: false, error: err };
@@ -24973,7 +25217,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             }
         }
 
-        function compressEmtbImageFile(file, maxDim = 1280, quality = 0.8) {
+        function compressEmtbImageFile(file, maxDim = 960, quality = 0.76) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onerror = () => reject(new Error('Chyba čtení souboru'));
@@ -24981,25 +25225,37 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     const img = new Image();
                     img.onerror = () => reject(new Error('Nepodporovaný obrázek'));
                     img.onload = () => {
-                        let w = img.width, h = img.height;
-                        if (w > maxDim || h > maxDim) {
-                            const ratio = Math.min(maxDim / w, maxDim / h);
-                            w = Math.round(w * ratio);
-                            h = Math.round(h * ratio);
+                        const encodeAt = (dim, q) => {
+                            let w = img.width, h = img.height;
+                            if (w > dim || h > dim) {
+                                const ratio = Math.min(dim / w, dim / h);
+                                w = Math.max(1, Math.round(w * ratio));
+                                h = Math.max(1, Math.round(h * ratio));
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+                            let out = canvas.toDataURL('image/webp', q);
+                            if (!out || !out.startsWith('data:image/webp')) {
+                                out = canvas.toDataURL('image/jpeg', q);
+                            }
+                            return out;
+                        };
+                        const passes = [
+                            [maxDim, quality],
+                            [maxDim, 0.62],
+                            [Math.min(maxDim, 800), 0.54],
+                            [Math.min(maxDim, 680), 0.46]
+                        ];
+                        let best = '';
+                        for (const [dim, q] of passes) {
+                            const candidate = encodeAt(dim, q);
+                            if (!best || candidate.length < best.length) best = candidate;
+                            if (best.length <= 85000) break;
                         }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, w, h);
-                        let out = canvas.toDataURL('image/webp', quality);
-                        if (!out || !out.startsWith('data:image/webp')) {
-                            out = canvas.toDataURL('image/jpeg', quality);
-                        }
-                        if (out.length > 220000) {
-                            out = canvas.toDataURL('image/jpeg', 0.62);
-                        }
-                        resolve(out);
+                        resolve(best);
                     };
                     img.src = ev.target.result;
                 };
@@ -25598,7 +25854,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             if (card && typeof card.scrollIntoView === 'function') card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        function saveAdminEmtbModel() {
+        async function saveAdminEmtbModel() {
             const brand = String(document.getElementById('admin-emtb-brand')?.value || '').trim();
             const model = String(document.getElementById('admin-emtb-model')?.value || '').trim();
             if (!brand || !model) {
@@ -25607,6 +25863,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             }
             const editId = String(document.getElementById('admin-emtb-edit-id')?.value || '').trim();
             const existing = getNormalizedEmtbModels();
+            const prevModels = JSON.parse(JSON.stringify(existing));
             const rawSlug = slugifyEmtbText(document.getElementById('admin-emtb-slug')?.value || `${brand} ${model}`) || `emtb-${Date.now()}`;
             let uniqueSlug = rawSlug;
             let suffix = 2;
@@ -25669,26 +25926,45 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 existing.unshift(entry);
             }
             emtbModels = existing;
-            saveData();
+            const res = await saveData();
+            if (!res || !res.ok) {
+                emtbModels = prevModels;
+                renderAdminEmtbList();
+                renderPublicEmtbView();
+                const errDetail = res?.error?.message || res?.error?.code || 'neznámá chyba';
+                showModal('Chyba ukládání do Firebase', `Model ${entry.brand} ${entry.model} se NEPODAŘILO uložit do databáze (${errDetail}). Formulář zůstal vyplněný, abyste nepřišli o data.`);
+                return;
+            }
             renderAdminEmtbList();
             renderPublicEmtbView();
             resetAdminEmtbForm();
-            showModal('Uloženo', `Model ${entry.brand} ${entry.model} byl uložen a ihned propsán na veřejnou stránku eMTB.`);
+            const storageHint = res.storageMode === 'sharded'
+                ? ` (neomezené sharding úložiště: ${res.shardCount} bloků, celkem ${emtbModels.length} modelů)`
+                : ` (celkem ${emtbModels.length} modelů)`;
+            showModal('Uloženo', `Model ${entry.brand} ${entry.model} byl úspěšně uložen do Firebase a ihned propsán na veřejnou stránku eMTB${storageHint}.`);
         }
 
-        function toggleAdminEmtbFlag(modelId, field) {
+        async function toggleAdminEmtbFlag(modelId, field) {
             const list = getNormalizedEmtbModels();
+            const prevModels = JSON.parse(JSON.stringify(list));
             const m = list.find(x => x.id === modelId);
             if (!m || (field !== 'published' && field !== 'featured')) return;
             m[field] = !m[field];
             emtbModels = list;
-            saveData();
             renderAdminEmtbList();
             renderPublicEmtbView();
+            const res = await saveData();
+            if (!res || !res.ok) {
+                emtbModels = prevModels;
+                renderAdminEmtbList();
+                renderPublicEmtbView();
+                showModal('Chyba databáze Firebase', `Změnu stavu modelu se nepodařilo uložit (${res?.error?.message || res?.error?.code || 'chyba'}).`);
+            }
         }
 
-        function duplicateAdminEmtbModel(modelId) {
+        async function duplicateAdminEmtbModel(modelId) {
             const list = getNormalizedEmtbModels();
+            const prevModels = JSON.parse(JSON.stringify(list));
             const src = list.find(x => x.id === modelId);
             if (!src) return;
             const copy = normalizeEmtbModel({
@@ -25701,28 +25977,51 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             });
             list.unshift(copy);
             emtbModels = list;
-            saveData();
+            const res = await saveData();
+            if (!res || !res.ok) {
+                emtbModels = prevModels;
+                renderAdminEmtbList();
+                renderPublicEmtbView();
+                showModal('Chyba databáze Firebase', `Duplikaci modelu se nepodařilo uložit (${res?.error?.message || res?.error?.code || 'chyba'}).`);
+                return;
+            }
             renderAdminEmtbList();
             renderPublicEmtbView();
             editAdminEmtbModel(copy.id);
         }
 
-        function deleteAdminEmtbModel(modelId) {
+        async function deleteAdminEmtbModel(modelId) {
             const list = getNormalizedEmtbModels();
+            const prevModels = JSON.parse(JSON.stringify(list));
             const target = list.find(x => x.id === modelId);
             if (!target) return;
             if (typeof confirm === 'function' && !confirm(`Opravdu smazat eMTB model „${target.brand} ${target.model}“?`)) return;
             emtbModels = list.filter(x => x.id !== modelId);
             if (currentEmtbDetailSlug === target.slug) currentEmtbDetailSlug = null;
-            saveData();
+            const res = await saveData();
+            if (!res || !res.ok) {
+                emtbModels = prevModels;
+                renderAdminEmtbList();
+                renderPublicEmtbView();
+                showModal('Chyba databáze Firebase', `Smazání modelu se nepodařilo uložit (${res?.error?.message || res?.error?.code || 'chyba'}).`);
+                return;
+            }
             renderAdminEmtbList();
             renderPublicEmtbView();
         }
 
-        function resetAdminEmtbDefaults() {
+        async function resetAdminEmtbDefaults() {
             if (typeof confirm === 'function' && !confirm('Obnovit 4 výchozí ukázkové eMTB modely? (Všechny vaše aktuální změny v eMTB budou přepsány.)')) return;
+            const prevModels = JSON.parse(JSON.stringify(emtbModels));
             emtbModels = JSON.parse(JSON.stringify(defaultEmtbModels));
-            saveData();
+            const res = await saveData();
+            if (!res || !res.ok) {
+                emtbModels = prevModels;
+                renderAdminEmtbList();
+                renderPublicEmtbView();
+                showModal('Chyba databáze Firebase', `Obnovení výchozích modelů se nepodařilo uložit (${res?.error?.message || res?.error?.code || 'chyba'}).`);
+                return;
+            }
             renderAdminEmtbList();
             renderPublicEmtbView();
             resetAdminEmtbForm();
@@ -25734,7 +26033,10 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             const list = getNormalizedEmtbModels();
             if (badge) {
                 const pubCount = list.filter(x => x.published).length;
-                badge.textContent = `${list.length} modelů (${pubCount} publikováno)`;
+                const shardText = (typeof emtbStorageMeta !== 'undefined' && emtbStorageMeta.mode === 'sharded' && emtbStorageMeta.shardCount > 0)
+                    ? ` • Neomezené úložiště (${emtbStorageMeta.shardCount} bloků)`
+                    : '';
+                badge.textContent = `${list.length} modelů (${pubCount} publikováno)${shardText}`;
             }
             if (!listEl) return;
             if (!list.length) {
