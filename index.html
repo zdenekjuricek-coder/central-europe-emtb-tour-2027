@@ -188,18 +188,31 @@
             flex-shrink: 0;
         }
         .partner-mono-item {
-            opacity: 0.5;
+            opacity: 0.72;
             transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
         }
         .partner-mono-item:hover {
             opacity: 1;
+            transform: translateY(-1px);
         }
         .partner-mono-item img {
-            filter: grayscale(100%) brightness(1.35) contrast(1.05);
+            filter: grayscale(100%) brightness(1.35) contrast(1.08);
             transition: filter 0.25s ease;
         }
         .partner-mono-item:hover img {
-            filter: grayscale(0%) brightness(1) contrast(1);
+            filter: grayscale(0%) brightness(1.05) contrast(1.05);
+        }
+        .partner-mono-item.partner-clean-logo {
+            opacity: 0.88;
+        }
+        .partner-mono-item.partner-clean-logo:hover {
+            opacity: 1;
+        }
+        .partner-mono-item.partner-clean-logo img {
+            filter: contrast(1.08) brightness(1.08);
+        }
+        .partner-mono-item.partner-clean-logo:hover img {
+            filter: contrast(1.12) brightness(1.14);
         }
 
         .partner-slider-caption {
@@ -3071,12 +3084,15 @@
                         <div class="md:col-span-2 lg:col-span-2 space-y-2">
                             <label class="block text-xs uppercase font-black text-slate-400">URL adresa obrázku loga NEBO nahrajte soubor níže *</label>
                             <input type="text" id="new-web-partner-logo-url" oninput="updateWebPartnerLogoPreview()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-medium focus:border-amber-400 outline-none" placeholder="https://... (PNG, SVG, WebP, JPG) nebo použijte tlačítko Nahrát logo">
-                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <div class="flex flex-wrap items-center gap-2.5 pt-1">
                                 <label class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 font-black rounded-xl text-xs transition flex items-center gap-2 cursor-pointer shadow-sm">
                                     <i class="fa-solid fa-cloud-arrow-up"></i> Nahrát logo z počítače / mobilu
                                     <input type="file" id="new-web-partner-file" accept="image/*" onchange="handleWebPartnerFileUpload(event)" class="hidden">
                                 </label>
-                                <span id="new-web-partner-file-info" class="text-[11px] text-slate-400 font-medium">Obrázky se automaticky optimalizují pro rychlé načítání ve Firebase.</span>
+                                <button type="button" onclick="cleanCurrentWebPartnerFormLogo()" class="px-3.5 py-2.5 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/40 font-black rounded-xl text-xs transition flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-eraser"></i> Odstranit černé pozadí
+                                </button>
+                                <span id="new-web-partner-file-info" class="text-[11px] text-slate-400 font-medium">Obrázky se automaticky optimalizují a čistí od černého pozadí pro rychlé načítání ve Firebase.</span>
                             </div>
                         </div>
 
@@ -3095,6 +3111,32 @@
                         <button onclick="cancelEditWebPartner()" id="btn-cancel-edit-web-partner" class="hidden w-full sm:w-auto px-5 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs uppercase tracking-wider transition">
                             Zrušit úpravu
                         </button>
+                    </div>
+
+                    <!-- Automatic Black Background Removal for Partner Logos -->
+                    <div class="bg-gradient-to-br from-sky-950/25 via-[#0f172a] to-slate-950 border border-sky-400/35 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <h4 class="text-sm font-black text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-eraser text-sky-400"></i>
+                                    Automatické odstranění černého pozadí u log partnerů
+                                </h4>
+                                <span id="web-partners-remove-black-bg-status" class="text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                                    Aktivní – bez černého rámečku
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Automaticky detekuje a odstraňuje černé obdélníkové pozadí za logy partnerů (při nahrání nového loga i okamžitě při vykreslení běžícího slideru pro diváky), takže loga zůstanou <strong class="text-white">čistá, bez černého rámečku a perfektně čitelná</strong>. Tlačítkem vpravo můžete také jedním kliknutím trvale vyčistit všechna již uložená loga v databázi Firebase.
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+                            <button type="button" id="btn-clean-all-web-partner-logos" onclick="cleanAllStoredWebPartnerLogos()" class="px-4 py-3 bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/45 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow whitespace-nowrap">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Vyčistit uložená loga v DB
+                            </button>
+                            <button type="button" id="btn-toggle-web-partners-remove-black-bg" onclick="toggleWebPartnersRemoveBlackBg()" class="px-4 py-3 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow whitespace-nowrap">
+                                <i class="fa-solid fa-power-off"></i> Vypnout auto-odstranění
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Special Slider Mode Toggle: Hide Caption Until Hover -->
@@ -9043,6 +9085,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         let projectPartners = [];
         let webPartnersHideCaptionUntilHover = false;
         let webPartnersHideCaptionCompletely = false;
+        let webPartnersRemoveBlackBg = true;
         let webPartnersShowTopSlider = false;
         const webPartnersSliderSections = [
             { key: 'news', label: 'News', icon: 'fa-newspaper' },
@@ -9387,6 +9430,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (typeof data.webPartnersHideCaptionCompletely === 'boolean') {
                         webPartnersHideCaptionCompletely = data.webPartnersHideCaptionCompletely;
                     }
+                    if (typeof data.webPartnersRemoveBlackBg === 'boolean') {
+                        webPartnersRemoveBlackBg = data.webPartnersRemoveBlackBg;
+                    }
                     if (typeof data.webPartnersShowTopSlider === 'boolean') {
                         webPartnersShowTopSlider = data.webPartnersShowTopSlider;
                     }
@@ -9585,6 +9631,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             projectPartners = [];
             webPartnersHideCaptionUntilHover = false;
             webPartnersHideCaptionCompletely = false;
+            webPartnersRemoveBlackBg = true;
             webPartnersShowTopSlider = false;
             webPartnersSliderVisibility = createDefaultWebPartnersSliderVisibility(false, true);
             sponsorsHideBadgesUntilHover = false;
@@ -9802,6 +9849,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     projectPartners,
                     webPartnersHideCaptionUntilHover,
                     webPartnersHideCaptionCompletely,
+                    webPartnersRemoveBlackBg,
                     webPartnersShowTopSlider,
                     webPartnersSliderVisibility,
                     sponsorsHideBadgesUntilHover,
@@ -15574,11 +15622,181 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             return '';
         }
 
+        const partnerCleanedLogoCache = new Map();
+
+        function removeBlackBackgroundFromCanvas(canvas, ctx, options = {}) {
+            const w = canvas.width;
+            const h = canvas.height;
+            if (!w || !h) return { changed: false, canvas };
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+
+            // Sample 8 perimeter points (4 corners + 4 edge midpoints) to confirm solid dark/black background
+            const pts = [
+                [1, 1], [w - 2, 1], [1, h - 2], [w - 2, h - 2],
+                [Math.floor(w / 2), 1], [Math.floor(w / 2), h - 2],
+                [1, Math.floor(h / 2)], [w - 2, Math.floor(h / 2)]
+            ];
+            let darkOpaqueCount = 0;
+            let maxBgLum = 0;
+            for (const [px, py] of pts) {
+                const x = Math.max(0, Math.min(w - 1, px));
+                const y = Math.max(0, Math.min(h - 1, py));
+                const i = (y * w + x) * 4;
+                const lum = Math.max(d[i], d[i + 1], d[i + 2]);
+                if (d[i + 3] >= 200 && lum <= 52) {
+                    darkOpaqueCount++;
+                    if (lum > maxBgLum) maxBgLum = lum;
+                }
+            }
+            if (!options.force && darkOpaqueCount < 5) {
+                return { changed: false, canvas };
+            }
+
+            // Smooth un-premultiplied luminance alpha keying (removes black box without dark edge halo)
+            const low = Math.max(14, maxBgLum + 10);
+            const high = Math.min(130, low + 58);
+            let minX = w, minY = h, maxX = -1, maxY = -1;
+            let clearedPixels = 0;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const i = (y * w + x) * 4;
+                    const origA = d[i + 3];
+                    if (origA === 0) continue;
+                    const r = d[i], g = d[i + 1], b = d[i + 2];
+                    const lum = Math.max(r, g, b);
+
+                    if (lum <= low) {
+                        d[i + 3] = 0;
+                        clearedPixels++;
+                    } else if (lum < high) {
+                        const factor = (lum - low) / (high - low);
+                        const newA = Math.round(origA * factor);
+                        const boost = 1 / Math.max(0.28, factor);
+                        d[i] = Math.min(255, Math.round(r * boost));
+                        d[i + 1] = Math.min(255, Math.round(g * boost));
+                        d[i + 2] = Math.min(255, Math.round(b * boost));
+                        d[i + 3] = newA;
+                        if (newA > 12) {
+                            if (x < minX) minX = x;
+                            if (y < minY) minY = y;
+                            if (x > maxX) maxX = x;
+                            if (y > maxY) maxY = y;
+                        }
+                    } else {
+                        if (x < minX) minX = x;
+                        if (y < minY) minY = y;
+                        if (x > maxX) maxX = x;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+
+            if (clearedPixels === 0 || maxX < minX || maxY < minY) {
+                return { changed: false, canvas };
+            }
+
+            ctx.putImageData(imgData, 0, 0);
+
+            // Auto-trim excess transparent margins so logos display large, crisp and uniform
+            const pad = 4;
+            const cropX = Math.max(0, minX - pad);
+            const cropY = Math.max(0, minY - pad);
+            const cropW = Math.min(w - cropX, (maxX - minX + 1) + pad * 2);
+            const cropH = Math.min(h - cropY, (maxY - minY + 1) + pad * 2);
+
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = Math.max(1, cropW);
+            outCanvas.height = Math.max(1, cropH);
+            const outCtx = outCanvas.getContext('2d');
+            outCtx.clearRect(0, 0, outCanvas.width, outCanvas.height);
+            outCtx.drawImage(canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+            return { changed: true, canvas: outCanvas };
+        }
+
+        function exportOptimizedPartnerCanvas(canvas) {
+            let out = canvas.toDataURL('image/webp', 0.90);
+            if (!out.startsWith('data:image/webp')) {
+                out = canvas.toDataURL('image/png');
+            }
+            if (out.length > 160000) {
+                out = canvas.toDataURL('image/webp', 0.72);
+            }
+            return out;
+        }
+
+        function processPartnerLogoRemoveBlackBg(rawUrl, options = {}) {
+            const safeUrl = normalizeLogoUrl(rawUrl);
+            if (!safeUrl || safeUrl.startsWith('data:image/svg+xml')) {
+                return Promise.resolve({ url: safeUrl, cleaned: false });
+            }
+            if (!options.bypassCache && partnerCleanedLogoCache.has(safeUrl)) {
+                return Promise.resolve(partnerCleanedLogoCache.get(safeUrl));
+            }
+            return new Promise((resolve) => {
+                const img = new Image();
+                if (!safeUrl.startsWith('data:')) {
+                    img.crossOrigin = 'anonymous';
+                }
+                img.onload = () => {
+                    try {
+                        const maxW = 480;
+                        const maxH = 200;
+                        const scale = Math.min(1, maxW / img.width, maxH / img.height);
+                        const targetW = Math.max(1, Math.round(img.width * scale));
+                        const targetH = Math.max(1, Math.round(img.height * scale));
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = targetW;
+                        canvas.height = targetH;
+                        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                        ctx.clearRect(0, 0, targetW, targetH);
+                        ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                        const res = removeBlackBackgroundFromCanvas(canvas, ctx, options);
+                        const resultObj = res.changed
+                            ? { url: exportOptimizedPartnerCanvas(res.canvas), cleaned: true }
+                            : { url: safeUrl, cleaned: false };
+                        partnerCleanedLogoCache.set(safeUrl, resultObj);
+                        resolve(resultObj);
+                    } catch (e) {
+                        // Cross-origin image without CORS headers: keep original URL gracefully
+                        const fallbackObj = { url: safeUrl, cleaned: false };
+                        partnerCleanedLogoCache.set(safeUrl, fallbackObj);
+                        resolve(fallbackObj);
+                    }
+                };
+                img.onerror = () => resolve({ url: safeUrl, cleaned: false });
+                img.src = safeUrl;
+            });
+        }
+
+        async function cleanCurrentWebPartnerFormLogo() {
+            const urlInput = document.getElementById('new-web-partner-logo-url');
+            const infoEl = document.getElementById('new-web-partner-file-info');
+            const rawUrl = urlInput ? urlInput.value.trim() : '';
+            if (!rawUrl) {
+                showModal("Chybí logo", "Nejprve nahrajte obrázek loga nebo vložte jeho URL adresu.");
+                return;
+            }
+            const res = await processPartnerLogoRemoveBlackBg(rawUrl, { force: true, bypassCache: true });
+            if (res.cleaned && urlInput) {
+                urlInput.value = res.url;
+                const kb = Math.max(1, Math.round((res.url.length * 0.75) / 1024));
+                if (infoEl) infoEl.textContent = `Černé pozadí odstraněno – průhledné logo připraveno (cca ${kb} KB) ✓`;
+                updateWebPartnerLogoPreview();
+            } else {
+                showModal("Pozadí nezměněno", "Logo již nemá tmavé černé pozadí nebo se jedná o externí URL bez podpory přímé úpravy pixelů (CORS).");
+            }
+        }
+
         function handleWebPartnerFileUpload(event) {
             const file = event && event.target && event.target.files ? event.target.files[0] : null;
             if (!file) return;
             const infoEl = document.getElementById('new-web-partner-file-info');
             const urlInput = document.getElementById('new-web-partner-logo-url');
+            const bgSelect = document.getElementById('new-web-partner-bg');
 
             if (!file.type || !file.type.startsWith('image/')) {
                 showModal("Chyba", "Vyberte prosím obrázkový soubor (PNG, JPG, WebP nebo SVG).");
@@ -15609,21 +15827,28 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     const canvas = document.createElement('canvas');
                     canvas.width = targetW;
                     canvas.height = targetH;
-                    const ctx = canvas.getContext('2d');
+                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
                     ctx.clearRect(0, 0, targetW, targetH);
                     ctx.drawImage(img, 0, 0, targetW, targetH);
 
-                    let optimized = canvas.toDataURL('image/webp', 0.88);
-                    if (!optimized.startsWith('data:image/webp')) {
-                        optimized = canvas.toDataURL('image/png');
+                    let finalCanvas = canvas;
+                    let removedBlack = false;
+                    const isLightBgSelected = bgSelect && bgSelect.value === 'light';
+                    if (webPartnersRemoveBlackBg && !isLightBgSelected) {
+                        const cleanRes = removeBlackBackgroundFromCanvas(canvas, ctx);
+                        if (cleanRes.changed) {
+                            finalCanvas = cleanRes.canvas;
+                            removedBlack = true;
+                        }
                     }
-                    if (optimized.length > 160000) {
-                        optimized = canvas.toDataURL('image/webp', 0.68);
-                    }
+
+                    const optimized = exportOptimizedPartnerCanvas(finalCanvas);
                     if (urlInput) urlInput.value = optimized;
                     if (infoEl) {
                         const kb = Math.max(1, Math.round((optimized.length * 0.75) / 1024));
-                        infoEl.textContent = `Logo optimalizováno (${targetW}×${targetH} px, cca ${kb} KB) ✓`;
+                        infoEl.textContent = removedBlack
+                            ? `Logo vyčištěno bez černého pozadí (${finalCanvas.width}×${finalCanvas.height} px, cca ${kb} KB) ✓`
+                            : `Logo optimalizováno (${finalCanvas.width}×${finalCanvas.height} px, cca ${kb} KB) ✓`;
                     }
                     updateWebPartnerLogoPreview();
                     event.target.value = '';
@@ -15812,25 +16037,34 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             webPartners.forEach((p, idx) => {
                 const safeLogo = normalizeLogoUrl(p.logoUrl);
                 const safeWeb = normalizeRaceWebsiteUrl(p.website);
-                const logoBoxClass = p.bgStyle === 'light'
-                    ? 'bg-white border-slate-300'
-                    : 'bg-slate-900/90 border-slate-700/80';
+                const isLightCard = p.bgStyle === 'light';
+                const cleanActive = !!(webPartnersRemoveBlackBg && !isLightCard && safeLogo);
+                const cachedClean = cleanActive && partnerCleanedLogoCache.has(safeLogo)
+                    ? partnerCleanedLogoCache.get(safeLogo)
+                    : null;
+                const displayLogo = (cachedClean && cachedClean.url) ? cachedClean.url : safeLogo;
+                const logoBoxClass = isLightCard
+                    ? 'bg-white border-slate-300 p-2'
+                    : 'bg-[#0b1018] border-slate-700/80 p-3';
 
                 const card = document.createElement('div');
                 card.className = "bg-[#0f172a] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3 flex flex-col justify-between";
                 card.innerHTML = `
                     <div class="space-y-3">
-                        <div class="h-24 rounded-xl border ${logoBoxClass} flex items-center justify-center p-1.5 overflow-hidden">
-                            ${safeLogo
-                                ? `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain rounded-lg">`
+                        <div class="h-24 rounded-xl border ${logoBoxClass} flex items-center justify-center overflow-hidden">
+                            ${displayLogo
+                                ? `<img src="${escapeHtml(displayLogo)}" alt="${escapeHtml(p.name)}" class="max-h-14 max-w-full object-contain">`
                                 : `<span class="text-xs font-black text-amber-400">${escapeHtml(p.name)}</span>`}
                         </div>
                         <div class="space-y-1">
                             <div class="flex items-center justify-between gap-2">
                                 <h5 class="font-black text-white text-sm truncate">${idx + 1}. ${escapeHtml(p.name)}</h5>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg border ${p.bgStyle === 'light' ? 'bg-slate-100 text-slate-800 border-slate-300' : 'bg-slate-800 text-slate-300 border-slate-700'} shrink-0">
-                                    ${p.bgStyle === 'light' ? 'Světlá karta' : 'Tmavá karta'}
-                                </span>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    ${(cachedClean && cachedClean.cleaned) ? '<span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-400/35" title="Černé pozadí automaticky odstraněno">Bez pozadí</span>' : ''}
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg border ${isLightCard ? 'bg-slate-100 text-slate-800 border-slate-300' : 'bg-slate-800 text-slate-300 border-slate-700'}">
+                                        ${isLightCard ? 'Světlá karta' : 'Tmavá karta'}
+                                    </span>
+                                </div>
                             </div>
                             ${safeWeb
                                 ? `<a href="${escapeHtml(safeWeb)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1 truncate"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ${escapeHtml(safeWeb)}</a>`
@@ -15869,13 +16103,24 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const safeWeb = normalizeRaceWebsiteUrl(p.website);
             const safeName = escapeHtml(p.name || 'Partner');
             const isLightCard = p.bgStyle === 'light';
+            const cleanActive = !!(webPartnersRemoveBlackBg && !isLightCard && safeLogo);
+            const cachedClean = cleanActive && partnerCleanedLogoCache.has(safeLogo)
+                ? partnerCleanedLogoCache.get(safeLogo)
+                : null;
+            const effectiveLogo = (cachedClean && cachedClean.url) ? cachedClean.url : safeLogo;
+
             const cardClasses = safeLogo
                 ? (isLightCard
-                    ? 'partner-mono-item w-[150px] sm:w-[190px] h-14 sm:h-16 px-3 py-2 rounded-xl bg-white/90 border border-white/15 flex items-center justify-center overflow-hidden opacity-60 hover:opacity-100 transition duration-200 shrink-0'
-                    : 'partner-mono-item w-[150px] sm:w-[190px] h-14 sm:h-16 px-3 py-2 rounded-xl bg-transparent flex items-center justify-center overflow-hidden opacity-50 hover:opacity-100 transition duration-200 shrink-0')
-                : 'partner-mono-item px-5 sm:px-7 h-12 sm:h-14 flex items-center justify-center opacity-50 hover:opacity-100 transition duration-200 shrink-0';
+                    ? 'partner-mono-item w-[150px] sm:w-[190px] h-14 sm:h-16 px-3 py-2 rounded-xl bg-white/90 border border-white/15 flex items-center justify-center overflow-hidden transition duration-200 shrink-0'
+                    : (cleanActive
+                        ? 'partner-mono-item partner-clean-logo h-10 sm:h-12 px-2 sm:px-3 bg-transparent flex items-center justify-center overflow-visible transition duration-200 shrink-0'
+                        : 'partner-mono-item w-[150px] sm:w-[190px] h-14 sm:h-16 px-3 py-2 rounded-xl bg-transparent flex items-center justify-center overflow-hidden transition duration-200 shrink-0'))
+                : 'partner-mono-item px-5 sm:px-7 h-12 sm:h-14 flex items-center justify-center transition duration-200 shrink-0';
+            const imgClasses = cleanActive
+                ? 'h-8 sm:h-10 w-auto max-w-[175px] sm:max-w-[210px] object-contain select-none'
+                : 'max-h-full max-w-full object-contain select-none';
             const innerHtml = safeLogo
-                ? `<img src="${escapeHtml(safeLogo)}" alt="${safeName}" title="${safeName}" loading="lazy" class="max-h-full max-w-full object-contain select-none ${isLightCard ? '' : 'brightness-0 invert'}">`
+                ? `<img src="${escapeHtml(effectiveLogo)}" alt="${safeName}" title="${safeName}" loading="lazy" class="${imgClasses}">`
                 : `<span class="font-racing text-lg sm:text-2xl font-extrabold uppercase tracking-[0.2em] text-white whitespace-nowrap select-none">${safeName}</span>`;
 
             if (safeWeb) {
@@ -16111,6 +16356,96 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             await setAllWebPartnersSlidersPosition('top', nextState);
         }
 
+        function updateWebPartnersRemoveBlackBgUI() {
+            const statusEl = document.getElementById('web-partners-remove-black-bg-status');
+            const btnEl = document.getElementById('btn-toggle-web-partners-remove-black-bg');
+            if (statusEl) {
+                if (webPartnersRemoveBlackBg) {
+                    statusEl.textContent = 'Aktivní – bez černého rámečku';
+                    statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                } else {
+                    statusEl.textContent = 'Vypnuto (originální soubory)';
+                    statusEl.className = 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+                }
+            }
+            if (btnEl) {
+                if (webPartnersRemoveBlackBg) {
+                    btnEl.className = 'px-4 py-3 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow whitespace-nowrap';
+                    btnEl.innerHTML = '<i class="fa-solid fa-power-off"></i> Vypnout auto-odstranění';
+                } else {
+                    btnEl.className = 'px-4 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow whitespace-nowrap';
+                    btnEl.innerHTML = '<i class="fa-solid fa-eraser"></i> Zapnout auto-odstranění';
+                }
+            }
+        }
+
+        async function toggleWebPartnersRemoveBlackBg() {
+            const prevState = webPartnersRemoveBlackBg;
+            webPartnersRemoveBlackBg = !webPartnersRemoveBlackBg;
+            updateWebPartnersRemoveBlackBgUI();
+            renderAdminWebPartnersGrid();
+            renderWebPartnersSlider();
+            const res = await saveData();
+            if (res.ok) {
+                showModal(
+                    "Nastavení log partnerů uloženo",
+                    webPartnersRemoveBlackBg
+                        ? "Automatické odstranění černého pozadí je ZAPNUTO. Nově nahraná i stávající loga v běžícím slideru se divákům zobrazují bez černého rámečku a v čisté čitelné podobě."
+                        : "Automatické odstranění černého pozadí bylo VYPNUTO. Loga v běžícím slideru se zobrazují v původní neupravené podobě."
+                );
+            } else {
+                webPartnersRemoveBlackBg = prevState;
+                updateWebPartnersRemoveBlackBgUI();
+                renderAdminWebPartnersGrid();
+                renderWebPartnersSlider();
+                showModal("Chyba databáze Firebase", `Změna nastavení se neuložila (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function cleanAllStoredWebPartnerLogos() {
+            if (!Array.isArray(webPartners) || webPartners.length === 0) {
+                showModal("Žádná loga", "V sekci Partneři webu zatím nejsou uložená žádná loga.");
+                return;
+            }
+            const btnEl = document.getElementById('btn-clean-all-web-partner-logos');
+            const origHtml = btnEl ? btnEl.innerHTML : '';
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Čistím loga…';
+            }
+            try {
+                let cleanedCount = 0;
+                for (let i = 0; i < webPartners.length; i++) {
+                    const p = webPartners[i];
+                    if (!p || p.bgStyle === 'light' || !p.logoUrl) continue;
+                    const res = await processPartnerLogoRemoveBlackBg(p.logoUrl, { bypassCache: true });
+                    if (res.cleaned && res.url && res.url !== p.logoUrl) {
+                        p.logoUrl = res.url;
+                        cleanedCount++;
+                    }
+                }
+                renderAdminWebPartnersGrid();
+                renderWebPartnersSlider();
+                if (cleanedCount > 0) {
+                    const saveRes = await saveData();
+                    if (saveRes.ok) {
+                        showModal("Loga vyčištěna a uložena", `Úspěšně odstraněno černé pozadí u ${cleanedCount} ${cleanedCount === 1 ? 'loga' : (cleanedCount < 5 ? 'log' : 'log')} partnerů a trvale uloženo do Firebase.`);
+                    } else {
+                        showModal("Vyčištěno lokálně", `Černé pozadí bylo odstraněno u ${cleanedCount} log, ale uložení do Firebase selhalo (${saveRes.error?.code || saveRes.error?.message || 'neznámá chyba'}).`);
+                    }
+                } else {
+                    showModal("Všechna loga jsou již čistá", "Žádné z uložených log partnerů již nemělo tmavé černé pozadí k odstranění.");
+                }
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerHTML = origHtml;
+                }
+            }
+        }
+
+        let partnerSliderCleanPassInFlight = false;
+
         function renderWebPartnersSlider() {
             const publicSection = document.getElementById('public-web-partners-section');
             const publicTrack = document.getElementById('public-web-partners-track');
@@ -16121,9 +16456,32 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
             updateWebPartnersHoverCaptionUI();
             updateWebPartnersTopSliderUI();
+            updateWebPartnersRemoveBlackBgUI();
 
             const hasConfiguredPartners = Array.isArray(webPartners) && webPartners.length > 0;
             const effectiveList = hasConfiguredPartners ? webPartners : DEFAULT_PRO_PARTNER_MARKS;
+
+            // Automatically clean any dark-background logos in memory so viewers immediately see crisp frameless logos
+            if (webPartnersRemoveBlackBg && hasConfiguredPartners && !partnerSliderCleanPassInFlight) {
+                const uncachedUrls = Array.from(new Set(
+                    webPartners
+                        .filter(p => p && p.bgStyle !== 'light')
+                        .map(p => normalizeLogoUrl(p.logoUrl))
+                        .filter(u => u && !u.startsWith('data:image/svg+xml') && !partnerCleanedLogoCache.has(u))
+                ));
+                if (uncachedUrls.length > 0) {
+                    partnerSliderCleanPassInFlight = true;
+                    Promise.all(uncachedUrls.map(u => processPartnerLogoRemoveBlackBg(u))).then((results) => {
+                        partnerSliderCleanPassInFlight = false;
+                        if (results.some(r => r && r.cleaned)) {
+                            renderAdminWebPartnersGrid();
+                            renderWebPartnersSlider();
+                        }
+                    }).catch(() => {
+                        partnerSliderCleanPassInFlight = false;
+                    });
+                }
+            }
 
             // Repeat items inside each half so wide screens are always seamlessly filled
             const repeatCount = Math.max(2, Math.ceil(10 / effectiveList.length));
@@ -28526,7 +28884,7 @@ Pravidla:
         }
 
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, newsTickerConfig, homeHeroConfig, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
+            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersRemoveBlackBg, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, newsTickerConfig, homeHeroConfig, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -28558,6 +28916,9 @@ Pravidla:
                     }
                     if (typeof data.webPartnersHideCaptionCompletely === 'boolean') {
                         webPartnersHideCaptionCompletely = data.webPartnersHideCaptionCompletely;
+                    }
+                    if (typeof data.webPartnersRemoveBlackBg === 'boolean') {
+                        webPartnersRemoveBlackBg = data.webPartnersRemoveBlackBg;
                     }
                     if (typeof data.webPartnersShowTopSlider === 'boolean') {
                         webPartnersShowTopSlider = data.webPartnersShowTopSlider;
