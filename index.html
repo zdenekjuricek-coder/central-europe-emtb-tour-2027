@@ -19244,26 +19244,36 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const ytId = extractYouTubeVideoId(item.youtubeUrl);
             const safeImg = normalizeLogoUrl(item.imageUrl);
             const safeLink = normalizeFooterExternalUrl(item.linkUrl);
-            const thumbUrl = safeImg || (ytId ? `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg` : '');
+            const hqThumbUrl = ytId ? `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg` : '';
+            const thumbUrl = safeImg || (ytId ? `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/maxresdefault.jpg` : '');
+            const ytFallbackAttrs = (!safeImg && ytId)
+                ? ` onload="if(this.naturalWidth<=120){this.onload=null;this.src='${escapeHtml(hqThumbUrl)}';}" onerror="this.onerror=null;this.src='${escapeHtml(hqThumbUrl)}';"`
+                : '';
             const dateDisplay = formatNewsDateDisplay(item.date);
             const rawText = String(item.content || '').trim();
             const isBento = variant === 'bento';
+            const hasMedia = !!(ytId || safeImg);
+            const isBentoSplit = isBento && hasMedia;
             const isLongText = rawText.length > (isBento ? 240 : 150);
             const previewText = isLongText ? rawText.slice(0, isBento ? 235 : 145).trim() + '…' : rawText;
 
             const card = document.createElement('article');
-            card.className = isBento
-                ? 'pro-card overflow-hidden flex flex-col justify-between h-full cursor-pointer group'
-                : 'pro-card overflow-hidden flex flex-col justify-between cursor-pointer group hover:-translate-y-0.5';
+            card.className = isBentoSplit
+                ? 'pro-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 h-full cursor-pointer group'
+                : (isBento
+                    ? 'pro-card overflow-hidden flex flex-col justify-between h-full cursor-pointer group'
+                    : 'pro-card overflow-hidden flex flex-col justify-between cursor-pointer group hover:-translate-y-0.5');
             card.setAttribute('onclick', `openNewsDetailModal('${escapeHtml(item.id)}')`);
 
             let mediaBlock = '';
             if (ytId) {
-                const mediaHeightClass = isBento ? 'aspect-video lg:aspect-[16/9]' : 'aspect-video';
+                const mediaWrapClass = isBentoSplit
+                    ? 'lg:col-span-7 relative aspect-video lg:aspect-auto lg:h-full lg:min-h-[340px] w-full bg-[#090C10] overflow-hidden'
+                    : 'relative aspect-video w-full bg-[#090C10] overflow-hidden';
                 mediaBlock = `
-                    <div id="news-yt-slot-${escapeHtml(item.id)}" class="relative ${mediaHeightClass} w-full bg-[#090C10] overflow-hidden">
-                        <img src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(item.title || 'Video')}" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition duration-300">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#090C10]/80 via-transparent to-transparent pointer-events-none"></div>
+                    <div id="news-yt-slot-${escapeHtml(item.id)}" class="${mediaWrapClass}">
+                        <img src="${escapeHtml(thumbUrl)}"${ytFallbackAttrs} alt="${escapeHtml(item.title || 'Video')}" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#090C10]/75 via-transparent to-transparent pointer-events-none"></div>
                         <button type="button" onclick="event.stopPropagation(); playNewsYoutubeInline('${escapeHtml(item.id)}')" aria-label="Přehrát video" title="Přehrát video" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-[#090C10]/75 hover:bg-[#FACC15] text-white hover:text-[#090C10] border border-white/25 hover:border-[#FACC15] backdrop-blur-md flex items-center justify-center transition shadow-lg">
                             <i class="fa-solid fa-play text-xs ml-0.5"></i>
                         </button>
@@ -19273,37 +19283,36 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     </div>
                 `;
             } else if (safeImg) {
-                const mediaHeightClass = isBento ? 'aspect-video lg:aspect-[16/9]' : 'aspect-video';
+                const mediaWrapClass = isBentoSplit
+                    ? 'lg:col-span-7 relative aspect-video lg:aspect-auto lg:h-full lg:min-h-[340px] w-full bg-[#090C10] overflow-hidden'
+                    : 'relative aspect-video w-full bg-[#090C10] overflow-hidden';
                 mediaBlock = `
-                    <div class="relative ${mediaHeightClass} w-full bg-[#090C10] overflow-hidden">
+                    <div class="${mediaWrapClass}">
                         <img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title || 'News')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#090C10]/60 via-transparent to-transparent pointer-events-none"></div>
                     </div>
                 `;
             }
 
-            card.innerHTML = `
-                <div class="flex-1 flex flex-col">
-                    ${mediaBlock}
-                    <div class="${isBento ? 'p-5 sm:p-6' : 'p-4 sm:p-5'} space-y-2.5 flex-1 flex flex-col">
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded border ${meta.badgeClass}">
-                                    <i class="fa-solid ${meta.icon}"></i> ${escapeHtml(meta.shortLabel)}
-                                </span>
-                                ${topicMeta ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${topicMeta.badgeClass}"><i class="fa-solid ${topicMeta.icon}"></i> ${escapeHtml(topicMeta.label)}</span>` : ''}
-                                ${item.pinned ? `<span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#FACC15] text-[#090C10] px-1.5 py-0.5 rounded"><i class="fa-solid fa-thumbtack mr-0.5 text-[9px]"></i> Top</span>` : ''}
-                            </div>
-                            ${dateDisplay ? `<span class="text-[11px] text-[#64748B] font-semibold whitespace-nowrap tabular-nums">${escapeHtml(dateDisplay)}</span>` : ''}
+            const bodyInnerHtml = `
+                <div class="${isBentoSplit ? 'p-5 space-y-3' : (isBento ? 'p-5 sm:p-6 space-y-2.5' : 'p-4 sm:p-5 space-y-2.5')} flex-1 flex flex-col">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded border ${meta.badgeClass}">
+                                <i class="fa-solid ${meta.icon}"></i> ${escapeHtml(meta.shortLabel)}
+                            </span>
+                            ${topicMeta ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${topicMeta.badgeClass}"><i class="fa-solid ${topicMeta.icon}"></i> ${escapeHtml(topicMeta.label)}</span>` : ''}
+                            ${item.pinned ? `<span class="text-[10px] font-extrabold uppercase tracking-wider bg-[#FACC15] text-[#090C10] px-1.5 py-0.5 rounded"><i class="fa-solid fa-thumbtack mr-0.5 text-[9px]"></i> Top</span>` : ''}
                         </div>
-                        <h4 class="font-racing ${isBento ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'} font-extrabold uppercase tracking-wide text-white group-hover:text-[#FACC15] leading-tight transition">
-                            ${escapeHtml(item.title || '')}
-                        </h4>
-                        ${item.location ? `<div class="text-[11px] font-semibold text-[#38BDF8] flex items-center gap-1.5"><i class="fa-solid fa-location-dot shrink-0"></i><span class="truncate">${escapeHtml(item.location)}</span></div>` : ''}
-                        <p class="text-xs sm:text-[13px] text-[#94A3B8] leading-relaxed ${isBento ? 'line-clamp-3' : 'line-clamp-3'}">${escapeHtml(previewText)}</p>
+                        ${dateDisplay ? `<span class="text-[11px] text-[#64748B] font-semibold whitespace-nowrap tabular-nums">${escapeHtml(dateDisplay)}</span>` : ''}
                     </div>
+                    <h4 class="font-racing ${isBentoSplit ? 'text-2xl sm:text-[26px]' : (isBento ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl')} font-extrabold uppercase tracking-wide text-white group-hover:text-[#FACC15] leading-tight transition">
+                        ${escapeHtml(item.title || '')}
+                    </h4>
+                    ${item.location ? `<div class="text-[11px] font-semibold text-[#38BDF8] flex items-center gap-1.5"><i class="fa-solid fa-location-dot shrink-0"></i><span class="truncate">${escapeHtml(item.location)}</span></div>` : ''}
+                    <p class="text-xs sm:text-[13px] text-[#94A3B8] leading-relaxed ${isBentoSplit ? 'line-clamp-5' : 'line-clamp-3'}">${escapeHtml(previewText)}</p>
                 </div>
-                <div class="${isBento ? 'px-5 sm:px-6' : 'px-4 sm:px-5'} pb-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2 flex-wrap">
+                <div class="${isBentoSplit ? 'px-5' : (isBento ? 'px-5 sm:px-6' : 'px-4 sm:px-5')} pb-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2 flex-wrap">
                     <span class="text-xs font-extrabold text-[#FACC15] group-hover:translate-x-0.5 inline-flex items-center gap-1.5 transition">
                         <span>${escapeHtml(ytId ? ui.detailVideo : (isLongText ? ui.readMore : ui.showDetail))}</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -19311,6 +19320,29 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-bold text-[#94A3B8] hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 py-1 rounded-md inline-flex items-center gap-1 transition"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> ${escapeHtml(String(item.linkLabel || '').trim() || ui.linkShort)}</a>` : ''}
                 </div>
             `;
+
+            if (isBentoSplit) {
+                card.innerHTML = `
+                    ${mediaBlock}
+                    <div class="lg:col-span-5 flex flex-col justify-between lg:border-l lg:border-white/[0.06]">
+                        ${bodyInnerHtml}
+                    </div>
+                `;
+            } else {
+                card.innerHTML = `
+                    <div class="flex-1 flex flex-col">
+                        ${mediaBlock}
+                        ${bodyInnerHtml.split('<div class="' + (isBento ? 'px-5 sm:px-6' : 'px-4 sm:px-5') + ' pb-4 pt-3')[0]}
+                    </div>
+                    <div class="${isBento ? 'px-5 sm:px-6' : 'px-4 sm:px-5'} pb-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-xs font-extrabold text-[#FACC15] group-hover:translate-x-0.5 inline-flex items-center gap-1.5 transition">
+                            <span>${escapeHtml(ytId ? ui.detailVideo : (isLongText ? ui.readMore : ui.showDetail))}</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </span>
+                        ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-bold text-[#94A3B8] hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 py-1 rounded-md inline-flex items-center gap-1 transition"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> ${escapeHtml(String(item.linkLabel || '').trim() || ui.linkShort)}</a>` : ''}
+                    </div>
+                `;
+            }
             return card;
         }
 
