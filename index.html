@@ -1875,24 +1875,24 @@
                     <div class="relative z-10 p-5 sm:p-7 lg:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                         <!-- Left Hero Brand Statement -->
                         <div class="lg:col-span-7 space-y-4">
-                            <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FACC15]">
-                                <span class="w-5 h-0.5 bg-[#FACC15]"></span>
-                                <span>Official Pro Series • CZ • SK • PL • DE • AT • HU</span>
+                            <div id="home-hero-eyebrow-wrap" class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FACC15]">
+                                <span class="w-5 h-0.5 bg-[#FACC15] shrink-0"></span>
+                                <span id="home-hero-eyebrow">Official Pro Series • CZ • SK • PL • DE • AT • HU</span>
                             </div>
-                            <h1 class="font-racing text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-wide text-white leading-[0.95]">
+                            <h1 id="home-hero-title" class="font-racing text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-wide text-white leading-[0.95]">
                                 Central Europe <span class="text-[#FACC15]">e-MTB Tour</span> 2027
                             </h1>
-                            <p class="text-sm sm:text-base text-[#94A3B8] max-w-xl leading-relaxed" data-i18n="hero_series_desc">
+                            <p id="home-hero-desc" class="text-sm sm:text-base text-[#94A3B8] max-w-xl leading-relaxed whitespace-pre-line" data-i18n="hero_series_desc">
                                 Středoevropský šampionát maratonských závodů na horských elektrokolech a zimní virtuální série ROUVY. Žebříčky, živé výsledky, profily jezdců a testy závodních speciálů.
                             </p>
                             <div class="flex flex-wrap items-center gap-2.5 pt-1">
                                 <button type="button" onclick="navigateProSection('calendar')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-xs sm:text-sm transition inline-flex items-center gap-2">
                                     <i class="fa-solid fa-calendar-days text-[#FACC15]"></i>
-                                    <span data-i18n="sub_calendar">Kalendář 2027</span>
+                                    <span id="home-hero-calendar-btn-label" data-i18n="sub_calendar">Kalendář 2027</span>
                                 </button>
                                 <button type="button" id="home-hero-video-btn" onclick="openHeroVideoModal()" class="px-4 py-2.5 rounded-xl bg-[#090C10]/80 hover:bg-[#12161F] text-white border border-white/15 hover:border-[#FACC15]/50 font-bold text-xs sm:text-sm transition inline-flex items-center gap-2">
                                     <i class="fa-solid fa-play text-[#FACC15] text-xs"></i>
-                                    <span data-i18n="menu_promo_video">Prezentační video</span>
+                                    <span id="home-hero-video-btn-label" data-i18n="menu_promo_video">Prezentační video</span>
                                 </button>
                             </div>
                         </div>
@@ -4293,6 +4293,97 @@
                             </div>
                             <button type="button" id="btn-toggle-news-hide-header-always" onclick="toggleNewsHideHeaderCompletely()" class="w-full md:w-auto shrink-0 px-5 py-3 bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow">
                                 <i class="fa-solid fa-eye-slash"></i> Vypnout text (nevyjíždí na myš)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Homepage Hero Banner Text Editor (For Viewers in News Section) -->
+                    <div id="admin-home-hero-panel" class="bg-gradient-to-br from-sky-950/25 via-[#0f172a] to-slate-950 border border-sky-400/35 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2.5 flex-wrap">
+                                    <h4 class="text-sm sm:text-base font-black text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-pen-to-square text-amber-400"></i>
+                                        Úprava textů úvodního Hero banneru (sekce News pro diváky)
+                                    </h4>
+                                    <span class="text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40">
+                                        Živý náhled + auto-překlad
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Zde můžete upravit horní žlutý štítek, hlavní dvoubarevný nadpis, popisný odstavec i texty tlačítek, které diváci vidí v horním Hero banneru v sekci <strong class="text-white">News</strong>. Při přepnutí jazyka webu se vlastní texty divákům automaticky přeloží.
+                                </p>
+                            </div>
+                            <button type="button" onclick="resetAdminHomeHeroConfig()" class="w-full md:w-auto shrink-0 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-rotate-left text-amber-400"></i> Obnovit výchozí texty
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 pt-3 border-t border-slate-800/90">
+                            <div class="lg:col-span-12">
+                                <label for="admin-hero-eyebrow" class="block text-[11px] uppercase font-black text-amber-300 mb-1.5">Horní žlutý podtitulek / štítek (nad hlavním nadpisem)</label>
+                                <input type="text" id="admin-hero-eyebrow" oninput="updateAdminHomeHeroPreview()" placeholder="Official Pro Series • CZ • SK • PL • DE • AT • HU" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-xs sm:text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div class="lg:col-span-5">
+                                <label for="admin-hero-title-main" class="block text-[11px] uppercase font-black text-slate-300 mb-1.5">Hlavní nadpis – 1. část (bílá)</label>
+                                <input type="text" id="admin-hero-title-main" oninput="updateAdminHomeHeroPreview()" placeholder="Central Europe" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-xs sm:text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div class="lg:col-span-5">
+                                <label for="admin-hero-title-accent" class="block text-[11px] uppercase font-black text-amber-300 mb-1.5">Hlavní nadpis – zvýrazněná část (žlutá)</label>
+                                <input type="text" id="admin-hero-title-accent" oninput="updateAdminHomeHeroPreview()" placeholder="e-MTB Tour" class="w-full bg-slate-800 border border-slate-700 text-amber-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div class="lg:col-span-2">
+                                <label for="admin-hero-title-year" class="block text-[11px] uppercase font-black text-slate-300 mb-1.5">Konec / rok (bílá)</label>
+                                <input type="text" id="admin-hero-title-year" oninput="updateAdminHomeHeroPreview()" placeholder="2027" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-xs sm:text-sm font-bold focus:border-amber-400 outline-none">
+                            </div>
+                            <div class="lg:col-span-12">
+                                <label for="admin-hero-desc" class="block text-[11px] uppercase font-black text-slate-300 mb-1.5">Popisný text pro diváky (odstavec pod nadpisem)</label>
+                                <textarea id="admin-hero-desc" rows="3" oninput="updateAdminHomeHeroPreview()" placeholder="Středoevropský šampionát maratonských závodů na horských elektrokolech a zimní virtuální série ROUVY..." class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-xs sm:text-sm font-medium focus:border-amber-400 outline-none"></textarea>
+                            </div>
+                            <div class="lg:col-span-6">
+                                <label for="admin-hero-btn-calendar" class="block text-[11px] uppercase font-black text-slate-400 mb-1.5">Text 1. tlačítka (volitelné – prázdné = výchozí „Kalendář 2027“)</label>
+                                <input type="text" id="admin-hero-btn-calendar" oninput="updateAdminHomeHeroPreview()" placeholder="Ponechte prázdné pro výchozí překlad (Kalendář 2027)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-xs sm:text-sm font-semibold focus:border-amber-400 outline-none">
+                            </div>
+                            <div class="lg:col-span-6">
+                                <label for="admin-hero-btn-video" class="block text-[11px] uppercase font-black text-slate-400 mb-1.5">Text 2. tlačítka (volitelné – prázdné = výchozí „Prezentační video“)</label>
+                                <input type="text" id="admin-hero-btn-video" oninput="updateAdminHomeHeroPreview()" placeholder="Ponechte prázdné pro výchozí překlad (Prezentační video)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2.5 text-xs sm:text-sm font-semibold focus:border-amber-400 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Live Hero Preview inside Admin -->
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] uppercase tracking-wider font-black text-sky-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-eye"></i> Živý náhled úvodního Hero banneru pro diváky
+                            </span>
+                            <div class="rounded-2xl bg-[#090C10] border border-white/10 p-5 sm:p-6 space-y-3.5">
+                                <div id="admin-hero-preview-eyebrow-wrap" class="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FACC15]">
+                                    <span class="w-5 h-0.5 bg-[#FACC15] shrink-0"></span>
+                                    <span id="admin-hero-preview-eyebrow">Official Pro Series • CZ • SK • PL • DE • AT • HU</span>
+                                </div>
+                                <div id="admin-hero-preview-title" class="font-racing text-3xl sm:text-4xl font-black uppercase tracking-wide text-white leading-[0.95]">
+                                    Central Europe <span class="text-[#FACC15]">e-MTB Tour</span> 2027
+                                </div>
+                                <p id="admin-hero-preview-desc" class="text-xs sm:text-sm text-[#94A3B8] max-w-xl leading-relaxed whitespace-pre-line"></p>
+                                <div class="flex flex-wrap items-center gap-2 pt-1">
+                                    <span class="px-3.5 py-2 rounded-xl bg-white/10 text-white border border-white/15 font-bold text-xs inline-flex items-center gap-2">
+                                        <i class="fa-solid fa-calendar-days text-[#FACC15]"></i>
+                                        <span id="admin-hero-preview-btn-calendar">Kalendář 2027</span>
+                                    </span>
+                                    <span class="px-3.5 py-2 rounded-xl bg-[#090C10] text-white border border-white/15 font-bold text-xs inline-flex items-center gap-2">
+                                        <i class="fa-solid fa-play text-[#FACC15] text-[10px]"></i>
+                                        <span id="admin-hero-preview-btn-video">Prezentační video</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <span class="text-[11px] text-slate-400">
+                                <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>
+                                Změny se po uložení ihned propíšou do databáze Firebase a zobrazí všem divákům.
+                            </span>
+                            <button type="button" onclick="saveAdminHomeHeroConfig()" class="w-full sm:w-auto px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> Uložit texty úvodního banneru
                             </button>
                         </div>
                     </div>
@@ -8511,6 +8602,7 @@
             if (typeof renderTeamsAndRidersView === 'function') renderTeamsAndRidersView();
             if (typeof renderPublicNews === 'function') renderPublicNews();
             if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
+            if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
             if (typeof activeNewsDetailModalId !== 'undefined' && activeNewsDetailModalId) {
                 const newsModal = document.getElementById('news-detail-modal');
                 if (newsModal && !newsModal.classList.contains('hidden') && typeof openNewsDetailModal === 'function') {
@@ -8846,6 +8938,16 @@
             speedSec: 26
         };
         let newsTickerConfig = JSON.parse(JSON.stringify(defaultNewsTickerConfig));
+        const defaultHomeHeroConfig = {
+            eyebrow: 'Official Pro Series • CZ • SK • PL • DE • AT • HU',
+            titleMain: 'Central Europe',
+            titleAccent: 'e-MTB Tour',
+            titleYear: '2027',
+            description: 'Středoevropský šampionát maratonských závodů na horských elektrokolech a zimní virtuální série ROUVY. Žebříčky, živé výsledky, profily jezdců a testy závodních speciálů.',
+            btnCalendarLabel: '',
+            btnVideoLabel: ''
+        };
+        let homeHeroConfig = JSON.parse(JSON.stringify(defaultHomeHeroConfig));
         const AI_NEWS_LOCAL_KEY_STORAGE = 'ce_emtb_ai_news_gemini_key';
         const defaultAiNewsConfig = {
             model: 'gemini-3.8-flash',
@@ -9349,6 +9451,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             ...data.newsTickerConfig
                         };
                     }
+                    if (data.homeHeroConfig && typeof data.homeHeroConfig === 'object') {
+                        homeHeroConfig = {
+                            ...JSON.parse(JSON.stringify(defaultHomeHeroConfig)),
+                            ...data.homeHeroConfig
+                        };
+                    }
                     if (data.aiNewsConfig && typeof data.aiNewsConfig === 'object') {
                         aiNewsConfig = {
                             ...JSON.parse(JSON.stringify(defaultAiNewsConfig)),
@@ -9416,6 +9524,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderPublicNews();
                 updateNewsHoverCaptionUI();
                 if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
+                if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
                 renderWebPartnersSlider();
                 renderSiteBackground();
                 renderHeader();
@@ -9449,6 +9558,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         renderAdminNewsList();
                         renderAdminAiNewsPanel();
                         if (typeof renderAdminNewsTickerPanel === 'function') renderAdminNewsTickerPanel();
+                        if (typeof renderAdminHomeHeroEditor === 'function') renderAdminHomeHeroEditor();
                     }
                     if (!isEditingIn('admin-sub-seo')) renderAdminSeoDomainPanel();
                     if (!isEditingIn('admin-sub-pdf') && typeof renderAdminPdfRegistrationPanel === 'function') renderAdminPdfRegistrationPanel();
@@ -9488,6 +9598,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             newsHideCaptionUntilHover = false;
             newsHideHeaderCompletely = false;
             newsTickerConfig = JSON.parse(JSON.stringify(defaultNewsTickerConfig));
+            homeHeroConfig = JSON.parse(JSON.stringify(defaultHomeHeroConfig));
             aiNewsConfig = JSON.parse(JSON.stringify(defaultAiNewsConfig));
             aiNewsDrafts = [];
             seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
@@ -9513,6 +9624,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             renderPublicNews();
             updateNewsHoverCaptionUI();
             if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
+            if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
             renderWebPartnersSlider();
             renderSiteBackground();
             renderHeader();
@@ -9699,6 +9811,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     newsHideCaptionUntilHover,
                     newsHideHeaderCompletely,
                     newsTickerConfig,
+                    homeHeroConfig,
                     aiNewsConfig,
                     aiNewsDrafts,
                     seoDomainConfig,
@@ -9989,6 +10102,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderAdminNewsList();
                 renderAdminAiNewsPanel();
                 if (typeof renderAdminNewsTickerPanel === 'function') renderAdminNewsTickerPanel();
+                if (typeof renderAdminHomeHeroEditor === 'function') renderAdminHomeHeroEditor();
                 if (typeof renderAdminPdfRegistrationPanel === 'function') {
                     renderAdminPdfRegistrationPanel();
                 }
@@ -10221,6 +10335,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderAdminNewsList();
                 renderAdminAiNewsPanel();
                 if (typeof renderAdminNewsTickerPanel === 'function') renderAdminNewsTickerPanel();
+                if (typeof renderAdminHomeHeroEditor === 'function') renderAdminHomeHeroEditor();
                 updateAdminNewsPreview();
             }
             if (sub === 'seo') {
@@ -19201,6 +19316,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
         function renderPublicNews(options = {}) {
             if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
+            if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
             if (typeof renderHomeHeroNextRace === 'function') renderHomeHeroNextRace();
             if (typeof renderHomeTop5Widget === 'function') renderHomeTop5Widget();
 
@@ -20017,6 +20133,241 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderAdminNewsTickerPanel();
                 renderPublicNewsTicker();
                 showModal("Chyba databáze Firebase", `Nastavení běžícího řádku se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        // ============================================================
+        // HOMEPAGE HERO BANNER TEXT EDITOR (Admin -> News + Auto-Translate)
+        // ============================================================
+        const HOME_HERO_I18N_CACHE_KEY = 'ceemtb_home_hero_i18n_v1';
+        const homeHeroTranslationCache = new Map();
+        let homeHeroTranslationCacheLoaded = false;
+        let homeHeroTranslationRunId = 0;
+
+        function getNormalizedHomeHeroConfig(overrideCfg) {
+            const src = (overrideCfg && typeof overrideCfg === 'object')
+                ? overrideCfg
+                : (homeHeroConfig && typeof homeHeroConfig === 'object' ? homeHeroConfig : defaultHomeHeroConfig);
+            const str = (v, fb) => (v === undefined || v === null) ? fb : String(v).trim();
+            return {
+                eyebrow: str(src.eyebrow, defaultHomeHeroConfig.eyebrow),
+                titleMain: str(src.titleMain, defaultHomeHeroConfig.titleMain),
+                titleAccent: str(src.titleAccent, defaultHomeHeroConfig.titleAccent),
+                titleYear: str(src.titleYear, defaultHomeHeroConfig.titleYear),
+                description: str(src.description, defaultHomeHeroConfig.description),
+                btnCalendarLabel: str(src.btnCalendarLabel, ''),
+                btnVideoLabel: str(src.btnVideoLabel, '')
+            };
+        }
+
+        function buildHomeHeroTitleHtml(cfg) {
+            const parts = [];
+            if (cfg.titleMain) parts.push(escapeHtml(cfg.titleMain));
+            if (cfg.titleAccent) parts.push(`<span class="text-[#FACC15]">${escapeHtml(cfg.titleAccent)}</span>`);
+            if (cfg.titleYear) parts.push(escapeHtml(cfg.titleYear));
+            return parts.join(' ') || `Central Europe <span class="text-[#FACC15]">e-MTB Tour</span> 2027`;
+        }
+
+        function loadHomeHeroTranslationCache() {
+            if (homeHeroTranslationCacheLoaded) return;
+            homeHeroTranslationCacheLoaded = true;
+            try {
+                if (typeof sessionStorage === 'undefined') return;
+                const raw = sessionStorage.getItem(HOME_HERO_I18N_CACHE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    Object.entries(parsed).forEach(([k, v]) => {
+                        if (v && typeof v === 'object') homeHeroTranslationCache.set(k, v);
+                    });
+                }
+            } catch (e) { /* ignore storage errors */ }
+        }
+
+        function persistHomeHeroTranslationCache() {
+            try {
+                if (typeof sessionStorage === 'undefined') return;
+                const obj = {};
+                Array.from(homeHeroTranslationCache.entries()).slice(-20).forEach(([k, v]) => { obj[k] = v; });
+                sessionStorage.setItem(HOME_HERO_I18N_CACHE_KEY, JSON.stringify(obj));
+            } catch (e) { /* ignore quota errors */ }
+        }
+
+        function getHomeHeroTranslationKey(cfg, lang) {
+            const sig = [cfg.eyebrow, cfg.description, cfg.btnCalendarLabel, cfg.btnVideoLabel].join('\u001f');
+            let h = 5381;
+            for (let i = 0; i < sig.length; i++) h = ((h << 5) + h + sig.charCodeAt(i)) >>> 0;
+            return `${lang}|${sig.length}_${h.toString(36)}`;
+        }
+
+        function applyHomeHeroDomTexts(cfg, lang, trOverride) {
+            const dict = (typeof translations === 'object' && translations[lang]) ? translations[lang] : (translations.cs || {});
+            const eyebrowWrap = document.getElementById('home-hero-eyebrow-wrap');
+            const eyebrowEl = document.getElementById('home-hero-eyebrow');
+            const titleEl = document.getElementById('home-hero-title');
+            const descEl = document.getElementById('home-hero-desc');
+            const calLblEl = document.getElementById('home-hero-calendar-btn-label');
+            const vidLblEl = document.getElementById('home-hero-video-btn-label');
+
+            const isDefaultDesc = cfg.description === defaultHomeHeroConfig.description;
+            const effectiveEyebrow = (trOverride && trOverride.eyebrow) ? trOverride.eyebrow : cfg.eyebrow;
+            const effectiveDesc = isDefaultDesc
+                ? (dict.hero_series_desc || cfg.description)
+                : ((trOverride && trOverride.description) ? trOverride.description : cfg.description);
+            const effectiveCalLabel = cfg.btnCalendarLabel
+                ? ((trOverride && trOverride.btnCalendarLabel) ? trOverride.btnCalendarLabel : cfg.btnCalendarLabel)
+                : (dict.sub_calendar || 'Kalendář 2027');
+            const effectiveVidLabel = cfg.btnVideoLabel
+                ? ((trOverride && trOverride.btnVideoLabel) ? trOverride.btnVideoLabel : cfg.btnVideoLabel)
+                : (dict.menu_promo_video || 'Prezentační video');
+
+            if (eyebrowWrap) eyebrowWrap.classList.toggle('hidden', !effectiveEyebrow);
+            if (eyebrowEl) eyebrowEl.textContent = effectiveEyebrow;
+            if (titleEl) titleEl.innerHTML = buildHomeHeroTitleHtml(cfg);
+            if (descEl) {
+                descEl.textContent = effectiveDesc;
+                descEl.classList.toggle('hidden', !effectiveDesc);
+            }
+            if (calLblEl) calLblEl.textContent = effectiveCalLabel;
+            if (vidLblEl) vidLblEl.textContent = effectiveVidLabel;
+        }
+
+        function renderPublicHomeHeroTexts(options = {}) {
+            const cfg = getNormalizedHomeHeroConfig();
+            const activeLang = String(currentLang || 'cs').toLowerCase().trim() || 'cs';
+            loadHomeHeroTranslationCache();
+            const cacheKey = getHomeHeroTranslationKey(cfg, activeLang);
+            const cached = homeHeroTranslationCache.get(cacheKey);
+
+            applyHomeHeroDomTexts(cfg, activeLang, cached || null);
+
+            if (options.skipAutoTranslate || activeLang === 'cs' || cached || typeof translateTextFreeToLang !== 'function') {
+                return;
+            }
+
+            const hasCustomDesc = !!(cfg.description && cfg.description !== defaultHomeHeroConfig.description);
+            const hasCustomEyebrow = !!(cfg.eyebrow && cfg.eyebrow !== defaultHomeHeroConfig.eyebrow);
+            const hasCustomCal = !!cfg.btnCalendarLabel;
+            const hasCustomVid = !!cfg.btnVideoLabel;
+            if (!hasCustomDesc && !hasCustomEyebrow && !hasCustomCal && !hasCustomVid) return;
+
+            const runId = ++homeHeroTranslationRunId;
+            const trOne = (txt, shouldTr) => (shouldTr && txt)
+                ? translateTextFreeToLang(txt, activeLang).catch(() => ({ text: txt, translated: false }))
+                : Promise.resolve({ text: txt, translated: false });
+
+            Promise.all([
+                trOne(cfg.eyebrow, hasCustomEyebrow),
+                trOne(cfg.description, hasCustomDesc),
+                trOne(cfg.btnCalendarLabel, hasCustomCal),
+                trOne(cfg.btnVideoLabel, hasCustomVid)
+            ]).then(([eyRes, descRes, calRes, vidRes]) => {
+                const trObj = {
+                    eyebrow: eyRes.text || cfg.eyebrow,
+                    description: descRes.text || cfg.description,
+                    btnCalendarLabel: calRes.text || cfg.btnCalendarLabel,
+                    btnVideoLabel: vidRes.text || cfg.btnVideoLabel
+                };
+                homeHeroTranslationCache.set(cacheKey, trObj);
+                persistHomeHeroTranslationCache();
+                if (runId === homeHeroTranslationRunId && String(currentLang || 'cs').toLowerCase().trim() === activeLang) {
+                    applyHomeHeroDomTexts(cfg, activeLang, trObj);
+                }
+            }).catch(() => { /* ignore network issues */ });
+        }
+
+        function readAdminHomeHeroFormDraft() {
+            const val = (id) => {
+                const el = document.getElementById(id);
+                return el ? String(el.value || '').trim() : '';
+            };
+            return getNormalizedHomeHeroConfig({
+                eyebrow: val('admin-hero-eyebrow'),
+                titleMain: val('admin-hero-title-main'),
+                titleAccent: val('admin-hero-title-accent'),
+                titleYear: val('admin-hero-title-year'),
+                description: val('admin-hero-desc'),
+                btnCalendarLabel: val('admin-hero-btn-calendar'),
+                btnVideoLabel: val('admin-hero-btn-video')
+            });
+        }
+
+        function updateAdminHomeHeroPreview() {
+            const draft = readAdminHomeHeroFormDraft();
+            const eyWrap = document.getElementById('admin-hero-preview-eyebrow-wrap');
+            const eyEl = document.getElementById('admin-hero-preview-eyebrow');
+            const titleEl = document.getElementById('admin-hero-preview-title');
+            const descEl = document.getElementById('admin-hero-preview-desc');
+            const calEl = document.getElementById('admin-hero-preview-btn-calendar');
+            const vidEl = document.getElementById('admin-hero-preview-btn-video');
+
+            if (eyWrap) eyWrap.classList.toggle('hidden', !draft.eyebrow);
+            if (eyEl) eyEl.textContent = draft.eyebrow;
+            if (titleEl) titleEl.innerHTML = buildHomeHeroTitleHtml(draft);
+            if (descEl) {
+                descEl.textContent = draft.description;
+                descEl.classList.toggle('hidden', !draft.description);
+            }
+            if (calEl) calEl.textContent = draft.btnCalendarLabel || 'Kalendář 2027';
+            if (vidEl) vidEl.textContent = draft.btnVideoLabel || 'Prezentační video';
+        }
+
+        function renderAdminHomeHeroEditor() {
+            const cfg = getNormalizedHomeHeroConfig();
+            const setVal = (id, v) => {
+                const el = document.getElementById(id);
+                if (el && document.activeElement !== el) el.value = v || '';
+            };
+            setVal('admin-hero-eyebrow', cfg.eyebrow);
+            setVal('admin-hero-title-main', cfg.titleMain);
+            setVal('admin-hero-title-accent', cfg.titleAccent);
+            setVal('admin-hero-title-year', cfg.titleYear);
+            setVal('admin-hero-desc', cfg.description);
+            setVal('admin-hero-btn-calendar', cfg.btnCalendarLabel);
+            setVal('admin-hero-btn-video', cfg.btnVideoLabel);
+            updateAdminHomeHeroPreview();
+        }
+
+        async function saveAdminHomeHeroConfig() {
+            const prevCfg = JSON.parse(JSON.stringify(getNormalizedHomeHeroConfig()));
+            const nextCfg = readAdminHomeHeroFormDraft();
+
+            if (!nextCfg.titleMain && !nextCfg.titleAccent && !nextCfg.titleYear) {
+                showModal("Chybí hlavní nadpis", "Zadejte prosím alespoň jednu část hlavního nadpisu Hero banneru.");
+                return;
+            }
+
+            homeHeroConfig = nextCfg;
+            homeHeroTranslationCache.clear();
+            updateAdminHomeHeroPreview();
+            renderPublicHomeHeroTexts();
+
+            const res = await saveData();
+            if (res.ok) {
+                showModal("Texty úvodního banneru uloženy", "Změny textů v úvodním Hero banneru byly uloženy do Firebase a ihned se zobrazují divákům v sekci News.");
+            } else {
+                homeHeroConfig = prevCfg;
+                renderAdminHomeHeroEditor();
+                renderPublicHomeHeroTexts();
+                showModal("Chyba databáze Firebase", `Texty úvodního banneru se neuložily (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function resetAdminHomeHeroConfig() {
+            const prevCfg = JSON.parse(JSON.stringify(getNormalizedHomeHeroConfig()));
+            homeHeroConfig = JSON.parse(JSON.stringify(defaultHomeHeroConfig));
+            homeHeroTranslationCache.clear();
+            renderAdminHomeHeroEditor();
+            renderPublicHomeHeroTexts();
+
+            const res = await saveData();
+            if (res.ok) {
+                showModal("Výchozí texty obnoveny", "Úvodní Hero banner v sekci News byl obnoven na výchozí texty Central Europe e-MTB Tour 2027 a uložen do Firebase.");
+            } else {
+                homeHeroConfig = prevCfg;
+                renderAdminHomeHeroEditor();
+                renderPublicHomeHeroTexts();
+                showModal("Chyba databáze Firebase", `Obnovení výchozích textů se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
             }
         }
 
@@ -28143,7 +28494,7 @@ Pravidla:
         }
 
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, newsTickerConfig, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
+            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, newsTickerConfig, homeHeroConfig, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -28242,6 +28593,12 @@ Pravidla:
                             ...data.newsTickerConfig
                         };
                     }
+                    if (data.homeHeroConfig && typeof data.homeHeroConfig === 'object') {
+                        homeHeroConfig = {
+                            ...JSON.parse(JSON.stringify(defaultHomeHeroConfig)),
+                            ...data.homeHeroConfig
+                        };
+                    }
                     if (data.aiNewsConfig && typeof data.aiNewsConfig === 'object') {
                         aiNewsConfig = {
                             ...JSON.parse(JSON.stringify(defaultAiNewsConfig)),
@@ -28304,6 +28661,8 @@ Pravidla:
                     renderAdminAiNewsPanel();
                     if (typeof renderAdminNewsTickerPanel === 'function') renderAdminNewsTickerPanel();
                     if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
+                    if (typeof renderAdminHomeHeroEditor === 'function') renderAdminHomeHeroEditor();
+                    if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
                     renderAdminSeoDomainPanel();
                     renderAdminPdfRegistrationPanel();
                     renderAdminEmtbList();
@@ -28373,6 +28732,8 @@ Pravidla:
                 updateVirtualSinglePointsPreview();
                 initAdminNewsDefaultDate();
                 renderAdminAiNewsPanel();
+                if (typeof renderAdminHomeHeroEditor === 'function') renderAdminHomeHeroEditor();
+                if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
                 renderAdminSeoDomainPanel();
                 renderAdminPdfRegistrationPanel();
                 renderAdminEmtbList();
