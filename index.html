@@ -214,6 +214,19 @@
         .partner-mono-item.partner-clean-logo:hover img {
             filter: contrast(1.12) brightness(1.14);
         }
+        .partner-uniform-img {
+            --logo-scale: 0.80;
+            width: calc(var(--logo-w, 152px) * var(--logo-scale));
+            height: calc(var(--logo-h, 34px) * var(--logo-scale));
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        @media (min-width: 640px) {
+            .partner-uniform-img {
+                --logo-scale: 1;
+            }
+        }
 
         .partner-slider-caption {
             max-height: 120px;
@@ -15715,6 +15728,75 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             return { changed: true, canvas: outCanvas };
         }
 
+        function measureCanvasInkDensity(canvas) {
+            try {
+                const w = canvas.width;
+                const h = canvas.height;
+                if (!w || !h) return 0.38;
+                const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                const data = ctx.getImageData(0, 0, w, h).data;
+                let alphaSum = 0;
+                const step = Math.max(1, Math.floor((w * h) / 12000));
+                let sampled = 0;
+                for (let i = 3; i < data.length; i += 4 * step) {
+                    alphaSum += data[i] / 255;
+                    sampled++;
+                }
+                if (sampled === 0) return 0.38;
+                return Math.max(0.18, Math.min(0.75, alphaSum / sampled));
+            } catch (e) {
+                return 0.38;
+            }
+        }
+
+        function computePartnerLogoUniformBox(naturalW, naturalH, inkDensity) {
+            const w0 = Number(naturalW) || 0;
+            const h0 = Number(naturalH) || 0;
+            if (w0 <= 0 || h0 <= 0) {
+                return { width: 152, height: 34 };
+            }
+            const aspect = Math.max(0.6, Math.min(12, w0 / h0));
+            const effDensity = Math.max(0.24, Math.min(0.65, Number(inkDensity) || 0.38));
+            // Balance optical weight so bold wordmarks, wide text marks, and taller icon+text marks look equal in size
+            const densityFactor = Math.max(0.84, Math.min(1.16, Math.pow(0.38 / effDensity, 0.34)));
+            const targetArea = 4700 * densityFactor;
+            const maxW = 174;
+            const maxH = 42;
+            const minH = 25;
+
+            let h = Math.sqrt(targetArea / aspect);
+            let w = h * aspect;
+
+            if (h > maxH) {
+                h = maxH;
+                w = h * aspect;
+            }
+            if (w > maxW) {
+                w = maxW;
+                h = w / aspect;
+            }
+            if (h < minH) {
+                h = minH;
+                w = Math.min(maxW, h * aspect);
+            }
+            return {
+                width: Math.round(w),
+                height: Math.round(h)
+            };
+        }
+
+        function applyPartnerLogoUniformSize(imgEl) {
+            if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+            const densityAttr = parseFloat(imgEl.getAttribute('data-ink-density') || '');
+            const box = computePartnerLogoUniformBox(
+                imgEl.naturalWidth,
+                imgEl.naturalHeight,
+                isNaN(densityAttr) ? 0.38 : densityAttr
+            );
+            imgEl.style.setProperty('--logo-w', box.width + 'px');
+            imgEl.style.setProperty('--logo-h', box.height + 'px');
+        }
+
         function exportOptimizedPartnerCanvas(canvas) {
             let out = canvas.toDataURL('image/webp', 0.90);
             if (!out.startsWith('data:image/webp')) {
@@ -15755,14 +15837,34 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         ctx.drawImage(img, 0, 0, targetW, targetH);
 
                         const res = removeBlackBackgroundFromCanvas(canvas, ctx, options);
+                        const finalCanvas = res.changed ? res.canvas : canvas;
+                        const inkDensity = measureCanvasInkDensity(finalCanvas);
                         const resultObj = res.changed
-                            ? { url: exportOptimizedPartnerCanvas(res.canvas), cleaned: true }
-                            : { url: safeUrl, cleaned: false };
+                            ? {
+                                url: exportOptimizedPartnerCanvas(res.canvas),
+                                cleaned: true,
+                                width: finalCanvas.width,
+                                height: finalCanvas.height,
+                                inkDensity
+                            }
+                            : {
+                                url: safeUrl,
+                                cleaned: false,
+                                width: finalCanvas.width,
+                                height: finalCanvas.height,
+                                inkDensity
+                            };
                         partnerCleanedLogoCache.set(safeUrl, resultObj);
                         resolve(resultObj);
                     } catch (e) {
                         // Cross-origin image without CORS headers: keep original URL gracefully
-                        const fallbackObj = { url: safeUrl, cleaned: false };
+                        const fallbackObj = {
+                            url: safeUrl,
+                            cleaned: false,
+                            width: img.naturalWidth || 0,
+                            height: img.naturalHeight || 0,
+                            inkDensity: 0.38
+                        };
                         partnerCleanedLogoCache.set(safeUrl, fallbackObj);
                         resolve(fallbackObj);
                     }
@@ -16104,23 +16206,35 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const safeName = escapeHtml(p.name || 'Partner');
             const isLightCard = p.bgStyle === 'light';
             const cleanActive = !!(webPartnersRemoveBlackBg && !isLightCard && safeLogo);
-            const cachedClean = cleanActive && partnerCleanedLogoCache.has(safeLogo)
+            const cachedClean = safeLogo && partnerCleanedLogoCache.has(safeLogo)
                 ? partnerCleanedLogoCache.get(safeLogo)
                 : null;
-            const effectiveLogo = (cachedClean && cachedClean.url) ? cachedClean.url : safeLogo;
+            const effectiveLogo = (cleanActive && cachedClean && cachedClean.url) ? cachedClean.url : safeLogo;
+
+            let uniformStyleAttr = '';
+            let inkDensityAttr = '';
+            if (safeLogo && !isLightCard) {
+                const densityVal = (cachedClean && typeof cachedClean.inkDensity === 'number') ? cachedClean.inkDensity : 0.38;
+                inkDensityAttr = ` data-ink-density="${densityVal.toFixed(3)}"`;
+                if (cachedClean && cachedClean.width > 0 && cachedClean.height > 0) {
+                    const box = computePartnerLogoUniformBox(cachedClean.width, cachedClean.height, densityVal);
+                    uniformStyleAttr = ` style="--logo-w:${box.width}px;--logo-h:${box.height}px;"`;
+                }
+            }
 
             const cardClasses = safeLogo
                 ? (isLightCard
-                    ? 'partner-mono-item w-[150px] sm:w-[190px] h-14 sm:h-16 px-3 py-2 rounded-xl bg-white/90 border border-white/15 flex items-center justify-center overflow-hidden transition duration-200 shrink-0'
+                    ? 'partner-mono-item w-[156px] sm:w-[190px] h-12 sm:h-14 px-3 py-2 rounded-xl bg-white/90 border border-white/15 flex items-center justify-center overflow-hidden transition duration-200 shrink-0'
                     : (cleanActive
-                        ? 'partner-mono-item partner-clean-logo h-10 sm:h-12 px-2 sm:px-3 bg-transparent flex items-center justify-center overflow-visible transition duration-200 shrink-0'
-                        : 'partner-mono-item w-[150px] sm:w-[190px] h-14 sm:h-16 px-3 py-2 rounded-xl bg-transparent flex items-center justify-center overflow-hidden transition duration-200 shrink-0'))
-                : 'partner-mono-item px-5 sm:px-7 h-12 sm:h-14 flex items-center justify-center transition duration-200 shrink-0';
-            const imgClasses = cleanActive
-                ? 'h-8 sm:h-10 w-auto max-w-[175px] sm:max-w-[210px] object-contain select-none'
+                        ? 'partner-mono-item partner-clean-logo w-[156px] sm:w-[190px] h-12 sm:h-14 px-2 bg-transparent flex items-center justify-center overflow-visible transition duration-200 shrink-0'
+                        : 'partner-mono-item w-[156px] sm:w-[190px] h-12 sm:h-14 px-2 rounded-xl bg-transparent flex items-center justify-center overflow-hidden transition duration-200 shrink-0'))
+                : 'partner-mono-item w-[156px] sm:w-[190px] h-12 sm:h-14 px-3 flex items-center justify-center transition duration-200 shrink-0';
+            const imgClasses = !isLightCard
+                ? 'partner-uniform-img select-none'
                 : 'max-h-full max-w-full object-contain select-none';
+            const onloadAttr = !isLightCard ? ' onload="applyPartnerLogoUniformSize(this)"' : '';
             const innerHtml = safeLogo
-                ? `<img src="${escapeHtml(effectiveLogo)}" alt="${safeName}" title="${safeName}" loading="lazy" class="${imgClasses}">`
+                ? `<img src="${escapeHtml(effectiveLogo)}" alt="${safeName}" title="${safeName}" loading="lazy"${inkDensityAttr}${uniformStyleAttr}${onloadAttr} class="${imgClasses}">`
                 : `<span class="font-racing text-lg sm:text-2xl font-extrabold uppercase tracking-[0.2em] text-white whitespace-nowrap select-none">${safeName}</span>`;
 
             if (safeWeb) {
@@ -19545,20 +19659,39 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (!listEl) return;
 
             const isVirtual = currentHomeTop5Series === 'virtual';
-            const totals = isVirtual
-                ? (typeof calculateVirtualRiderTotals === 'function' ? calculateVirtualRiderTotals() : {})
-                : (typeof calculateRiderTotals === 'function' ? calculateRiderTotals() : {});
+            let activeRiders = [];
 
-            const activeRiders = (Array.isArray(riders) ? riders : [])
-                .filter(r => isRiderActiveInLeaderboard(r))
-                .map(r => {
-                    const st = totals[r.id] || {};
-                    const pts = isVirtual ? (st.totalYellow || 0) : (st.totalYellow || 0);
-                    return { rider: r, pts };
-                })
-                .filter(x => x.pts > 0)
-                .sort((a, b) => b.pts - a.pts || String(a.rider.name || '').localeCompare(String(b.rider.name || '')))
-                .slice(0, 5);
+            if (isVirtual) {
+                const vResult = (typeof calculateVirtualRiderTotals === 'function')
+                    ? calculateVirtualRiderTotals()
+                    : { stats: {} };
+                const vStatsMap = (vResult && vResult.stats) ? vResult.stats : {};
+                const eligibleVirtual = Object.values(vStatsMap).filter(item => {
+                    if (!item || !item.rider) return false;
+                    const hasRouvyProfile = !!String(item.rider.rouvyId || '').trim();
+                    return item.hasVirtualResult || (hasRouvyProfile && isRiderActiveInLeaderboard(item.rider));
+                });
+                const scoredVirtual = eligibleVirtual.filter(item => (item.totalYellow || 0) > 0);
+                const sortedVirtual = (scoredVirtual.length > 0 ? scoredVirtual : eligibleVirtual)
+                    .sort((a, b) => (typeof compareVirtualStandings === 'function')
+                        ? compareVirtualStandings(a, b)
+                        : ((b.totalYellow || 0) - (a.totalYellow || 0) || String(a.rider.name || '').localeCompare(String(b.rider.name || ''), 'cs')));
+                activeRiders = sortedVirtual.slice(0, 5).map(item => ({
+                    rider: item.rider,
+                    pts: item.totalYellow || 0
+                }));
+            } else {
+                const totals = (typeof calculateRiderTotals === 'function') ? calculateRiderTotals() : {};
+                activeRiders = (Array.isArray(riders) ? riders : [])
+                    .filter(r => isRiderActiveInLeaderboard(r))
+                    .map(r => {
+                        const st = totals[r.id] || {};
+                        return { rider: r, pts: st.totalYellow || 0 };
+                    })
+                    .filter(x => x.pts > 0)
+                    .sort((a, b) => b.pts - a.pts || String(a.rider.name || '').localeCompare(String(b.rider.name || ''), 'cs'))
+                    .slice(0, 5);
+            }
 
             const ptsUnit = t('pts_unit');
 
