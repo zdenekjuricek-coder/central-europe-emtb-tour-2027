@@ -8,6 +8,11 @@
     <meta name="keywords" content="e-MTB, elektrokola, e-bike závody 2027, Central Europe e-MTB Tour, ROUVY virtuální závody, Bosch CX, DJI Avinox, výsledky e-MTB, žebříček elektrokol">
     <meta name="author" content="Central Europe e-MTB Tour">
     <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#090C10">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="e-MTB Tour 2027">
     <meta name="google-site-verification" id="seo-google-verification" content="">
     <link rel="canonical" id="seo-canonical-link" href="">
     <link rel="icon" id="seo-favicon-link" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E">
@@ -48,11 +53,13 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://img.youtube.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+    <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
     
     <!-- Firebase SDKs (Modular) & Auth Binding -->
     <script type="module">
@@ -1767,19 +1774,39 @@
                             <p class="text-xs sm:text-sm text-[#94A3B8]" data-i18n="cal_subtitle">Oficiální termínová listina závodů, parametrů tratí a video prezentací</p>
                         </div>
 
-                        <!-- Quick Filter [ Vše | Tours | Virtual ROUVY ] -->
-                        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-hide pb-0.5 shrink-0">
-                            <button type="button" id="cal-filter-all" onclick="switchCalendarTypeFilter('all')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-[#FACC15] text-[#090C10] transition whitespace-nowrap shrink-0">
-                                <span data-i18n="cal_filter_all">Vše</span> <span id="cal-count-all" class="ml-1 opacity-80 tabular-nums">0</span>
+                        <!-- Quick Filter [ Vše | Tours | Virtual ROUVY ] + Export .ics -->
+                        <div class="flex items-center gap-2 flex-wrap lg:flex-nowrap justify-between lg:justify-end">
+                            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-hide pb-0.5 shrink-0">
+                                <button type="button" id="cal-filter-all" onclick="switchCalendarTypeFilter('all')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-[#FACC15] text-[#090C10] transition whitespace-nowrap shrink-0">
+                                    <span data-i18n="cal_filter_all">Vše</span> <span id="cal-count-all" class="ml-1 opacity-80 tabular-nums">0</span>
+                                </button>
+                                <button type="button" id="cal-filter-tours" onclick="switchCalendarTypeFilter('tours')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#090C10] text-[#94A3B8] hover:text-white border border-white/10 transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
+                                    <span>Tours</span> <span id="cal-count-tours" class="opacity-75 tabular-nums">(0)</span>
+                                </button>
+                                <button type="button" id="cal-filter-virtual" onclick="switchCalendarTypeFilter('virtual')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#090C10] text-[#94A3B8] hover:text-[#38BDF8] border border-white/10 transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+                                    <span>Virtual ROUVY</span> <span id="cal-count-virtual" class="opacity-75 tabular-nums">(0)</span>
+                                </button>
+                            </div>
+                            <button type="button" onclick="downloadSeasonCalendarIcs()" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-white/[0.04] hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0" title="Stáhnout všechny závody sezóny 2027 do kalendáře (Apple / Google / Outlook)">
+                                <i class="fa-regular fa-calendar-plus"></i> <span>Celá sezóna (.ics)</span>
                             </button>
-                            <button type="button" id="cal-filter-tours" onclick="switchCalendarTypeFilter('tours')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#090C10] text-[#94A3B8] hover:text-white border border-white/10 transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
-                                <span>Tours</span> <span id="cal-count-tours" class="opacity-75 tabular-nums">(0)</span>
-                            </button>
-                            <button type="button" id="cal-filter-virtual" onclick="switchCalendarTypeFilter('virtual')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#090C10] text-[#94A3B8] hover:text-[#38BDF8] border border-white/10 transition whitespace-nowrap shrink-0 inline-flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
-                                <span>Virtual ROUVY</span> <span id="cal-count-virtual" class="opacity-75 tabular-nums">(0)</span>
-                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Central Europe Race Map & Elevation Preview -->
+                    <div id="calendar-ce-map-panel" class="rounded-xl border border-white/[0.08] bg-[#090C10] p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse"></span>
+                                <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#94A3B8]">Interaktivní mapa seriálu • Střední Evropa (CZ • SK • PL)</span>
+                            </div>
+                            <span class="text-[11px] text-[#64748B] font-medium">Klikněte na bod závodu pro detail tratě a výškový profil</span>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                            <div id="calendar-map-svg-wrap" class="lg:col-span-7 relative rounded-xl bg-gradient-to-br from-[#0D131D] via-[#0A0F17] to-[#090C10] border border-white/[0.07] p-2 sm:p-3 overflow-hidden min-h-[210px] flex items-center justify-center"></div>
+                            <div id="calendar-map-selected-card" class="lg:col-span-5 rounded-xl bg-[#12161F] border border-white/[0.08] p-4 flex flex-col justify-between gap-3"></div>
                         </div>
                     </div>
 
@@ -1962,12 +1989,15 @@
                                 <div id="hero-next-race-params" class="flex items-center gap-2 flex-wrap text-xs font-bold text-slate-200"></div>
 
                                 <!-- Actions -->
-                                <div class="grid grid-cols-2 gap-2 pt-0.5">
-                                    <button type="button" onclick="navigateProSection('registration')" class="py-2.5 px-3 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                <div class="flex items-center gap-2 pt-0.5">
+                                    <button type="button" onclick="navigateProSection('registration')" class="flex-1 py-2.5 px-3 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                                         <i class="fa-solid fa-flag-checkered text-[11px]"></i> <span data-i18n="hero_btn_register">Registrovat se</span>
                                     </button>
-                                    <button type="button" id="hero-next-race-detail-btn" onclick="navigateProSection('calendar')" class="py-2.5 px-3 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-white border border-white/15 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                    <button type="button" id="hero-next-race-detail-btn" onclick="navigateProSection('calendar')" class="flex-1 py-2.5 px-3 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-white border border-white/15 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                                         <i class="fa-solid fa-route text-[11px] text-[#94A3B8]"></i> <span data-i18n="hero_btn_track_detail">Detail trati</span>
+                                    </button>
+                                    <button type="button" id="hero-next-race-ics-btn" onclick="downloadHeroNextRaceIcs()" title="Přidat nejbližší závod do kalendáře (.ics)" aria-label="Přidat nejbližší závod do kalendáře (.ics)" class="py-2.5 px-3 rounded-lg bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 font-bold text-xs transition inline-flex items-center justify-center shrink-0">
+                                        <i class="fa-regular fa-calendar-plus text-sm"></i>
                                     </button>
                                 </div>
                             </div>
@@ -2123,27 +2153,54 @@
 
             <!-- Protected Admin Dashboard Content (Hidden until authenticated) -->
             <div id="admin-dashboard-wrapper" class="hidden space-y-4 sm:space-y-6">
-                <div class="bg-[#111827] border border-slate-800 p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl shadow-2xl flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-                    <div>
-                        <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2.5 sm:gap-3">
-                            <i class="fa-solid fa-gears text-amber-400"></i> <span data-i18n="admin_panel_title">Administrátorský panel</span>
-                        </h2>
-                        <div class="flex flex-wrap items-center gap-2 mt-1">
-                            <p class="text-xs sm:text-sm text-slate-400" id="admin-user-status-label">Přihlášen jako správce</p>
-                            <span id="firebase-sync-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Firebase: Připojuji…</span>
+                <div class="bg-[#111827] border border-slate-800 p-4 sm:p-6 lg:p-7 rounded-2xl sm:rounded-3xl shadow-2xl space-y-4">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                        <div>
+                            <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2.5 sm:gap-3">
+                                <i class="fa-solid fa-gears text-amber-400"></i> <span data-i18n="admin_panel_title">Administrátorský panel</span>
+                            </h2>
+                            <div class="flex flex-wrap items-center gap-2 mt-1">
+                                <p class="text-xs sm:text-sm text-slate-400" id="admin-user-status-label">Přihlášen jako správce</p>
+                                <span id="firebase-sync-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Firebase: Připojuji…</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap w-full lg:w-auto">
+                            <button type="button" onclick="openAdminSocialCardModal()" class="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs transition flex items-center gap-2 shadow-sm whitespace-nowrap">
+                                <i class="fa-solid fa-image"></i> <span>Grafika pro sítě (PNG)</span>
+                            </button>
+                            <button onclick="exportJSONData()" class="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs transition flex items-center gap-2 shadow-sm whitespace-nowrap">
+                                <i class="fa-solid fa-download text-amber-400"></i> <span data-i18n="btn_backup">Stáhnout zálohu (JSON)</span>
+                            </button>
+                            <label class="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs transition flex items-center gap-2 cursor-pointer shadow-sm whitespace-nowrap">
+                                <i class="fa-solid fa-upload text-amber-400"></i> <span data-i18n="btn_restore">Načíst zálohu</span>
+                                <input type="file" accept=".json" onchange="importJSONData(event)" class="hidden">
+                            </label>
+                            <button onclick="logoutAdminSession()" class="px-3.5 sm:px-4 py-2.5 bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/30 font-bold rounded-xl text-xs transition flex items-center gap-2 whitespace-nowrap">
+                                <i class="fa-solid fa-right-from-bracket"></i> Odhlásit
+                            </button>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 sm:gap-3 flex-wrap w-full lg:w-auto">
-                        <button onclick="exportJSONData()" class="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs transition flex items-center gap-2 shadow-sm whitespace-nowrap">
-                            <i class="fa-solid fa-download text-amber-400"></i> <span data-i18n="btn_backup">Stáhnout zálohu (JSON)</span>
-                        </button>
-                        <label class="flex-1 sm:flex-initial justify-center px-3.5 sm:px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-xl text-xs transition flex items-center gap-2 cursor-pointer shadow-sm whitespace-nowrap">
-                            <i class="fa-solid fa-upload text-amber-400"></i> <span data-i18n="btn_restore">Načíst zálohu</span>
-                            <input type="file" accept=".json" onchange="importJSONData(event)" class="hidden">
-                        </label>
-                        <button onclick="logoutAdminSession()" class="px-3.5 sm:px-4 py-2.5 bg-red-500/20 hover:bg-red-500/30 text-red-400 border border-red-500/30 font-bold rounded-xl text-xs transition flex items-center gap-2 whitespace-nowrap">
-                            <i class="fa-solid fa-right-from-bracket"></i> Odhlásit
-                        </button>
+
+                    <!-- Firebase Capacity Meter & Backup Reminder Bar -->
+                    <div class="pt-3.5 border-t border-slate-800/90 grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+                        <div class="lg:col-span-8 space-y-1.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                <span class="font-bold text-slate-300 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-database text-sky-400"></i>
+                                    Zaplnění databáze Firebase (limit 1 000 KB / dokument)
+                                </span>
+                                <span id="admin-firebase-usage-label" class="font-racing text-sm font-extrabold text-emerald-400 tabular-nums">Počítám…</span>
+                            </div>
+                            <div class="h-2 w-full rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
+                                <div id="admin-firebase-usage-bar" class="h-full rounded-full bg-emerald-400 transition-all duration-300" style="width: 12%"></div>
+                            </div>
+                            <div id="admin-firebase-usage-breakdown" class="text-[10px] text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-0.5"></div>
+                        </div>
+                        <div class="lg:col-span-4 flex items-center lg:justify-end gap-2">
+                            <div id="admin-backup-reminder-pill" class="w-full lg:w-auto px-3 py-2 rounded-xl border border-slate-700/80 bg-slate-900/90 text-[11px] font-semibold text-slate-300 flex items-center justify-between lg:justify-start gap-2">
+                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-amber-400"></i> <span id="admin-backup-status-text">Poslední záloha: zatím neuložena</span></span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -6177,6 +6234,145 @@
         </div>
     </div>
 
+    <!-- Rider Profile & Head-to-Head (H2H) Comparison Modal -->
+    <div id="rider-detail-modal" onclick="if(event.target===this) closeRiderDetailModal()" class="fixed inset-0 bg-[#090C10]/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-2.5 sm:p-4">
+        <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-white/15 space-y-5">
+            <div class="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
+                <div id="rider-detail-header" class="min-w-0 flex-1"></div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="rider-detail-share-btn" onclick="shareCurrentRiderProfile()" class="px-3 py-2 bg-white/[0.04] hover:bg-white/[0.1] text-slate-200 hover:text-white border border-white/15 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> <span class="hidden sm:inline">Sdílet</span>
+                    </button>
+                    <button type="button" onclick="closeRiderDetailModal()" class="px-3 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-lg text-xs font-black transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Mode Tabs: Profile vs Head-to-Head -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="inline-flex rounded-lg bg-[#090C10] p-1 border border-white/10">
+                    <button type="button" id="rider-modal-tab-profile" onclick="switchRiderDetailModalTab('profile')" class="px-3.5 py-1.5 rounded-md text-xs font-extrabold bg-[#FACC15] text-[#090C10] transition">
+                        <i class="fa-solid fa-id-card mr-1.5"></i>Profil &amp; Výsledky
+                    </button>
+                    <button type="button" id="rider-modal-tab-h2h" onclick="switchRiderDetailModalTab('h2h')" class="px-3.5 py-1.5 rounded-md text-xs font-bold text-[#94A3B8] hover:text-white transition">
+                        <i class="fa-solid fa-code-compare mr-1.5"></i>Srovnání Head-to-Head
+                    </button>
+                </div>
+                <div id="rider-h2h-selector-wrap" class="hidden flex items-center gap-2 flex-1 sm:flex-initial">
+                    <span class="text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider whitespace-nowrap">Soupeř:</span>
+                    <select id="rider-h2h-compare-select" onchange="renderRiderH2hPanel()" class="pro-input rounded-lg px-3 py-1.5 text-xs font-bold min-w-[200px] flex-1 sm:flex-initial"></select>
+                </div>
+            </div>
+
+            <!-- Profile View -->
+            <div id="rider-detail-profile-body" class="space-y-4"></div>
+
+            <!-- Head-to-Head Comparison View -->
+            <div id="rider-detail-h2h-body" class="hidden space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- e-MTB Side-by-Side Comparison Floating Bar -->
+    <div id="emtb-compare-floating-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-2xl bg-[#12161F]/95 backdrop-blur-md border border-[#38BDF8]/45 rounded-2xl shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/40 text-[#38BDF8] flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-scale-balanced text-sm"></i>
+            </span>
+            <div class="min-w-0">
+                <div id="emtb-floating-bar-title" class="text-xs font-extrabold text-white truncate">Vybráno ke srovnání (0/3)</div>
+                <div id="emtb-floating-bar-names" class="text-[11px] text-[#94A3B8] truncate"></div>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="openEmtbCompareModal()" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow">
+                <i class="fa-solid fa-columns"></i> Porovnat vedle sebe
+            </button>
+            <button type="button" onclick="clearEmtbComparison()" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-slate-300 border border-white/15 font-bold text-xs transition whitespace-nowrap">
+                Vymazat
+            </button>
+        </div>
+    </div>
+
+    <!-- e-MTB Side-by-Side Comparison Modal (2–3 bikes) -->
+    <div id="emtb-compare-modal" onclick="if(event.target===this) closeEmtbCompareModal()" class="fixed inset-0 bg-[#090C10]/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-2.5 sm:p-4">
+        <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-white/15 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">Side-by-Side Tech Spec</span>
+                    <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">Srovnání e-MTB speciálů vedle sebe</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="emtb-compare-mode-pill" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/35"></span>
+                    <button type="button" onclick="closeEmtbCompareModal()" class="px-3 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-lg text-xs font-black transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="emtb-compare-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Admin Social Media PNG Card Generator Modal (1080x1350 & 1200x630) -->
+    <div id="admin-social-card-modal" onclick="if(event.target===this) closeAdminSocialCardModal()" class="fixed inset-0 bg-[#090C10]/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-2.5 sm:p-4">
+        <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-white/15 space-y-4">
+            <div class="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">Instagram • Facebook • Stories</span>
+                    <h3 class="font-racing text-2xl font-black uppercase tracking-wide text-white leading-tight">Generátor grafiky pro sociální sítě (PNG)</h3>
+                </div>
+                <button type="button" onclick="closeAdminSocialCardModal()" class="px-3 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-lg text-xs font-black transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-5 space-y-3.5">
+                    <div class="space-y-1.5">
+                        <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Šablona grafiky</label>
+                        <select id="social-card-template-select" onchange="renderAdminSocialCardCanvas()" class="pro-input w-full rounded-xl px-3 py-2.5 text-xs font-bold">
+                            <option value="top5_tours">Průběžné pořadí TOP 5 (Tours)</option>
+                            <option value="top5_virtual">Průběžné pořadí TOP 5 (Virtual ROUVY)</option>
+                            <option value="next_race">Pozvánka na závod z kalendáře</option>
+                            <option value="race_podium">Výsledky závodu – Pódium TOP 3</option>
+                        </select>
+                    </div>
+                    <div id="social-card-race-picker-wrap" class="hidden space-y-1.5">
+                        <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Vyberte závod</label>
+                        <select id="social-card-race-select" onchange="renderAdminSocialCardCanvas()" class="pro-input w-full rounded-xl px-3 py-2.5 text-xs font-bold"></select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Formát obrázku</label>
+                        <select id="social-card-format-select" onchange="renderAdminSocialCardCanvas()" class="pro-input w-full rounded-xl px-3 py-2.5 text-xs font-bold">
+                            <option value="portrait">Instagram / Facebook Feed (1080 × 1350 px)</option>
+                            <option value="landscape">Web / Facebook sdílení (1200 × 630 px)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="block text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Vlastní podtitulek (volitelné)</label>
+                        <input type="text" id="social-card-subtitle-input" oninput="renderAdminSocialCardCanvas()" placeholder="např. Po 3. kole • Přidej se do šampionátu!" class="pro-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+                    </div>
+                    <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                        <button type="button" onclick="downloadAdminSocialCardPng()" class="flex-1 px-4 py-3 rounded-xl bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-download"></i> Stáhnout PNG
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-[#64748B] leading-relaxed">
+                        Grafika se generuje v reálném čase z aktuálních dat šampionátu (včetně bodů, názvů závodů a partnerů) přímo v prohlížeči bez odesílání na cizí server.
+                    </p>
+                </div>
+                <div class="lg:col-span-7 flex flex-col items-center justify-center bg-[#090C10] rounded-xl border border-white/[0.08] p-3">
+                    <canvas id="admin-social-card-canvas" width="1080" height="1350" class="max-h-[540px] w-auto max-w-full rounded-lg shadow-2xl border border-white/10"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-blocking Pro Toast Notification -->
+    <div id="pro-toast-banner" class="hidden fixed bottom-5 right-5 z-[60] max-w-sm bg-[#12161F]/95 backdrop-blur-md border border-[#FACC15]/45 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-bold">
+        <i id="pro-toast-icon" class="fa-solid fa-check-circle text-[#FACC15] text-sm shrink-0"></i>
+        <span id="pro-toast-text"></span>
+    </div>
+
     <!-- eMTB Gallery Lightbox Modal -->
     <div id="emtb-lightbox-modal" onclick="if(event.target===this) closeEmtbLightbox()" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center hidden p-3 sm:p-6">
         <div class="bg-[#111827] rounded-2xl sm:rounded-3xl p-4 sm:p-5 max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-700 space-y-3">
@@ -9591,6 +9787,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
                 if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
                 if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
+                if (typeof updateAdminFirebaseUsageMeter === 'function') updateAdminFirebaseUsageMeter();
+                if (typeof resolvePendingPortalDeepLink === 'function') resolvePendingPortalDeepLink();
                 if (!document.getElementById('view-admin').classList.contains('hidden')) {
                     const activeEl = document.activeElement;
                     const isEditingIn = (containerId) => {
@@ -10188,6 +10386,15 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (typeof closeLeaderboardsNavDropdown === 'function') {
                 closeLeaderboardsNavDropdown();
             }
+            if (typeof updateEmtbCompareFloatingBar === 'function') {
+                updateEmtbCompareFloatingBar();
+            }
+            if (tab === 'admin' && typeof updateAdminFirebaseUsageMeter === 'function') {
+                updateAdminFirebaseUsageMeter();
+            }
+            if (tab !== 'admin' && tab !== 'emtb' && typeof syncCurrentSectionHash === 'function') {
+                syncCurrentSectionHash();
+            }
         }
 
         function switchPublicSubTab(sub) {
@@ -10235,6 +10442,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             }
             if (typeof updateActiveProNavUI === 'function') {
                 updateActiveProNavUI();
+            }
+            if (typeof syncCurrentSectionHash === 'function') {
+                syncCurrentSectionHash();
             }
         }
 
@@ -10619,7 +10829,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             <div class="flex items-center gap-2.5">
                                 <span class="font-racing text-lg font-black w-7 text-right shrink-0 tabular-nums ${rankColor}">${index + 1}.</span>
                                 <span class="shrink-0">${getFlagIcon(item.rider.country)}</span>
-                                <span class="font-bold text-white whitespace-nowrap">${escapeHtml(item.rider.name)}</span>
+                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(item.rider.id)}')" class="font-bold text-white hover:text-[#FACC15] transition whitespace-nowrap text-left cursor-pointer" title="Detail jezdce &amp; Head-to-Head">${escapeHtml(item.rider.name)}</button>
                             </div>
                             ${sponsorBadges ? `<div class="sponsor-badges-reveal sponsor-reveal-compact flex flex-wrap items-center gap-1 mt-1 pl-9">${sponsorBadges}</div>` : ''}
                         </td>
@@ -11053,7 +11263,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             <div class="flex items-center gap-2">
                                 <span class="font-racing text-lg font-black w-7 text-right shrink-0 tabular-nums ${rankColor}">${index + 1}.</span>
                                 <span class="shrink-0">${getFlagIcon(item.rider.country)}</span>
-                                <span class="font-bold text-white whitespace-nowrap">${escapeHtml(item.rider.name)}</span>
+                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(item.rider.id)}')" class="font-bold text-white hover:text-[#38BDF8] transition whitespace-nowrap text-left cursor-pointer" title="Detail jezdce &amp; Head-to-Head">${escapeHtml(item.rider.name)}</button>
                                 ${rouvyTag}${wfBadge}
                             </div>
                             ${sponsorBadges ? `<div class="sponsor-badges-reveal sponsor-reveal-compact flex flex-wrap items-center gap-1 mt-1 pl-9">${sponsorBadges}</div>` : ''}
@@ -11088,7 +11298,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             <div class="flex items-center gap-2.5">
                                 <span class="font-racing text-lg font-black w-7 text-right shrink-0 tabular-nums ${rankColor}">${index + 1}.</span>
                                 <span class="shrink-0">${getFlagIcon(item.rider.country)}</span>
-                                <span class="font-bold text-white whitespace-nowrap">${escapeHtml(item.rider.name)}</span>
+                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(item.rider.id)}')" class="font-bold text-white hover:text-[#38BDF8] transition whitespace-nowrap text-left cursor-pointer" title="Detail jezdce &amp; Head-to-Head">${escapeHtml(item.rider.name)}</button>
                             </div>
                             ${sponsorBadges ? `<div class="sponsor-badges-reveal sponsor-reveal-compact flex flex-wrap items-center gap-1 mt-1 pl-9">${sponsorBadges}</div>` : ''}
                         </td>
@@ -11422,6 +11632,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             grid.innerHTML = '';
 
             const allSorted = getSortedCalendarForPublic(calendar);
+            if (typeof renderCalendarCentralEuropeMap === 'function') {
+                renderCalendarCentralEuropeMap(allSorted);
+            }
             const toursCount = allSorted.filter(x => !x.race.isVirtual).length;
             const virtualCount = allSorted.filter(x => !!x.race.isVirtual).length;
 
@@ -11456,6 +11669,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const typeBadge = inferCalendarRaceTypeBadge(c, metrics);
 
                 const row = document.createElement('div');
+                row.setAttribute('data-race-id', c.id);
                 row.className = `pro-card ${isVirtual ? 'calendar-row-virtual border-l-4 border-l-[#38BDF8]' : 'border-l-4 border-l-[#FACC15]'} px-4 sm:px-5 py-4${isPast ? ' opacity-65' : ''}`;
 
                 const statsHtml = (metrics.km || metrics.elev)
@@ -11499,20 +11713,25 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             ${statsHtml}
                         </div>
 
-                        <!-- Subtle Outline Actions (Web & Video) -->
-                        <div class="lg:col-span-2 flex items-center justify-start lg:justify-end gap-2 flex-wrap pt-2 lg:pt-0 border-t lg:border-t-0 border-white/[0.06]">
+                        <!-- Subtle Outline Actions (Web, Video, .ics & Share) -->
+                        <div class="lg:col-span-2 flex items-center justify-start lg:justify-end gap-1.5 flex-wrap pt-2 lg:pt-0 border-t lg:border-t-0 border-white/[0.06]">
                             ${safeUrl ? `
-                            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/15 hover:border-white/30 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/15 hover:border-white/30 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#94A3B8]"></i> ${escapeHtml(t('cal_btn_web'))}
                             </a>` : ''}
                             ${safeYtUrl ? (hasYtVideoId ? `
-                            <button type="button" onclick="openRaceVideoModal('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/15 hover:border-red-400/50 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <button type="button" onclick="openRaceVideoModal('${escapeHtml(c.id)}')" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/15 hover:border-red-400/50 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                                 <i class="fa-solid fa-play text-[10px] text-[#EF4444]"></i> ${escapeHtml(t('cal_btn_video'))}
                             </button>` : `
-                            <a href="${escapeHtml(safeYtUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/15 hover:border-red-400/50 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <a href="${escapeHtml(safeYtUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/15 hover:border-red-400/50 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                                 <i class="fa-solid fa-play text-[10px] text-[#EF4444]"></i> ${escapeHtml(t('cal_btn_video'))}
                             </a>`) : ''}
-                            ${(!safeUrl && !safeYtUrl) ? `<span class="text-xs text-[#64748B] hidden lg:inline">—</span>` : ''}
+                            <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(c.id)}')" title="Přidat závod do kalendáře (.ics)" aria-label="Přidat závod do kalendáře (.ics)" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-[#FACC15]/15 text-[#FACC15] border border-white/15 hover:border-[#FACC15]/45 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 whitespace-nowrap">
+                                <i class="fa-regular fa-calendar-plus text-[11px]"></i><span class="lg:hidden xl:inline">.ics</span>
+                            </button>
+                            <button type="button" onclick="sharePortalUrl('#/calendar/${encodeURIComponent(c.id)}', '${escapeHtml(c.name)}')" title="Sdílet odkaz na závod" aria-label="Sdílet odkaz na závod" class="px-2 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] text-[#94A3B8] hover:text-white border border-white/15 rounded-lg text-xs font-bold transition inline-flex items-center justify-center">
+                                <i class="fa-solid fa-share-nodes text-[11px]"></i>
+                            </button>
                         </div>
                     </div>
                 `;
@@ -12157,9 +12376,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                             ${riderFlagIcon}
                                         </span>
                                         <div class="min-w-0 flex-1">
-                                            <div class="flex items-center gap-1.5 flex-wrap">
-                                                <h4 class="font-racing font-bold text-white text-xl leading-tight tracking-wide uppercase">${escapeHtml(r.name)}</h4>
-                                                ${hasAnySponsors ? `<i class="fa-solid fa-handshake text-[11px] text-[#38BDF8]/80 shrink-0" title="${escapeHtml(t('tip_rider_has_sponsors'))}"></i>` : ''}
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                                                    <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="font-racing font-bold text-white hover:text-[#FACC15] transition text-xl leading-tight tracking-wide uppercase text-left cursor-pointer">${escapeHtml(r.name)}</button>
+                                                    ${hasAnySponsors ? `<i class="fa-solid fa-handshake text-[11px] text-[#38BDF8]/80 shrink-0" title="${escapeHtml(t('tip_rider_has_sponsors'))}"></i>` : ''}
+                                                </div>
+                                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#94A3B8] hover:text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[10px] font-extrabold uppercase tracking-wider transition whitespace-nowrap shrink-0" title="Detail jezdce a srovnání Head-to-Head">
+                                                    <i class="fa-solid fa-chart-line mr-1"></i>Detail / H2H
+                                                </button>
                                             </div>
                                             <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-[#94A3B8] font-medium mt-0.5">
                                                 <span class="text-[#F8FAFC] font-semibold truncate">${escapeHtml(r.team || t('lbl_individual_rider'))}</span>
@@ -19478,16 +19702,20 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (safeYtWatch) {
                     actHtml += `<a href="${escapeHtml(safeYtWatch)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-bold rounded-xl text-xs transition"><i class="fa-brands fa-youtube text-red-500"></i> ${escapeHtml(ui.openYoutube)}</a>`;
                 }
+                actHtml += `<button type="button" onclick="sharePortalUrl('#/news/${encodeURIComponent(newsId)}', '${escapeHtml(item.title || 'Novinka')}')" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white/[0.05] hover:bg-white/[0.12] text-slate-200 hover:text-white border border-white/15 font-bold rounded-xl text-xs transition"><i class="fa-solid fa-share-nodes text-[#FACC15]"></i> Sdílet článek</button>`;
                 actionsEl.innerHTML = actHtml;
             }
             modal.classList.remove('hidden');
+            if (!options.skipHashUpdate && typeof setPortalHashSilently === 'function') {
+                setPortalHashSilently(`#/news/${encodeURIComponent(newsId)}`);
+            }
 
             if (!options.skipAutoTranslate && needsPublicNewsTranslation(rawItem, activeLang)) {
                 translateSinglePublicNewsItem(rawItem, activeLang).then(changed => {
                     if (changed && activeNewsDetailModalId === newsId && String(currentLang || 'cs').toLowerCase() === activeLang) {
                         const m = document.getElementById('news-detail-modal');
                         if (m && !m.classList.contains('hidden')) {
-                            openNewsDetailModal(newsId, { skipAutoTranslate: true, preserveMedia: true });
+                            openNewsDetailModal(newsId, { skipAutoTranslate: true, preserveMedia: true, skipHashUpdate: true });
                         }
                         renderPublicNews({ skipAutoTranslate: true });
                     }
@@ -19497,6 +19725,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
         function closeNewsDetailModal() {
             activeNewsDetailModalId = null;
+            if (typeof syncCurrentSectionHash === 'function') syncCurrentSectionHash();
             const modal = document.getElementById('news-detail-modal');
             const mediaEl = document.getElementById('news-detail-media');
             if (mediaEl) mediaEl.innerHTML = '';
@@ -19709,12 +19938,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     ? (isVirtual ? 'bg-[#38BDF8]/[0.06]' : 'bg-[#FACC15]/[0.06]')
                     : '';
                 return `
-                    <div class="flex items-center justify-between gap-2.5 py-2.5 px-2 -mx-2 rounded-lg ${stripeBg} hover:bg-white/[0.03] transition">
+                    <div onclick="openRiderDetailModal('${escapeHtml(item.rider.id)}')" class="flex items-center justify-between gap-2.5 py-2.5 px-2 -mx-2 rounded-lg ${stripeBg} hover:bg-white/[0.05] transition cursor-pointer group" title="Detail jezdce &amp; Head-to-Head">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <span class="font-racing text-lg font-black w-5 text-center tabular-nums shrink-0 ${rankColor}">${idx + 1}.</span>
                             <span class="shrink-0">${getFlagIcon(item.rider.country)}</span>
                             <div class="min-w-0">
-                                <div class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(item.rider.name)}</div>
+                                <div class="text-xs sm:text-sm font-bold text-white group-hover:text-[#FACC15] transition truncate">${escapeHtml(item.rider.name)}</div>
                                 <div class="text-[11px] text-[#64748B] truncate">${escapeHtml(item.rider.team || t('lbl_individual_short'))}</div>
                             </div>
                         </div>
@@ -25606,6 +25835,12 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             if (idx >= 0) {
                 selectedEmtbCompareIds.splice(idx, 1);
             } else {
+                if (selectedEmtbCompareIds.length >= 3) {
+                    if (typeof showProToast === 'function') {
+                        showProToast('Vedle sebe lze porovnat maximálně 3 e-biky najednou.', 'info');
+                    }
+                    return;
+                }
                 selectedEmtbCompareIds.push(modelId);
             }
             renderPublicEmtbView();
@@ -25617,6 +25852,10 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
         }
 
         function scrollToEmtbComparison() {
+            if (selectedEmtbCompareIds.length >= 2 && typeof openEmtbCompareModal === 'function') {
+                openEmtbCompareModal();
+                return;
+            }
             if (currentEmtbDetailSlug) {
                 navigateToEmtbOverview({ skipScroll: true });
             }
@@ -25627,6 +25866,10 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
         }
 
         function copyEmtbDetailLink(slug) {
+            if (typeof sharePortalUrl === 'function') {
+                sharePortalUrl(`#/emtb/${encodeURIComponent(slug)}`, 'e-MTB Speciál – Central Europe e-MTB Tour 2027');
+                return;
+            }
             const base = (window.location && window.location.origin && window.location.origin !== 'null')
                 ? `${window.location.origin}${window.location.pathname}#/emtb/${encodeURIComponent(slug)}`
                 : `https://ceemtbtour.eu/#/emtb/${encodeURIComponent(slug)}`;
@@ -25702,12 +25945,14 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     overviewEl.classList.add('hidden');
                     detailEl.classList.remove('hidden');
                     renderPublicEmtbDetail(bike);
+                    if (typeof updateEmtbCompareFloatingBar === 'function') updateEmtbCompareFloatingBar();
                     return;
                 }
                 currentEmtbDetailSlug = null;
             }
             detailEl.classList.add('hidden');
             overviewEl.classList.remove('hidden');
+            if (typeof updateEmtbCompareFloatingBar === 'function') updateEmtbCompareFloatingBar();
             renderPublicEmtbOverview();
         }
 
@@ -29024,6 +29269,11 @@ Pravidla:
             a.href = url;
             a.download = 'central_europe_emtb_tour_2027_backup.json';
             a.click();
+            try {
+                localStorage.setItem('ce_emtb_last_json_backup_ts', String(Date.now()));
+            } catch (e) { /* ignore */ }
+            if (typeof updateAdminBackupStatusUI === 'function') updateAdminBackupStatusUI();
+            if (typeof showProToast === 'function') showProToast('JSON záloha byla stažena.', 'success');
         }
 
         function importJSONData(event) {
@@ -29217,6 +29467,1337 @@ Pravidla:
             reader.readAsText(file);
         }
 
+        // =========================================================================
+        // PRO PORTAL ENHANCEMENTS:
+        // 1) Pro Toast + Web Share / Clipboard
+        // 2) Global Deep-Linking Hash Router (#/news/id, #/rider/id, #/calendar/id, ...)
+        // 3) .ics Calendar Export (Single Race, Hero Next Race, Full Season)
+        // 4) Interactive Central Europe Race Map + Elevation Profile Preview
+        // 5) Rider Profile & Head-to-Head (H2H) Comparison Modal
+        // 6) e-MTB Side-by-Side Comparison Floating Bar & Modal (2-3 bikes)
+        // 7) Admin Firebase Capacity Meter, Backup Reminder & Social PNG Generator
+        // 8) Inline PWA Web App Manifest
+        // =========================================================================
+
+        let proToastHideTimer = null;
+        function showProToast(message, type = 'success') {
+            const el = document.getElementById('pro-toast-banner');
+            const textEl = document.getElementById('pro-toast-text');
+            const iconEl = document.getElementById('pro-toast-icon');
+            if (!el || !textEl) return;
+            textEl.textContent = String(message || '');
+            if (iconEl) {
+                if (type === 'info') {
+                    iconEl.className = 'fa-solid fa-circle-info text-[#38BDF8] text-sm shrink-0';
+                    el.style.borderColor = 'rgba(56, 189, 248, 0.45)';
+                } else if (type === 'warn') {
+                    iconEl.className = 'fa-solid fa-triangle-exclamation text-amber-400 text-sm shrink-0';
+                    el.style.borderColor = 'rgba(250, 204, 21, 0.55)';
+                } else {
+                    iconEl.className = 'fa-solid fa-circle-check text-[#22C55E] text-sm shrink-0';
+                    el.style.borderColor = 'rgba(34, 197, 94, 0.45)';
+                }
+            }
+            el.classList.remove('hidden');
+            if (proToastHideTimer) clearTimeout(proToastHideTimer);
+            proToastHideTimer = setTimeout(() => {
+                el.classList.add('hidden');
+            }, 3400);
+        }
+
+        function buildPortalAbsoluteUrl(hashPath) {
+            const cleanHash = String(hashPath || '').startsWith('#') ? String(hashPath) : `#${String(hashPath || '')}`;
+            if (window.location && window.location.origin && window.location.origin !== 'null') {
+                return `${window.location.origin}${window.location.pathname}${cleanHash}`;
+            }
+            const domain = (seoDomainConfig && seoDomainConfig.siteUrl) ? String(seoDomainConfig.siteUrl).replace(/\/+$/, '') : 'https://ceemtbtour.eu';
+            return `${domain}/${cleanHash}`;
+        }
+
+        async function sharePortalUrl(hashPath, titleText) {
+            const fullUrl = buildPortalAbsoluteUrl(hashPath);
+            const title = String(titleText || 'Central Europe e-MTB Tour 2027').trim();
+            try {
+                if (navigator.share) {
+                    await navigator.share({ title, url: fullUrl });
+                    showProToast('Odkaz byl sdílen.', 'success');
+                    return;
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(fullUrl);
+                    showProToast('Přímý odkaz zkopírován do schránky!', 'success');
+                    return;
+                }
+            } catch (e) { /* fallback below */ }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = fullUrl;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showProToast('Přímý odkaz zkopírován do schránky!', 'success');
+            } catch (e) {
+                showProToast(fullUrl, 'info');
+            }
+        }
+
+        // --- 2) Global Deep-Linking Hash Router ---
+        let pendingPortalDeepLink = null;
+        let suppressHashSync = false;
+
+        function setPortalHashSilently(hashStr) {
+            if (suppressHashSync || !window.location) return;
+            const target = String(hashStr || '').trim();
+            if (!target || window.location.hash === target) return;
+            try {
+                if (window.history && typeof window.history.replaceState === 'function') {
+                    window.history.replaceState(null, '', target);
+                } else {
+                    window.location.hash = target;
+                }
+            } catch (e) { /* ignore */ }
+        }
+
+        function syncCurrentSectionHash() {
+            if (suppressHashSync) return;
+            if (currentMainTab === 'admin') return;
+            if (currentMainTab === 'emtb') return;
+            if (currentMainTab === 'registration') { setPortalHashSilently('#/registration'); return; }
+            if (currentMainTab === 'rules') { setPortalHashSilently('#/rules'); return; }
+            if (currentMainTab === 'partners') { setPortalHashSilently('#/partners'); return; }
+            if (currentMainTab === 'public') {
+                const map = {
+                    news: '#/news',
+                    leaderboards: '#/leaderboards/tours',
+                    virtual_leaderboards: '#/leaderboards/virtual',
+                    race_results: '#/results',
+                    calendar: '#/calendar',
+                    teams: '#/teams'
+                };
+                if (map[currentPublicSubTab]) {
+                    setPortalHashSilently(map[currentPublicSubTab]);
+                }
+            }
+        }
+
+        function highlightCalendarRaceRow(raceId) {
+            if (!raceId) return false;
+            const row = document.querySelector(`#calendar-grid [data-race-id="${CSS.escape ? CSS.escape(raceId) : raceId}"]`);
+            if (!row) return false;
+            if (typeof selectCalendarMapRace === 'function') selectCalendarMapRace(raceId, false);
+            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            row.classList.add('ring-2', 'ring-[#FACC15]');
+            setTimeout(() => row.classList.remove('ring-2', 'ring-[#FACC15]'), 2800);
+            return true;
+        }
+
+        function applyGlobalHashRoute(fromHashChange = false) {
+            const rawHash = String(window.location && window.location.hash || '').trim();
+            if (!rawHash || rawHash === '#' || rawHash === '#/') return;
+            if (/^#\/?emtb\b/i.test(rawHash)) {
+                if (typeof applyEmtbHashRoute === 'function') applyEmtbHashRoute();
+                return;
+            }
+            const clean = rawHash.replace(/^#\/?/, '');
+            const parts = clean.split('/').filter(Boolean).map(p => {
+                try { return decodeURIComponent(p); } catch (e) { return p; }
+            });
+            const head = (parts[0] || '').toLowerCase();
+            const param = parts[1] || '';
+
+            suppressHashSync = true;
+            try {
+                if (head === 'news') {
+                    currentPublicSubTab = 'news';
+                    switchMainTab('public');
+                    if (param) {
+                        const found = (Array.isArray(newsItems) ? newsItems : []).find(n => n.id === param);
+                        if (found) {
+                            openNewsDetailModal(param, { skipHashUpdate: true });
+                            pendingPortalDeepLink = null;
+                        } else {
+                            pendingPortalDeepLink = { type: 'news', id: param };
+                        }
+                    }
+                } else if (head === 'leaderboards') {
+                    currentPublicSubTab = (param.toLowerCase() === 'virtual') ? 'virtual_leaderboards' : 'leaderboards';
+                    switchMainTab('public');
+                } else if (head === 'results') {
+                    currentPublicSubTab = 'race_results';
+                    switchMainTab('public');
+                } else if (head === 'calendar') {
+                    currentPublicSubTab = 'calendar';
+                    switchMainTab('public');
+                    if (param) {
+                        if (!highlightCalendarRaceRow(param)) {
+                            pendingPortalDeepLink = { type: 'calendar', id: param };
+                        } else {
+                            pendingPortalDeepLink = null;
+                        }
+                    }
+                } else if (head === 'teams') {
+                    currentPublicSubTab = 'teams';
+                    switchMainTab('public');
+                } else if (head === 'rider' && param) {
+                    const foundRider = (Array.isArray(riders) ? riders : []).find(r => r.id === param);
+                    if (foundRider) {
+                        openRiderDetailModal(param, { skipHashUpdate: true });
+                        pendingPortalDeepLink = null;
+                    } else {
+                        pendingPortalDeepLink = { type: 'rider', id: param };
+                    }
+                } else if (head === 'registration' || head === 'register') {
+                    switchMainTab('registration');
+                } else if (head === 'rules') {
+                    switchMainTab('rules');
+                } else if (head === 'partners') {
+                    if (typeof partnersSectionEnabled !== 'undefined' && partnersSectionEnabled) {
+                        switchMainTab('partners');
+                    }
+                }
+            } finally {
+                suppressHashSync = false;
+            }
+        }
+
+        function resolvePendingPortalDeepLink() {
+            if (!pendingPortalDeepLink) return;
+            const { type, id } = pendingPortalDeepLink;
+            if (type === 'news') {
+                if ((Array.isArray(newsItems) ? newsItems : []).some(n => n.id === id)) {
+                    pendingPortalDeepLink = null;
+                    openNewsDetailModal(id, { skipHashUpdate: true });
+                }
+            } else if (type === 'rider') {
+                if ((Array.isArray(riders) ? riders : []).some(r => r.id === id)) {
+                    pendingPortalDeepLink = null;
+                    openRiderDetailModal(id, { skipHashUpdate: true });
+                }
+            } else if (type === 'calendar') {
+                if (highlightCalendarRaceRow(id)) {
+                    pendingPortalDeepLink = null;
+                }
+            }
+        }
+
+        window.addEventListener('hashchange', () => applyGlobalHashRoute(true));
+
+        // --- 3) .ics Calendar Export (Single Race, Hero Next Race, Full Season) ---
+        function escapeIcsText(str) {
+            return String(str || '')
+                .replace(/\\/g, '\\\\')
+                .replace(/\r?\n/g, '\\n')
+                .replace(/;/g, '\\;')
+                .replace(/,/g, '\\,');
+        }
+
+        function buildIcsEventBlock(race, roundNumber) {
+            const rawDate = String(race && race.date || '').trim();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) return '';
+            const ymd = rawDate.replace(/-/g, '');
+            const timeMatch = String(race && race.startTime || '09:30').match(/^(\d{1,2}):(\d{2})/);
+            const hh = timeMatch ? String(Math.min(23, Number(timeMatch[1]))).padStart(2, '0') : '09';
+            const mm = timeMatch ? timeMatch[2] : '30';
+            const endHour = String(Math.min(23, Number(hh) + 4)).padStart(2, '0');
+            const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+            const seriesTag = race.isVirtual ? 'ROUVY Virtual' : 'Tours';
+            const summary = `#${String(roundNumber || '').padStart(2, '0')} ${race.name || 'e-MTB Závod'} (${seriesTag})`;
+            const descParts = [
+                'Central Europe e-MTB Tour 2027',
+                race.params ? `Parametry tratě: ${race.params}` : '',
+                race.website ? `Web: ${race.website}` : '',
+                `Detail: ${buildPortalAbsoluteUrl('#/calendar/' + encodeURIComponent(race.id || ''))}`
+            ].filter(Boolean);
+            return [
+                'BEGIN:VEVENT',
+                `UID:${(race.id || ymd)}@ceemtbtour.eu`,
+                `DTSTAMP:${stamp}`,
+                `DTSTART:${ymd}T${hh}${mm}00`,
+                `DTEND:${ymd}T${endHour}${mm}00`,
+                `SUMMARY:${escapeIcsText(summary)}`,
+                `LOCATION:${escapeIcsText(race.location || (race.isVirtual ? 'ROUVY Online' : 'Central Europe'))}`,
+                `DESCRIPTION:${escapeIcsText(descParts.join('\n'))}`,
+                race.website ? `URL:${race.website}` : '',
+                'END:VEVENT'
+            ].filter(Boolean).join('\r\n');
+        }
+
+        function triggerIcsDownload(filename, events) {
+            const valid = events.filter(Boolean);
+            if (!valid.length) {
+                showProToast('Nebyl nalezen žádný platný termín závodu pro export.', 'warn');
+                return;
+            }
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Central Europe e-MTB Tour 2027//Portal//CS',
+                'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH',
+                'X-WR-CALNAME:Central Europe e-MTB Tour 2027',
+                ...valid,
+                'END:VCALENDAR'
+            ].join('\r\n');
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showProToast(`Kalendář uložen (${valid.length} ${valid.length === 1 ? 'závod' : (valid.length < 5 ? 'závody' : 'závodů')}).`, 'success');
+        }
+
+        function downloadSingleRaceIcs(raceId) {
+            const allSorted = getSortedCalendarForPublic(calendar);
+            const found = allSorted.find(x => x.race && x.race.id === raceId);
+            if (!found) return;
+            const slug = String(found.race.name || 'zavod').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'zavod';
+            triggerIcsDownload(`ce-emtb-2027-${slug}.ics`, [buildIcsEventBlock(found.race, found.roundNumber)]);
+        }
+
+        function downloadSeasonCalendarIcs() {
+            const allSorted = getSortedCalendarForPublic(calendar);
+            const blocks = allSorted.map(x => buildIcsEventBlock(x.race, x.roundNumber));
+            triggerIcsDownload('central-europe-emtb-tour-2027-sezona.ics', blocks);
+        }
+
+        function downloadHeroNextRaceIcs() {
+            const allSorted = getSortedCalendarForPublic(calendar);
+            const nextEntry = allSorted.find(x => !x.isPast) || allSorted[0];
+            if (!nextEntry || !nextEntry.race) return;
+            downloadSingleRaceIcs(nextEntry.race.id);
+        }
+
+        // --- 4) Interactive Central Europe Race Map + Elevation Profile Preview ---
+        let selectedCalendarMapRaceId = null;
+
+        function getCentralEuropeRaceCoords(race) {
+            const text = `${race && race.name || ''} ${race && race.location || ''}`.toLowerCase();
+            const known = [
+                { match: /sv[äa]t[ýy]\s*jur|svatojur/, lat: 48.252, lon: 17.215, country: 'SK' },
+                { match: /harrachov|jakuszyce/, lat: 50.773, lon: 15.431, country: 'CZ/PL' },
+                { match: /rajeck/, lat: 49.127, lon: 18.685, country: 'SK' },
+                { match: /slovensk[ýy]\s*raj|hrabu[šs]ice|podlesok/, lat: 48.967, lon: 20.388, country: 'SK' },
+                { match: /malevil|jablonn/, lat: 50.765, lon: 14.761, country: 'CZ' },
+                { match: /dr[áa]sal|hole[šs]ov/, lat: 49.333, lon: 17.578, country: 'CZ' },
+                { match: /bielawa|sov[íi]\s*hory/, lat: 50.688, lon: 16.623, country: 'PL' },
+                { match: /horal|svit|vysok[ée]\s*tatry/, lat: 49.060, lon: 20.207, country: 'SK' },
+                { match: /wis[łl]a|silesia|beskyd/, lat: 49.656, lon: 18.859, country: 'PL' },
+                { match: /sudety|teplice\s*nad\s*metuj/, lat: 50.594, lon: 16.169, country: 'CZ' }
+            ];
+            for (const k of known) {
+                if (k.match.test(text)) return k;
+            }
+            if (/\bsk\b|slovak|slovens/.test(text)) return { lat: 48.85, lon: 19.3, country: 'SK' };
+            if (/\bpl\b|polsk|poland/.test(text)) return { lat: 50.25, lon: 17.8, country: 'PL' };
+            return { lat: 49.85, lon: 15.6, country: 'CZ' };
+        }
+
+        function projectCeMapPoint(lat, lon) {
+            const minLon = 12.1, maxLon = 22.4;
+            const minLat = 47.65, maxLat = 51.35;
+            const x = 30 + ((lon - minLon) / (maxLon - minLon)) * 540;
+            const y = 22 + ((maxLat - lat) / (maxLat - minLat)) * 216;
+            return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+        }
+
+        function buildRaceElevationSvg(race, metrics) {
+            const kmNum = parseInt(String(metrics && metrics.km || '52').replace(/[^\d]/g, ''), 10) || 52;
+            const elevNum = parseInt(String(metrics && metrics.elev || '1400').replace(/[^\d]/g, ''), 10) || 1400;
+            const seed = String(race && race.id || 'rc1').split('').reduce((s, ch) => s + ch.charCodeAt(0), 0);
+            const pts = [];
+            const steps = 16;
+            for (let i = 0; i <= steps; i++) {
+                const t = i / steps;
+                const x = Math.round(t * 280);
+                // Natural multi-climb marathon profile deterministic per race
+                const wave1 = Math.sin(t * Math.PI * (2 + (seed % 2))) * 0.42;
+                const wave2 = Math.sin(t * Math.PI * (4.5 + (seed % 3)) + seed) * 0.22;
+                const env = Math.sin(t * Math.PI);
+                const intensity = Math.min(1, elevNum / 1850);
+                const normH = Math.max(0.08, Math.min(0.95, 0.14 + env * (0.42 + intensity * 0.36) + (wave1 + wave2) * env * 0.45));
+                const y = Math.round(64 - normH * 54);
+                pts.push(`${x},${y}`);
+            }
+            const polyLine = pts.join(' ');
+            const areaPath = `M 0,68 L ${pts.join(' L ')} L 280,68 Z`;
+            const strokeColor = race && race.isVirtual ? '#38BDF8' : '#FACC15';
+            return `
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between text-[10px] font-bold text-[#64748B] uppercase tracking-wider">
+                        <span>Orientační výškový profil tratě</span>
+                        <span class="tabular-nums text-slate-300">${kmNum} km • +${elevNum.toLocaleString('cs-CZ')} m</span>
+                    </div>
+                    <svg viewBox="0 0 280 70" class="w-full h-16 rounded-lg bg-[#090C10] border border-white/[0.06]">
+                        <defs>
+                            <linearGradient id="elevFillGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.02"/>
+                            </linearGradient>
+                        </defs>
+                        <line x1="0" y1="22" x2="280" y2="22" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+                        <line x1="0" y1="45" x2="280" y2="45" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+                        <path d="${areaPath}" fill="url(#elevFillGrad)"/>
+                        <polyline points="${polyLine}" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            `;
+        }
+
+        function renderCalendarCentralEuropeMap(allSorted) {
+            const svgWrap = document.getElementById('calendar-map-svg-wrap');
+            const detailWrap = document.getElementById('calendar-map-selected-card');
+            if (!svgWrap || !detailWrap) return;
+
+            const realRaces = (allSorted || []).filter(x => x.race && !x.race.isVirtual);
+            if (!realRaces.length) {
+                svgWrap.innerHTML = '<div class="text-xs text-[#64748B] italic">Zatím nejsou zadané žádné reálné závody Tours.</div>';
+                detailWrap.innerHTML = '';
+                return;
+            }
+            if (!selectedCalendarMapRaceId || !realRaces.some(x => x.race.id === selectedCalendarMapRaceId)) {
+                const nextReal = realRaces.find(x => !x.isPast) || realRaces[0];
+                selectedCalendarMapRaceId = nextReal.race.id;
+            }
+
+            // Stylized accurate outlines of Czechia, Slovakia, and Southern Poland belt
+            const czOutline = [[50.85,14.3],[51.05,14.9],[50.75,15.6],[50.55,16.4],[50.25,17.3],[49.85,18.4],[49.55,18.85],[48.95,17.9],[48.65,16.95],[48.78,15.8],[48.58,14.3],[49.0,13.5],[49.8,12.5],[50.3,12.2],[50.7,13.5]].map(p => projectCeMapPoint(p[0], p[1]));
+            const skOutline = [[49.55,18.85],[49.3,19.7],[49.25,20.9],[49.05,22.25],[48.4,22.1],[48.1,20.6],[47.8,18.8],[47.95,17.2],[48.65,16.95],[48.95,17.9]].map(p => projectCeMapPoint(p[0], p[1]));
+            const plBelt = [[51.25,14.7],[51.25,21.5],[49.55,21.5],[49.25,20.9],[49.3,19.7],[49.55,18.85],[49.85,18.4],[50.25,17.3],[50.55,16.4],[50.75,15.6],[51.05,14.9]].map(p => projectCeMapPoint(p[0], p[1]));
+            const toPoly = arr => arr.map(p => `${p.x},${p.y}`).join(' ');
+
+            const mapped = realRaces.map(entry => {
+                const geo = getCentralEuropeRaceCoords(entry.race);
+                const pt = projectCeMapPoint(geo.lat, geo.lon);
+                return { ...entry, geo, pt };
+            });
+
+            const routePts = mapped.map(m => `${m.pt.x},${m.pt.y}`).join(' ');
+            const czLbl = projectCeMapPoint(49.68, 14.8);
+            const skLbl = projectCeMapPoint(48.52, 19.3);
+            const plLbl = projectCeMapPoint(50.95, 18.2);
+
+            const pinsSvg = mapped.map(m => {
+                const isActive = m.race.id === selectedCalendarMapRaceId;
+                const rNum = String(m.roundNumber).padStart(2, '0');
+                return `
+                    <g onclick="selectCalendarMapRace('${escapeHtml(m.race.id)}', false)" style="cursor:pointer;">
+                        ${isActive ? `<circle cx="${m.pt.x}" cy="${m.pt.y}" r="15" fill="rgba(250,204,21,0.18)" stroke="#FACC15" stroke-width="1.2"/>` : ''}
+                        <circle cx="${m.pt.x}" cy="${m.pt.y}" r="${isActive ? 9.5 : 7}" fill="${isActive ? '#FACC15' : '#12161F'}" stroke="${isActive ? '#FFFFFF' : '#FACC15'}" stroke-width="${isActive ? 2 : 1.8}"/>
+                        <text x="${m.pt.x}" y="${m.pt.y + 3.2}" text-anchor="middle" font-size="${isActive ? 8.5 : 7.5}" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="${isActive ? '#090C10' : '#FACC15'}">${rNum}</text>
+                        <title>#${rNum} ${escapeHtml(m.race.name)} (${escapeHtml(m.race.location || '')})</title>
+                    </g>
+                `;
+            }).join('');
+
+            svgWrap.innerHTML = `
+                <svg viewBox="0 0 600 260" class="w-full h-auto max-h-[250px] select-none" role="img" aria-label="Mapa závodů Central Europe e-MTB Tour 2027">
+                    <polygon points="${toPoly(plBelt)}" fill="rgba(56,189,248,0.06)" stroke="rgba(148,163,184,0.22)" stroke-width="1.1"/>
+                    <polygon points="${toPoly(czOutline)}" fill="rgba(250,204,21,0.07)" stroke="rgba(250,204,21,0.32)" stroke-width="1.3"/>
+                    <polygon points="${toPoly(skOutline)}" fill="rgba(34,197,94,0.07)" stroke="rgba(34,197,94,0.32)" stroke-width="1.3"/>
+                    <text x="${czLbl.x}" y="${czLbl.y}" font-size="14" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="rgba(255,255,255,0.16)" letter-spacing="3">CZECHIA</text>
+                    <text x="${skLbl.x}" y="${skLbl.y}" font-size="13" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="rgba(255,255,255,0.16)" letter-spacing="3">SLOVAKIA</text>
+                    <text x="${plLbl.x}" y="${plLbl.y}" font-size="13" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="rgba(255,255,255,0.15)" letter-spacing="3">POLAND</text>
+                    <polyline points="${routePts}" fill="none" stroke="rgba(250,204,21,0.38)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round"/>
+                    ${pinsSvg}
+                </svg>
+            `;
+
+            const activeEntry = mapped.find(m => m.race.id === selectedCalendarMapRaceId) || mapped[0];
+            const c = activeEntry.race;
+            const metrics = parseRaceTrackMetrics(c.params);
+            const roundPadded = String(activeEntry.roundNumber).padStart(2, '0');
+            detailWrap.innerHTML = `
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#FACC15]/15 border border-[#FACC15]/35 text-[#FACC15] text-[10px] font-extrabold uppercase tracking-wider">
+                            Kolo #${roundPadded} • ${escapeHtml(activeEntry.geo.country)}
+                        </span>
+                        <span class="text-xs font-bold text-slate-300 tabular-nums">${escapeHtml(formatCalendarDateDisplay(c.date))} • ${escapeHtml(c.startTime || '09:30')}</span>
+                    </div>
+                    <div>
+                        <h4 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(c.name)}</h4>
+                        <p class="text-xs text-[#94A3B8] mt-0.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-[#FACC15] text-[10px]"></i>
+                            <span>${escapeHtml(c.location || '—')}</span>
+                        </p>
+                    </div>
+                    ${buildRaceElevationSvg(c, metrics)}
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/[0.07]">
+                    <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(c.id)}')" class="flex-1 px-3 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-regular fa-calendar-plus"></i> Přidat (.ics)
+                    </button>
+                    <button type="button" onclick="highlightCalendarRaceRow('${escapeHtml(c.id)}')" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-slate-200 border border-white/15 font-bold text-xs transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-arrow-down text-[#FACC15] text-[10px]"></i> Zobrazit v seznamu
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectCalendarMapRace(raceId, scrollToRow = false) {
+            selectedCalendarMapRaceId = raceId;
+            const allSorted = getSortedCalendarForPublic(calendar);
+            renderCalendarCentralEuropeMap(allSorted);
+            if (scrollToRow) highlightCalendarRaceRow(raceId);
+        }
+
+        // --- 5) Rider Profile & Head-to-Head (H2H) Comparison Modal ---
+        let activeRiderDetailModalId = null;
+        let activeRiderDetailModalTab = 'profile';
+
+        function collectRiderDetailedStats(riderId) {
+            const rider = (Array.isArray(riders) ? riders : []).find(r => r.id === riderId);
+            if (!rider) return null;
+            const toursTotals = (typeof calculateRiderTotals === 'function') ? calculateRiderTotals() : {};
+            const vRes = (typeof calculateVirtualRiderTotals === 'function') ? calculateVirtualRiderTotals() : { stats: {} };
+            const vTotals = (vRes && vRes.stats) ? vRes.stats : {};
+
+            const allToursRanked = (Array.isArray(riders) ? riders : [])
+                .filter(r => isRiderActiveInLeaderboard(r))
+                .map(r => ({ id: r.id, pts: (toursTotals[r.id] || {}).totalYellow || 0 }))
+                .sort((a, b) => b.pts - a.pts);
+            const toursRankIdx = allToursRanked.findIndex(x => x.id === riderId && x.pts > 0);
+
+            const allVirtRanked = Object.values(vTotals)
+                .filter(item => item && item.rider && (item.hasVirtualResult || (String(item.rider.rouvyId || '').trim() && isRiderActiveInLeaderboard(item.rider))))
+                .sort((a, b) => (typeof compareVirtualStandings === 'function') ? compareVirtualStandings(a, b) : ((b.totalYellow || 0) - (a.totalYellow || 0)));
+            const virtRankIdx = allVirtRanked.findIndex(x => x.rider && x.rider.id === riderId && (x.totalYellow || 0) > 0);
+
+            const tStat = toursTotals[riderId] || {};
+            const vStat = vTotals[riderId] || {};
+            const sortedCal = getSortedCalendarForPublic(calendar);
+
+            const toursHistory = [];
+            let cumToursPts = 0;
+            sortedCal.filter(x => x.race && !x.race.isVirtual).forEach(entry => {
+                const rMap = (raceResults && raceResults[entry.race.id]) || {};
+                const res = rMap[riderId];
+                if (!res) return;
+                const rank = Number(res.finish) || 0;
+                const fPts = (typeof getFinishPoints === 'function') ? getFinishPoints(rank) : 0;
+                const sPts = (typeof getSprintPoints === 'function') ? getSprintPoints(res.sprint || 0) : 0;
+                const kPts = (typeof getKomPoints === 'function') ? getKomPoints(res.kom || 0) : 0;
+                if (rank <= 0 && fPts === 0 && sPts === 0 && kPts === 0) return;
+                cumToursPts += fPts;
+                toursHistory.push({
+                    raceName: entry.race.name,
+                    date: entry.race.date,
+                    round: entry.roundNumber,
+                    rank,
+                    yellow: fPts,
+                    green: sPts,
+                    polka: kPts,
+                    total: fPts + sPts + kPts,
+                    cumYellow: cumToursPts,
+                    isVirtual: false
+                });
+            });
+
+            const virtualHistory = [];
+            sortedCal.filter(x => x.race && x.race.isVirtual).forEach(entry => {
+                const vMap = (virtualRaceResults && virtualRaceResults[entry.race.id]) || {};
+                const vEntry = vMap[riderId];
+                if (!vEntry) return;
+                const calc = (typeof calculateVirtualStagePoints === 'function') ? calculateVirtualStagePoints(vEntry) : { rank: 0, rankPoints: 0, sprintPoints: 0, komPoints: 0, finishBonus: 0 };
+                const total = (calc.rankPoints || 0) + (calc.sprintPoints || 0) + (calc.komPoints || 0) + (calc.finishBonus || 0);
+                virtualHistory.push({
+                    raceName: entry.race.name,
+                    date: entry.race.date,
+                    round: entry.roundNumber,
+                    rank: calc.rank || 0,
+                    yellow: total,
+                    green: calc.sprintPoints || 0,
+                    polka: calc.komPoints || 0,
+                    total,
+                    isVirtual: true
+                });
+            });
+
+            const allRanks = [...toursHistory, ...virtualHistory].map(h => h.rank).filter(rk => rk > 0);
+            const bestRank = allRanks.length ? Math.min(...allRanks) : 0;
+            const podiums = allRanks.filter(rk => rk <= 3).length;
+
+            return {
+                rider,
+                toursPts: tStat.totalYellow || 0,
+                toursGreen: tStat.totalGreen || 0,
+                toursPolka: tStat.totalPolka || 0,
+                toursRank: toursRankIdx >= 0 ? toursRankIdx + 1 : 0,
+                virtualPts: vStat.totalYellow || 0,
+                virtualRank: virtRankIdx >= 0 ? virtRankIdx + 1 : 0,
+                racesCount: toursHistory.length + virtualHistory.length,
+                bestRank,
+                podiums,
+                toursHistory,
+                virtualHistory,
+                skills: rider.skills || { cond: 8, tech: 8, battery: 8, sprint: 8, kom: 8 }
+            };
+        }
+
+        function buildRiderPointsProgressionSvg(history) {
+            if (!history || history.length === 0) {
+                return '<div class="text-xs text-[#64748B] italic py-4 text-center">Zatím nejsou zapsány žádné výsledky závodů Tours pro vykreslení křivky bodů.</div>';
+            }
+            const maxVal = Math.max(100, ...history.map(h => h.cumYellow || h.yellow || 0));
+            const w = 440, h = 115, padX = 28, padY = 16;
+            const pts = history.map((item, idx) => {
+                const x = history.length === 1 ? w / 2 : padX + (idx / (history.length - 1)) * (w - padX * 2);
+                const val = item.cumYellow || item.yellow || 0;
+                const y = h - padY - (val / maxVal) * (h - padY * 2);
+                return { x: Math.round(x), y: Math.round(y), val, label: `#${String(item.round).padStart(2, '0')}` };
+            });
+            const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
+            const area = `M ${pts[0].x},${h - padY} L ${poly} L ${pts[pts.length - 1].x},${h - padY} Z`;
+            return `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-28 rounded-xl bg-[#090C10] border border-white/[0.06]">
+                    <defs>
+                        <linearGradient id="riderPtsGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FACC15" stop-opacity="0.32"/>
+                            <stop offset="100%" stop-color="#FACC15" stop-opacity="0.02"/>
+                        </linearGradient>
+                    </defs>
+                    <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(255,255,255,0.08)"/>
+                    <path d="${area}" fill="url(#riderPtsGrad)"/>
+                    ${pts.length > 1 ? `<polyline points="${poly}" fill="none" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+                    ${pts.map(p => `
+                        <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#FACC15" stroke="#090C10" stroke-width="1.5"/>
+                        <text x="${p.x}" y="${Math.max(11, p.y - 8)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#F8FAFC" font-family="Barlow Condensed, sans-serif">${p.val} b.</text>
+                        <text x="${p.x}" y="${h - 3}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748B">${p.label}</text>
+                    `).join('')}
+                </svg>
+            `;
+        }
+
+        function openRiderDetailModal(riderId, options = {}) {
+            const stats = collectRiderDetailedStats(riderId);
+            if (!stats) return;
+            activeRiderDetailModalId = riderId;
+            const modal = document.getElementById('rider-detail-modal');
+            const headerEl = document.getElementById('rider-detail-header');
+            const h2hSelect = document.getElementById('rider-h2h-compare-select');
+            if (!modal || !headerEl) return;
+
+            const r = stats.rider;
+            const rtMeta = (typeof getRiderTypeMeta === 'function') ? getRiderTypeMeta(getRiderType(r)) : { label: 'E-BIKER', badgeClass: 'text-[#FACC15] bg-[#FACC15]/10 border-[#FACC15]/30', icon: 'fa-bolt' };
+            headerEl.innerHTML = `
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-11 h-11 rounded-xl bg-[#090C10] border border-white/10 flex items-center justify-center shrink-0">${getFlagIcon(r.country)}</span>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-none">${escapeHtml(r.name)}</h3>
+                            <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded border ${rtMeta.badgeClass}"><i class="fa-solid ${rtMeta.icon} text-[9px]"></i>${escapeHtml(rtMeta.label)}</span>
+                        </div>
+                        <div class="text-xs text-[#94A3B8] font-medium mt-1 flex flex-wrap items-center gap-2">
+                            <span class="text-white font-semibold">${escapeHtml(r.team || t('lbl_individual_rider'))}</span>
+                            <span class="text-[#64748B]">•</span>
+                            <span class="text-[#FACC15] font-bold">${escapeHtml(getCategoryLabelById(r.category))}</span>
+                            ${r.ebike ? `<span class="text-[#64748B]">•</span><span>${escapeHtml(r.ebike)} ${escapeHtml(r.ebikeModel || '')}</span>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (h2hSelect) {
+                const others = (Array.isArray(riders) ? riders : [])
+                    .filter(item => item.id !== riderId && isRiderActiveInLeaderboard(item))
+                    .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'cs'));
+                const prevSel = h2hSelect.value;
+                h2hSelect.innerHTML = others.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.name)} (${escapeHtml(o.team || 'Jednotlivec')})</option>`).join('');
+                if (prevSel && others.some(o => o.id === prevSel)) {
+                    h2hSelect.value = prevSel;
+                }
+            }
+
+            switchRiderDetailModalTab(options.initialTab || 'profile');
+            modal.classList.remove('hidden');
+            if (!options.skipHashUpdate) {
+                setPortalHashSilently(`#/rider/${encodeURIComponent(riderId)}`);
+            }
+        }
+
+        function closeRiderDetailModal() {
+            activeRiderDetailModalId = null;
+            const modal = document.getElementById('rider-detail-modal');
+            if (modal) modal.classList.add('hidden');
+            syncCurrentSectionHash();
+        }
+
+        function shareCurrentRiderProfile() {
+            if (!activeRiderDetailModalId) return;
+            const r = (Array.isArray(riders) ? riders : []).find(x => x.id === activeRiderDetailModalId);
+            sharePortalUrl(`#/rider/${encodeURIComponent(activeRiderDetailModalId)}`, r ? `${r.name} – Central Europe e-MTB Tour 2027` : 'Profil jezdce');
+        }
+
+        function switchRiderDetailModalTab(tab) {
+            activeRiderDetailModalTab = (tab === 'h2h') ? 'h2h' : 'profile';
+            const btnProf = document.getElementById('rider-modal-tab-profile');
+            const btnH2h = document.getElementById('rider-modal-tab-h2h');
+            const bodyProf = document.getElementById('rider-detail-profile-body');
+            const bodyH2h = document.getElementById('rider-detail-h2h-body');
+            const selWrap = document.getElementById('rider-h2h-selector-wrap');
+            if (btnProf && btnH2h) {
+                btnProf.className = activeRiderDetailModalTab === 'profile'
+                    ? 'px-3.5 py-1.5 rounded-md text-xs font-extrabold bg-[#FACC15] text-[#090C10] transition'
+                    : 'px-3.5 py-1.5 rounded-md text-xs font-bold text-[#94A3B8] hover:text-white transition';
+                btnH2h.className = activeRiderDetailModalTab === 'h2h'
+                    ? 'px-3.5 py-1.5 rounded-md text-xs font-extrabold bg-[#38BDF8] text-[#090C10] transition'
+                    : 'px-3.5 py-1.5 rounded-md text-xs font-bold text-[#94A3B8] hover:text-white transition';
+            }
+            if (bodyProf) bodyProf.classList.toggle('hidden', activeRiderDetailModalTab !== 'profile');
+            if (bodyH2h) bodyH2h.classList.toggle('hidden', activeRiderDetailModalTab !== 'h2h');
+            if (selWrap) selWrap.classList.toggle('hidden', activeRiderDetailModalTab !== 'h2h');
+
+            if (activeRiderDetailModalTab === 'profile') renderRiderProfilePanel();
+            else renderRiderH2hPanel();
+        }
+
+        function renderRiderProfilePanel() {
+            const container = document.getElementById('rider-detail-profile-body');
+            const st = collectRiderDetailedStats(activeRiderDetailModalId);
+            if (!container || !st) return;
+            const ptsUnit = t('pts_unit');
+            const allHist = [...st.toursHistory, ...st.virtualHistory].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+            const skillDefs = [
+                { key: 'cond', label: t('skill_cond') || 'Kondice' },
+                { key: 'tech', label: t('skill_tech') || 'Technika' },
+                { key: 'battery', label: t('skill_battery') || 'Sjezdy / Baterie' },
+                { key: 'sprint', label: t('skill_sprint') || 'Sprint' },
+                { key: 'kom', label: t('skill_kom') || 'KOM (Kopce)' }
+            ];
+
+            container.innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] border-t-2 border-t-[#FACC15] p-3">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Tours (Žlutý)</div>
+                        <div class="font-racing text-2xl font-black text-[#FACC15] tabular-nums mt-0.5">${st.toursPts} <span class="text-xs opacity-75">${escapeHtml(ptsUnit)}</span></div>
+                        <div class="text-[11px] text-[#64748B] font-semibold">${st.toursRank ? `Průběžně ${st.toursRank}. místo` : 'Bez bodů v Tours'}</div>
+                    </div>
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] border-t-2 border-t-[#38BDF8] p-3">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Virtual (ROUVY)</div>
+                        <div class="font-racing text-2xl font-black text-[#38BDF8] tabular-nums mt-0.5">${st.virtualPts} <span class="text-xs opacity-75">${escapeHtml(ptsUnit)}</span></div>
+                        <div class="text-[11px] text-[#64748B] font-semibold">${st.virtualRank ? `Průběžně ${st.virtualRank}. místo` : 'Bez bodů ve Virtualu'}</div>
+                    </div>
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Nejlepší cíl</div>
+                        <div class="font-racing text-2xl font-black text-white tabular-nums mt-0.5">${st.bestRank ? `${st.bestRank}. místo` : '—'}</div>
+                        <div class="text-[11px] text-[#64748B] font-semibold">Pódií (TOP 3): <strong class="text-slate-200">${st.podiums}×</strong></div>
+                    </div>
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Technika</div>
+                        <div class="text-xs font-extrabold text-white truncate mt-1">${escapeHtml(st.rider.ebike || '—')} ${escapeHtml(st.rider.ebikeModel || '')}</div>
+                        <div class="text-[11px] text-[#64748B] truncate mt-0.5"><i class="fa-solid fa-bolt text-[#FACC15] mr-1"></i>${escapeHtml(st.rider.motor || 'Neuvedeno')}</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-7 rounded-xl bg-[#090C10]/60 border border-white/[0.07] p-3.5 space-y-2">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8] flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-area text-[#FACC15]"></i> Bodový vývoj v sezóně (Tours)
+                        </div>
+                        ${buildRiderPointsProgressionSvg(st.toursHistory)}
+                    </div>
+                    <div class="lg:col-span-5 rounded-xl bg-[#090C10]/60 border border-white/[0.07] p-3.5 space-y-2">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8] flex items-center gap-1.5">
+                            <i class="fa-solid fa-sliders text-[#38BDF8]"></i> Profil dovedností (1–10)
+                        </div>
+                        <div class="space-y-2">
+                            ${skillDefs.map(sd => {
+                                const val = Math.min(10, Math.max(0, Number(st.skills[sd.key]) || 0));
+                                const grad = (typeof getRiderSkillBarGradient === 'function') ? getRiderSkillBarGradient(val) : 'from-amber-400 to-yellow-300';
+                                return `
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="text-[11px] font-semibold text-[#94A3B8] w-24 shrink-0 truncate">${escapeHtml(sd.label)}</span>
+                                        <div class="flex-1 bg-[#090C10] h-1.5 rounded-full overflow-hidden border border-white/[0.06]">
+                                            <div class="bg-gradient-to-r ${grad} h-full rounded-full" style="width:${val * 10}%"></div>
+                                        </div>
+                                        <span class="font-racing text-sm font-bold text-white w-6 text-right tabular-nums">${val}</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-[#090C10]/60 border border-white/[0.07] overflow-hidden">
+                    <div class="px-3.5 py-2.5 border-b border-white/[0.06] flex items-center justify-between">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Výsledky závod po závodu (${allHist.length})</span>
+                    </div>
+                    ${allHist.length === 0
+                        ? '<div class="p-4 text-xs text-[#64748B] italic text-center">Jezdec zatím nemá zapsané výsledky závodů.</div>'
+                        : `<div class="overflow-x-auto"><table class="w-full text-xs">
+                            <thead class="text-[10px] uppercase text-[#64748B] bg-[#090C10]">
+                                <tr>
+                                    <th class="px-3 py-2 text-left">Kolo &amp; Závod</th>
+                                    <th class="px-3 py-2 text-center">Série</th>
+                                    <th class="px-3 py-2 text-center">Pořadí</th>
+                                    <th class="px-3 py-2 text-right">Body</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/[0.05]">
+                                ${allHist.map(h => `
+                                    <tr class="hover:bg-white/[0.02]">
+                                        <td class="px-3 py-2 font-bold text-white">#${String(h.round).padStart(2, '0')} ${escapeHtml(h.raceName)}</td>
+                                        <td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${h.isVirtual ? 'bg-[#38BDF8]/15 text-[#38BDF8]' : 'bg-[#FACC15]/15 text-[#FACC15]'}">${h.isVirtual ? 'Virtual' : 'Tours'}</span></td>
+                                        <td class="px-3 py-2 text-center font-racing text-sm font-extrabold ${h.rank === 1 ? 'text-[#FACC15]' : 'text-slate-200'} tabular-nums">${h.rank ? `${h.rank}.` : '—'}</td>
+                                        <td class="px-3 py-2 text-right font-racing text-sm font-black ${h.isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'} tabular-nums">${h.yellow} ${escapeHtml(ptsUnit)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table></div>`}
+                </div>
+            `;
+        }
+
+        function renderRiderH2hPanel() {
+            const container = document.getElementById('rider-detail-h2h-body');
+            const sel = document.getElementById('rider-h2h-compare-select');
+            if (!container || !sel) return;
+            const a = collectRiderDetailedStats(activeRiderDetailModalId);
+            const b = collectRiderDetailedStats(sel.value);
+            if (!a || !b) {
+                container.innerHTML = '<div class="text-xs text-[#64748B] italic p-6 text-center">Vyberte soupeře pro srovnání Head-to-Head.</div>';
+                return;
+            }
+            const rows = [
+                { label: 'Tours celkem (body)', va: a.toursPts, vb: b.toursPts, higherBetter: true, fmt: v => `${v} b.` },
+                { label: 'Virtual ROUVY (body)', va: a.virtualPts, vb: b.virtualPts, higherBetter: true, fmt: v => `${v} b.` },
+                { label: 'Odjeté závody', va: a.racesCount, vb: b.racesCount, higherBetter: true, fmt: v => `${v}` },
+                { label: 'Pódia (TOP 3)', va: a.podiums, vb: b.podiums, higherBetter: true, fmt: v => `${v}×` },
+                { label: 'Nejlepší umístění', va: a.bestRank || 999, vb: b.bestRank || 999, higherBetter: false, fmt: v => v < 999 ? `${v}.` : '—' },
+                { label: 'Kondice', va: Number(a.skills.cond) || 0, vb: Number(b.skills.cond) || 0, higherBetter: true, fmt: v => `${v}/10` },
+                { label: 'Technika', va: Number(a.skills.tech) || 0, vb: Number(b.skills.tech) || 0, higherBetter: true, fmt: v => `${v}/10` },
+                { label: 'Sjezdy / Baterie', va: Number(a.skills.battery) || 0, vb: Number(b.skills.battery) || 0, higherBetter: true, fmt: v => `${v}/10` },
+                { label: 'Sprint', va: Number(a.skills.sprint) || 0, vb: Number(b.skills.sprint) || 0, higherBetter: true, fmt: v => `${v}/10` },
+                { label: 'KOM (Kopce)', va: Number(a.skills.kom) || 0, vb: Number(b.skills.kom) || 0, higherBetter: true, fmt: v => `${v}/10` }
+            ];
+
+            container.innerHTML = `
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="rounded-xl bg-[#090C10] border border-[#FACC15]/40 p-3.5">
+                        <div class="flex items-center gap-2">
+                            ${getFlagIcon(a.rider.country)}
+                            <div class="min-w-0">
+                                <div class="font-racing text-lg sm:text-xl font-black uppercase text-white truncate">${escapeHtml(a.rider.name)}</div>
+                                <div class="text-[11px] text-[#94A3B8] truncate">${escapeHtml(a.rider.team || 'Jednotlivec')} • ${escapeHtml(a.rider.ebike || '—')}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-[#090C10] border border-[#38BDF8]/40 p-3.5">
+                        <div class="flex items-center gap-2">
+                            ${getFlagIcon(b.rider.country)}
+                            <div class="min-w-0">
+                                <div class="font-racing text-lg sm:text-xl font-black uppercase text-white truncate">${escapeHtml(b.rider.name)}</div>
+                                <div class="text-[11px] text-[#94A3B8] truncate">${escapeHtml(b.rider.team || 'Jednotlivec')} • ${escapeHtml(b.rider.ebike || '—')}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-xl bg-[#090C10] border border-white/[0.08] divide-y divide-white/[0.06]">
+                    ${rows.map(row => {
+                        const aWin = row.va !== row.vb && (row.higherBetter ? row.va > row.vb : row.va < row.vb);
+                        const bWin = row.va !== row.vb && (row.higherBetter ? row.vb > row.va : row.vb < row.va);
+                        return `
+                            <div class="grid grid-cols-12 items-center px-3.5 py-2.5 gap-2 text-xs">
+                                <div class="col-span-4 font-racing text-base sm:text-lg font-black tabular-nums ${aWin ? 'text-[#22C55E]' : 'text-slate-200'}">
+                                    ${row.fmt(row.va)} ${aWin ? '<i class="fa-solid fa-crown text-[10px] text-[#FACC15] ml-1"></i>' : ''}
+                                </div>
+                                <div class="col-span-4 text-center text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider">${escapeHtml(row.label)}</div>
+                                <div class="col-span-4 text-right font-racing text-base sm:text-lg font-black tabular-nums ${bWin ? 'text-[#22C55E]' : 'text-slate-200'}">
+                                    ${bWin ? '<i class="fa-solid fa-crown text-[10px] text-[#38BDF8] mr-1"></i>' : ''}${row.fmt(row.vb)}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        // --- 6) e-MTB Side-by-Side Comparison Floating Bar & Modal (2–3 bikes) ---
+        function updateEmtbCompareFloatingBar() {
+            const bar = document.getElementById('emtb-compare-floating-bar');
+            const titleEl = document.getElementById('emtb-floating-bar-title');
+            const namesEl = document.getElementById('emtb-floating-bar-names');
+            if (!bar) return;
+            const ids = Array.isArray(selectedEmtbCompareIds) ? selectedEmtbCompareIds : [];
+            const isEmtbVisible = (currentMainTab === 'emtb');
+            if (!isEmtbVisible || ids.length === 0) {
+                bar.classList.add('hidden');
+                return;
+            }
+            const all = (typeof getNormalizedEmtbModels === 'function') ? getNormalizedEmtbModels() : [];
+            const selected = ids.map(id => all.find(m => m.id === id)).filter(Boolean);
+            if (!selected.length) {
+                bar.classList.add('hidden');
+                return;
+            }
+            if (titleEl) titleEl.textContent = `Vybráno ke srovnání (${selected.length}/3)`;
+            if (namesEl) namesEl.textContent = selected.map(b => `${b.brand} ${b.model}`).join('  vs.  ');
+            bar.classList.remove('hidden');
+        }
+
+        function openEmtbCompareModal() {
+            const modal = document.getElementById('emtb-compare-modal');
+            const body = document.getElementById('emtb-compare-modal-body');
+            const modePill = document.getElementById('emtb-compare-mode-pill');
+            if (!modal || !body) return;
+            const all = (typeof getNormalizedEmtbModels === 'function') ? getNormalizedEmtbModels() : [];
+            const selected = (Array.isArray(selectedEmtbCompareIds) ? selectedEmtbCompareIds : [])
+                .map(id => all.find(m => m.id === id))
+                .filter(Boolean)
+                .slice(0, 3);
+            if (selected.length < 2) {
+                showProToast('Vyberte alespoň 2 e-biky pomocí tlačítka Porovnat.', 'info');
+                return;
+            }
+            const mode = (typeof currentEmtbSpecMode !== 'undefined' && currentEmtbSpecMode === 'tuned') ? 'tuned' : 'stock';
+            if (modePill) {
+                modePill.textContent = mode === 'tuned' ? 'Režim: Závodní tuning' : 'Režim: Sériový stav';
+            }
+
+            const enriched = selected.map(bike => {
+                const dm = getEmtbDisplayMetrics(bike, mode);
+                const topRiders = (typeof getTopTourRidersForEmtb === 'function') ? getTopTourRidersForEmtb(bike, 3) : [];
+                return { bike, dm, topRiders };
+            });
+
+            const bestWeight = Math.min(...enriched.map(e => Number(e.dm.weightKg) || 999));
+            const bestTorque = Math.max(...enriched.map(e => Number(e.bike.motorNm) || 0));
+            const bestBattery = Math.max(...enriched.map(e => Number(e.bike.batteryWh) || 0));
+            const bestOverall = Math.max(...enriched.map(e => Number(e.dm.scoreOverall) || 0));
+
+            const colsClass = enriched.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3';
+            body.innerHTML = `
+                <div class="grid ${colsClass} gap-4">
+                    ${enriched.map(({ bike, dm, topRiders }) => {
+                        const imgUrl = resolveEmtbMainImage(bike);
+                        const priceObj = formatEmtbPrice(bike.priceCzk, bike.priceEur);
+                        const priceStr = (priceObj && typeof priceObj === 'object') ? (priceObj.combined || priceObj.czk || '—') : String(priceObj || '—');
+                        const travelStr = (bike.travelFrontMm || bike.travelRearMm)
+                            ? `${bike.travelFrontMm || '—'} / ${bike.travelRearMm || '—'} mm`
+                            : '—';
+                        const wWin = dm.weightKg > 0 && dm.weightKg === bestWeight;
+                        const tWin = (Number(bike.motorNm) || 0) > 0 && Number(bike.motorNm) === bestTorque;
+                        const bWin = (Number(bike.batteryWh) || 0) > 0 && Number(bike.batteryWh) === bestBattery;
+                        const sWin = dm.scoreOverall > 0 && dm.scoreOverall === bestOverall;
+                        return `
+                            <div class="rounded-2xl bg-[#090C10] border ${sWin ? 'border-[#FACC15]/55' : 'border-white/10'} overflow-hidden flex flex-col justify-between">
+                                <div class="p-4 space-y-3.5">
+                                    <div class="relative aspect-[16/10] rounded-xl bg-[#12161F] border border-white/[0.07] overflow-hidden flex items-center justify-center p-2">
+                                        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(bike.brand)} ${escapeHtml(bike.model)}" class="max-h-full max-w-full object-contain">
+                                        <span class="absolute top-2 right-2 px-2.5 py-1 rounded-lg font-racing text-lg font-black ${sWin ? 'bg-[#FACC15] text-[#090C10]' : 'bg-[#090C10]/90 text-[#FACC15] border border-[#FACC15]/40'} tabular-nums">
+                                            ${dm.scoreOverall.toFixed(1)}
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8]">${escapeHtml(bike.brand)}</div>
+                                        <h4 class="font-racing text-2xl font-black uppercase text-white leading-tight">${escapeHtml(bike.model)}</h4>
+                                        <div class="text-xs text-[#94A3B8] font-semibold mt-0.5">${escapeHtml(priceStr)}</div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2 text-xs">
+                                        <div class="rounded-lg bg-[#12161F] p-2.5 border ${wWin ? 'border-[#22C55E]/60' : 'border-white/[0.06]'}">
+                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">Hmotnost</div>
+                                            <div class="font-racing text-lg font-black ${wWin ? 'text-[#22C55E]' : 'text-white'} tabular-nums">${dm.weightKg ? dm.weightKg.toFixed(1) + ' kg' : '—'}${dm.weightSavedKg > 0 ? ` <span class="text-[10px] text-[#38BDF8]">(-${dm.weightSavedKg} kg)</span>` : ''}</div>
+                                        </div>
+                                        <div class="rounded-lg bg-[#12161F] p-2.5 border ${tWin ? 'border-[#22C55E]/60' : 'border-white/[0.06]'}">
+                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">Motor / Moment</div>
+                                            <div class="font-racing text-lg font-black ${tWin ? 'text-[#22C55E]' : 'text-white'} tabular-nums">${bike.motorNm ? bike.motorNm + ' Nm' : '—'}${bike.motorW ? ` <span class="text-[11px] font-bold text-[#94A3B8]">/ ${bike.motorW} W</span>` : ''}</div>
+                                            <div class="text-[10px] text-[#94A3B8] truncate">${escapeHtml(bike.motorName || '')}</div>
+                                        </div>
+                                        <div class="rounded-lg bg-[#12161F] p-2.5 border ${bWin ? 'border-[#22C55E]/60' : 'border-white/[0.06]'}">
+                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">Baterie (bez ext.)</div>
+                                            <div class="font-racing text-lg font-black ${bWin ? 'text-[#22C55E]' : 'text-white'} tabular-nums">${bike.batteryWh ? bike.batteryWh + ' Wh' : '—'}</div>
+                                        </div>
+                                        <div class="rounded-lg bg-[#12161F] p-2.5 border border-white/[0.06]">
+                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">Zdvihy (P / Z)</div>
+                                            <div class="font-racing text-lg font-black text-white tabular-nums">${escapeHtml(travelStr)}</div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1.5 pt-1">
+                                        ${[
+                                            { l: 'Výjezdy', v: dm.scoreClimbing },
+                                            { l: 'Obratnost', v: dm.scoreHandling },
+                                            { l: 'Nad 25 km/h', v: dm.scoreOver25 },
+                                            { l: 'Závodní dojezd', v: dm.scoreRaceRange }
+                                        ].map(sc => `
+                                            <div class="flex items-center gap-2 text-[11px]">
+                                                <span class="text-[#94A3B8] w-24 shrink-0">${sc.l}</span>
+                                                <div class="flex-1 h-1.5 rounded-full bg-[#12161F] overflow-hidden"><div class="h-full rounded-full ${getEmtbScoreBarColor(sc.v)}" style="width:${Math.min(100, sc.v * 10)}%"></div></div>
+                                                <span class="font-racing text-sm font-extrabold text-white w-7 text-right tabular-nums">${sc.v.toFixed(1)}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                    <div class="pt-2 border-t border-white/[0.07]">
+                                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#FACC15] mb-1">TOP jezdci Tours na tomto modelu</div>
+                                        ${topRiders.length
+                                            ? topRiders.map(tr => `<div class="text-[11px] text-slate-200 flex items-center justify-between py-0.5"><span class="truncate">${tr.rank}. ${escapeHtml(tr.rider.name)}</span><span class="font-racing font-bold text-[#FACC15] tabular-nums ml-2">${tr.pts} b.</span></div>`).join('')
+                                            : '<div class="text-[11px] text-[#64748B] italic">Zatím bez bodovaných jezdců</div>'}
+                                    </div>
+                                </div>
+                                <div class="p-3 bg-[#12161F] border-t border-white/[0.07] flex items-center gap-2">
+                                    <button type="button" onclick="closeEmtbCompareModal(); navigateToEmtbDetail('${escapeHtml(bike.slug || bike.id)}')" class="flex-1 py-2 px-3 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition">
+                                        Otevřít recenzi
+                                    </button>
+                                    <button type="button" onclick="toggleEmtbCompare('${escapeHtml(bike.id)}'); if(selectedEmtbCompareIds.length>=2){openEmtbCompareModal();}else{closeEmtbCompareModal();}" class="py-2 px-2.5 rounded-lg bg-[#090C10] hover:bg-red-500/20 text-slate-400 hover:text-red-300 border border-white/10 text-xs font-bold transition" title="Odebrat ze srovnání">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function closeEmtbCompareModal() {
+            const modal = document.getElementById('emtb-compare-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        // --- 7) Admin Firebase Capacity Meter, Backup Reminder & Social PNG Card Generator ---
+        function estimateMainDocByteBreakdown() {
+            const safeSize = (obj) => {
+                try { return new Blob([JSON.stringify(obj || null)]).size; } catch (e) { return 0; }
+            };
+            const newsBytes = safeSize({ newsItems, aiNewsDrafts, homeHeroConfig, newsTickerConfig });
+            const partnersBytes = safeSize({ webPartners, projectPartners });
+            const ridersBytes = safeSize({ teams, riders, raceResults, virtualRaceResults, calendar });
+            const emtbInlineBytes = (typeof emtbStorageMeta !== 'undefined' && emtbStorageMeta.mode === 'sharded')
+                ? 4096
+                : safeSize(emtbModels);
+            const miscBytes = safeSize({ headerConfig, footerConfig, backgroundConfig, seoDomainConfig, pdfRegistrationConfig, motorSpecs, brandFlags });
+            const total = newsBytes + partnersBytes + ridersBytes + emtbInlineBytes + miscBytes;
+            return { total, newsBytes, partnersBytes, ridersBytes, emtbInlineBytes, miscBytes };
+        }
+
+        function updateAdminBackupStatusUI() {
+            const textEl = document.getElementById('admin-backup-status-text');
+            const pillEl = document.getElementById('admin-backup-reminder-pill');
+            if (!textEl || !pillEl) return;
+            let lastTs = 0;
+            try { lastTs = Number(localStorage.getItem('ce_emtb_last_json_backup_ts')) || 0; } catch (e) { lastTs = 0; }
+            if (!lastTs) {
+                textEl.textContent = 'Záloha JSON: doporučujeme stáhnout';
+                pillEl.className = 'w-full lg:w-auto px-3 py-2 rounded-xl border border-amber-400/40 bg-amber-500/10 text-[11px] font-bold text-amber-200 flex items-center justify-between lg:justify-start gap-2';
+                return;
+            }
+            const days = Math.floor((Date.now() - lastTs) / 86400000);
+            const dateStr = new Date(lastTs).toLocaleDateString('cs-CZ');
+            if (days >= 7) {
+                textEl.textContent = `Záloha JSON stará ${days} dní (${dateStr})`;
+                pillEl.className = 'w-full lg:w-auto px-3 py-2 rounded-xl border border-amber-400/45 bg-amber-500/15 text-[11px] font-bold text-amber-200 flex items-center justify-between lg:justify-start gap-2';
+            } else {
+                textEl.textContent = `Poslední záloha JSON: ${dateStr}`;
+                pillEl.className = 'w-full lg:w-auto px-3 py-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-[11px] font-bold text-emerald-300 flex items-center justify-between lg:justify-start gap-2';
+            }
+        }
+
+        function updateAdminFirebaseUsageMeter() {
+            const bar = document.getElementById('admin-firebase-usage-bar');
+            const label = document.getElementById('admin-firebase-usage-label');
+            const breakdown = document.getElementById('admin-firebase-usage-breakdown');
+            updateAdminBackupStatusUI();
+            if (!bar || !label) return;
+            const info = estimateMainDocByteBreakdown();
+            const kb = Math.round(info.total / 1024);
+            const pct = Math.min(100, Math.round((info.total / 1024000) * 100));
+            label.textContent = `${kb} KB / 1 000 KB (${pct} %)`;
+            bar.style.width = `${Math.max(3, pct)}%`;
+            if (pct >= 85) {
+                bar.className = 'h-full rounded-full bg-red-500 transition-all duration-300';
+                label.className = 'font-racing text-sm font-extrabold text-red-400 tabular-nums';
+            } else if (pct >= 65) {
+                bar.className = 'h-full rounded-full bg-amber-400 transition-all duration-300';
+                label.className = 'font-racing text-sm font-extrabold text-amber-400 tabular-nums';
+            } else {
+                bar.className = 'h-full rounded-full bg-emerald-400 transition-all duration-300';
+                label.className = 'font-racing text-sm font-extrabold text-emerald-400 tabular-nums';
+            }
+            if (breakdown) {
+                const emtbNote = (typeof emtbStorageMeta !== 'undefined' && emtbStorageMeta.mode === 'sharded')
+                    ? `e-MTB: sharded (${emtbStorageMeta.shardCount} bloky)`
+                    : `e-MTB: ${Math.round(info.emtbInlineBytes / 1024)} KB`;
+                breakdown.innerHTML = `
+                    <span>News: <strong class="text-slate-200">${Math.round(info.newsBytes / 1024)} KB</strong></span>
+                    <span>Partneři: <strong class="text-slate-200">${Math.round(info.partnersBytes / 1024)} KB</strong></span>
+                    <span>Jezdci &amp; výsledky: <strong class="text-slate-200">${Math.round(info.ridersBytes / 1024)} KB</strong></span>
+                    <span>${emtbNote}</span>
+                `;
+            }
+        }
+
+        function openAdminSocialCardModal() {
+            const modal = document.getElementById('admin-social-card-modal');
+            const raceSel = document.getElementById('social-card-race-select');
+            if (!modal) return;
+            if (raceSel) {
+                const sorted = getSortedCalendarForPublic(calendar);
+                raceSel.innerHTML = sorted.map(x => `<option value="${escapeHtml(x.race.id)}">#${String(x.roundNumber).padStart(2, '0')} ${escapeHtml(x.race.name)} (${escapeHtml(x.race.date)})</option>`).join('');
+                const nextR = sorted.find(x => !x.isPast) || sorted[0];
+                if (nextR) raceSel.value = nextR.race.id;
+            }
+            modal.classList.remove('hidden');
+            renderAdminSocialCardCanvas();
+        }
+
+        function closeAdminSocialCardModal() {
+            const modal = document.getElementById('admin-social-card-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function renderAdminSocialCardCanvas() {
+            const canvas = document.getElementById('admin-social-card-canvas');
+            const tmpl = (document.getElementById('social-card-template-select')?.value) || 'top5_tours';
+            const fmt = (document.getElementById('social-card-format-select')?.value) || 'portrait';
+            const raceWrap = document.getElementById('social-card-race-picker-wrap');
+            const raceId = document.getElementById('social-card-race-select')?.value || '';
+            const customSub = (document.getElementById('social-card-subtitle-input')?.value || '').trim();
+            if (!canvas) return;
+            if (raceWrap) raceWrap.classList.toggle('hidden', tmpl !== 'next_race' && tmpl !== 'race_podium');
+
+            const W = fmt === 'landscape' ? 1200 : 1080;
+            const H = fmt === 'landscape' ? 630 : 1350;
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            const isVirtualMode = (tmpl === 'top5_virtual');
+            const accent = isVirtualMode ? '#38BDF8' : '#FACC15';
+
+            // Background Carbon Gradient + Racing Glow
+            const bg = ctx.createLinearGradient(0, 0, W, H);
+            bg.addColorStop(0, '#0B1018');
+            bg.addColorStop(0.55, '#090C10');
+            bg.addColorStop(1, '#111827');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            const glow = ctx.createRadialGradient(W * 0.82, H * 0.14, 20, W * 0.82, H * 0.14, W * 0.55);
+            glow.addColorStop(0, isVirtualMode ? 'rgba(56,189,248,0.22)' : 'rgba(250,204,21,0.20)');
+            glow.addColorStop(1, 'rgba(9,12,16,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, W, H);
+
+            // Top racing stripe
+            ctx.fillStyle = accent;
+            ctx.fillRect(0, 0, W, 12);
+
+            const pad = fmt === 'landscape' ? 54 : 72;
+            ctx.fillStyle = accent;
+            ctx.font = `800 ${fmt === 'landscape' ? 22 : 28}px "Barlow Condensed", Inter, sans-serif`;
+            ctx.fillText('⚡ CENTRAL EUROPE E-MTB TOUR 2027', pad, fmt === 'landscape' ? 62 : 90);
+
+            const drawRoundedRect = (x, y, w, h, r, fill, stroke) => {
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, r);
+                if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+            };
+
+            let heading = 'PRŮBĚŽNÉ POŘADÍ TOP 5';
+            let subline = customSub || (isVirtualMode ? 'VIRTUÁLNÍ SÉRIE ROUVY • SEZÓNA 2027' : 'OFICIÁLNÍ SÉRIE TOURS • SEZÓNA 2027');
+
+            if (tmpl === 'top5_tours' || tmpl === 'top5_virtual') {
+                let list = [];
+                if (isVirtualMode) {
+                    const vr = calculateVirtualRiderTotals();
+                    list = Object.values((vr && vr.stats) || {})
+                        .filter(x => x && x.rider && (x.totalYellow || 0) > 0)
+                        .sort((a, b) => compareVirtualStandings(a, b))
+                        .slice(0, 5)
+                        .map(x => ({ name: x.rider.name, team: x.rider.team || 'Jednotlivec', pts: x.totalYellow || 0 }));
+                } else {
+                    const tr = calculateRiderTotals();
+                    list = (Array.isArray(riders) ? riders : [])
+                        .filter(r => isRiderActiveInLeaderboard(r))
+                        .map(r => ({ name: r.name, team: r.team || 'Jednotlivec', pts: (tr[r.id] || {}).totalYellow || 0 }))
+                        .filter(x => x.pts > 0)
+                        .sort((a, b) => b.pts - a.pts)
+                        .slice(0, 5);
+                }
+
+                ctx.fillStyle = '#F8FAFC';
+                ctx.font = `900 ${fmt === 'landscape' ? 52 : 74}px "Barlow Condensed", Inter, sans-serif`;
+                ctx.fillText(heading, pad, fmt === 'landscape' ? 122 : 178);
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = `700 ${fmt === 'landscape' ? 20 : 26}px Inter, sans-serif`;
+                ctx.fillText(subline, pad, fmt === 'landscape' ? 156 : 222);
+
+                const startY = fmt === 'landscape' ? 185 : 285;
+                const rowH = fmt === 'landscape' ? 68 : 148;
+                const gapY = fmt === 'landscape' ? 10 : 22;
+                list.forEach((row, idx) => {
+                    const y = startY + idx * (rowH + gapY);
+                    drawRoundedRect(pad, y, W - pad * 2, rowH, 18, idx === 0 ? (isVirtualMode ? 'rgba(56,189,248,0.14)' : 'rgba(250,204,21,0.14)') : '#12161F', idx === 0 ? accent : 'rgba(255,255,255,0.10)');
+                    ctx.fillStyle = idx === 0 ? accent : (idx === 1 ? '#CBD5E1' : (idx === 2 ? '#F59E0B' : '#64748B'));
+                    ctx.font = `900 ${fmt === 'landscape' ? 36 : 56}px "Barlow Condensed", sans-serif`;
+                    ctx.fillText(`${idx + 1}.`, pad + 26, y + rowH * 0.66);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = `800 ${fmt === 'landscape' ? 26 : 40}px Inter, sans-serif`;
+                    ctx.fillText(String(row.name || '').slice(0, 26), pad + (fmt === 'landscape' ? 92 : 120), y + rowH * (fmt === 'landscape' ? 0.46 : 0.45));
+
+                    ctx.fillStyle = '#94A3B8';
+                    ctx.font = `600 ${fmt === 'landscape' ? 16 : 24}px Inter, sans-serif`;
+                    ctx.fillText(String(row.team || '').slice(0, 32), pad + (fmt === 'landscape' ? 92 : 120), y + rowH * (fmt === 'landscape' ? 0.78 : 0.76));
+
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = accent;
+                    ctx.font = `900 ${fmt === 'landscape' ? 36 : 56}px "Barlow Condensed", sans-serif`;
+                    ctx.fillText(`${row.pts} b.`, W - pad - 28, y + rowH * 0.65);
+                    ctx.textAlign = 'left';
+                });
+            } else if (tmpl === 'next_race') {
+                const sorted = getSortedCalendarForPublic(calendar);
+                const entry = sorted.find(x => x.race && x.race.id === raceId) || sorted.find(x => !x.isPast) || sorted[0];
+                const r = entry ? entry.race : { name: 'Central Europe e-MTB Tour 2027', date: '2027-04-17', startTime: '09:30', location: 'Central Europe', params: '54 km / 1 350 m' };
+                const metrics = parseRaceTrackMetrics(r.params);
+
+                ctx.fillStyle = accent;
+                ctx.font = `800 ${fmt === 'landscape' ? 24 : 32}px "Barlow Condensed", sans-serif`;
+                ctx.fillText(`POZVÁNKA NA ZÁVOD • KOLO #${String(entry ? entry.roundNumber : 1).padStart(2, '0')}`, pad, fmt === 'landscape' ? 125 : 220);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `900 ${fmt === 'landscape' ? 58 : 88}px "Barlow Condensed", sans-serif`;
+                const titleWords = String(r.name || '').toUpperCase().split(' ');
+                let line1 = '', line2 = '';
+                titleWords.forEach(w => {
+                    if ((line1 + ' ' + w).trim().length <= 22) line1 = (line1 + ' ' + w).trim();
+                    else line2 = (line2 + ' ' + w).trim();
+                });
+                ctx.fillText(line1, pad, fmt === 'landscape' ? 195 : 320);
+                if (line2) ctx.fillText(line2.slice(0, 26), pad, fmt === 'landscape' ? 258 : 415);
+
+                const cardY = fmt === 'landscape' ? 295 : 510;
+                const cardH = fmt === 'landscape' ? 210 : 420;
+                drawRoundedRect(pad, cardY, W - pad * 2, cardH, 24, '#12161F', 'rgba(250,204,21,0.35)');
+
+                ctx.fillStyle = '#FACC15';
+                ctx.font = `800 ${fmt === 'landscape' ? 34 : 52}px "Barlow Condensed", sans-serif`;
+                ctx.fillText(`📅 ${formatCalendarDateDisplay(r.date)}  •  START ${r.startTime || '09:30'}`, pad + 36, cardY + (fmt === 'landscape' ? 68 : 115));
+
+                ctx.fillStyle = '#E2E8F0';
+                ctx.font = `700 ${fmt === 'landscape' ? 26 : 36}px Inter, sans-serif`;
+                ctx.fillText(`📍 ${r.location || 'Central Europe'}`, pad + 36, cardY + (fmt === 'landscape' ? 122 : 205));
+
+                ctx.fillStyle = '#38BDF8';
+                ctx.font = `800 ${fmt === 'landscape' ? 30 : 44}px "Barlow Condensed", sans-serif`;
+                ctx.fillText(`🚵 ${metrics.km || r.params || ''}   ${metrics.elev ? '•   ⛰ ' + metrics.elev : ''}`, pad + 36, cardY + (fmt === 'landscape' ? 174 : 295));
+
+                if (customSub) {
+                    ctx.fillStyle = '#94A3B8';
+                    ctx.font = `600 ${fmt === 'landscape' ? 20 : 28}px Inter, sans-serif`;
+                    ctx.fillText(customSub, pad + 36, cardY + (fmt === 'landscape' ? 200 : 365));
+                }
+            } else if (tmpl === 'race_podium') {
+                const sorted = getSortedCalendarForPublic(calendar);
+                const entry = sorted.find(x => x.race && x.race.id === raceId) || sorted[0];
+                const r = entry ? entry.race : { id: '', name: 'Závod 2027', date: '' };
+                const map = (r.isVirtual ? (virtualRaceResults && virtualRaceResults[r.id]) : (raceResults && raceResults[r.id])) || {};
+                const podium = Object.keys(map)
+                    .map(rid => {
+                        const riderObj = riders.find(x => x.id === rid);
+                        const rec = map[rid];
+                        const rank = Number(r.isVirtual ? rec.rank : rec.finish) || 999;
+                        return riderObj && rank >= 1 && rank <= 3 ? { rank, name: riderObj.name, team: riderObj.team || 'Jednotlivec', bike: riderObj.ebike || '' } : null;
+                    })
+                    .filter(Boolean)
+                    .sort((a, b) => a.rank - b.rank)
+                    .slice(0, 3);
+
+                ctx.fillStyle = '#FACC15';
+                ctx.font = `800 ${fmt === 'landscape' ? 24 : 30}px "Barlow Condensed", sans-serif`;
+                ctx.fillText(`VÝSLEDKY ZÁVODU • PÓDIUM TOP 3`, pad, fmt === 'landscape' ? 112 : 170);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `900 ${fmt === 'landscape' ? 46 : 64}px "Barlow Condensed", sans-serif`;
+                ctx.fillText(String(r.name || '').toUpperCase().slice(0, 30), pad, fmt === 'landscape' ? 166 : 246);
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = `600 ${fmt === 'landscape' ? 20 : 26}px Inter, sans-serif`;
+                ctx.fillText(customSub || `${formatCalendarDateDisplay(r.date)} • ${r.location || ''}`, pad, fmt === 'landscape' ? 198 : 290);
+
+                const startY = fmt === 'landscape' ? 228 : 370;
+                const rowH = fmt === 'landscape' ? 92 : 210;
+                const gapY = fmt === 'landscape' ? 14 : 28;
+                const medals = ['#FACC15', '#CBD5E1', '#F59E0B'];
+                if (!podium.length) {
+                    drawRoundedRect(pad, startY, W - pad * 2, 160, 20, '#12161F', 'rgba(255,255,255,0.12)');
+                    ctx.fillStyle = '#94A3B8';
+                    ctx.font = `700 28px Inter, sans-serif`;
+                    ctx.fillText('Pro vybraný závod zatím nejsou zapsány výsledky.', pad + 36, startY + 90);
+                } else {
+                    podium.forEach((p, idx) => {
+                        const y = startY + idx * (rowH + gapY);
+                        drawRoundedRect(pad, y, W - pad * 2, rowH, 20, idx === 0 ? 'rgba(250,204,21,0.14)' : '#12161F', medals[idx]);
+                        ctx.fillStyle = medals[idx];
+                        ctx.font = `900 ${fmt === 'landscape' ? 48 : 82}px "Barlow Condensed", sans-serif`;
+                        ctx.fillText(`${p.rank}.`, pad + 32, y + rowH * 0.66);
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = `800 ${fmt === 'landscape' ? 30 : 48}px Inter, sans-serif`;
+                        ctx.fillText(String(p.name || '').slice(0, 26), pad + (fmt === 'landscape' ? 110 : 150), y + rowH * 0.46);
+                        ctx.fillStyle = '#94A3B8';
+                        ctx.font = `600 ${fmt === 'landscape' ? 18 : 28}px Inter, sans-serif`;
+                        ctx.fillText(`${p.team}${p.bike ? ' • ' + p.bike : ''}`.slice(0, 38), pad + (fmt === 'landscape' ? 110 : 150), y + rowH * 0.78);
+                    });
+                }
+            }
+
+            // Footer watermark
+            ctx.fillStyle = 'rgba(255,255,255,0.08)';
+            ctx.fillRect(pad, H - (fmt === 'landscape' ? 56 : 92), W - pad * 2, 1.5);
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = `700 ${fmt === 'landscape' ? 18 : 24}px Inter, sans-serif`;
+            ctx.fillText('CEEMTBTOUR.EU  •  OFFICIAL PRO SERIES E-MTB MARATHON', pad, H - (fmt === 'landscape' ? 24 : 42));
+        }
+
+        function downloadAdminSocialCardPng() {
+            const canvas = document.getElementById('admin-social-card-canvas');
+            if (!canvas) return;
+            const tmpl = (document.getElementById('social-card-template-select')?.value) || 'card';
+            const link = document.createElement('a');
+            link.download = `ce-emtb-2027-${tmpl}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showProToast('PNG grafika pro sociální sítě byla stažena!', 'success');
+        }
+
+        // --- 8) Inline PWA Web App Manifest (single-file compatible) ---
+        function initInlinePwaManifest() {
+            try {
+                if (document.getElementById('ce-emtb-pwa-manifest')) return;
+                const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23090C10'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23FACC15' stroke-width='26'/%3E%3Cpath d='M288 76L128 288h112l-32 148 176-212H272l16-148z' fill='%23FACC15'/%3E%3C/svg%3E";
+                const manifest = {
+                    name: 'Central Europe e-MTB Tour 2027',
+                    short_name: 'e-MTB Tour 27',
+                    description: 'Oficiální portál Central Europe e-MTB Tour 2027 a virtuální série ROUVY.',
+                    start_url: window.location ? (window.location.pathname || './') : './',
+                    display: 'standalone',
+                    background_color: '#090C10',
+                    theme_color: '#090C10',
+                    icons: [
+                        { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const link = document.createElement('link');
+                link.id = 'ce-emtb-pwa-manifest';
+                link.rel = 'manifest';
+                link.href = URL.createObjectURL(blob);
+                document.head.appendChild(link);
+            } catch (e) { /* ignore */ }
+        }
+
         // Enable tap-to-expand for team rosters & sponsor rows on mobile/tablet touch screens
         document.addEventListener('click', function(e) {
             if (!e.target || typeof e.target.closest !== 'function') return;
@@ -29233,6 +30814,7 @@ Pravidla:
         });
 
         window.onload = function() {
+            initInlinePwaManifest();
             setTimeout(() => {
                 applySeoAndDomainConfig();
                 updateHeroVideoPlayer();
@@ -29272,7 +30854,8 @@ Pravidla:
                 if (typeof renderHomeTop5Widget === 'function') renderHomeTop5Widget();
                 if (typeof updateActiveProNavUI === 'function') updateActiveProNavUI();
                 if (typeof syncRegistrationAccordionForViewport === 'function') syncRegistrationAccordionForViewport();
-                applyEmtbHashRoute();
+                if (typeof updateAdminFirebaseUsageMeter === 'function') updateAdminFirebaseUsageMeter();
+                applyGlobalHashRoute();
                 checkAndRunScheduledEmtbPriceWatch();
             }, 300);
         };
