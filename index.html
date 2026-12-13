@@ -1321,6 +1321,7 @@
             </div>
 
             <div id="public-partners-content" class="space-y-6"></div>
+            <div id="public-partners-mediakit-cta" class="hidden"></div>
         </section>
 
         <!-- VIEW: PUBLIC -->
@@ -2114,6 +2115,9 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Live Widget: Souboj značek & motorů 2027 (Toggled ON/OFF in Admin) -->
+                <div id="home-brand-motor-battle-section" class="hidden pro-panel p-4 sm:p-5 space-y-4 border-t-2 border-t-[#EC4899]/70"></div>
 
                 <!-- Extra Pinned Container (kept for compatibility if multiple pinned items exist) -->
                 <div id="public-news-featured-wrap" class="hidden space-y-3">
@@ -3474,6 +3478,186 @@
                                     <span>2. Ostatní partneři &amp; podporovatelé projektu (řazeni postupně pod generálním partnerem)</span>
                                 </div>
                                 <div id="admin-project-partners-supporters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sponsor Monetization, Media Kit 2027 & Brand Battle Module (4 Independent ON/OFF Toggles) -->
+                    <div id="admin-sponsor-monetization-panel" class="pt-6 mt-4 border-t-2 border-emerald-400/25 space-y-5">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <h4 class="text-base sm:text-lg font-black text-white flex items-center gap-2.5">
+                                    <i class="fa-solid fa-sack-dollar text-emerald-400"></i>
+                                    Akvizice sponzorů, Media Kit 2027 &amp; Souboj značek (vše jednotlivě ZAP / VYP)
+                                </h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Každou ze 4 obchodních funkcí pro přilákání výrobců e-biků a sponzorů můžete nezávisle <strong class="text-white">aktivovat nebo deaktivovat</strong>. Veškerá nastavení se ukládají do Firebase i JSON zálohy.
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                                <button type="button" onclick="openMediaKitModal()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 font-black rounded-xl text-xs transition inline-flex items-center gap-2">
+                                    <i class="fa-solid fa-eye"></i> Náhled Media Kitu
+                                </button>
+                                <button type="button" onclick="downloadMediaKitPdf()" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs transition inline-flex items-center gap-2 shadow">
+                                    <i class="fa-solid fa-file-pdf"></i> Stáhnout PDF nabídku
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 4 Master ON/OFF Toggle Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <!-- Toggle 1: e-MTB Partner / Demo / Free Slot -->
+                            <div class="rounded-2xl bg-[#0f172a] border border-slate-800 p-4 flex flex-col justify-between gap-3">
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                                        <span class="text-xs font-black text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-bicycle text-amber-400"></i> 1. e-MTB: Testovací jízda + „Volná pozice“
+                                        </span>
+                                        <span id="admin-sm-status-emtb" class="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Aktivní</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                                        Na kartách i v detailu e-biků zobrazuje proklik <strong class="text-slate-200">„Domluvit testovací jízdu / Kde koupit“</strong> a u modelů bez partnera decentní štítek <strong class="text-amber-300">„Volná pozice: Oficiální partner modelu / Demo jízdy →“</strong>.
+                                    </p>
+                                </div>
+                                <button type="button" id="btn-sm-toggle-emtb" onclick="toggleSponsorMonetizationFlag('emtbPartnerSlotEnabled')" class="w-full py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition inline-flex items-center justify-center gap-2 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40">
+                                    <i class="fa-solid fa-power-off"></i> Deaktivovat funkci
+                                </button>
+                            </div>
+
+                            <!-- Toggle 2: Live Brand & Motor Battle 2027 on News Homepage -->
+                            <div class="rounded-2xl bg-[#0f172a] border border-slate-800 p-4 flex flex-col justify-between gap-3">
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                                        <span class="text-xs font-black text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-trophy text-pink-400"></i> 2. Homepage: „Souboj značek &amp; motorů 2027“
+                                        </span>
+                                        <span id="admin-sm-status-battle" class="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Aktivní</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                                        Živý blok v sekci <strong class="text-slate-200">News</strong> ukazující <strong class="text-white">TOP 5 značek kol</strong> a <strong class="text-white">TOP 3 motory</strong> sezóny s přímým proklikem do katalogu e-MTB (vytváří rivalitu mezi značkami).
+                                    </p>
+                                </div>
+                                <button type="button" id="btn-sm-toggle-battle" onclick="toggleSponsorMonetizationFlag('brandMotorBattleEnabled')" class="w-full py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition inline-flex items-center justify-center gap-2 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40">
+                                    <i class="fa-solid fa-power-off"></i> Deaktivovat funkci
+                                </button>
+                            </div>
+
+                            <!-- Toggle 3: Pro partnery & Media Kit 2027 + PDF -->
+                            <div class="rounded-2xl bg-[#0f172a] border border-slate-800 p-4 flex flex-col justify-between gap-3">
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                                        <span class="text-xs font-black text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-file-pdf text-sky-400"></i> 3. Sekce „Pro partnery &amp; Media Kit 2027“ (PDF)
+                                        </span>
+                                        <span id="admin-sm-status-mediakit" class="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Aktivní</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                                        Zobrazí obchodní pozvánku pro partnery v sekci <strong class="text-slate-200">Partneři</strong> a v patičce webu s 3 balíčky (Patron 1 závodu, Partner dresu/ROUVY Live, Generální partner) a generátorem PDF nabídky.
+                                    </p>
+                                </div>
+                                <button type="button" id="btn-sm-toggle-mediakit" onclick="toggleSponsorMonetizationFlag('mediaKitSectionEnabled')" class="w-full py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition inline-flex items-center justify-center gap-2 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40">
+                                    <i class="fa-solid fa-power-off"></i> Deaktivovat funkci
+                                </button>
+                            </div>
+
+                            <!-- Toggle 4: Presenter Badge in YouTube Live + PNG Graphics -->
+                            <div class="rounded-2xl bg-[#0f172a] border border-slate-800 p-4 flex flex-col justify-between gap-3">
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                                        <span class="text-xs font-black text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-tower-broadcast text-red-400"></i> 4. Badge „Přenos / Výsledky přináší“ (Live + PNG)
+                                        </span>
+                                        <span id="admin-sm-status-presenter" class="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Aktivní</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                                        Zobrazí sponzorský štítek <strong class="text-amber-300">„Přenos &amp; Výsledky přináší [Partner]“</strong> přímo v YouTube Live okně i na každé stažené PNG grafice pro Instagram/Facebook.
+                                    </p>
+                                </div>
+                                <button type="button" id="btn-sm-toggle-presenter" onclick="toggleSponsorMonetizationFlag('presenterBadgeEnabled')" class="w-full py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition inline-flex items-center justify-center gap-2 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40">
+                                    <i class="fa-solid fa-power-off"></i> Deaktivovat funkci
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Configuration: Presenter Partner & Media Kit Details -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <!-- Left: Presenter Badge + Media Kit Contact & Prices -->
+                            <div class="rounded-2xl bg-[#0f172a] border border-slate-800 p-4 space-y-3">
+                                <h5 class="text-xs font-black uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-sliders"></i> Nastavení Media Kitu 2027 &amp; Partnera přenosu
+                                </h5>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Text štítku (Live + PNG)</label>
+                                        <input type="text" id="admin-sm-presenter-label" placeholder="Přenos &amp; Výsledky přináší" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-amber-400 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Název partnera (prázdné = 1. Generální partner)</label>
+                                        <input type="text" id="admin-sm-presenter-name" placeholder="Automaticky z Generálního partnera" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-amber-400 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Web partnera přenosu (volitelné)</label>
+                                        <input type="url" id="admin-sm-presenter-url" placeholder="https://..." class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-medium focus:border-amber-400 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Kontaktní e-mail v Media Kitu</label>
+                                        <input type="email" id="admin-sm-mk-email" placeholder="info@ceemtbtour.eu" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-amber-400 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Telefon v Media Kitu (volitelné)</label>
+                                        <input type="text" id="admin-sm-mk-phone" placeholder="+420 ..." class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-medium focus:border-amber-400 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Cena: Patron 1 závodu</label>
+                                        <input type="text" id="admin-sm-price-stage" placeholder="29 000 Kč / 1 190 €" class="w-full bg-slate-800 border border-slate-700 text-emerald-300 rounded-xl p-2 text-xs font-bold focus:border-amber-400 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Cena: Partner dresu / ROUVY Live</label>
+                                        <input type="text" id="admin-sm-price-jersey" placeholder="65 000 Kč / 2 650 €" class="w-full bg-slate-800 border border-slate-700 text-sky-300 rounded-xl p-2 text-xs font-bold focus:border-amber-400 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Cena: Generální partner sezóny</label>
+                                        <input type="text" id="admin-sm-price-general" placeholder="149 000 Kč / 5 990 €" class="w-full bg-slate-800 border border-slate-700 text-amber-300 rounded-xl p-2 text-xs font-bold focus:border-amber-400 outline-none">
+                                    </div>
+                                </div>
+                                <button type="button" onclick="saveAdminSponsorMonetizationDetails()" class="w-full py-2.5 px-4 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider transition shadow inline-flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-floppy-disk"></i> Uložit nastavení Media Kitu &amp; štítku
+                                </button>
+                            </div>
+
+                            <!-- Right: Per-Model Official Partner / Demo Ride Assignment -->
+                            <div class="rounded-2xl bg-[#0f172a] border border-slate-800 p-4 space-y-3">
+                                <h5 class="text-xs font-black uppercase tracking-wider text-sky-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-store"></i> Přiřadit oficiálního partnera / Demo jízdy k modelu e-MTB
+                                </h5>
+                                <p class="text-[11px] text-slate-400 leading-snug">
+                                    Modely bez přiřazeného partnera automaticky zobrazují štítek <strong class="text-amber-300">„Volná pozice: Oficiální partner modelu“</strong>. Jakmile se prodejce/výrobce ozve, přiřaďte mu model zde:
+                                </p>
+                                <div class="space-y-2.5">
+                                    <div>
+                                        <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Model e-MTB z katalogu</label>
+                                        <select id="admin-sm-bike-select" onchange="loadSelectedBikePartnerIntoForm()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-sky-400 outline-none"></select>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <div>
+                                            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Název oficiálního partnera / prodejce</label>
+                                            <input type="text" id="admin-sm-bike-partner-name" placeholder="např. Koloshop / Canyon CZ" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-sky-400 outline-none">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">URL pro testovací jízdu / e-shop</label>
+                                            <input type="url" id="admin-sm-bike-partner-url" placeholder="https://..." class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-medium focus:border-sky-400 outline-none">
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" onclick="saveSelectedBikePartner()" class="flex-1 py-2.5 px-3 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-1.5">
+                                            <i class="fa-solid fa-check"></i> Přiřadit partnera k modelu
+                                        </button>
+                                        <button type="button" onclick="clearSelectedBikePartner()" class="py-2.5 px-3 bg-slate-800 hover:bg-red-500/20 text-slate-300 hover:text-red-300 border border-slate-700 rounded-xl text-xs font-bold transition" title="Uvolnit pozici zpět na Volná pozice">
+                                            Uvolnit
+                                        </button>
+                                    </div>
+                                    <div id="admin-sm-assigned-bikes-list" class="text-[11px] text-slate-400 pt-1"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -6220,8 +6404,13 @@
                     <a href="#" onclick="handleAdminNavClick(); return false;" class="hover:text-[#FACC15] transition">Administrace</a>
                 </div>
 
-                <div id="site-footer-copyright" class="text-[11px] text-[#64748B] font-medium">
-                    &copy; 2027 Central Europe e-MTB Tour. Všechna práva vyhrazena.
+                <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3">
+                    <button type="button" id="footer-mediakit-btn" onclick="openMediaKitModal()" class="hidden px-3 py-1.5 rounded-lg bg-[#FACC15]/10 hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 text-[11px] font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-handshake"></i> Pro partnery &amp; Media Kit 2027
+                    </button>
+                    <div id="site-footer-copyright" class="text-[11px] text-[#64748B] font-medium">
+                        &copy; 2027 Central Europe e-MTB Tour. Všechna práva vyhrazena.
+                    </div>
                 </div>
             </div>
         </footer>
@@ -6390,6 +6579,40 @@
             <div class="relative w-full rounded-xl sm:rounded-2xl overflow-hidden bg-black shadow-xl" style="padding-bottom: 56.25%; height: 0;">
                 <iframe id="race-video-modal-iframe" src="" class="absolute top-0 left-0 w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
+        </div>
+    </div>
+
+    <!-- Pro partnery & Media Kit 2027 Modal (with PDF Proposal Generator) -->
+    <div id="media-kit-modal" onclick="if(event.target===this) closeMediaKitModal()" class="fixed inset-0 bg-[#090C10]/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-2.5 sm:p-4">
+        <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#FACC15]/30 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
+                <div class="space-y-1">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">
+                        <i class="fa-solid fa-handshake"></i> Official Sponsorship &amp; Demo Zones 2027
+                    </span>
+                    <h3 class="font-racing text-2xl sm:text-4xl font-black uppercase tracking-wide text-white leading-none">Pro partnery &amp; Media Kit 2027</h3>
+                    <p id="media-kit-reach-subtitle" class="text-xs sm:text-sm text-[#94A3B8] max-w-2xl leading-relaxed"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="downloadMediaKitPdf()" class="px-4 py-2.5 rounded-xl bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shadow-lg whitespace-nowrap">
+                        <i class="fa-solid fa-file-pdf"></i> Stáhnout nabídku v PDF
+                    </button>
+                    <button type="button" onclick="closeMediaKitModal()" class="px-3 py-2.5 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-xl text-xs font-black transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="media-kit-context-banner" class="hidden rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/40 px-4 py-3 text-xs text-amber-200 font-semibold flex items-center justify-between gap-2 flex-wrap"></div>
+
+            <!-- Live Championship KPI Strip -->
+            <div id="media-kit-kpi-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+            <!-- 3 Sponsorship Packages -->
+            <div id="media-kit-packages-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+
+            <!-- Contact & Quick Inquiry Bar -->
+            <div id="media-kit-contact-bar" class="rounded-xl bg-[#090C10] border border-white/[0.08] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3"></div>
         </div>
     </div>
 
@@ -9371,6 +9594,25 @@
             showChat: false
         };
         let heroLiveStreamConfig = JSON.parse(JSON.stringify(defaultHeroLiveStreamConfig));
+        const defaultSponsorMonetizationConfig = {
+            emtbPartnerSlotEnabled: true,
+            modelPartners: {},
+            brandMotorBattleEnabled: true,
+            mediaKitSectionEnabled: true,
+            mediaKitContactEmail: 'info@ceemtbtour.eu',
+            mediaKitContactPhone: '',
+            mediaKitReachSummary: '3 země (CZ • SK • PL) • 13 závodů (10 Tours + 3 ROUVY) • Živé přenosy YouTube Live • Katalog závodních e-MTB speciálů',
+            mediaKitPrices: {
+                stage_patron: '29 000 Kč / 1 190 €',
+                jersey_live: '65 000 Kč / 2 650 €',
+                general_partner: '149 000 Kč / 5 990 €'
+            },
+            presenterBadgeEnabled: true,
+            presenterLabel: 'Přenos & Výsledky přináší',
+            presenterPartnerName: '',
+            presenterPartnerUrl: ''
+        };
+        let sponsorMonetizationConfig = JSON.parse(JSON.stringify(defaultSponsorMonetizationConfig));
         const AI_NEWS_LOCAL_KEY_STORAGE = 'ce_emtb_ai_news_gemini_key';
         const defaultAiNewsConfig = {
             model: 'gemini-3.8-flash',
@@ -9890,6 +10132,19 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             ...data.heroLiveStreamConfig
                         };
                     }
+                    if (data.sponsorMonetizationConfig && typeof data.sponsorMonetizationConfig === 'object') {
+                        sponsorMonetizationConfig = {
+                            ...JSON.parse(JSON.stringify(defaultSponsorMonetizationConfig)),
+                            ...data.sponsorMonetizationConfig,
+                            mediaKitPrices: {
+                                ...defaultSponsorMonetizationConfig.mediaKitPrices,
+                                ...(data.sponsorMonetizationConfig.mediaKitPrices && typeof data.sponsorMonetizationConfig.mediaKitPrices === 'object' ? data.sponsorMonetizationConfig.mediaKitPrices : {})
+                            },
+                            modelPartners: (data.sponsorMonetizationConfig.modelPartners && typeof data.sponsorMonetizationConfig.modelPartners === 'object')
+                                ? data.sponsorMonetizationConfig.modelPartners
+                                : {}
+                        };
+                    }
                     if (data.aiNewsConfig && typeof data.aiNewsConfig === 'object') {
                         aiNewsConfig = {
                             ...JSON.parse(JSON.stringify(defaultAiNewsConfig)),
@@ -9966,6 +10221,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
                 if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
                 if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
+                if (typeof renderAllSponsorMonetizationUI === 'function') renderAllSponsorMonetizationUI();
                 if (typeof updateAdminFirebaseUsageMeter === 'function') updateAdminFirebaseUsageMeter();
                 if (typeof resolvePendingPortalDeepLink === 'function') resolvePendingPortalDeepLink();
                 if (!document.getElementById('view-admin').classList.contains('hidden')) {
@@ -9987,6 +10243,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (!isEditingIn('admin-sponsors-riders-grid')) renderAdminSponsorsRiders();
                     renderAdminWebPartnersGrid();
                     if (!isEditingIn('admin-project-partners-module') && typeof renderAdminProjectPartnersPanel === 'function') renderAdminProjectPartnersPanel();
+                    if (!isEditingIn('admin-sponsor-monetization-panel') && typeof renderAdminSponsorMonetizationPanel === 'function') renderAdminSponsorMonetizationPanel();
                     if (!isEditingIn('admin-sub-header')) renderAdminHeaderEditor();
                     if (!isEditingIn('admin-sub-footer')) renderAdminFooterEditor();
                     if (!isEditingIn('admin-sub-background')) renderAdminBackgroundEditor();
@@ -10038,6 +10295,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             newsTickerConfig = JSON.parse(JSON.stringify(defaultNewsTickerConfig));
             homeHeroConfig = JSON.parse(JSON.stringify(defaultHomeHeroConfig));
             heroLiveStreamConfig = JSON.parse(JSON.stringify(defaultHeroLiveStreamConfig));
+            sponsorMonetizationConfig = JSON.parse(JSON.stringify(defaultSponsorMonetizationConfig));
             aiNewsConfig = JSON.parse(JSON.stringify(defaultAiNewsConfig));
             aiNewsDrafts = [];
             seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
@@ -10253,6 +10511,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     newsTickerConfig,
                     homeHeroConfig,
                     heroLiveStreamConfig,
+                    sponsorMonetizationConfig,
                     aiNewsConfig,
                     aiNewsDrafts,
                     seoDomainConfig,
@@ -10535,6 +10794,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderAdminWebPartnersGrid();
                 if (typeof renderAdminProjectPartnersPanel === 'function') {
                     renderAdminProjectPartnersPanel();
+                }
+                if (typeof renderAdminSponsorMonetizationPanel === 'function') {
+                    renderAdminSponsorMonetizationPanel();
                 }
                 renderAdminBrandFlagsTable();
                 renderAdminHeaderEditor();
@@ -26378,6 +26640,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                         ${topTour.totalMatched > 1 ? `<span class="px-1.5 py-0.5 rounded bg-[#FACC15]/20 text-[#FACC15] text-[10px] font-extrabold shrink-0">${escapeHtml(t('emtb_top_riders_more_count', { count: Math.min(topTour.totalMatched, 5) - 1 }))}</span>` : ''}
                                     </button>
                                 ` : ''}
+                                ${typeof buildEmtbPartnerSlotHtml === 'function' ? buildEmtbPartnerSlotHtml(bike, true) : ''}
                             </div>
                         </div>
 
@@ -27091,6 +27354,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                                     <i class="fa-solid fa-arrow-up-right-from-square shrink-0"></i>
                                 </a>
                             ` : ''}
+
+                            ${typeof buildEmtbPartnerSlotHtml === 'function' ? buildEmtbPartnerSlotHtml(bike, false) : ''}
 
                             <div class="grid grid-cols-2 gap-2.5">
                                 <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
@@ -29445,7 +29710,7 @@ Pravidla:
         }
 
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersRemoveBlackBg, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, newsTickerConfig, homeHeroConfig, heroLiveStreamConfig, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
+            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersRemoveBlackBg, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, newsTickerConfig, homeHeroConfig, heroLiveStreamConfig, sponsorMonetizationConfig, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -29564,6 +29829,19 @@ Pravidla:
                             ...data.heroLiveStreamConfig
                         };
                     }
+                    if (data.sponsorMonetizationConfig && typeof data.sponsorMonetizationConfig === 'object') {
+                        sponsorMonetizationConfig = {
+                            ...JSON.parse(JSON.stringify(defaultSponsorMonetizationConfig)),
+                            ...data.sponsorMonetizationConfig,
+                            mediaKitPrices: {
+                                ...defaultSponsorMonetizationConfig.mediaKitPrices,
+                                ...(data.sponsorMonetizationConfig.mediaKitPrices && typeof data.sponsorMonetizationConfig.mediaKitPrices === 'object' ? data.sponsorMonetizationConfig.mediaKitPrices : {})
+                            },
+                            modelPartners: (data.sponsorMonetizationConfig.modelPartners && typeof data.sponsorMonetizationConfig.modelPartners === 'object')
+                                ? data.sponsorMonetizationConfig.modelPartners
+                                : {}
+                        };
+                    }
                     if (data.aiNewsConfig && typeof data.aiNewsConfig === 'object') {
                         aiNewsConfig = {
                             ...JSON.parse(JSON.stringify(defaultAiNewsConfig)),
@@ -29619,6 +29897,7 @@ Pravidla:
                     renderAdminSponsorsSection();
                     renderAdminWebPartnersGrid();
                     if (typeof renderAdminProjectPartnersPanel === 'function') renderAdminProjectPartnersPanel();
+                    if (typeof renderAdminSponsorMonetizationPanel === 'function') renderAdminSponsorMonetizationPanel();
                     renderAdminHeaderEditor();
                     renderAdminFooterEditor();
                     renderAdminBackgroundEditor();
@@ -29635,6 +29914,7 @@ Pravidla:
                     renderPublicRegistrationView();
                     renderPublicEmtbView();
                     if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
+                    if (typeof renderAllSponsorMonetizationUI === 'function') renderAllSponsorMonetizationUI();
                     renderCalendar();
                     renderPublicLeaderboards();
                     renderPublicVirtualLeaderboards();
@@ -29849,6 +30129,10 @@ Pravidla:
                 } else if (head === 'partners') {
                     if (typeof partnersSectionEnabled !== 'undefined' && partnersSectionEnabled) {
                         switchMainTab('partners');
+                    }
+                } else if (head === 'media-kit' || head === 'mediakit') {
+                    if (typeof openMediaKitModal === 'function') {
+                        openMediaKitModal({ skipHashUpdate: true });
                     }
                 }
             } finally {
@@ -30941,6 +31225,35 @@ Pravidla:
                 }
             }
 
+            // Optional Sponsor Presenter Badge ("Přenos & Výsledky přináší [Partner]")
+            const pres = (typeof getActivePresenterPartnerInfo === 'function') ? getActivePresenterPartnerInfo() : null;
+            if (pres && pres.enabled && pres.partnerName) {
+                const labelFull = `${String(pres.label || 'Přenos & Výsledky přináší').toUpperCase()}:  ${String(pres.partnerName).toUpperCase()}`;
+                if (fmt === 'landscape') {
+                    ctx.font = '800 18px "Barlow Condensed", Inter, sans-serif';
+                    const badgeText = `★  ${labelFull}`;
+                    const textW = ctx.measureText(badgeText).width;
+                    const pillW = Math.min(W - pad * 2 - 420, Math.max(240, textW + 34));
+                    const pillH = 38;
+                    const pillX = W - pad - pillW;
+                    const pillY = 34;
+                    drawRoundedRect(pillX, pillY, pillW, pillH, 12, 'rgba(250,204,21,0.14)', 'rgba(250,204,21,0.52)');
+                    ctx.fillStyle = '#FACC15';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(badgeText, pillX + pillW / 2, pillY + 25, pillW - 20);
+                    ctx.textAlign = 'left';
+                } else {
+                    const badgeH = 46;
+                    const badgeY = H - 154;
+                    drawRoundedRect(pad, badgeY, W - pad * 2, badgeH, 12, 'rgba(250,204,21,0.12)', 'rgba(250,204,21,0.45)');
+                    ctx.fillStyle = '#FACC15';
+                    ctx.font = '800 24px "Barlow Condensed", Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(`★  ${labelFull}  ★`, W / 2, badgeY + badgeH * 0.68, W - pad * 2 - 24);
+                    ctx.textAlign = 'left';
+                }
+            }
+
             // Footer watermark
             ctx.fillStyle = 'rgba(255,255,255,0.08)';
             ctx.fillRect(pad, H - (fmt === 'landscape' ? 56 : 92), W - pad * 2, 1.5);
@@ -31107,6 +31420,7 @@ Pravidla:
                 return;
             }
 
+            const presenterHtml = (typeof buildHeroLivePresenterBadgeHtml === 'function') ? buildHeroLivePresenterBadgeHtml() : '';
             const renderKey = JSON.stringify({
                 mode: cfg.mode,
                 layout: cfg.layout,
@@ -31114,7 +31428,8 @@ Pravidla:
                 chatUrl: cfg.showChat ? info.chatUrl : '',
                 badgeText: cfg.badgeText,
                 title: cfg.title,
-                subtitle: cfg.subtitle
+                subtitle: cfg.subtitle,
+                presenterHtml
             });
 
             const badgeTxt = String(cfg.badgeText || 'ŽIVĚ • ROUVY / YOUTUBE').trim();
@@ -31143,6 +31458,7 @@ Pravidla:
                                 <i class="fa-brands fa-youtube text-red-500"></i> YouTube
                             </a>
                         </div>
+                        ${presenterHtml}
                         <div class="space-y-0.5">
                             <h2 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(titleTxt)}</h2>
                             ${subTxt ? `<p class="text-[11px] text-[#94A3B8] leading-snug">${escapeHtml(subTxt)}</p>` : ''}
@@ -31185,6 +31501,7 @@ Pravidla:
                                 ${escapeHtml(badgeTxt)}
                             </span>
                             <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#94A3B8] bg-white/[0.05] border border-white/10 px-2 py-1 rounded-md">${escapeHtml(modeLabel)}</span>
+                            ${presenterHtml}
                         </div>
                         <h1 class="font-racing text-2xl sm:text-4xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(titleTxt)}</h1>
                         ${subTxt ? `<p class="text-xs sm:text-sm text-[#94A3B8] max-w-3xl leading-snug">${escapeHtml(subTxt)}</p>` : ''}
@@ -31412,6 +31729,785 @@ Pravidla:
             }
         }
 
+        // =========================================================================
+        // SPONSOR MONETIZATION, BRAND/MOTOR BATTLE 2027, MEDIA KIT PDF & PRESENTER BADGE
+        // (All 4 modules independently activatable/deactivatable in Admin)
+        // =========================================================================
+        function getNormalizedSponsorMonetizationConfig() {
+            const src = (sponsorMonetizationConfig && typeof sponsorMonetizationConfig === 'object')
+                ? sponsorMonetizationConfig
+                : defaultSponsorMonetizationConfig;
+            return {
+                ...JSON.parse(JSON.stringify(defaultSponsorMonetizationConfig)),
+                ...src,
+                emtbPartnerSlotEnabled: src.emtbPartnerSlotEnabled !== false,
+                brandMotorBattleEnabled: src.brandMotorBattleEnabled !== false,
+                mediaKitSectionEnabled: src.mediaKitSectionEnabled !== false,
+                presenterBadgeEnabled: src.presenterBadgeEnabled !== false,
+                mediaKitPrices: {
+                    ...defaultSponsorMonetizationConfig.mediaKitPrices,
+                    ...(src.mediaKitPrices && typeof src.mediaKitPrices === 'object' ? src.mediaKitPrices : {})
+                },
+                modelPartners: (src.modelPartners && typeof src.modelPartners === 'object') ? src.modelPartners : {}
+            };
+        }
+
+        function getActivePresenterPartnerInfo() {
+            const cfg = getNormalizedSponsorMonetizationConfig();
+            if (!cfg.presenterBadgeEnabled) return { enabled: false, label: '', partnerName: '', partnerUrl: '' };
+            let name = String(cfg.presenterPartnerName || '').trim();
+            let url = normalizeRaceWebsiteUrl(cfg.presenterPartnerUrl || '');
+            if (!name && Array.isArray(projectPartners) && projectPartners.length > 0) {
+                const general = projectPartners.find(p => p && p.tier === 'general') || projectPartners[0];
+                if (general && general.name) {
+                    name = String(general.name).trim();
+                    if (!url && general.website) url = normalizeRaceWebsiteUrl(general.website);
+                }
+            }
+            if (!name && Array.isArray(webPartners) && webPartners.length > 0 && webPartners[0].name) {
+                name = String(webPartners[0].name).trim();
+                if (!url && webPartners[0].website) url = normalizeRaceWebsiteUrl(webPartners[0].website);
+            }
+            if (!name) name = 'Oficiální partner sezóny 2027';
+            return {
+                enabled: true,
+                label: String(cfg.presenterLabel || 'Přenos & Výsledky přináší').trim(),
+                partnerName: name,
+                partnerUrl: url
+            };
+        }
+
+        function buildHeroLivePresenterBadgeHtml() {
+            const pres = getActivePresenterPartnerInfo();
+            if (!pres.enabled || !pres.partnerName) return '';
+            const inner = `
+                <i class="fa-solid fa-crown text-[#FACC15] text-[10px] shrink-0"></i>
+                <span class="text-[#94A3B8] font-bold">${escapeHtml(pres.label)}:</span>
+                <span class="text-[#FACC15] font-black uppercase tracking-wide">${escapeHtml(pres.partnerName)}</span>
+            `;
+            if (pres.partnerUrl) {
+                return `<a href="${escapeHtml(pres.partnerUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FACC15]/10 hover:bg-[#FACC15]/20 border border-[#FACC15]/35 text-[10px] sm:text-[11px] transition max-w-full">${inner}</a>`;
+            }
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FACC15]/10 border border-[#FACC15]/35 text-[10px] sm:text-[11px] max-w-full">${inner}</span>`;
+        }
+
+        // --- Module 1: e-MTB Speciály Test Ride / Buy CTA + "Volná pozice" Partner Slot ---
+        function buildEmtbPartnerSlotHtml(bike, compact = true) {
+            const cfg = getNormalizedSponsorMonetizationConfig();
+            if (!cfg.emtbPartnerSlotEnabled || !bike) return '';
+            const assigned = (cfg.modelPartners && cfg.modelPartners[bike.id]) ? cfg.modelPartners[bike.id] : null;
+            const assignedName = assigned && String(assigned.partnerName || '').trim();
+            const assignedUrl = assigned && normalizeRaceWebsiteUrl(assigned.partnerUrl || '');
+            const fallbackBuyUrl = normalizeRaceWebsiteUrl(bike.bestDealUrl || bike.manufacturerUrl || '');
+            const targetUrl = assignedUrl || fallbackBuyUrl;
+            const bikeLabel = `${bike.brand || ''} ${bike.model || ''}`.trim();
+            const safeBikeArg = escapeHtml(bikeLabel).replace(/'/g, '&#39;');
+
+            if (assignedName && targetUrl) {
+                return `
+                    <div class="${compact ? 'pt-1' : 'pt-0.5'}">
+                        <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-2 rounded-lg bg-[#38BDF8]/10 hover:bg-[#38BDF8]/20 border border-[#38BDF8]/35 text-[11px] font-bold text-sky-200 transition flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 min-w-0">
+                                <i class="fa-solid fa-store text-[#38BDF8] text-[10px] shrink-0"></i>
+                                <span class="truncate">Domluvit testovací jízdu / Koupit • <strong class="text-white">${escapeHtml(assignedName)}</strong></span>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#38BDF8] shrink-0"></i>
+                        </a>
+                    </div>
+                `;
+            }
+
+            const viewerRow = targetUrl
+                ? `<a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-[11px] font-semibold text-slate-200 hover:text-white transition flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 min-w-0">
+                            <i class="fa-solid fa-route text-[#22C55E] text-[10px] shrink-0"></i>
+                            <span class="truncate">Domluvit testovací jízdu / Kde koupit</span>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-[#94A3B8] shrink-0"></i>
+                   </a>`
+                : `<button type="button" onclick="openMediaKitModal({ focusBike: '${safeBikeArg}', inquiryMode: 'test_ride' })" class="w-full px-3 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-[11px] font-semibold text-slate-200 hover:text-white transition flex items-center justify-between gap-2 text-left">
+                        <span class="inline-flex items-center gap-1.5 min-w-0">
+                            <i class="fa-solid fa-route text-[#22C55E] text-[10px] shrink-0"></i>
+                            <span class="truncate">Domluvit testovací jízdu / Kde koupit</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-[9px] text-[#94A3B8] shrink-0"></i>
+                   </button>`;
+
+            const freeSlotPill = `
+                <button type="button" onclick="openMediaKitModal({ focusBike: '${safeBikeArg}', inquiryMode: 'brand_slot' })" class="w-full px-2.5 py-1.5 rounded-lg bg-[#090C10]/85 hover:bg-[#FACC15]/10 border border-dashed border-white/15 hover:border-[#FACC15]/45 text-[10px] font-bold text-[#94A3B8] hover:text-[#FACC15] transition flex items-center justify-between gap-2 text-left">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                        <i class="fa-solid fa-sparkles text-[#FACC15]/80 text-[9px] shrink-0"></i>
+                        <span class="truncate">Volná pozice: Oficiální partner modelu / Demo jízdy</span>
+                    </span>
+                    <span class="text-[#FACC15] font-extrabold shrink-0">→</span>
+                </button>
+            `;
+
+            return `<div class="space-y-1.5 ${compact ? 'pt-0.5' : ''}">${viewerRow}${freeSlotPill}</div>`;
+        }
+
+        // --- Module 2: Live "Souboj značek & motorů 2027" Widget on Homepage (News) ---
+        function openEmtbFilteredByBrandOrMotor(kind, value) {
+            navigateProSection('emtb');
+            setTimeout(() => {
+                const targetSelectId = kind === 'motor' ? 'emtb-motor-filter' : 'emtb-brand-filter';
+                const sel = document.getElementById(targetSelectId);
+                if (sel) {
+                    const normVal = String(value || '').trim().toLowerCase();
+                    const matchedOpt = Array.from(sel.options).find(o => o.value.toLowerCase() === normVal || o.value.toLowerCase().includes(normVal) || normVal.includes(o.value.toLowerCase()));
+                    if (matchedOpt && matchedOpt.value !== 'all') {
+                        sel.value = matchedOpt.value;
+                        renderPublicEmtbOverview();
+                        return;
+                    }
+                }
+                const searchInput = document.getElementById('emtb-search-input');
+                if (searchInput && value) {
+                    searchInput.value = value;
+                    if (typeof handleEmtbSearchInput === 'function') handleEmtbSearchInput();
+                }
+            }, 80);
+        }
+
+        function renderHomeBrandMotorBattle() {
+            const container = document.getElementById('home-brand-motor-battle-section');
+            if (!container) return;
+            const cfg = getNormalizedSponsorMonetizationConfig();
+            if (!cfg.brandMotorBattleEnabled) {
+                container.classList.add('hidden');
+                container.innerHTML = '';
+                return;
+            }
+
+            const totals = (typeof calculateRiderTotals === 'function') ? calculateRiderTotals() : {};
+            const activeList = (Array.isArray(riders) ? riders : []).filter(r => isRiderActiveInLeaderboard(r));
+
+            const brandMap = {};
+            const motorMap = {};
+            activeList.forEach(r => {
+                const st = totals[r.id] || {};
+                const pts = Number(st.totalPink) || Number(st.totalYellow) || 0;
+                const bName = String(r.ebike || '').trim();
+                const mName = String(r.motor || '').trim();
+                if (bName) {
+                    if (!brandMap[bName]) brandMap[bName] = { name: bName, pts: 0, riders: 0 };
+                    brandMap[bName].pts += pts;
+                    brandMap[bName].riders += 1;
+                }
+                if (mName) {
+                    if (!motorMap[mName]) motorMap[mName] = { name: mName, pts: 0, riders: 0 };
+                    motorMap[mName].pts += pts;
+                    motorMap[mName].riders += 1;
+                }
+            });
+
+            const topBrands = Object.values(brandMap)
+                .sort((a, b) => b.pts - a.pts || b.riders - a.riders || a.name.localeCompare(b.name))
+                .slice(0, 5);
+            const topMotors = Object.values(motorMap)
+                .sort((a, b) => b.pts - a.pts || b.riders - a.riders || a.name.localeCompare(b.name))
+                .slice(0, 3);
+
+            const maxBrandPts = Math.max(1, ...topBrands.map(x => x.pts));
+            const maxMotorPts = Math.max(1, ...topMotors.map(x => x.pts));
+            const ptsUnit = t('pts_unit');
+
+            container.classList.remove('hidden');
+            container.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-white/[0.07] pb-3">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#EC4899] inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-fire-flame-curved"></i> Constructors &amp; Power Units Championship
+                        </span>
+                        <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-none mt-0.5">Souboj značek &amp; motorů 2027</h3>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button type="button" onclick="navigateProSection('emtb')" class="px-3 py-1.5 rounded-lg bg-[#090C10] hover:bg-white/[0.06] text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-bicycle"></i> Katalog e-MTB Speciálů
+                        </button>
+                        ${cfg.mediaKitSectionEnabled ? `
+                        <button type="button" onclick="openMediaKitModal()" class="px-3 py-1.5 rounded-lg bg-[#EC4899]/15 hover:bg-[#EC4899]/25 text-pink-200 border border-[#EC4899]/40 text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-handshake"></i> Zapojit svou značku
+                        </button>` : ''}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- TOP 5 Brands -->
+                    <div class="lg:col-span-7 space-y-2.5">
+                        <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">
+                            <span><i class="fa-solid fa-award text-[#EC4899] mr-1"></i>TOP 5 značek e-biků (Konstruktéři)</span>
+                            <span>Kliknutím zobrazíte testy značky</span>
+                        </div>
+                        <div class="space-y-2">
+                            ${topBrands.length ? topBrands.map((b, idx) => {
+                                const pct = b.pts > 0 ? Math.max(10, Math.round((b.pts / maxBrandPts) * 100)) : 8;
+                                const barGrad = idx === 0 ? 'from-[#FACC15] to-amber-300' : (idx === 1 ? 'from-[#EC4899] to-pink-400' : 'from-[#38BDF8] to-sky-400');
+                                return `
+                                    <button type="button" onclick="openEmtbFilteredByBrandOrMotor('brand', '${escapeHtml(b.name).replace(/'/g, '&#39;')}')" class="w-full text-left rounded-xl bg-[#090C10] hover:bg-white/[0.04] border border-white/[0.07] hover:border-white/20 px-3 py-2.5 transition group space-y-1.5">
+                                        <div class="flex items-center justify-between gap-2 text-xs">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="font-racing text-base font-black w-5 text-center tabular-nums ${idx === 0 ? 'text-[#FACC15]' : 'text-[#94A3B8]'}">${idx + 1}.</span>
+                                                <span class="font-extrabold text-white group-hover:text-[#FACC15] transition uppercase tracking-wide truncate">${escapeHtml(b.name)}</span>
+                                                <span class="text-[10px] text-[#64748B] font-semibold whitespace-nowrap">(${b.riders} ${b.riders === 1 ? 'jezdec' : (b.riders < 5 ? 'jezdci' : 'jezdců')})</span>
+                                            </div>
+                                            <span class="font-racing text-base font-black ${idx === 0 ? 'text-[#FACC15]' : 'text-pink-300'} tabular-nums whitespace-nowrap">${b.pts} ${escapeHtml(ptsUnit)}</span>
+                                        </div>
+                                        <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                                            <div class="h-full rounded-full bg-gradient-to-r ${barGrad}" style="width:${pct}%"></div>
+                                        </div>
+                                    </button>
+                                `;
+                            }).join('') : '<div class="text-xs text-[#64748B] italic p-3">Zatím bez bodovaných značek.</div>'}
+                        </div>
+                    </div>
+
+                    <!-- TOP 3 Motors -->
+                    <div class="lg:col-span-5 space-y-2.5">
+                        <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">
+                            <span><i class="fa-solid fa-bolt text-[#38BDF8] mr-1"></i>TOP 3 motory &amp; pohony</span>
+                            <span>Výkon v sezóně</span>
+                        </div>
+                        <div class="space-y-2">
+                            ${topMotors.length ? topMotors.map((m, idx) => {
+                                const pct = m.pts > 0 ? Math.max(12, Math.round((m.pts / maxMotorPts) * 100)) : 8;
+                                return `
+                                    <button type="button" onclick="openEmtbFilteredByBrandOrMotor('motor', '${escapeHtml(m.name).replace(/'/g, '&#39;')}')" class="w-full text-left rounded-xl bg-[#090C10] hover:bg-white/[0.04] border border-white/[0.07] hover:border-[#38BDF8]/40 px-3.5 py-3 transition group space-y-1.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-2">
+                                                    <span class="px-1.5 py-0.5 rounded bg-[#38BDF8]/15 text-[#38BDF8] font-racing text-xs font-black tabular-nums">#${idx + 1}</span>
+                                                    <span class="text-xs sm:text-sm font-extrabold text-white group-hover:text-[#38BDF8] transition truncate">${escapeHtml(m.name)}</span>
+                                                </div>
+                                                <div class="text-[10px] text-[#64748B] font-semibold mt-0.5">${m.riders} aktivních závodníků v poli</div>
+                                            </div>
+                                            <span class="font-racing text-lg font-black text-[#38BDF8] tabular-nums whitespace-nowrap">${m.pts} ${escapeHtml(ptsUnit)}</span>
+                                        </div>
+                                        <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                                            <div class="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-emerald-400" style="width:${pct}%"></div>
+                                        </div>
+                                    </button>
+                                `;
+                            }).join('') : '<div class="text-xs text-[#64748B] italic p-3">Zatím bez bodovaných motorů.</div>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- Module 3: Pro partnery & Media Kit 2027 + Real PDF Generator ---
+        function getMediaKitPackagesData() {
+            const cfg = getNormalizedSponsorMonetizationConfig();
+            const prices = cfg.mediaKitPrices || defaultSponsorMonetizationConfig.mediaKitPrices;
+            return [
+                {
+                    id: 'stage_patron',
+                    tier: 'Patron 1 závodu / Demo zóna',
+                    tag: 'PRO PRODEJCE & REGIONY',
+                    price: prices.stage_patron || '29 000 Kč / 1 190 €',
+                    accent: '#22C55E',
+                    borderCls: 'border-[#22C55E]/40',
+                    badgeCls: 'bg-[#22C55E]/15 text-[#22C55E] border-[#22C55E]/35',
+                    subtitle: 'Přímo financuje vypsání e-MTB trasy u pořadatele daného závodu a přivede vám kupce na Demo jízdy.',
+                    benefits: [
+                        'Název e-MTB trasy daného závodu („powered by Vaše firma“)',
+                        'Exkluzivní testovací Demo stánek v cíli + předrezervace jízd přes portál',
+                        'Oficiální proklik „Domluvit testovací jízdu / Koupit“ u vybraných e-biků',
+                        'Branding v pozvánce na závod a na výsledkové PNG grafice pro sítě'
+                    ]
+                },
+                {
+                    id: 'jersey_live',
+                    tier: 'Partner dresu / ROUVY Live',
+                    tag: 'CELOSEZÓNNÍ VIDITELNOST',
+                    price: prices.jersey_live || '65 000 Kč / 2 650 €',
+                    accent: '#38BDF8',
+                    borderCls: 'border-[#38BDF8]/45',
+                    badgeCls: 'bg-[#38BDF8]/15 text-[#38BDF8] border-[#38BDF8]/35',
+                    subtitle: 'Dominujte v žebříčcích i zimních živých přenosech ROUVY v období přípravy na jarní sezónu.',
+                    benefits: [
+                        'Naming Rights vybraného dresu (Sprint / KOM / Konstruktéři / ROUVY)',
+                        'Badge „Přenos přináší [Vaše značka]“ přímo v YouTube Live okně v Hero',
+                        'Slevový kód pro diváky během živých přenosů a v newsletteru',
+                        'Měsíční přehled sledovanosti, zobrazení modelů a prokliků na e-shop'
+                    ]
+                },
+                {
+                    id: 'general_partner',
+                    tier: 'Generální partner sezóny 2027',
+                    tag: 'EXKLUZIVNÍ POZICE',
+                    price: prices.general_partner || '149 000 Kč / 5 990 €',
+                    accent: '#FACC15',
+                    borderCls: 'border-[#FACC15]/55',
+                    badgeCls: 'bg-[#FACC15]/15 text-[#FACC15] border-[#FACC15]/40',
+                    subtitle: 'Hlavní partner celého středoevropského šampionátu (CZ • SK • PL) napříč Tours, ROUVY i katalogem.',
+                    benefits: [
+                        'Pozice č. 1 v sekci Partneři, běžícím slideru i na všech výsledkových PNG kartách',
+                        'Trvalý badge „Přenos & Výsledky přináší“ v každém živém přenosu',
+                        'Přednostní Demo zóna a prezentace na všech 10 reálných závodech Tours',
+                        'Spolufinancování e-MTB tratí i hlavních cen pro vítěze Tours & ROUVY'
+                    ]
+                }
+            ];
+        }
+
+        function renderPublicMediaKitCta() {
+            const cfg = getNormalizedSponsorMonetizationConfig();
+            const footerBtn = document.getElementById('footer-mediakit-btn');
+            const partnersCta = document.getElementById('public-partners-mediakit-cta');
+            if (footerBtn) footerBtn.classList.toggle('hidden', !cfg.mediaKitSectionEnabled);
+            if (!partnersCta) return;
+
+            if (!cfg.mediaKitSectionEnabled) {
+                partnersCta.classList.add('hidden');
+                partnersCta.innerHTML = '';
+                return;
+            }
+            partnersCta.classList.remove('hidden');
+            partnersCta.innerHTML = `
+                <div class="pro-panel p-5 sm:p-7 border border-[#FACC15]/30 bg-gradient-to-br from-[#FACC15]/[0.07] via-[#12161F] to-[#090C10] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1.5 max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">
+                            <i class="fa-solid fa-handshake"></i> Pro výrobce e-biků, prodejce &amp; partnery
+                        </span>
+                        <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">Staňte se partnerem Central Europe e-MTB Tour 2027</h3>
+                        <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+                            Podpořte vznik závodních e-MTB tratí u pořadatelů v CZ, SK a PL, získejte vlastní Demo zónu na závodech, branding v živých přenosech ROUVY a přímé prokliky z recenzí e-MTB speciálů.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button type="button" onclick="openMediaKitModal()" class="px-5 py-3 rounded-xl bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-layer-group"></i> Zobrazit balíčky 2027
+                        </button>
+                        <button type="button" onclick="downloadMediaKitPdf()" class="px-4 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] text-white border border-white/15 font-bold text-xs transition inline-flex items-center gap-2">
+                            <i class="fa-solid fa-file-pdf text-[#FACC15]"></i> Stáhnout Media Kit (PDF)
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openMediaKitModal(options = {}) {
+            const modal = document.getElementById('media-kit-modal');
+            if (!modal) return;
+            const cfg = getNormalizedSponsorMonetizationConfig();
+            const subEl = document.getElementById('media-kit-reach-subtitle');
+            const ctxEl = document.getElementById('media-kit-context-banner');
+            const kpiEl = document.getElementById('media-kit-kpi-grid');
+            const pkgEl = document.getElementById('media-kit-packages-grid');
+            const contactEl = document.getElementById('media-kit-contact-bar');
+
+            const focusBike = String(options.focusBike || '').trim();
+            const inquiryMode = options.inquiryMode || '';
+            if (subEl) subEl.textContent = cfg.mediaKitReachSummary || defaultSponsorMonetizationConfig.mediaKitReachSummary;
+
+            if (ctxEl) {
+                if (focusBike) {
+                    ctxEl.classList.remove('hidden');
+                    ctxEl.innerHTML = inquiryMode === 'test_ride'
+                        ? `<span><i class="fa-solid fa-route text-[#22C55E] mr-1.5"></i>Poptávka testovací jízdy / prodejce pro model: <strong class="text-white">${escapeHtml(focusBike)}</strong> – napište nám a propojíme vás s nejbližším partnerem.</span>`
+                        : `<span><i class="fa-solid fa-sparkles text-[#FACC15] mr-1.5"></i>Volná pozice oficiálního partnera pro model <strong class="text-white">${escapeHtml(focusBike)}</strong> (přímý odkaz na váš e-shop + rezervace demo jízd).</span>`;
+                } else {
+                    ctxEl.classList.add('hidden');
+                    ctxEl.innerHTML = '';
+                }
+            }
+
+            const totalRaces = Array.isArray(calendar) ? calendar.length : 13;
+            const toursRaces = Array.isArray(calendar) ? calendar.filter(c => !c.isVirtual).length : 10;
+            const virtRaces = totalRaces - toursRaces;
+            const totalRiders = Array.isArray(riders) ? riders.length : 0;
+            const totalBikes = (typeof getNormalizedEmtbModels === 'function') ? getNormalizedEmtbModels().length : 0;
+
+            if (kpiEl) {
+                kpiEl.innerHTML = `
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3 text-center">
+                        <div class="font-racing text-2xl sm:text-3xl font-black text-[#FACC15] tabular-nums">${totalRaces}</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">Závodů (${toursRaces} Tours + ${virtRaces} ROUVY)</div>
+                    </div>
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3 text-center">
+                        <div class="font-racing text-2xl sm:text-3xl font-black text-white tabular-nums">CZ • SK • PL</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">Středoevropský dosah</div>
+                    </div>
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3 text-center">
+                        <div class="font-racing text-2xl sm:text-3xl font-black text-[#38BDF8] tabular-nums">${totalRiders}+</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">Registrovaných e-bikerů</div>
+                    </div>
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3 text-center">
+                        <div class="font-racing text-2xl sm:text-3xl font-black text-[#22C55E] tabular-nums">${totalBikes}</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">Recenzí e-MTB speciálů</div>
+                    </div>
+                `;
+            }
+
+            const packages = getMediaKitPackagesData();
+            const contactEmail = String(cfg.mediaKitContactEmail || 'info@ceemtbtour.eu').trim();
+            if (pkgEl) {
+                pkgEl.innerHTML = packages.map(pkg => {
+                    const subj = encodeURIComponent(`Partnerství 2027: ${pkg.tier}${focusBike ? ' (' + focusBike + ')' : ''}`);
+                    const body = encodeURIComponent(`Dobrý den,\n\nmáme zájem o bližší informace k balíčku „${pkg.tier}“ (${pkg.price}) v rámci Central Europe e-MTB Tour 2027${focusBike ? ' (model: ' + focusBike + ')' : ''}.\n\nFirma / značka:\nKontakt:\n`);
+                    return `
+                        <div class="rounded-2xl bg-[#090C10] border ${pkg.borderCls} p-4 sm:p-5 flex flex-col justify-between gap-4">
+                            <div class="space-y-3">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider border ${pkg.badgeCls}">${escapeHtml(pkg.tag)}</span>
+                                <div>
+                                    <h4 class="font-racing text-2xl font-black uppercase text-white leading-tight">${escapeHtml(pkg.tier)}</h4>
+                                    <div class="font-racing text-2xl font-black mt-1 tabular-nums" style="color:${pkg.accent}">${escapeHtml(pkg.price)}</div>
+                                </div>
+                                <p class="text-[11px] text-[#94A3B8] leading-relaxed">${escapeHtml(pkg.subtitle)}</p>
+                                <ul class="space-y-2 pt-2 border-t border-white/[0.07] text-xs text-slate-200">
+                                    ${pkg.benefits.map(b => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-[10px] mt-1 shrink-0" style="color:${pkg.accent}"></i><span>${escapeHtml(b)}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                            <a href="mailto:${encodeURIComponent(contactEmail)}?subject=${subj}&body=${body}" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.05] hover:bg-[#FACC15] text-white hover:text-[#090C10] border border-white/15 hover:border-[#FACC15] font-extrabold text-xs transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-envelope"></i> Poptat tento balíček
+                            </a>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (contactEl) {
+                const phone = String(cfg.mediaKitContactPhone || '').trim();
+                contactEl.innerHTML = `
+                    <div class="text-xs text-[#94A3B8] space-y-1">
+                        <div class="text-white font-extrabold">Přímý kontakt pro partnery, dovozce a pořadatele závodů</div>
+                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                            <span><i class="fa-regular fa-envelope text-[#FACC15] mr-1.5"></i><a href="mailto:${escapeHtml(contactEmail)}" class="text-[#FACC15] font-bold hover:underline">${escapeHtml(contactEmail)}</a></span>
+                            ${phone ? `<span><i class="fa-solid fa-phone text-[#38BDF8] mr-1.5"></i><span class="text-slate-200 font-bold">${escapeHtml(phone)}</span></span>` : ''}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap shrink-0">
+                        <button type="button" onclick="sharePortalUrl('#/media-kit', 'Media Kit 2027 – Central Europe e-MTB Tour')" class="px-3.5 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] text-slate-200 border border-white/15 text-xs font-bold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> Sdílet odkaz
+                        </button>
+                        <button type="button" onclick="downloadMediaKitPdf()" class="px-4 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] text-xs font-extrabold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-pdf"></i> Stáhnout PDF
+                        </button>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            if (!options.skipHashUpdate) setPortalHashSilently('#/media-kit');
+        }
+
+        function closeMediaKitModal() {
+            const modal = document.getElementById('media-kit-modal');
+            if (modal) modal.classList.add('hidden');
+            syncCurrentSectionHash();
+        }
+
+        function toPdfAsciiSafe(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[–—]/g, '-')
+                .replace(/[•★]/g, '*')
+                .replace(/[„“”]/g, '"')
+                .replace(/€/g, 'EUR')
+                .replace(/[^\x20-\x7E]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        async function downloadMediaKitPdf() {
+            try {
+                if (typeof PDFLib === 'undefined' || !PDFLib.PDFDocument) {
+                    showModal("PDF knihovna se načítá", "Zkuste to prosím za okamžik – knihovna pro generování PDF se právě dokončuje.");
+                    return;
+                }
+                const cfg = getNormalizedSponsorMonetizationConfig();
+                const packages = getMediaKitPackagesData();
+                const { PDFDocument, StandardFonts, rgb } = PDFLib;
+                const pdfDoc = await PDFDocument.create();
+                const page = pdfDoc.addPage([595.28, 841.89]); // A4 portrait
+                const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+                const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+                const W = 595.28, H = 841.89;
+                const darkBg = rgb(0.035, 0.047, 0.063);
+                const cardBg = rgb(0.075, 0.094, 0.13);
+                const yellow = rgb(0.98, 0.80, 0.08);
+                const cyan = rgb(0.22, 0.74, 0.97);
+                const white = rgb(0.97, 0.98, 0.99);
+                const muted = rgb(0.58, 0.64, 0.72);
+
+                // Full dark Pro Racing page backdrop
+                page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: darkBg });
+                page.drawRectangle({ x: 0, y: H - 10, width: W, height: 10, color: yellow });
+
+                const pad = 42;
+                let y = H - 52;
+                page.drawText('OFFICIAL SPONSORSHIP & MEDIA KIT 2027', { x: pad, y, size: 10, font: fontBold, color: yellow });
+                y -= 30;
+                page.drawText('CENTRAL EUROPE E-MTB TOUR 2027', { x: pad, y, size: 24, font: fontBold, color: white });
+                y -= 18;
+                page.drawText(toPdfAsciiSafe(cfg.mediaKitReachSummary).slice(0, 96), { x: pad, y, size: 9.5, font: fontReg, color: muted });
+
+                // KPI Strip
+                y -= 52;
+                const totalRaces = Array.isArray(calendar) ? calendar.length : 13;
+                const totalRiders = Array.isArray(riders) ? riders.length : 0;
+                const totalBikes = (typeof getNormalizedEmtbModels === 'function') ? getNormalizedEmtbModels().length : 0;
+                const kpis = [
+                    { v: `${totalRaces} ZAVODU`, l: 'Tours + ROUVY' },
+                    { v: 'CZ / SK / PL', l: 'Stredni Evropa' },
+                    { v: `${totalRiders}+ JEZDCU`, l: 'Aktivni startovni pole' },
+                    { v: `${totalBikes} MODELU`, l: 'Katalog e-MTB specialu' }
+                ];
+                const kW = (W - pad * 2 - 24) / 4;
+                kpis.forEach((k, i) => {
+                    const kx = pad + i * (kW + 8);
+                    page.drawRectangle({ x: kx, y, width: kW, height: 42, color: cardBg, borderColor: rgb(0.2, 0.24, 0.32), borderWidth: 0.8 });
+                    page.drawText(k.v, { x: kx + 8, y: y + 23, size: 11, font: fontBold, color: i === 0 ? yellow : (i === 2 ? cyan : white) });
+                    page.drawText(k.l, { x: kx + 8, y: y + 9, size: 7.5, font: fontReg, color: muted });
+                });
+
+                // Mission paragraph
+                y -= 24;
+                page.drawText('PROC PODPORIT SERII CENTRAL EUROPE E-MTB TOUR 2027:', { x: pad, y, size: 10.5, font: fontBold, color: yellow });
+                y -= 15;
+                const introLines = [
+                    '1) Prime financovani vypsani zavodnich e-MTB trati u poradatelu maratonu v CZ, SK a PL.',
+                    '2) Cilova skupina bonitnich e-bikeru (kola 130-250 tis. Kc) - idealni pro Demo jizdy a prodej.',
+                    '3) Celorocni zasah: letni maratony Tours + zimni zive prenosy ROUVY na YouTube Live.'
+                ];
+                introLines.forEach(line => {
+                    page.drawText(line, { x: pad, y, size: 9, font: fontReg, color: white });
+                    y -= 14;
+                });
+
+                // 3 Packages Cards
+                y -= 12;
+                page.drawText('PARTNERSKE BALICKY PRO SEZONU 2027', { x: pad, y, size: 11, font: fontBold, color: white });
+                y -= 12;
+
+                const accentMap = { '#22C55E': rgb(0.13, 0.77, 0.37), '#38BDF8': cyan, '#FACC15': yellow };
+                packages.forEach(pkg => {
+                    const boxH = 128;
+                    y -= boxH;
+                    const acc = accentMap[pkg.accent] || yellow;
+                    page.drawRectangle({ x: pad, y, width: W - pad * 2, height: boxH, color: cardBg, borderColor: acc, borderWidth: 1.2 });
+                    page.drawRectangle({ x: pad, y, width: 4, height: boxH, color: acc });
+
+                    page.drawText(toPdfAsciiSafe(pkg.tag), { x: pad + 14, y: y + boxH - 16, size: 7.5, font: fontBold, color: acc });
+                    page.drawText(toPdfAsciiSafe(pkg.tier), { x: pad + 14, y: y + boxH - 33, size: 13.5, font: fontBold, color: white });
+                    const priceText = toPdfAsciiSafe(pkg.price);
+                    const priceW = fontBold.widthOfTextAtSize(priceText, 13);
+                    page.drawText(priceText, { x: W - pad - 14 - priceW, y: y + boxH - 33, size: 13, font: fontBold, color: acc });
+
+                    page.drawText(toPdfAsciiSafe(pkg.subtitle).slice(0, 92), { x: pad + 14, y: y + boxH - 49, size: 8.2, font: fontReg, color: muted });
+                    let by = y + boxH - 66;
+                    pkg.benefits.forEach(b => {
+                        page.drawText(`* ${toPdfAsciiSafe(b).slice(0, 92)}`, { x: pad + 16, y: by, size: 8.5, font: fontReg, color: white });
+                        by -= 14;
+                    });
+                    y -= 12;
+                });
+
+                // Contact Footer
+                const contactY = 44;
+                page.drawRectangle({ x: pad, y: contactY + 24, width: W - pad * 2, height: 1, color: rgb(0.22, 0.27, 0.35) });
+                const emailTxt = toPdfAsciiSafe(cfg.mediaKitContactEmail || 'info@ceemtbtour.eu');
+                const phoneTxt = toPdfAsciiSafe(cfg.mediaKitContactPhone || '');
+                page.drawText(`KONTAKT PRO PARTNERY:  ${emailTxt}${phoneTxt ? '   |   TEL: ' + phoneTxt : ''}   |   CEEMTBTOUR.EU`, {
+                    x: pad, y: contactY + 8, size: 9.5, font: fontBold, color: yellow
+                });
+
+                const pdfBytes = await pdfDoc.save();
+                const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Central_Europe_eMTB_Tour_2027_Media_Kit.pdf';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                showProToast('PDF nabídka (Media Kit 2027) byla vygenerována a stažena!', 'success');
+            } catch (err) {
+                console.error('Media Kit PDF error:', err);
+                showModal("Chyba generování PDF", "Nepodařilo se vygenerovat PDF nabídku (" + (err?.message || 'neznámá chyba') + ").");
+            }
+        }
+
+        // --- Admin Controls for All 4 Independent ON/OFF Toggles & Per-Bike Partner Assignments ---
+        function renderAllSponsorMonetizationUI() {
+            renderHomeBrandMotorBattle();
+            renderPublicMediaKitCta();
+            if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
+            if (typeof renderPublicHeroLiveStream === 'function') {
+                lastRenderedHeroLiveKey = '';
+                renderPublicHeroLiveStream();
+            }
+        }
+
+        function renderAdminSponsorMonetizationPanel() {
+            const cfg = getNormalizedSponsorMonetizationConfig();
+            const toggleDefs = [
+                { flag: 'emtbPartnerSlotEnabled', statusId: 'admin-sm-status-emtb', btnId: 'btn-sm-toggle-emtb' },
+                { flag: 'brandMotorBattleEnabled', statusId: 'admin-sm-status-battle', btnId: 'btn-sm-toggle-battle' },
+                { flag: 'mediaKitSectionEnabled', statusId: 'admin-sm-status-mediakit', btnId: 'btn-sm-toggle-mediakit' },
+                { flag: 'presenterBadgeEnabled', statusId: 'admin-sm-status-presenter', btnId: 'btn-sm-toggle-presenter' }
+            ];
+            toggleDefs.forEach(def => {
+                const isOn = !!cfg[def.flag];
+                const stEl = document.getElementById(def.statusId);
+                const btnEl = document.getElementById(def.btnId);
+                if (stEl) {
+                    stEl.textContent = isOn ? 'Aktivní' : 'Vypnuto';
+                    stEl.className = isOn
+                        ? 'text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                        : 'text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+                }
+                if (btnEl) {
+                    btnEl.className = isOn
+                        ? 'w-full py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition inline-flex items-center justify-center gap-2 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40'
+                        : 'w-full py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition inline-flex items-center justify-center gap-2 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/45';
+                    btnEl.innerHTML = isOn
+                        ? '<i class="fa-solid fa-power-off"></i> Deaktivovat funkci'
+                        : '<i class="fa-solid fa-circle-check"></i> Aktivovat funkci';
+                }
+            });
+
+            const setV = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+            setV('admin-sm-presenter-label', cfg.presenterLabel);
+            setV('admin-sm-presenter-name', cfg.presenterPartnerName);
+            setV('admin-sm-presenter-url', cfg.presenterPartnerUrl);
+            setV('admin-sm-mk-email', cfg.mediaKitContactEmail);
+            setV('admin-sm-mk-phone', cfg.mediaKitContactPhone);
+            setV('admin-sm-price-stage', cfg.mediaKitPrices.stage_patron);
+            setV('admin-sm-price-jersey', cfg.mediaKitPrices.jersey_live);
+            setV('admin-sm-price-general', cfg.mediaKitPrices.general_partner);
+
+            const bikeSel = document.getElementById('admin-sm-bike-select');
+            const models = (typeof getNormalizedEmtbModels === 'function') ? getNormalizedEmtbModels() : [];
+            if (bikeSel) {
+                const prev = bikeSel.value;
+                bikeSel.innerHTML = models.map(m => {
+                    const hasP = !!(cfg.modelPartners && cfg.modelPartners[m.id] && cfg.modelPartners[m.id].partnerName);
+                    const yrSuffix = (m.year && !String(m.model || '').includes(String(m.year))) ? ` (${m.year})` : '';
+                    return `<option value="${escapeHtml(m.id)}">${hasP ? '✓ ' : '○ '}${escapeHtml(m.brand)} ${escapeHtml(m.model)}${yrSuffix}</option>`;
+                }).join('');
+                if (prev && models.some(m => m.id === prev)) bikeSel.value = prev;
+                loadSelectedBikePartnerIntoForm();
+            }
+
+            const assignedListEl = document.getElementById('admin-sm-assigned-bikes-list');
+            if (assignedListEl) {
+                const entries = Object.keys(cfg.modelPartners || {})
+                    .map(id => {
+                        const bike = models.find(m => m.id === id);
+                        const mp = cfg.modelPartners[id];
+                        return (bike && mp && mp.partnerName) ? `${bike.brand} ${bike.model} → ${mp.partnerName}` : null;
+                    })
+                    .filter(Boolean);
+                assignedListEl.innerHTML = entries.length
+                    ? `<span class="text-emerald-300 font-bold">Obsazené pozice (${entries.length}):</span> ${escapeHtml(entries.join(' • '))}`
+                    : 'Všechny modely v katalogu aktuálně zobrazují štítek „Volná pozice: Oficiální partner modelu“.';
+            }
+        }
+
+        function loadSelectedBikePartnerIntoForm() {
+            const bikeId = document.getElementById('admin-sm-bike-select')?.value || '';
+            const cfg = getNormalizedSponsorMonetizationConfig();
+            const mp = (cfg.modelPartners && cfg.modelPartners[bikeId]) || {};
+            const nEl = document.getElementById('admin-sm-bike-partner-name');
+            const uEl = document.getElementById('admin-sm-bike-partner-url');
+            if (nEl) nEl.value = mp.partnerName || '';
+            if (uEl) uEl.value = mp.partnerUrl || '';
+        }
+
+        async function toggleSponsorMonetizationFlag(flagKey) {
+            const validFlags = ['emtbPartnerSlotEnabled', 'brandMotorBattleEnabled', 'mediaKitSectionEnabled', 'presenterBadgeEnabled'];
+            if (!validFlags.includes(flagKey)) return;
+            const prev = JSON.parse(JSON.stringify(getNormalizedSponsorMonetizationConfig()));
+            const next = JSON.parse(JSON.stringify(prev));
+            next[flagKey] = !prev[flagKey];
+            sponsorMonetizationConfig = next;
+            renderAdminSponsorMonetizationPanel();
+            renderAllSponsorMonetizationUI();
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast(`Funkce byla ${next[flagKey] ? 'AKTIVOVÁNA' : 'DEAKTIVOVÁNA'} a uložena do Firebase.`, 'success');
+            } else {
+                sponsorMonetizationConfig = prev;
+                renderAdminSponsorMonetizationPanel();
+                renderAllSponsorMonetizationUI();
+                showModal("Chyba databáze Firebase", `Změna funkce se neuložila (${res?.error?.code || res?.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function saveAdminSponsorMonetizationDetails() {
+            const prev = JSON.parse(JSON.stringify(getNormalizedSponsorMonetizationConfig()));
+            const next = JSON.parse(JSON.stringify(prev));
+            next.presenterLabel = (document.getElementById('admin-sm-presenter-label')?.value || '').trim() || 'Přenos & Výsledky přináší';
+            next.presenterPartnerName = (document.getElementById('admin-sm-presenter-name')?.value || '').trim();
+            next.presenterPartnerUrl = normalizeRaceWebsiteUrl(document.getElementById('admin-sm-presenter-url')?.value || '');
+            next.mediaKitContactEmail = (document.getElementById('admin-sm-mk-email')?.value || '').trim() || 'info@ceemtbtour.eu';
+            next.mediaKitContactPhone = (document.getElementById('admin-sm-mk-phone')?.value || '').trim();
+            next.mediaKitPrices = {
+                stage_patron: (document.getElementById('admin-sm-price-stage')?.value || '').trim() || defaultSponsorMonetizationConfig.mediaKitPrices.stage_patron,
+                jersey_live: (document.getElementById('admin-sm-price-jersey')?.value || '').trim() || defaultSponsorMonetizationConfig.mediaKitPrices.jersey_live,
+                general_partner: (document.getElementById('admin-sm-price-general')?.value || '').trim() || defaultSponsorMonetizationConfig.mediaKitPrices.general_partner
+            };
+            sponsorMonetizationConfig = next;
+            renderAdminSponsorMonetizationPanel();
+            renderAllSponsorMonetizationUI();
+            const res = await saveData();
+            if (res && res.ok) {
+                showModal("Uloženo", "Nastavení Media Kitu 2027 a sponzorského štítku bylo uloženo do Firebase.");
+            } else {
+                sponsorMonetizationConfig = prev;
+                renderAdminSponsorMonetizationPanel();
+                renderAllSponsorMonetizationUI();
+                showModal("Chyba databáze Firebase", `Nastavení se neuložilo (${res?.error?.code || res?.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function saveSelectedBikePartner() {
+            const bikeId = document.getElementById('admin-sm-bike-select')?.value || '';
+            const partnerName = (document.getElementById('admin-sm-bike-partner-name')?.value || '').trim();
+            const partnerUrl = normalizeRaceWebsiteUrl(document.getElementById('admin-sm-bike-partner-url')?.value || '');
+            if (!bikeId || !partnerName || !partnerUrl) {
+                showModal("Chybí údaje", "Vyberte model e-MTB a zadejte název oficiálního partnera i platnou URL adresu.");
+                return;
+            }
+            const prev = JSON.parse(JSON.stringify(getNormalizedSponsorMonetizationConfig()));
+            const next = JSON.parse(JSON.stringify(prev));
+            next.modelPartners[bikeId] = { partnerName, partnerUrl };
+            sponsorMonetizationConfig = next;
+            renderAdminSponsorMonetizationPanel();
+            renderAllSponsorMonetizationUI();
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast(`Partner „${partnerName}“ přiřazen k modelu a uložen.`, 'success');
+            } else {
+                sponsorMonetizationConfig = prev;
+                renderAdminSponsorMonetizationPanel();
+                renderAllSponsorMonetizationUI();
+                showModal("Chyba databáze Firebase", "Přiřazení partnera se neuložilo.");
+            }
+        }
+
+        async function clearSelectedBikePartner() {
+            const bikeId = document.getElementById('admin-sm-bike-select')?.value || '';
+            if (!bikeId) return;
+            const prev = JSON.parse(JSON.stringify(getNormalizedSponsorMonetizationConfig()));
+            const next = JSON.parse(JSON.stringify(prev));
+            if (next.modelPartners && next.modelPartners[bikeId]) {
+                delete next.modelPartners[bikeId];
+            }
+            sponsorMonetizationConfig = next;
+            renderAdminSponsorMonetizationPanel();
+            renderAllSponsorMonetizationUI();
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast('Pozice modelu byla uvolněna (zobrazí se „Volná pozice“).', 'info');
+            }
+        }
+
         window.onload = function() {
             initInlinePwaManifest();
             setTimeout(() => {
@@ -31443,6 +32539,8 @@ Pravidla:
                 if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
                 if (typeof renderAdminHeroLivePanel === 'function') renderAdminHeroLivePanel();
                 if (typeof renderPublicHeroLiveStream === 'function') renderPublicHeroLiveStream();
+                if (typeof renderAdminSponsorMonetizationPanel === 'function') renderAdminSponsorMonetizationPanel();
+                if (typeof renderAllSponsorMonetizationUI === 'function') renderAllSponsorMonetizationUI();
                 renderAdminSeoDomainPanel();
                 renderAdminPdfRegistrationPanel();
                 renderAdminEmtbList();
