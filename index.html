@@ -5232,6 +5232,10 @@
                                         <input type="checkbox" id="news-pinned" class="w-4 h-4 accent-amber-400 rounded cursor-pointer">
                                         <span><i class="fa-solid fa-thumbtack text-amber-400 mr-1"></i> Připnout nahoru jako hlavní zprávu</span>
                                     </label>
+                                    <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-xs font-bold text-sky-200 bg-sky-500/10 border border-sky-500/35 px-3 py-2 rounded-xl">
+                                        <input type="checkbox" id="news-in-slider" class="w-4 h-4 accent-sky-400 rounded cursor-pointer">
+                                        <span><i class="fa-solid fa-images text-sky-400 mr-1"></i> Zařadit do měnícího se slideru (1. okno News)</span>
+                                    </label>
                                     <label class="inline-flex items-center gap-2.5 cursor-pointer select-none text-xs font-bold text-slate-200 bg-slate-900/80 border border-slate-800 px-3 py-2 rounded-xl">
                                         <input type="checkbox" id="news-published" checked class="w-4 h-4 accent-emerald-400 rounded cursor-pointer">
                                         <span><i class="fa-solid fa-eye text-emerald-400 mr-1"></i> Publikováno (zobrazit divákům)</span>
@@ -5246,6 +5250,56 @@
                             </button>
                             <button type="button" id="btn-cancel-edit-news" onclick="cancelEditNewsItem()" class="hidden px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold rounded-xl text-xs transition">
                                 Zrušit úpravu
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bento Featured Slider Control Panel (Articles + Souboj značek & motorů 2027) -->
+                    <div id="admin-news-slider-panel" class="rounded-2xl border border-sky-500/35 bg-gradient-to-br from-sky-500/[0.08] via-[#0f172a] to-[#0b1220] p-4 sm:p-5 space-y-3.5">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h4 class="text-xs sm:text-sm uppercase tracking-wider font-black text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-images text-sky-400"></i> Měnící se slider v prvním okně News (vedle TOP 5)
+                                    </h4>
+                                    <span id="admin-news-slider-status-pill" class="px-2 py-0.5 rounded-lg text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">AKTIVNÍ</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400 leading-relaxed">
+                                    Vyberte níže v přehledu tlačítkem <strong class="text-sky-300"><i class="fa-solid fa-images"></i> Slider</strong> (nebo v editaci článku), které články se budou divákům automaticky střídat v hlavním prvním okně News. Do slideru můžete jedním klikem zařadit i živý blok <strong class="text-pink-300">Souboj značek &amp; motorů 2027</strong>.
+                                </p>
+                            </div>
+                            <button type="button" id="btn-toggle-news-bento-slider" onclick="toggleNewsBentoSliderEnabled()" class="px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition shrink-0 inline-flex items-center justify-center gap-2 bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/40">
+                                <i class="fa-solid fa-power-off"></i> Deaktivovat slider
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <label class="flex items-center gap-2.5 cursor-pointer select-none rounded-xl bg-slate-900/90 border border-pink-500/30 px-3.5 py-2.5 text-xs font-bold text-pink-200">
+                                <input type="checkbox" id="admin-news-slider-include-battle" onchange="toggleNewsBentoSliderBrandBattle()" class="w-4 h-4 accent-pink-500 rounded cursor-pointer shrink-0">
+                                <span><i class="fa-solid fa-fire-flame-curved text-pink-400 mr-1"></i> Zobrazovat v slideru „Souboj značek &amp; motorů 2027“</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 cursor-pointer select-none rounded-xl bg-slate-900/90 border border-slate-800 px-3.5 py-2.5 text-xs font-bold text-slate-300">
+                                <input type="checkbox" id="admin-news-slider-hide-standalone" onchange="toggleNewsBentoSliderHideStandalone()" class="w-4 h-4 accent-amber-400 rounded cursor-pointer shrink-0">
+                                <span>Skrýt samostatný blok pod Bento Gridem (jen v slideru)</span>
+                            </label>
+                            <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/90 border border-slate-800 px-3.5 py-2">
+                                <label for="admin-news-slider-interval" class="text-[11px] font-bold text-slate-300 whitespace-nowrap">
+                                    <i class="fa-regular fa-clock text-sky-400 mr-1"></i> Střídání slidů:
+                                </label>
+                                <select id="admin-news-slider-interval" onchange="updateNewsBentoSliderInterval()" class="bg-slate-800 border border-slate-700 text-white text-xs font-bold rounded-lg px-2.5 py-1.5 outline-none focus:border-sky-400">
+                                    <option value="5">Každých 5 s</option>
+                                    <option value="7" selected>Každých 7 s</option>
+                                    <option value="10">Každých 10 s</option>
+                                    <option value="15">Každých 15 s</option>
+                                    <option value="0">Jen ručně (šipky)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/[0.06] text-[11px]">
+                            <div id="admin-news-slider-summary" class="text-slate-300 font-semibold"></div>
+                            <button type="button" id="btn-clear-news-slider-items" onclick="clearAllNewsSliderSelection()" class="hidden px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 font-bold text-[11px] transition">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Odebrat všechny články ze slideru
                             </button>
                         </div>
                     </div>
@@ -9613,6 +9667,13 @@
             presenterPartnerUrl: ''
         };
         let sponsorMonetizationConfig = JSON.parse(JSON.stringify(defaultSponsorMonetizationConfig));
+        const defaultNewsBentoSliderConfig = {
+            enabled: true,
+            includeBrandMotorBattle: true,
+            hideStandaloneBrandBattle: true,
+            intervalSec: 7
+        };
+        let newsBentoSliderConfig = JSON.parse(JSON.stringify(defaultNewsBentoSliderConfig));
         const AI_NEWS_LOCAL_KEY_STORAGE = 'ce_emtb_ai_news_gemini_key';
         const defaultAiNewsConfig = {
             model: 'gemini-3.8-flash',
@@ -10145,6 +10206,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                 : {}
                         };
                     }
+                    if (data.newsBentoSliderConfig && typeof data.newsBentoSliderConfig === 'object') {
+                        newsBentoSliderConfig = {
+                            ...JSON.parse(JSON.stringify(defaultNewsBentoSliderConfig)),
+                            ...data.newsBentoSliderConfig
+                        };
+                    }
                     if (data.aiNewsConfig && typeof data.aiNewsConfig === 'object') {
                         aiNewsConfig = {
                             ...JSON.parse(JSON.stringify(defaultAiNewsConfig)),
@@ -10296,6 +10363,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             homeHeroConfig = JSON.parse(JSON.stringify(defaultHomeHeroConfig));
             heroLiveStreamConfig = JSON.parse(JSON.stringify(defaultHeroLiveStreamConfig));
             sponsorMonetizationConfig = JSON.parse(JSON.stringify(defaultSponsorMonetizationConfig));
+            newsBentoSliderConfig = JSON.parse(JSON.stringify(defaultNewsBentoSliderConfig));
             aiNewsConfig = JSON.parse(JSON.stringify(defaultAiNewsConfig));
             aiNewsDrafts = [];
             seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
@@ -10512,6 +10580,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     homeHeroConfig,
                     heroLiveStreamConfig,
                     sponsorMonetizationConfig,
+                    newsBentoSliderConfig,
                     aiNewsConfig,
                     aiNewsDrafts,
                     seoDomainConfig,
@@ -19846,6 +19915,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (!ytId) return;
             const wrap = document.getElementById(`news-yt-slot-${newsId}`);
             if (!wrap) return;
+            if (typeof pauseHomeBentoSliderForVideo === 'function') {
+                pauseHomeBentoSliderForVideo(newsId);
+            }
             wrap.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1" title="${escapeHtml(item.title || 'YouTube video')}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
         }
 
@@ -20568,12 +20640,17 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const regularItems = filtered.filter(x => !x.pinned);
             const ordered = [...pinnedItems, ...regularItems];
 
-            // Bento Grid 2:1 -> First item goes to left 2/3 Feature Card slot, remaining flow cleanly into 3-col grid
+            // Bento Grid 2:1 -> Left 2/3 Feature Slot (auto-rotating slider of selected articles + optional Brand & Motor Battle, or single main feature card)
             let remainingItems = ordered;
             if (bentoFeatureSlot && ordered.length > 0) {
-                bentoFeatureSlot.appendChild(buildPublicNewsCard(ordered[0], 'bento'));
-                remainingItems = ordered.slice(1);
+                if (typeof renderHomeBentoFeatureSlot === 'function') {
+                    remainingItems = renderHomeBentoFeatureSlot(bentoFeatureSlot, ordered, allPublished, activeLang, q);
+                } else {
+                    bentoFeatureSlot.appendChild(buildPublicNewsCard(ordered[0], 'bento'));
+                    remainingItems = ordered.slice(1);
+                }
             }
+            if (typeof renderHomeBrandMotorBattle === 'function') renderHomeBrandMotorBattle();
 
             remainingItems.forEach(item => grid.appendChild(buildPublicNewsCard(item, 'grid')));
 
@@ -20696,6 +20773,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const linkLabel = document.getElementById('news-link-label')?.value.trim() || '';
             const content = document.getElementById('news-content')?.value.trim() || '';
             const pinned = !!(document.getElementById('news-pinned') && document.getElementById('news-pinned').checked);
+            const inSlider = !!(document.getElementById('news-in-slider') && document.getElementById('news-in-slider').checked);
             const published = document.getElementById('news-published') ? !!document.getElementById('news-published').checked : true;
 
             if (!title) {
@@ -20728,6 +20806,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     existing.linkLabel = linkLabel;
                     existing.content = content;
                     existing.pinned = pinned;
+                    existing.inSlider = inSlider;
                     existing.published = published;
                     if (aiTopic) existing.aiTopic = aiTopic;
                 }
@@ -20744,6 +20823,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     linkLabel,
                     content,
                     pinned,
+                    inSlider,
                     published,
                     createdAt: Date.now()
                 };
@@ -20797,6 +20877,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             setVal('news-content', item.content || '');
             const pinEl = document.getElementById('news-pinned');
             if (pinEl) pinEl.checked = !!item.pinned;
+            const sliderEl = document.getElementById('news-in-slider');
+            if (sliderEl) sliderEl.checked = !!item.inSlider;
             const pubEl = document.getElementById('news-published');
             if (pubEl) pubEl.checked = item.published !== false;
             const infoEl = document.getElementById('news-image-file-info');
@@ -20833,6 +20915,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             setVal('news-content', '');
             const pinEl = document.getElementById('news-pinned');
             if (pinEl) pinEl.checked = false;
+            const sliderEl = document.getElementById('news-in-slider');
+            if (sliderEl) sliderEl.checked = false;
             const pubEl = document.getElementById('news-published');
             if (pubEl) pubEl.checked = true;
             const infoEl = document.getElementById('news-image-file-info');
@@ -21612,6 +21696,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const filter = filterEl ? filterEl.value : 'all';
 
             updateNewsHoverCaptionUI();
+            if (typeof renderAdminNewsSliderPanel === 'function') renderAdminNewsSliderPanel();
             const all = Array.isArray(newsItems) ? newsItems : [];
             if (countEl) countEl.textContent = `Celkem příspěvků: ${all.length}`;
             if (!listEl) return;
@@ -21629,9 +21714,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const meta = getNewsCategoryMeta(item.category);
                 const ytId = extractYouTubeVideoId(item.youtubeUrl);
                 const isPub = item.published !== false;
+                const isInSlider = !!item.inSlider;
                 const dateText = formatNewsDateDisplay(item.date);
                 const row = document.createElement('div');
-                row.className = `flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-4 hover:bg-slate-800/50 transition ${isPub ? '' : 'opacity-65'}`;
+                row.className = `flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-4 hover:bg-slate-800/50 transition ${isPub ? '' : 'opacity-65'} ${isInSlider ? 'bg-sky-500/[0.04]' : ''}`;
                 row.innerHTML = `
                     <div class="min-w-0 space-y-1">
                         <div class="flex items-center gap-2 flex-wrap">
@@ -21640,6 +21726,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                 <i class="fa-solid ${meta.icon}"></i> ${escapeHtml(meta.shortLabel)}
                             </span>
                             ${item.pinned ? `<span class="text-[10px] font-black uppercase bg-amber-400 text-slate-950 px-2 py-0.5 rounded-lg"><i class="fa-solid fa-thumbtack mr-0.5"></i> Připnuto</span>` : ''}
+                            ${isInSlider ? `<span class="text-[10px] font-black uppercase bg-sky-400 text-slate-950 px-2 py-0.5 rounded-lg"><i class="fa-solid fa-images mr-0.5"></i> V slideru</span>` : ''}
                             ${ytId ? `<span class="text-[10px] font-black bg-red-500/20 text-red-300 border border-red-500/35 px-2 py-0.5 rounded-lg"><i class="fa-brands fa-youtube text-red-500 mr-1"></i>YouTube</span>` : ''}
                             ${!isPub ? `<span class="text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700 px-2 py-0.5 rounded-lg">Skrytý koncept</span>` : ''}
                             ${dateText ? `<span class="text-[11px] text-slate-400 font-semibold">${escapeHtml(dateText)}</span>` : ''}
@@ -21648,6 +21735,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         <div class="text-xs text-slate-400 truncate max-w-2xl">${escapeHtml(item.content || '')}</div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                        <button type="button" onclick="toggleNewsInSlider('${escapeHtml(item.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition inline-flex items-center gap-1.5 ${isInSlider ? 'bg-sky-500/25 text-sky-200 border-sky-400/60 shadow-sm' : 'bg-slate-800 text-slate-400 border-slate-700 hover:text-sky-300 hover:border-sky-500/40'}" title="${isInSlider ? 'Odebrat z měnícího se slideru v 1. okně News' : 'Přidat do měnícího se slideru v 1. okně News'}">
+                            <i class="fa-solid fa-images"></i>
+                            <span class="hidden sm:inline">${isInSlider ? 'Ve slideru ✓' : 'Do slideru'}</span>
+                        </button>
                         <button type="button" onclick="moveNewsItem('${escapeHtml(item.id)}', -1)" ${idx === 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg text-xs font-bold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 disabled:opacity-35 disabled:cursor-not-allowed transition" title="Posunout nahoru">
                             <i class="fa-solid fa-arrow-up"></i>
                         </button>
@@ -29710,7 +29801,7 @@ Pravidla:
         }
 
         function exportJSONData() {
-            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersRemoveBlackBg, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, newsTickerConfig, homeHeroConfig, heroLiveStreamConfig, sponsorMonetizationConfig, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
+            const data = { teams, riders, calendar, ageCategories, webPartners, partnersSectionEnabled, projectPartners, webPartnersHideCaptionUntilHover, webPartnersHideCaptionCompletely, webPartnersRemoveBlackBg, webPartnersShowTopSlider, webPartnersSliderVisibility, sponsorsHideBadgesUntilHover, youtubeVideoId, isHeroVideoEnabled, headerConfig, footerConfig, backgroundConfig, availableBrands, brandFlags, availableMotors, motorHandicaps, motorSpecs, raceResults, virtualRaceResults, newsItems, newsHideCaptionUntilHover, newsHideHeaderCompletely, newsTickerConfig, homeHeroConfig, heroLiveStreamConfig, sponsorMonetizationConfig, newsBentoSliderConfig, aiNewsConfig, aiNewsDrafts, seoDomainConfig, pdfRegistrationConfig, emtbModels, emtbPriceWatchConfig };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -29840,6 +29931,12 @@ Pravidla:
                             modelPartners: (data.sponsorMonetizationConfig.modelPartners && typeof data.sponsorMonetizationConfig.modelPartners === 'object')
                                 ? data.sponsorMonetizationConfig.modelPartners
                                 : {}
+                        };
+                    }
+                    if (data.newsBentoSliderConfig && typeof data.newsBentoSliderConfig === 'object') {
+                        newsBentoSliderConfig = {
+                            ...JSON.parse(JSON.stringify(defaultNewsBentoSliderConfig)),
+                            ...data.newsBentoSliderConfig
                         };
                     }
                     if (data.aiNewsConfig && typeof data.aiNewsConfig === 'object') {
@@ -31873,7 +31970,9 @@ Pravidla:
             const container = document.getElementById('home-brand-motor-battle-section');
             if (!container) return;
             const cfg = getNormalizedSponsorMonetizationConfig();
-            if (!cfg.brandMotorBattleEnabled) {
+            const sliderCfg = (typeof getNormalizedNewsBentoSliderConfig === 'function') ? getNormalizedNewsBentoSliderConfig() : null;
+            const shownInsideSlider = !!(typeof isBrandMotorBattleActiveInBentoSlider === 'function' && isBrandMotorBattleActiveInBentoSlider());
+            if (!cfg.brandMotorBattleEnabled || (shownInsideSlider && sliderCfg && sliderCfg.hideStandaloneBrandBattle)) {
                 container.classList.add('hidden');
                 container.innerHTML = '';
                 return;
@@ -32334,8 +32433,10 @@ Pravidla:
 
         // --- Admin Controls for All 4 Independent ON/OFF Toggles & Per-Bike Partner Assignments ---
         function renderAllSponsorMonetizationUI() {
+            if (typeof renderPublicNews === 'function') renderPublicNews({ skipAutoTranslate: true });
             renderHomeBrandMotorBattle();
             renderPublicMediaKitCta();
+            if (typeof renderAdminNewsSliderPanel === 'function') renderAdminNewsSliderPanel();
             if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
             if (typeof renderPublicHeroLiveStream === 'function') {
                 lastRenderedHeroLiveKey = '';
@@ -32508,6 +32609,548 @@ Pravidla:
             }
         }
 
+        // =========================================================================
+        // BENTO FEATURED NEWS SLIDER (Selected Articles + "Souboj značek & motorů 2027")
+        // =========================================================================
+        let homeBentoSliderState = {
+            slides: [],
+            activeIndex: 0,
+            timerId: null,
+            hoverPaused: false,
+            manualPaused: false,
+            videoPaused: false,
+            touchStartX: null
+        };
+
+        function getNormalizedNewsBentoSliderConfig() {
+            const raw = (newsBentoSliderConfig && typeof newsBentoSliderConfig === 'object') ? newsBentoSliderConfig : {};
+            const intervalRaw = Number(raw.intervalSec);
+            const intervalSec = Number.isFinite(intervalRaw) ? Math.max(0, Math.min(30, Math.round(intervalRaw))) : defaultNewsBentoSliderConfig.intervalSec;
+            return {
+                enabled: typeof raw.enabled === 'boolean' ? raw.enabled : defaultNewsBentoSliderConfig.enabled,
+                includeBrandMotorBattle: typeof raw.includeBrandMotorBattle === 'boolean' ? raw.includeBrandMotorBattle : defaultNewsBentoSliderConfig.includeBrandMotorBattle,
+                hideStandaloneBrandBattle: typeof raw.hideStandaloneBrandBattle === 'boolean' ? raw.hideStandaloneBrandBattle : defaultNewsBentoSliderConfig.hideStandaloneBrandBattle,
+                intervalSec
+            };
+        }
+
+        function isBrandMotorBattleActiveInBentoSlider() {
+            const sliderCfg = getNormalizedNewsBentoSliderConfig();
+            const smCfg = (typeof getNormalizedSponsorMonetizationConfig === 'function') ? getNormalizedSponsorMonetizationConfig() : { brandMotorBattleEnabled: true };
+            return !!(sliderCfg.enabled && sliderCfg.includeBrandMotorBattle && smCfg.brandMotorBattleEnabled);
+        }
+
+        function stopHomeBentoSliderTimer() {
+            if (homeBentoSliderState.timerId) {
+                clearInterval(homeBentoSliderState.timerId);
+                homeBentoSliderState.timerId = null;
+            }
+        }
+
+        function updateHomeBentoSliderProgressBar() {
+            const bar = document.getElementById('home-bento-slider-progress');
+            if (!bar) return;
+            const cfg = getNormalizedNewsBentoSliderConfig();
+            const isPaused = homeBentoSliderState.hoverPaused || homeBentoSliderState.manualPaused || homeBentoSliderState.videoPaused || cfg.intervalSec <= 0 || homeBentoSliderState.slides.length < 2;
+            const currentSlide = homeBentoSliderState.slides[homeBentoSliderState.activeIndex];
+            const isBattle = currentSlide && currentSlide.type === 'brand_motor_battle';
+            bar.style.backgroundColor = isBattle ? '#EC4899' : '#FACC15';
+            bar.style.transition = 'none';
+            bar.style.width = '0%';
+            if (isPaused) return;
+            void bar.offsetWidth;
+            bar.style.transition = `width ${cfg.intervalSec}s linear`;
+            bar.style.width = '100%';
+        }
+
+        function startHomeBentoSliderTimer() {
+            stopHomeBentoSliderTimer();
+            const cfg = getNormalizedNewsBentoSliderConfig();
+            if (homeBentoSliderState.slides.length < 2 || cfg.intervalSec <= 0) {
+                updateHomeBentoSliderProgressBar();
+                return;
+            }
+            updateHomeBentoSliderProgressBar();
+            homeBentoSliderState.timerId = setInterval(() => {
+                if (homeBentoSliderState.hoverPaused || homeBentoSliderState.manualPaused || homeBentoSliderState.videoPaused) return;
+                const slot = document.getElementById('home-bento-feature-slot');
+                const newsView = document.getElementById('subview-news');
+                if (!slot || !newsView || newsView.classList.contains('hidden')) return;
+                stepHomeBentoSlide(1, true);
+            }, cfg.intervalSec * 1000);
+        }
+
+        function pauseHomeBentoSliderForVideo(newsId) {
+            const slot = document.getElementById('home-bento-feature-slot');
+            if (!slot) return;
+            const ytWrap = document.getElementById(`news-yt-slot-${newsId}`);
+            if (ytWrap && slot.contains(ytWrap)) {
+                homeBentoSliderState.videoPaused = true;
+                updateHomeBentoSliderControlsUI();
+                updateHomeBentoSliderProgressBar();
+            }
+        }
+
+        function toggleHomeBentoSliderManualPause() {
+            homeBentoSliderState.manualPaused = !homeBentoSliderState.manualPaused;
+            if (!homeBentoSliderState.manualPaused) {
+                homeBentoSliderState.videoPaused = false;
+            }
+            updateHomeBentoSliderControlsUI();
+            startHomeBentoSliderTimer();
+        }
+
+        function buildBrandMotorBattleSlideElement() {
+            const smCfg = (typeof getNormalizedSponsorMonetizationConfig === 'function') ? getNormalizedSponsorMonetizationConfig() : { mediaKitSectionEnabled: true };
+            const totals = (typeof calculateRiderTotals === 'function') ? calculateRiderTotals() : {};
+            const activeList = (Array.isArray(riders) ? riders : []).filter(r => isRiderActiveInLeaderboard(r));
+
+            const brandMap = {};
+            const motorMap = {};
+            activeList.forEach(r => {
+                const st = totals[r.id] || {};
+                const pts = Number(st.totalPink) || Number(st.totalYellow) || 0;
+                const bName = String(r.ebike || '').trim();
+                const mName = String(r.motor || '').trim();
+                if (bName) {
+                    if (!brandMap[bName]) brandMap[bName] = { name: bName, pts: 0, riders: 0 };
+                    brandMap[bName].pts += pts;
+                    brandMap[bName].riders += 1;
+                }
+                if (mName) {
+                    if (!motorMap[mName]) motorMap[mName] = { name: mName, pts: 0, riders: 0 };
+                    motorMap[mName].pts += pts;
+                    motorMap[mName].riders += 1;
+                }
+            });
+
+            const topBrands = Object.values(brandMap)
+                .sort((a, b) => b.pts - a.pts || b.riders - a.riders || a.name.localeCompare(b.name))
+                .slice(0, 5);
+            const topMotors = Object.values(motorMap)
+                .sort((a, b) => b.pts - a.pts || b.riders - a.riders || a.name.localeCompare(b.name))
+                .slice(0, 3);
+
+            const maxBrandPts = Math.max(1, ...topBrands.map(x => x.pts));
+            const maxMotorPts = Math.max(1, ...topMotors.map(x => x.pts));
+            const ptsUnit = t('pts_unit');
+
+            const el = document.createElement('div');
+            el.className = 'h-full p-4 flex flex-col justify-between gap-2.5 bg-gradient-to-br from-[#EC4899]/[0.10] via-[#12161F] to-[#090C10]';
+            el.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#EC4899] inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-fire-flame-curved"></i> Constructors &amp; Power Units Championship
+                        </span>
+                        <h3 class="font-racing text-2xl sm:text-[26px] font-black uppercase tracking-wide text-white leading-none mt-0.5">Souboj značek &amp; motorů 2027</h3>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+                        <button type="button" onclick="navigateProSection('emtb')" class="px-2.5 py-1.5 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-bicycle text-[10px]"></i> Katalog e-MTB
+                        </button>
+                        ${smCfg.mediaKitSectionEnabled ? `
+                        <button type="button" onclick="openMediaKitModal()" class="px-2.5 py-1.5 rounded-lg bg-[#EC4899]/15 hover:bg-[#EC4899]/25 text-pink-200 border border-[#EC4899]/40 text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-handshake text-[10px]"></i> Zapojit značku
+                        </button>` : ''}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start flex-1">
+                    <div class="md:col-span-7 space-y-1">
+                        <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">
+                            <span><i class="fa-solid fa-award text-[#EC4899] mr-1"></i>TOP 5 značek e-biků</span>
+                            <span class="hidden sm:inline text-[#64748B]">Klik = testy značky</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            ${topBrands.length ? topBrands.map((b, idx) => {
+                                const pct = b.pts > 0 ? Math.max(10, Math.round((b.pts / maxBrandPts) * 100)) : 8;
+                                const barGrad = idx === 0 ? 'from-[#FACC15] to-amber-300' : (idx === 1 ? 'from-[#EC4899] to-pink-400' : 'from-[#38BDF8] to-sky-400');
+                                return `
+                                    <button type="button" onclick="openEmtbFilteredByBrandOrMotor('brand', '${escapeHtml(b.name).replace(/'/g, '&#39;')}')" class="w-full text-left rounded-lg bg-[#090C10]/90 hover:bg-white/[0.05] border border-white/[0.07] hover:border-white/20 px-2.5 py-1.5 transition group space-y-1">
+                                        <div class="flex items-center justify-between gap-2 text-xs leading-tight">
+                                            <div class="flex items-center gap-1.5 min-w-0">
+                                                <span class="font-racing text-sm font-black w-4 text-center tabular-nums ${idx === 0 ? 'text-[#FACC15]' : 'text-[#94A3B8]'}">${idx + 1}.</span>
+                                                <span class="font-extrabold text-white group-hover:text-[#FACC15] transition uppercase tracking-wide truncate">${escapeHtml(b.name)}</span>
+                                                <span class="text-[10px] text-[#64748B] font-semibold whitespace-nowrap">(${b.riders})</span>
+                                            </div>
+                                            <span class="font-racing text-sm font-black ${idx === 0 ? 'text-[#FACC15]' : 'text-pink-300'} tabular-nums whitespace-nowrap">${b.pts} ${escapeHtml(ptsUnit)}</span>
+                                        </div>
+                                        <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                                            <div class="h-full rounded-full bg-gradient-to-r ${barGrad}" style="width:${pct}%"></div>
+                                        </div>
+                                    </button>
+                                `;
+                            }).join('') : '<div class="text-xs text-[#64748B] italic p-3">Zatím bez bodovaných značek.</div>'}
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5 space-y-1">
+                        <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">
+                            <span><i class="fa-solid fa-bolt text-[#38BDF8] mr-1"></i>TOP 3 motory</span>
+                            <span class="text-[#64748B]">Sezóna 2027</span>
+                        </div>
+                        <div class="space-y-1.5">
+                            ${topMotors.length ? topMotors.map((m, idx) => {
+                                const pct = m.pts > 0 ? Math.max(12, Math.round((m.pts / maxMotorPts) * 100)) : 8;
+                                return `
+                                    <button type="button" onclick="openEmtbFilteredByBrandOrMotor('motor', '${escapeHtml(m.name).replace(/'/g, '&#39;')}')" class="w-full text-left rounded-lg bg-[#090C10]/90 hover:bg-white/[0.05] border border-white/[0.07] hover:border-[#38BDF8]/40 px-2.5 py-2 transition group space-y-1.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div class="min-w-0">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="px-1.5 py-0.5 rounded bg-[#38BDF8]/15 text-[#38BDF8] font-racing text-[11px] font-black tabular-nums">#${idx + 1}</span>
+                                                    <span class="text-xs font-extrabold text-white group-hover:text-[#38BDF8] transition truncate">${escapeHtml(m.name)}</span>
+                                                </div>
+                                                <div class="text-[10px] text-[#64748B] mt-0.5">${m.riders} ${m.riders === 1 ? 'závodník' : (m.riders < 5 ? 'závodníci' : 'závodníků')} v poli</div>
+                                            </div>
+                                            <span class="font-racing text-base font-black text-[#38BDF8] tabular-nums whitespace-nowrap">${m.pts} ${escapeHtml(ptsUnit)}</span>
+                                        </div>
+                                        <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                                            <div class="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#22C55E]" style="width:${pct}%"></div>
+                                        </div>
+                                    </button>
+                                `;
+                            }).join('') : '<div class="text-xs text-[#64748B] italic p-3">Zatím bez bodovaných motorů.</div>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+            return el;
+        }
+
+        function renderActiveHomeBentoSlideDom() {
+            const stage = document.getElementById('home-bento-slider-stage');
+            if (!stage || !homeBentoSliderState.slides.length) return;
+            const slide = homeBentoSliderState.slides[homeBentoSliderState.activeIndex] || homeBentoSliderState.slides[0];
+            stage.innerHTML = '';
+
+            if (slide.type === 'brand_motor_battle') {
+                stage.appendChild(buildBrandMotorBattleSlideElement());
+            } else if (slide.item) {
+                const card = buildPublicNewsCard(slide.item, 'bento');
+                card.classList.remove('pro-card');
+                card.classList.add('bg-transparent', 'border-0', 'rounded-none', 'shadow-none');
+                stage.appendChild(card);
+            }
+            updateHomeBentoSliderControlsUI();
+        }
+
+        function updateHomeBentoSliderControlsUI() {
+            const slides = homeBentoSliderState.slides;
+            const idx = homeBentoSliderState.activeIndex;
+            const dotsWrap = document.getElementById('home-bento-slider-dots');
+            const labelEl = document.getElementById('home-bento-slider-label');
+            const pauseBtn = document.getElementById('home-bento-slider-pause-btn');
+
+            if (dotsWrap) {
+                dotsWrap.innerHTML = slides.map((s, i) => {
+                    const active = i === idx;
+                    const isBattle = s.type === 'brand_motor_battle';
+                    const activeCls = isBattle ? 'w-7 bg-[#EC4899]' : 'w-7 bg-[#FACC15]';
+                    const idleCls = isBattle ? 'w-2 bg-[#EC4899]/40 hover:bg-[#EC4899]/75' : 'w-2 bg-white/25 hover:bg-white/60';
+                    return `<button type="button" onclick="goToHomeBentoSlide(${i})" aria-label="Slide ${i + 1}: ${escapeHtml(s.label || '')}" title="${escapeHtml(s.label || '')}" class="h-2 rounded-full transition-all duration-300 ${active ? activeCls : idleCls}"></button>`;
+                }).join('');
+            }
+            if (labelEl) {
+                const current = slides[idx];
+                const isBattle = current && current.type === 'brand_motor_battle';
+                const badgeCls = isBattle ? 'text-[#EC4899]' : 'text-[#FACC15]';
+                labelEl.innerHTML = `<span class="font-racing font-black ${badgeCls} tabular-nums">${idx + 1}/${slides.length}</span> <span class="text-[#64748B]">•</span> <span class="truncate">${escapeHtml((current && current.label) || '')}</span>`;
+            }
+            if (pauseBtn) {
+                const paused = homeBentoSliderState.manualPaused || homeBentoSliderState.videoPaused;
+                pauseBtn.innerHTML = paused ? '<i class="fa-solid fa-play text-[10px]"></i>' : '<i class="fa-solid fa-pause text-[10px]"></i>';
+                pauseBtn.title = paused ? 'Spustit automatické přepínání' : 'Pozastavit přepínání';
+                pauseBtn.className = paused
+                    ? 'w-7 h-7 rounded-lg bg-[#FACC15]/20 text-[#FACC15] border border-[#FACC15]/45 flex items-center justify-center transition'
+                    : 'w-7 h-7 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#94A3B8] hover:text-white border border-white/10 flex items-center justify-center transition';
+            }
+        }
+
+        function goToHomeBentoSlide(targetIndex, isAuto = false) {
+            const total = homeBentoSliderState.slides.length;
+            if (total < 2) return;
+            homeBentoSliderState.activeIndex = ((targetIndex % total) + total) % total;
+            if (!isAuto) {
+                homeBentoSliderState.videoPaused = false;
+            }
+            renderActiveHomeBentoSlideDom();
+            if (!isAuto) {
+                startHomeBentoSliderTimer();
+            } else {
+                updateHomeBentoSliderProgressBar();
+            }
+        }
+
+        function stepHomeBentoSlide(delta, isAuto = false) {
+            goToHomeBentoSlide(homeBentoSliderState.activeIndex + delta, isAuto);
+        }
+
+        function renderHomeBentoFeatureSlot(slotEl, ordered, allPublished, activeLang, searchQuery) {
+            stopHomeBentoSliderTimer();
+            homeBentoSliderState.videoPaused = false;
+
+            const cfg = getNormalizedNewsBentoSliderConfig();
+            const isSearching = !!String(searchQuery || '').trim();
+            const isAllCategory = currentPublicNewsFilter === 'all';
+            const includeBattle = isBrandMotorBattleActiveInBentoSlider() && isAllCategory && !isSearching;
+
+            // Collect articles explicitly picked for the slider (preserving manual Admin order)
+            let sliderArticles = [];
+            if (cfg.enabled && !isSearching) {
+                const sourceList = isAllCategory ? allPublished : ordered;
+                sliderArticles = sourceList.filter(item => item && item.inSlider);
+            }
+
+            // If slider is enabled + Brand Battle is included, but no article was manually selected yet, pair the main top article with Brand Battle!
+            if (cfg.enabled && !isSearching && sliderArticles.length === 0 && includeBattle && ordered.length > 0) {
+                sliderArticles = [ordered[0]];
+            }
+
+            const slides = [];
+            sliderArticles.forEach(item => {
+                const tr = (typeof getTranslatedPublicNewsItem === 'function') ? getTranslatedPublicNewsItem(item, activeLang) : item;
+                slides.push({
+                    type: 'news',
+                    id: item.id,
+                    label: String((tr && tr.title) || item.title || 'News'),
+                    item
+                });
+            });
+            if (includeBattle) {
+                slides.push({
+                    type: 'brand_motor_battle',
+                    id: '__brand_motor_battle__',
+                    label: 'Souboj značek & motorů 2027'
+                });
+            }
+
+            // Fallback to classic single feature card when slider is OFF or only 1 slide exists
+            if (!cfg.enabled || slides.length < 2) {
+                homeBentoSliderState.slides = [];
+                homeBentoSliderState.activeIndex = 0;
+                const leadItem = (slides.length === 1 && slides[0].type === 'news') ? slides[0].item : ordered[0];
+                if (leadItem) {
+                    slotEl.appendChild(buildPublicNewsCard(leadItem, 'bento'));
+                    return ordered.filter(x => x.id !== leadItem.id);
+                }
+                return ordered;
+            }
+
+            homeBentoSliderState.slides = slides;
+            if (homeBentoSliderState.activeIndex >= slides.length) {
+                homeBentoSliderState.activeIndex = 0;
+            }
+
+            const shell = document.createElement('div');
+            shell.id = 'home-bento-slider-shell';
+            shell.className = 'pro-panel h-full lg:min-h-[456px] flex flex-col overflow-hidden relative';
+            shell.innerHTML = `
+                <div class="h-[2.5px] w-full bg-white/[0.06] overflow-hidden shrink-0">
+                    <div id="home-bento-slider-progress" class="h-full w-0 bg-[#FACC15]"></div>
+                </div>
+                <div id="home-bento-slider-stage" class="flex-1 min-h-0 flex flex-col"></div>
+                <div class="px-3.5 sm:px-4 py-2 bg-[#090C10]/95 border-t border-white/[0.08] flex items-center justify-between gap-2.5 shrink-0">
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <div id="home-bento-slider-dots" class="flex items-center gap-1.5 shrink-0"></div>
+                        <div id="home-bento-slider-label" class="text-[11px] font-bold text-[#94A3B8] truncate hidden sm:flex items-center gap-1.5 min-w-0"></div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" id="home-bento-slider-pause-btn" onclick="toggleHomeBentoSliderManualPause()" aria-label="Pozastavit / Spustit slider" class="w-7 h-7 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#94A3B8] hover:text-white border border-white/10 flex items-center justify-center transition">
+                            <i class="fa-solid fa-pause text-[10px]"></i>
+                        </button>
+                        <button type="button" onclick="stepHomeBentoSlide(-1)" aria-label="Předchozí slide" class="w-7 h-7 rounded-lg bg-white/[0.04] hover:bg-[#FACC15] text-slate-200 hover:text-[#090C10] border border-white/10 hover:border-[#FACC15] flex items-center justify-center transition">
+                            <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                        </button>
+                        <button type="button" onclick="stepHomeBentoSlide(1)" aria-label="Další slide" class="w-7 h-7 rounded-lg bg-white/[0.04] hover:bg-[#FACC15] text-slate-200 hover:text-[#090C10] border border-white/10 hover:border-[#FACC15] flex items-center justify-center transition">
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            shell.addEventListener('mouseenter', () => {
+                homeBentoSliderState.hoverPaused = true;
+                updateHomeBentoSliderProgressBar();
+            });
+            shell.addEventListener('mouseleave', () => {
+                homeBentoSliderState.hoverPaused = false;
+                startHomeBentoSliderTimer();
+            });
+            shell.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length === 1) {
+                    homeBentoSliderState.touchStartX = e.touches[0].clientX;
+                }
+            }, { passive: true });
+            shell.addEventListener('touchend', (e) => {
+                if (homeBentoSliderState.touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+                const dx = e.changedTouches[0].clientX - homeBentoSliderState.touchStartX;
+                homeBentoSliderState.touchStartX = null;
+                if (Math.abs(dx) > 42) {
+                    stepHomeBentoSlide(dx < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+
+            slotEl.appendChild(shell);
+            renderActiveHomeBentoSlideDom();
+            startHomeBentoSliderTimer();
+
+            // Deduplicate slider articles from lower grid if at least 1 other article remains
+            const sliderArticleIds = new Set(sliderArticles.map(x => x.id));
+            const withoutSlider = ordered.filter(x => !sliderArticleIds.has(x.id));
+            if (withoutSlider.length > 0) return withoutSlider;
+            return ordered.slice(1);
+        }
+
+        // --- Admin Controls for Bento News Slider ---
+        function renderAdminNewsSliderPanel() {
+            const cfg = getNormalizedNewsBentoSliderConfig();
+            const smCfg = (typeof getNormalizedSponsorMonetizationConfig === 'function') ? getNormalizedSponsorMonetizationConfig() : { brandMotorBattleEnabled: true };
+            const allPublished = (Array.isArray(newsItems) ? newsItems : []).filter(n => n && n.published !== false);
+            const selectedArticles = allPublished.filter(n => !!n.inSlider);
+
+            const statusPill = document.getElementById('admin-news-slider-status-pill');
+            const toggleBtn = document.getElementById('btn-toggle-news-bento-slider');
+            const incBattleEl = document.getElementById('admin-news-slider-include-battle');
+            const hideStandaloneEl = document.getElementById('admin-news-slider-hide-standalone');
+            const intervalEl = document.getElementById('admin-news-slider-interval');
+            const summaryEl = document.getElementById('admin-news-slider-summary');
+            const clearBtn = document.getElementById('btn-clear-news-slider-items');
+
+            if (statusPill) {
+                statusPill.textContent = cfg.enabled ? 'AKTIVNÍ' : 'VYPNUTO';
+                statusPill.className = cfg.enabled
+                    ? 'px-2 py-0.5 rounded-lg text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                    : 'px-2 py-0.5 rounded-lg text-[10px] font-black uppercase bg-slate-800 text-slate-400 border border-slate-700';
+            }
+            if (toggleBtn) {
+                toggleBtn.innerHTML = cfg.enabled
+                    ? '<i class="fa-solid fa-power-off"></i> Deaktivovat slider'
+                    : '<i class="fa-solid fa-bolt"></i> Aktivovat slider';
+                toggleBtn.className = cfg.enabled
+                    ? 'px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition shrink-0 inline-flex items-center justify-center gap-2 bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-500/40'
+                    : 'px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition shrink-0 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950';
+            }
+            if (incBattleEl) incBattleEl.checked = !!cfg.includeBrandMotorBattle;
+            if (hideStandaloneEl) hideStandaloneEl.checked = !!cfg.hideStandaloneBrandBattle;
+            if (intervalEl) intervalEl.value = String(cfg.intervalSec);
+            if (clearBtn) clearBtn.classList.toggle('hidden', selectedArticles.length === 0);
+
+            if (summaryEl) {
+                const battleActive = cfg.enabled && cfg.includeBrandMotorBattle && smCfg.brandMotorBattleEnabled;
+                const autoLeadCount = (selectedArticles.length === 0 && battleActive && allPublished.length > 0) ? 1 : 0;
+                const totalSlides = selectedArticles.length + autoLeadCount + (battleActive ? 1 : 0);
+                if (!cfg.enabled) {
+                    summaryEl.innerHTML = `<span class="text-slate-400">Slider je vypnutý — v prvním okně se zobrazuje staticky první příspěvek.</span>`;
+                } else {
+                    const artLabel = selectedArticles.length > 0
+                        ? `<span class="text-sky-300 font-black">${selectedArticles.length} ${selectedArticles.length === 1 ? 'vybraný článek' : (selectedArticles.length < 5 ? 'vybrané články' : 'vybraných článků')}</span>`
+                        : (autoLeadCount ? `<span class="text-amber-300 font-bold">1 hlavní článek automaticky</span>` : `<span class="text-amber-300 font-bold">0 vybraných článků (klikněte u článků níže na „Do slideru“)</span>`);
+                    const battleLabel = battleActive
+                        ? ` + <span class="text-pink-300 font-black">Souboj značek &amp; motorů 2027</span>`
+                        : (cfg.includeBrandMotorBattle && !smCfg.brandMotorBattleEnabled ? ` <span class="text-slate-500">(Souboj značek je globálně vypnut v sekci Partneři webu)</span>` : '');
+                    summaryEl.innerHTML = `Aktivní slidy pro diváky: ${artLabel}${battleLabel} <span class="text-slate-500">→</span> <span class="text-white font-black">celkem ${totalSlides} ${totalSlides === 1 ? 'slide' : (totalSlides < 5 ? 'slidy' : 'slidů')}</span>`;
+                }
+            }
+        }
+
+        async function toggleNewsInSlider(id) {
+            const item = (Array.isArray(newsItems) ? newsItems : []).find(n => n.id === id);
+            if (!item) return;
+            const prevVal = !!item.inSlider;
+            item.inSlider = !prevVal;
+            renderAdminNewsList();
+            renderPublicNews({ skipAutoTranslate: true });
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast(item.inSlider ? `Článek „${item.title}“ přidán do hlavního slideru News.` : `Článek „${item.title}“ odebrán ze slideru.`, 'success');
+            } else {
+                item.inSlider = prevVal;
+                renderAdminNewsList();
+                renderPublicNews({ skipAutoTranslate: true });
+                showModal("Chyba databáze Firebase", "Nepodařilo se uložit výběr slideru.");
+            }
+        }
+
+        async function toggleNewsBentoSliderEnabled() {
+            const prev = JSON.parse(JSON.stringify(getNormalizedNewsBentoSliderConfig()));
+            newsBentoSliderConfig = { ...prev, enabled: !prev.enabled };
+            renderAdminNewsSliderPanel();
+            renderPublicNews({ skipAutoTranslate: true });
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast(newsBentoSliderConfig.enabled ? 'Měnící se slider v prvním okně News byl AKTIVOVÁN.' : 'Měnící se slider byl DEAKTIVOVÁN.', 'success');
+            } else {
+                newsBentoSliderConfig = prev;
+                renderAdminNewsSliderPanel();
+                renderPublicNews({ skipAutoTranslate: true });
+            }
+        }
+
+        async function toggleNewsBentoSliderBrandBattle() {
+            const prev = JSON.parse(JSON.stringify(getNormalizedNewsBentoSliderConfig()));
+            const checked = !!document.getElementById('admin-news-slider-include-battle')?.checked;
+            newsBentoSliderConfig = { ...prev, includeBrandMotorBattle: checked };
+            renderAdminNewsSliderPanel();
+            renderPublicNews({ skipAutoTranslate: true });
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast(checked ? '„Souboj značek & motorů 2027“ je nyní zařazen do slideru.' : '„Souboj značek & motorů 2027“ byl ze slideru odebrán.', 'success');
+            } else {
+                newsBentoSliderConfig = prev;
+                renderAdminNewsSliderPanel();
+                renderPublicNews({ skipAutoTranslate: true });
+            }
+        }
+
+        async function toggleNewsBentoSliderHideStandalone() {
+            const prev = JSON.parse(JSON.stringify(getNormalizedNewsBentoSliderConfig()));
+            const checked = !!document.getElementById('admin-news-slider-hide-standalone')?.checked;
+            newsBentoSliderConfig = { ...prev, hideStandaloneBrandBattle: checked };
+            renderAdminNewsSliderPanel();
+            renderPublicNews({ skipAutoTranslate: true });
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast(checked ? 'Samostatný blok pod Bento Gridem je skryt (zobrazuje se jen v slideru).' : 'Souboj značek se zobrazuje jak v slideru, tak pod Bento Gridem.', 'success');
+            } else {
+                newsBentoSliderConfig = prev;
+                renderAdminNewsSliderPanel();
+                renderPublicNews({ skipAutoTranslate: true });
+            }
+        }
+
+        async function updateNewsBentoSliderInterval() {
+            const prev = JSON.parse(JSON.stringify(getNormalizedNewsBentoSliderConfig()));
+            const val = parseInt(document.getElementById('admin-news-slider-interval')?.value || '7', 10);
+            newsBentoSliderConfig = { ...prev, intervalSec: Number.isFinite(val) ? val : 7 };
+            renderAdminNewsSliderPanel();
+            renderPublicNews({ skipAutoTranslate: true });
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast(val > 0 ? `Rychlost střídání slideru nastavena na ${val} s.` : 'Slider přepnut na ruční ovládání šipkami.', 'success');
+            } else {
+                newsBentoSliderConfig = prev;
+                renderAdminNewsSliderPanel();
+                renderPublicNews({ skipAutoTranslate: true });
+            }
+        }
+
+        async function clearAllNewsSliderSelection() {
+            if (!Array.isArray(newsItems)) return;
+            const prev = JSON.parse(JSON.stringify(newsItems));
+            newsItems.forEach(item => { if (item) item.inSlider = false; });
+            renderAdminNewsList();
+            renderPublicNews({ skipAutoTranslate: true });
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast('Všechny články byly odebrány z ručního výběru slideru.', 'info');
+            } else {
+                newsItems = prev;
+                renderAdminNewsList();
+                renderPublicNews({ skipAutoTranslate: true });
+            }
+        }
+
         window.onload = function() {
             initInlinePwaManifest();
             setTimeout(() => {
@@ -32535,6 +33178,7 @@ Pravidla:
                 updateVirtualSinglePointsPreview();
                 initAdminNewsDefaultDate();
                 renderAdminAiNewsPanel();
+                if (typeof renderAdminNewsSliderPanel === 'function') renderAdminNewsSliderPanel();
                 if (typeof renderAdminHomeHeroEditor === 'function') renderAdminHomeHeroEditor();
                 if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
                 if (typeof renderAdminHeroLivePanel === 'function') renderAdminHeroLivePanel();
