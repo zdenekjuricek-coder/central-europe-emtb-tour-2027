@@ -876,16 +876,16 @@
                         </h4>
                         <div class="grid grid-cols-2 gap-2.5 text-xs">
                             <div class="rounded-lg bg-[#090C10] border border-white/[0.08] p-3 space-y-1.5">
-                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#22C55E]">Sprint (Zelený)</div>
-                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]">1. místo</span><span class="font-black text-[#22C55E]">+10 b.</span></div>
-                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]">2. místo</span><span class="font-bold text-white">+6 b.</span></div>
-                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]">3. místo</span><span class="font-bold text-slate-300">+3 b.</span></div>
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#22C55E]" data-i18n="vrules_sprint_green">Sprint (Zelený)</div>
+                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]" data-i18n="place_1st">1. místo</span><span class="font-black text-[#22C55E]">+10 <span data-i18n="pts_unit">b.</span></span></div>
+                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]" data-i18n="place_2nd">2. místo</span><span class="font-bold text-white">+6 <span data-i18n="pts_unit">b.</span></span></div>
+                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]" data-i18n="place_3rd">3. místo</span><span class="font-bold text-slate-300">+3 <span data-i18n="pts_unit">b.</span></span></div>
                             </div>
                             <div class="rounded-lg bg-[#090C10] border border-white/[0.08] p-3 space-y-1.5">
-                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#EF4444]">KOM (Horský)</div>
-                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]">1. místo</span><span class="font-black text-[#EF4444]">+15 b.</span></div>
-                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]">2. místo</span><span class="font-bold text-white">+10 b.</span></div>
-                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]">3. místo</span><span class="font-bold text-slate-300">+5 b.</span></div>
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#EF4444]" data-i18n="vrules_kom_red">KOM (Horský)</div>
+                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]" data-i18n="place_1st">1. místo</span><span class="font-black text-[#EF4444]">+15 <span data-i18n="pts_unit">b.</span></span></div>
+                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]" data-i18n="place_2nd">2. místo</span><span class="font-bold text-white">+10 <span data-i18n="pts_unit">b.</span></span></div>
+                                <div class="flex justify-between font-racing text-sm"><span class="text-[#94A3B8]" data-i18n="place_3rd">3. místo</span><span class="font-bold text-slate-300">+5 <span data-i18n="pts_unit">b.</span></span></div>
                             </div>
                         </div>
                         <ul class="text-xs text-[#94A3B8] space-y-1 leading-relaxed">
@@ -1255,7 +1255,7 @@
                         </div>
                         <div class="lg:col-span-2">
                             <select id="emtb-battery-filter" onchange="renderPublicEmtbOverview()" aria-label="Filtr baterie" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold">
-                                <option value="all">Všechny baterie</option>
+                                <option value="all" data-i18n="emtb_filter_all_batteries">Všechny baterie</option>
                                 <option value="le500">≤ 500 Wh (Light)</option>
                                 <option value="501_700">501–700 Wh</option>
                                 <option value="gt700">&gt; 700 Wh (Long Range)</option>
@@ -1354,7 +1354,7 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <div class="inline-flex items-center bg-[#12161F] border border-white/10 p-1 rounded-xl">
                             <button type="button" onclick="switchPublicSubTab('leaderboards')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-[#FACC15] text-[#090C10] transition whitespace-nowrap inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-trophy text-[11px]"></i> <span>TOURS</span> <span class="hidden sm:inline font-bold opacity-80">(Reálné)</span>
+                                <i class="fa-solid fa-trophy text-[11px]"></i> <span>TOURS</span> <span class="hidden sm:inline font-bold opacity-80" data-i18n="lb_tours_real_paren">(Reálné)</span>
                             </button>
                             <button type="button" onclick="switchPublicSubTab('virtual_leaderboards')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-[#38BDF8] transition whitespace-nowrap inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-vr-cardboard text-[11px] text-[#38BDF8]"></i> <span>VIRTUAL</span> <span class="hidden sm:inline opacity-75">(ROUVY)</span>
@@ -1514,7 +1514,7 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <div class="inline-flex items-center bg-[#12161F] border border-white/10 p-1 rounded-xl">
                             <button type="button" onclick="switchPublicSubTab('leaderboards')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-[#FACC15] transition whitespace-nowrap inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-trophy text-[11px] text-[#FACC15]"></i> <span>TOURS</span> <span class="hidden sm:inline opacity-75">(Reálné)</span>
+                                <i class="fa-solid fa-trophy text-[11px] text-[#FACC15]"></i> <span>TOURS</span> <span class="hidden sm:inline opacity-75" data-i18n="lb_tours_real_paren">(Reálné)</span>
                             </button>
                             <button type="button" onclick="switchPublicSubTab('virtual_leaderboards')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-[#38BDF8] text-[#090C10] transition whitespace-nowrap inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-vr-cardboard text-[11px]"></i> <span>VIRTUAL</span> <span class="hidden sm:inline font-bold opacity-80">(ROUVY)</span>
@@ -1790,8 +1790,8 @@
                                     <span>Virtual ROUVY</span> <span id="cal-count-virtual" class="opacity-75 tabular-nums">(0)</span>
                                 </button>
                             </div>
-                            <button type="button" onclick="downloadSeasonCalendarIcs()" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-white/[0.04] hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0" title="Stáhnout všechny závody sezóny 2027 do kalendáře (Apple / Google / Outlook)">
-                                <i class="fa-regular fa-calendar-plus"></i> <span>Celá sezóna (.ics)</span>
+                            <button type="button" onclick="downloadSeasonCalendarIcs()" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-white/[0.04] hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0" data-i18n-title="cal_ics_season_title" title="Stáhnout všechny závody sezóny 2027 do kalendáře (Apple / Google / Outlook)">
+                                <i class="fa-regular fa-calendar-plus"></i> <span data-i18n="cal_ics_season_btn">Celá sezóna (.ics)</span>
                             </button>
                         </div>
                     </div>
@@ -1801,9 +1801,9 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
                                 <span class="w-2 h-2 rounded-full bg-[#FACC15] animate-pulse"></span>
-                                <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#94A3B8]">Interaktivní mapa seriálu • Střední Evropa (CZ • SK • PL)</span>
+                                <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#94A3B8]" data-i18n="cal_map_heading">Interaktivní mapa seriálu • Střední Evropa (CZ • SK • PL)</span>
                             </div>
-                            <span class="text-[11px] text-[#64748B] font-medium">Klikněte na bod závodu pro detail tratě a výškový profil</span>
+                            <span class="text-[11px] text-[#64748B] font-medium" data-i18n="cal_map_hint">Klikněte na bod závodu pro detail tratě a výškový profil</span>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                             <div id="calendar-map-svg-wrap" class="lg:col-span-7 relative rounded-xl bg-gradient-to-br from-[#0D131D] via-[#0A0F17] to-[#090C10] border border-white/[0.07] p-2 sm:p-3 overflow-hidden min-h-[210px] flex items-center justify-center"></div>
@@ -6460,7 +6460,7 @@
 
                 <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3">
                     <button type="button" id="footer-mediakit-btn" onclick="openMediaKitModal()" class="hidden px-3 py-1.5 rounded-lg bg-[#FACC15]/10 hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 text-[11px] font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
-                        <i class="fa-solid fa-handshake"></i> Pro partnery &amp; Media Kit 2027
+                        <i class="fa-solid fa-handshake"></i> <span data-i18n="footer_mediakit_btn">Pro partnery &amp; Media Kit 2027</span>
                     </button>
                     <div id="site-footer-copyright" class="text-[11px] text-[#64748B] font-medium">
                         &copy; 2027 Central Europe e-MTB Tour. Všechna práva vyhrazena.
@@ -6644,12 +6644,12 @@
                     <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">
                         <i class="fa-solid fa-handshake"></i> Official Sponsorship &amp; Demo Zones 2027
                     </span>
-                    <h3 class="font-racing text-2xl sm:text-4xl font-black uppercase tracking-wide text-white leading-none">Pro partnery &amp; Media Kit 2027</h3>
+                    <h3 class="font-racing text-2xl sm:text-4xl font-black uppercase tracking-wide text-white leading-none" data-i18n="mk_modal_title">Pro partnery &amp; Media Kit 2027</h3>
                     <p id="media-kit-reach-subtitle" class="text-xs sm:text-sm text-[#94A3B8] max-w-2xl leading-relaxed"></p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <button type="button" onclick="downloadMediaKitPdf()" class="px-4 py-2.5 rounded-xl bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shadow-lg whitespace-nowrap">
-                        <i class="fa-solid fa-file-pdf"></i> Stáhnout nabídku v PDF
+                        <i class="fa-solid fa-file-pdf"></i> <span data-i18n="mk_btn_download_pdf">Stáhnout nabídku v PDF</span>
                     </button>
                     <button type="button" onclick="closeMediaKitModal()" class="px-3 py-2.5 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-xl text-xs font-black transition">
                         <i class="fa-solid fa-xmark"></i>
@@ -6677,7 +6677,7 @@
                 <div id="rider-detail-header" class="min-w-0 flex-1"></div>
                 <div class="flex items-center gap-2 shrink-0">
                     <button type="button" id="rider-detail-share-btn" onclick="shareCurrentRiderProfile()" class="px-3 py-2 bg-white/[0.04] hover:bg-white/[0.1] text-slate-200 hover:text-white border border-white/15 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> <span class="hidden sm:inline">Sdílet</span>
+                        <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> <span class="hidden sm:inline" data-i18n="btn_share_short">Sdílet</span>
                     </button>
                     <button type="button" onclick="closeRiderDetailModal()" class="px-3 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-lg text-xs font-black transition">
                         <i class="fa-solid fa-xmark"></i>
@@ -6689,14 +6689,14 @@
             <div class="flex flex-wrap items-center justify-between gap-2.5">
                 <div class="inline-flex rounded-lg bg-[#090C10] p-1 border border-white/10">
                     <button type="button" id="rider-modal-tab-profile" onclick="switchRiderDetailModalTab('profile')" class="px-3.5 py-1.5 rounded-md text-xs font-extrabold bg-[#FACC15] text-[#090C10] transition">
-                        <i class="fa-solid fa-id-card mr-1.5"></i>Profil &amp; Výsledky
+                        <i class="fa-solid fa-id-card mr-1.5"></i><span data-i18n="rider_modal_tab_profile">Profil &amp; Výsledky</span>
                     </button>
                     <button type="button" id="rider-modal-tab-h2h" onclick="switchRiderDetailModalTab('h2h')" class="px-3.5 py-1.5 rounded-md text-xs font-bold text-[#94A3B8] hover:text-white transition">
-                        <i class="fa-solid fa-code-compare mr-1.5"></i>Srovnání Head-to-Head
+                        <i class="fa-solid fa-code-compare mr-1.5"></i><span data-i18n="rider_modal_tab_h2h">Srovnání Head-to-Head</span>
                     </button>
                 </div>
                 <div id="rider-h2h-selector-wrap" class="hidden flex items-center gap-2 flex-1 sm:flex-initial">
-                    <span class="text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider whitespace-nowrap">Soupeř:</span>
+                    <span class="text-[11px] font-bold text-[#94A3B8] uppercase tracking-wider whitespace-nowrap" data-i18n="rider_h2h_opponent_label">Soupeř:</span>
                     <select id="rider-h2h-compare-select" onchange="renderRiderH2hPanel()" class="pro-input rounded-lg px-3 py-1.5 text-xs font-bold min-w-[200px] flex-1 sm:flex-initial"></select>
                 </div>
             </div>
@@ -6722,9 +6722,9 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="openEmtbCompareModal()" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow">
-                <i class="fa-solid fa-columns"></i> Porovnat vedle sebe
+                <i class="fa-solid fa-columns"></i> <span data-i18n="emtb_cmp_btn_open">Porovnat vedle sebe</span>
             </button>
-            <button type="button" onclick="clearEmtbComparison()" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-slate-300 border border-white/15 font-bold text-xs transition whitespace-nowrap">
+            <button type="button" onclick="clearEmtbComparison()" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-slate-300 border border-white/15 font-bold text-xs transition whitespace-nowrap" data-i18n="emtb_cmp_btn_clear">
                 Vymazat
             </button>
         </div>
@@ -6736,7 +6736,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
                 <div>
                     <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">Side-by-Side Tech Spec</span>
-                    <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">Srovnání e-MTB speciálů vedle sebe</h3>
+                    <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight" data-i18n="emtb_cmp_modal_title">Srovnání e-MTB speciálů vedle sebe</h3>
                 </div>
                 <div class="flex items-center gap-2">
                     <span id="emtb-compare-mode-pill" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/35"></span>
@@ -9080,6 +9080,838 @@
             }
         })();
 
+        // Complete 5-language dictionary for all remaining Pro Series modules (Map, Rider H2H, e-MTB Compare, Live Stream, Bento Slider, Brand Battle, Media Kit, Rules, Footer)
+        (function registerFullPortalFiveLangI18n() {
+            const fullExtra = {
+                cs: {
+                    footer_mediakit_btn: 'Pro partnery & Media Kit 2027',
+                    footer_all_rights_reserved: 'Všechna práva vyhrazena.',
+                    btn_share_short: 'Sdílet',
+                    vrules_sprint_green: 'Sprint (Zelený)',
+                    vrules_kom_red: 'KOM (Horský)',
+                    place_1st: '1. místo',
+                    place_2nd: '2. místo',
+                    place_3rd: '3. místo',
+                    lb_tours_real_paren: '(Reálné)',
+                    emtb_filter_all_batteries: 'Všechny baterie',
+                    cal_ics_season_btn: 'Celá sezóna (.ics)',
+                    cal_ics_season_title: 'Stáhnout všechny závody sezóny 2027 do kalendáře (Apple / Google / Outlook)',
+                    cal_map_heading: 'Interaktivní mapa seriálu • Střední Evropa (CZ • SK • PL)',
+                    cal_map_hint: 'Klikněte na bod závodu pro detail tratě a výškový profil',
+                    cal_map_empty: 'Zatím nejsou zadané žádné reálné závody Tours.',
+                    cal_map_round_prefix: 'Kolo',
+                    cal_map_elev_title: 'Orientační výškový profil tratě',
+                    cal_ics_add_btn: 'Přidat (.ics)',
+                    cal_map_show_in_list: 'Zobrazit v seznamu',
+                    cal_type_virtual: 'VIRTUÁLNÍ ZÁVOD',
+                    cal_type_queen: 'KRÁLOVSKÁ',
+                    cal_type_monument: 'MONUMENT',
+                    cal_type_classic: 'KLASIKA',
+                    btn_detail_h2h: 'Detail / H2H',
+                    tip_detail_h2h: 'Detail jezdce a srovnání Head-to-Head',
+                    rider_modal_tab_profile: 'Profil & Výsledky',
+                    rider_modal_tab_h2h: 'Srovnání Head-to-Head',
+                    rider_h2h_opponent_label: 'Soupeř:',
+                    rider_card_tours_yellow: 'Tours (Žlutý)',
+                    rider_card_virtual_rouvy: 'Virtual (ROUVY)',
+                    rider_rank_current: 'Průběžně {rank}. místo',
+                    rider_no_pts_tours: 'Bez bodů v Tours',
+                    rider_no_pts_virtual: 'Bez bodů ve Virtualu',
+                    rider_best_finish: 'Nejlepší cíl',
+                    rider_place_n: '{rank}. místo',
+                    rider_podiums_label: 'Pódií (TOP 3):',
+                    rider_tech_label: 'Technika',
+                    rider_not_specified: 'Neuvedeno',
+                    rider_pts_progression_title: 'Bodový vývoj v sezóně (Tours)',
+                    rider_skills_profile_title: 'Profil dovedností (1–10)',
+                    rider_race_by_race_title: 'Výsledky závod po závodu ({count})',
+                    rider_no_race_results: 'Jezdec zatím nemá zapsané výsledky závodů.',
+                    rider_th_round_race: 'Kolo & Závod',
+                    rider_th_series: 'Série',
+                    rider_th_rank: 'Pořadí',
+                    rider_th_points: 'Body',
+                    rider_h2h_pick_opponent: 'Vyberte soupeře pro srovnání Head-to-Head.',
+                    rider_h2h_tours_total: 'Tours celkem (body)',
+                    rider_h2h_virtual_total: 'Virtual ROUVY (body)',
+                    rider_h2h_races_done: 'Odjeté závody',
+                    rider_h2h_podiums: 'Pódia (TOP 3)',
+                    rider_h2h_best_rank: 'Nejlepší umístění',
+                    rider_skill_cond: 'Kondice',
+                    rider_skill_tech: 'Technika',
+                    rider_skill_battery: 'Sjezdy / Baterie',
+                    rider_skill_sprint: 'Sprint',
+                    rider_skill_kom: 'KOM (Kopce)',
+                    emtb_cmp_selected_count: 'Vybráno ke srovnání ({count}/3)',
+                    emtb_cmp_btn_open: 'Porovnat vedle sebe',
+                    emtb_cmp_btn_clear: 'Vymazat',
+                    emtb_cmp_modal_title: 'Srovnání e-MTB speciálů vedle sebe',
+                    emtb_cmp_need_two: 'Vyberte alespoň 2 e-biky pomocí tlačítka Porovnat.',
+                    emtb_cmp_mode_tuned: 'Režim: Závodní tuning',
+                    emtb_cmp_mode_stock: 'Režim: Sériový stav',
+                    emtb_cmp_weight: 'Hmotnost',
+                    emtb_cmp_motor_torque: 'Motor / Moment',
+                    emtb_cmp_battery_no_ext: 'Baterie (bez ext.)',
+                    emtb_cmp_travel_fr: 'Zdvihy (P / Z)',
+                    emtb_cmp_score_climb: 'Výjezdy',
+                    emtb_cmp_score_handling: 'Obratnost',
+                    emtb_cmp_score_over25: 'Nad 25 km/h',
+                    emtb_cmp_score_range: 'Závodní dojezd',
+                    emtb_cmp_top_riders: 'TOP jezdci Tours na tomto modelu',
+                    emtb_cmp_no_riders: 'Zatím bez bodovaných jezdců',
+                    emtb_cmp_open_review: 'Otevřít recenzi',
+                    emtb_cmp_remove_tip: 'Odebrat ze srovnání',
+                    emtb_slot_official_partner: 'Oficiální partner:',
+                    emtb_slot_demo_buy_short: 'Testovací jízda / Koupit →',
+                    emtb_slot_demo_buy_cta: 'Domluvit testovací jízdu / Kde koupit',
+                    emtb_slot_free_position: 'Volná pozice: Oficiální partner modelu / Demo jízdy',
+                    live_default_badge: 'ŽIVĚ • ROUVY / YOUTUBE',
+                    live_default_title: 'Živý přenos ze závodu Central Europe e-MTB Tour 2027',
+                    live_default_subtitle: 'Sledujte e-MTB závod v reálném čase přímo z tratě.',
+                    live_mode_channel: 'Živý YouTube kanál',
+                    live_btn_open_yt: 'Otevřít na YouTube',
+                    live_btn_share: 'Sdílet přenos',
+                    live_chat_title: 'Živý YouTube Chat',
+                    live_chat_open_app: 'Otevřít v aplikaci',
+                    live_next_race_prefix: 'Nejbližší závod:',
+                    live_btn_calendar: 'Kalendář 2027',
+                    presenter_default_label: 'Přenos & Výsledky přináší',
+                    news_link_read_original: 'Číst původní článek',
+                    news_link_show_offer: 'Zobrazit nabídku',
+                    battle_title: 'Souboj značek & motorů 2027',
+                    battle_btn_catalog_full: 'Katalog e-MTB Speciálů',
+                    battle_btn_catalog_short: 'Katalog e-MTB',
+                    battle_btn_join_full: 'Zapojit svou značku',
+                    battle_btn_join_short: 'Zapojit značku',
+                    battle_top5_brands_full: 'TOP 5 značek e-biků (Konstruktéři)',
+                    battle_top5_brands_short: 'TOP 5 značek e-biků',
+                    battle_click_brand_full: 'Kliknutím zobrazíte testy značky',
+                    battle_click_brand_short: 'Klik = testy značky',
+                    battle_top3_motors_full: 'TOP 3 motory & pohony',
+                    battle_top3_motors_short: 'TOP 3 motory',
+                    battle_season_perf: 'Výkon v sezóně',
+                    battle_season_2027: 'Sezóna 2027',
+                    battle_riders_count: '{count} jezdců',
+                    battle_racers_in_field: '{count} závodníků v poli',
+                    battle_empty_brands: 'Zatím bez bodovaných značek.',
+                    battle_empty_motors: 'Zatím bez bodovaných motorů.',
+                    slider_pause_tip: 'Pozastavit přepínání',
+                    slider_play_tip: 'Spustit automatické přepínání',
+                    slider_prev_tip: 'Předchozí slide',
+                    slider_next_tip: 'Další slide',
+                    partners_cta_eyebrow: 'Pro výrobce e-biků, prodejce & partnery',
+                    partners_cta_title: 'Staňte se partnerem Central Europe e-MTB Tour 2027',
+                    partners_cta_desc: 'Podpořte vznik závodních e-MTB tratí u pořadatelů v CZ, SK a PL, získejte vlastní Demo zónu na závodech, branding v živých přenosech ROUVY a přímé prokliky z recenzí e-MTB speciálů.',
+                    partners_cta_btn_packages: 'Zobrazit balíčky 2027',
+                    partners_cta_btn_pdf: 'Stáhnout Media Kit (PDF)',
+                    mk_modal_title: 'Pro partnery & Media Kit 2027',
+                    mk_btn_download_pdf: 'Stáhnout nabídku v PDF',
+                    mk_default_reach: '3 země (CZ • SK • PL) • 13 závodů (10 Tours + 3 ROUVY) • Živé přenosy YouTube Live • Katalog závodních e-MTB speciálů',
+                    mk_ctx_brand_slot: 'Volná pozice oficiálního partnera pro model <strong>{bike}</strong> (přímý odkaz na váš e-shop + rezervace demo jízd).',
+                    mk_ctx_test_ride: 'Poptávka na testovací jízdu / prodejce pro model <strong>{bike}</strong> — napište nám a propojíme vás s nejbližším testovacím centrem.',
+                    mk_kpi_races: 'závodů (10 Tours + 3 ROUVY)',
+                    mk_kpi_region: 'Středoevropský dosah',
+                    mk_kpi_riders: 'registrovaných e-bikerů',
+                    mk_kpi_reviews: 'recenzí e-MTB speciálů',
+                    mk_pkg1_tier: 'Patron 1 závodu / Demo zóna',
+                    mk_pkg1_tag: 'PRO PRODEJCE & REGIONY',
+                    mk_pkg1_sub: 'Přímo financuje vypsání e-MTB trasy u pořadatele daného závodu a přivede vám kupce na Demo jízdy.',
+                    mk_pkg1_b1: 'Název e-MTB trasy daného závodu („powered by Vaše firma“)',
+                    mk_pkg1_b2: 'Exkluzivní testovací Demo stánek v cíli + předrezervace jízd přes portál',
+                    mk_pkg1_b3: 'Oficiální proklik „Domluvit testovací jízdu / Koupit“ u vybraných e-biků',
+                    mk_pkg1_b4: 'Branding v pozvánce na závod a na výsledkové PNG grafice pro sítě',
+                    mk_pkg2_tier: 'Partner dresu / ROUVY Live',
+                    mk_pkg2_tag: 'CELOSEZÓNNÍ VIDITELNOST',
+                    mk_pkg2_sub: 'Dominujte v žebříčcích i zimních živých přenosech ROUVY v období přípravy na jarní sezónu.',
+                    mk_pkg2_b1: 'Naming Rights vybraného dresu (Sprint / KOM / Konstruktéři / ROUVY)',
+                    mk_pkg2_b2: 'Badge „Přenos přináší [Vaše značka]“ přímo v YouTube Live okně v Hero',
+                    mk_pkg2_b3: 'Slevový kód pro diváky během živých přenosů a v newsletteru',
+                    mk_pkg2_b4: 'Měsíční přehled sledovanosti, zobrazení modelů a prokliků na e-shop',
+                    mk_pkg3_tier: 'Generální partner sezóny 2027',
+                    mk_pkg3_tag: 'EXKLUZIVNÍ POZICE',
+                    mk_pkg3_sub: 'Hlavní partner celého středoevropského šampionátu (CZ • SK • PL) napříč Tours, ROUVY i katalogem.',
+                    mk_pkg3_b1: 'Pozice č. 1 v sekci Partneři, běžícím slideru i na všech výsledkových PNG kartách',
+                    mk_pkg3_b2: 'Trvalý badge „Přenos & Výsledky přináší“ v každém živém přenosu',
+                    mk_pkg3_b3: 'Přednostní Demo zóna a prezentace na všech 10 reálných závodech Tours',
+                    mk_pkg3_b4: 'Spolufinancování e-MTB tratí i hlavních cen pro vítěze Tours & ROUVY',
+                    mk_btn_inquire_pkg: 'Poptat tento balíček',
+                    mk_contact_heading: 'Přímý kontakt pro partnery, dovozce a pořadatele závodů',
+                    mk_btn_share_link: 'Sdílet odkaz',
+                    mk_btn_download_pdf_short: 'Stáhnout PDF',
+                    reg_team_individual: 'Individuální / Bez týmu'
+                },
+                sk: {
+                    footer_mediakit_btn: 'Pre partnerov & Media Kit 2027',
+                    footer_all_rights_reserved: 'Všetky práva vyhradené.',
+                    btn_share_short: 'Zdieľať',
+                    vrules_sprint_green: 'Šprint (Zelený)',
+                    vrules_kom_red: 'KOM (Horský)',
+                    place_1st: '1. miesto',
+                    place_2nd: '2. miesto',
+                    place_3rd: '3. miesto',
+                    lb_tours_real_paren: '(Reálne)',
+                    emtb_filter_all_batteries: 'Všetky batérie',
+                    cal_ics_season_btn: 'Celá sezóna (.ics)',
+                    cal_ics_season_title: 'Stiahnuť všetky preteky sezóny 2027 do kalendára (Apple / Google / Outlook)',
+                    cal_map_heading: 'Interaktívna mapa seriálu • Stredná Európa (CZ • SK • PL)',
+                    cal_map_hint: 'Kliknite na bod pretekov pre detail trate a výškový profil',
+                    cal_map_empty: 'Zatiaľ nie sú zadané žiadne reálne preteky Tours.',
+                    cal_map_round_prefix: 'Kolo',
+                    cal_map_elev_title: 'Orientačný výškový profil trate',
+                    cal_ics_add_btn: 'Pridať (.ics)',
+                    cal_map_show_in_list: 'Zobraziť v zozname',
+                    cal_type_virtual: 'VIRTUÁLNE PRETEKY',
+                    cal_type_queen: 'KRÁĽOVSKÁ',
+                    cal_type_monument: 'MONUMENT',
+                    cal_type_classic: 'KLASIKA',
+                    btn_detail_h2h: 'Detail / H2H',
+                    tip_detail_h2h: 'Detail jazdca a porovnanie Head-to-Head',
+                    rider_modal_tab_profile: 'Profil & Výsledky',
+                    rider_modal_tab_h2h: 'Porovnanie Head-to-Head',
+                    rider_h2h_opponent_label: 'Súper:',
+                    rider_card_tours_yellow: 'Tours (Žltý)',
+                    rider_card_virtual_rouvy: 'Virtual (ROUVY)',
+                    rider_rank_current: 'Priebežne {rank}. miesto',
+                    rider_no_pts_tours: 'Bez bodov v Tours',
+                    rider_no_pts_virtual: 'Bez bodov vo Virtuali',
+                    rider_best_finish: 'Najlepší cieľ',
+                    rider_place_n: '{rank}. miesto',
+                    rider_podiums_label: 'Pódií (TOP 3):',
+                    rider_tech_label: 'Technika',
+                    rider_not_specified: 'Neuvedené',
+                    rider_pts_progression_title: 'Bodový vývoj v sezóne (Tours)',
+                    rider_skills_profile_title: 'Profil zručností (1–10)',
+                    rider_race_by_race_title: 'Výsledky preteky po pretekoch ({count})',
+                    rider_no_race_results: 'Jazdec zatiaľ nemá zapísané výsledky pretekov.',
+                    rider_th_round_race: 'Kolo & Preteky',
+                    rider_th_series: 'Séria',
+                    rider_th_rank: 'Poradie',
+                    rider_th_points: 'Body',
+                    rider_h2h_pick_opponent: 'Vyberte súpera na porovnanie Head-to-Head.',
+                    rider_h2h_tours_total: 'Tours celkom (body)',
+                    rider_h2h_virtual_total: 'Virtual ROUVY (body)',
+                    rider_h2h_races_done: 'Odjazdené preteky',
+                    rider_h2h_podiums: 'Pódiá (TOP 3)',
+                    rider_h2h_best_rank: 'Najlepšie umiestnenie',
+                    rider_skill_cond: 'Kondícia',
+                    rider_skill_tech: 'Technika',
+                    rider_skill_battery: 'Zjazdy / Batéria',
+                    rider_skill_sprint: 'Šprint',
+                    rider_skill_kom: 'KOM (Kopce)',
+                    emtb_cmp_selected_count: 'Vybrané na porovnanie ({count}/3)',
+                    emtb_cmp_btn_open: 'Porovnať vedľa seba',
+                    emtb_cmp_btn_clear: 'Vymazať',
+                    emtb_cmp_modal_title: 'Porovnanie e-MTB špeciálov vedľa seba',
+                    emtb_cmp_need_two: 'Vyberte aspoň 2 e-biky pomocou tlačidla Porovnať.',
+                    emtb_cmp_mode_tuned: 'Režim: Pretekársky tuning',
+                    emtb_cmp_mode_stock: 'Režim: Sériový stav',
+                    emtb_cmp_weight: 'Hmotnosť',
+                    emtb_cmp_motor_torque: 'Motor / Krútiaci moment',
+                    emtb_cmp_battery_no_ext: 'Batéria (bez ext.)',
+                    emtb_cmp_travel_fr: 'Zdvihy (P / Z)',
+                    emtb_cmp_score_climb: 'Výjazdy',
+                    emtb_cmp_score_handling: 'Obratnosť',
+                    emtb_cmp_score_over25: 'Nad 25 km/h',
+                    emtb_cmp_score_range: 'Pretekársky dojazd',
+                    emtb_cmp_top_riders: 'TOP jazdci Tours na tomto modeli',
+                    emtb_cmp_no_riders: 'Zatiaľ bez bodovaných jazdcov',
+                    emtb_cmp_open_review: 'Otvoriť recenziu',
+                    emtb_cmp_remove_tip: 'Odobrať z porovnania',
+                    emtb_slot_official_partner: 'Oficiálny partner:',
+                    emtb_slot_demo_buy_short: 'Testovacia jazda / Kúpiť →',
+                    emtb_slot_demo_buy_cta: 'Dohodnúť testovaciu jazdu / Kde kúpiť',
+                    emtb_slot_free_position: 'Voľná pozícia: Oficiálny partner modelu / Demo jazdy',
+                    live_default_badge: 'NAŽIVO • ROUVY / YOUTUBE',
+                    live_default_title: 'Živý prenos z pretekov Central Europe e-MTB Tour 2027',
+                    live_default_subtitle: 'Sledujte e-MTB preteky v reálnom čase priamo z trate.',
+                    live_mode_channel: 'Živý YouTube kanál',
+                    live_btn_open_yt: 'Otvoriť na YouTube',
+                    live_btn_share: 'Zdieľať prenos',
+                    live_chat_title: 'Živý YouTube Chat',
+                    live_chat_open_app: 'Otvoriť v aplikácii',
+                    live_next_race_prefix: 'Najbližšie preteky:',
+                    live_btn_calendar: 'Kalendár 2027',
+                    presenter_default_label: 'Prenos & Výsledky prináša',
+                    news_link_read_original: 'Čítať pôvodný článok',
+                    news_link_show_offer: 'Zobraziť ponuku',
+                    battle_title: 'Súboj značiek & motorov 2027',
+                    battle_btn_catalog_full: 'Katalóg e-MTB Špeciálov',
+                    battle_btn_catalog_short: 'Katalóg e-MTB',
+                    battle_btn_join_full: 'Zapojiť svoju značku',
+                    battle_btn_join_short: 'Zapojiť značku',
+                    battle_top5_brands_full: 'TOP 5 značiek e-bikov (Konštruktéri)',
+                    battle_top5_brands_short: 'TOP 5 značiek e-bikov',
+                    battle_click_brand_full: 'Kliknutím zobrazíte testy značky',
+                    battle_click_brand_short: 'Klik = testy značky',
+                    battle_top3_motors_full: 'TOP 3 motory & pohony',
+                    battle_top3_motors_short: 'TOP 3 motory',
+                    battle_season_perf: 'Výkon v sezóne',
+                    battle_season_2027: 'Sezóna 2027',
+                    battle_riders_count: '{count} jazdcov',
+                    battle_racers_in_field: '{count} pretekárov v poli',
+                    battle_empty_brands: 'Zatiaľ bez bodovaných značiek.',
+                    battle_empty_motors: 'Zatiaľ bez bodovaných motorov.',
+                    slider_pause_tip: 'Pozastaviť prepínanie',
+                    slider_play_tip: 'Spustiť automatické prepínanie',
+                    slider_prev_tip: 'Predchádzajúci slide',
+                    slider_next_tip: 'Ďalší slide',
+                    partners_cta_eyebrow: 'Pre výrobcov e-bikov, predajcov & partnerov',
+                    partners_cta_title: 'Staňte sa partnerom Central Europe e-MTB Tour 2027',
+                    partners_cta_desc: 'Podporte vznik pretekárskych e-MTB tratí u organizátorov v CZ, SK a PL, získajte vlastnú Demo zónu na pretekoch, branding v živých prenosoch ROUVY a priame prekliky z recenzií e-MTB špeciálov.',
+                    partners_cta_btn_packages: 'Zobraziť balíčky 2027',
+                    partners_cta_btn_pdf: 'Stiahnuť Media Kit (PDF)',
+                    mk_modal_title: 'Pre partnerov & Media Kit 2027',
+                    mk_btn_download_pdf: 'Stiahnuť ponuku v PDF',
+                    mk_default_reach: '3 krajiny (CZ • SK • PL) • 13 pretekov (10 Tours + 3 ROUVY) • Živé prenosy YouTube Live • Katalóg e-MTB špeciálov',
+                    mk_ctx_brand_slot: 'Voľná pozícia oficiálneho partnera pre model <strong>{bike}</strong> (priamy odkaz na váš e-shop + rezervácia demo jázd).',
+                    mk_ctx_test_ride: 'Dopyt na testovaciu jazdu / predajcu pre model <strong>{bike}</strong> — napíšte nám a prepojíme vás s najbližším testovacím centrom.',
+                    mk_kpi_races: 'pretekov (10 Tours + 3 ROUVY)',
+                    mk_kpi_region: 'Stredoeurópsky dosah',
+                    mk_kpi_riders: 'registrovaných e-bikerov',
+                    mk_kpi_reviews: 'recenzií e-MTB špeciálov',
+                    mk_pkg1_tier: 'Patrón 1 pretekov / Demo zóna',
+                    mk_pkg1_tag: 'PRE PREDAJCOV & REGIÓNY',
+                    mk_pkg1_sub: 'Priamo financuje vypísanie e-MTB trasy u organizátora daných pretekov a privedie vám kupcov na Demo jazdy.',
+                    mk_pkg1_b1: 'Názov e-MTB trasy daných pretekov („powered by Vaša firma“)',
+                    mk_pkg1_b2: 'Exkluzívny testovací Demo stánok v cieli + predrezervácia jázd cez portál',
+                    mk_pkg1_b3: 'Oficiálny preklik „Dohodnúť testovaciu jazdu / Kúpiť“ pri vybraných e-bikoch',
+                    mk_pkg1_b4: 'Branding v pozvánke na preteky a na výsledkovej PNG grafike pre siete',
+                    mk_pkg2_tier: 'Partner dresu / ROUVY Live',
+                    mk_pkg2_tag: 'CELOSEZÓNNA VIDITEĽNOSŤ',
+                    mk_pkg2_sub: 'Dominujte v rebríčkoch aj zimných živých prenosoch ROUVY v období prípravy na jarnú sezónu.',
+                    mk_pkg2_b1: 'Naming Rights vybraného dresu (Šprint / KOM / Konštruktéri / ROUVY)',
+                    mk_pkg2_b2: 'Badge „Prenos prináša [Vaša značka]“ priamo v YouTube Live okne v Hero',
+                    mk_pkg2_b3: 'Zľavový kód pre divákov počas živých prenosov a v newsletteri',
+                    mk_pkg2_b4: 'Mesačný prehľad sledovanosti, zobrazení modelov a preklikov na e-shop',
+                    mk_pkg3_tier: 'Generálny partner sezóny 2027',
+                    mk_pkg3_tag: 'EXKLUZÍVNA POZÍCIA',
+                    mk_pkg3_sub: 'Hlavný partner celého stredoeurópskeho šampionátu (CZ • SK • PL) naprieč Tours, ROUVY aj katalógom.',
+                    mk_pkg3_b1: 'Pozícia č. 1 v sekcii Partneri, bežiacom slideri aj na všetkých výsledkových PNG kartách',
+                    mk_pkg3_b2: 'Trvalý badge „Prenos & Výsledky prináša“ v každom živom prenose',
+                    mk_pkg3_b3: 'Prednostná Demo zóna a prezentácia na všetkých 10 reálnych pretekoch Tours',
+                    mk_pkg3_b4: 'Spolufinancovanie e-MTB tratí aj hlavných cien pre víťazov Tours & ROUVY',
+                    mk_btn_inquire_pkg: 'Dopytovať tento balíček',
+                    mk_contact_heading: 'Priamy kontakt pre partnerov, dovozcov a organizátorov pretekov',
+                    mk_btn_share_link: 'Zdieľať odkaz',
+                    mk_btn_download_pdf_short: 'Stiahnuť PDF',
+                    reg_team_individual: 'Individuálny / Bez tímu'
+                },
+                pl: {
+                    footer_mediakit_btn: 'Dla partnerów & Media Kit 2027',
+                    footer_all_rights_reserved: 'Wszelkie prawa zastrzeżone.',
+                    btn_share_short: 'Udostępnij',
+                    vrules_sprint_green: 'Sprint (Zielona)',
+                    vrules_kom_red: 'KOM (Górska)',
+                    place_1st: '1. miejsce',
+                    place_2nd: '2. miejsce',
+                    place_3rd: '3. miejsce',
+                    lb_tours_real_paren: '(Realne)',
+                    emtb_filter_all_batteries: 'Wszystkie baterie',
+                    cal_ics_season_btn: 'Cały sezon (.ics)',
+                    cal_ics_season_title: 'Pobierz wszystkie wyścigi sezonu 2027 do kalendarza (Apple / Google / Outlook)',
+                    cal_map_heading: 'Interaktywna mapa serii • Europa Środkowa (CZ • SK • PL)',
+                    cal_map_hint: 'Kliknij punkt wyścigu, aby zobaczyć szczegóły trasy i profil wysokości',
+                    cal_map_empty: 'Brak wprowadzonych realnych wyścigów Tours.',
+                    cal_map_round_prefix: 'Runda',
+                    cal_map_elev_title: 'Orientacyjny profil wysokości trasy',
+                    cal_ics_add_btn: 'Dodaj (.ics)',
+                    cal_map_show_in_list: 'Pokaż na liście',
+                    cal_type_virtual: 'WYŚCIG WIRTUALNY',
+                    cal_type_queen: 'KRÓLEWSKI',
+                    cal_type_monument: 'MONUMENT',
+                    cal_type_classic: 'KLASYK',
+                    btn_detail_h2h: 'Profil / H2H',
+                    tip_detail_h2h: 'Profil zawodnika i porównanie Head-to-Head',
+                    rider_modal_tab_profile: 'Profil i Wyniki',
+                    rider_modal_tab_h2h: 'Porównanie Head-to-Head',
+                    rider_h2h_opponent_label: 'Rywal:',
+                    rider_card_tours_yellow: 'Tours (Żółta)',
+                    rider_card_virtual_rouvy: 'Virtual (ROUVY)',
+                    rider_rank_current: 'Aktualnie {rank}. miejsce',
+                    rider_no_pts_tours: 'Brak punktów w Tours',
+                    rider_no_pts_virtual: 'Brak punktów w Virtual',
+                    rider_best_finish: 'Najlepszy wynik',
+                    rider_place_n: '{rank}. miejsce',
+                    rider_podiums_label: 'Podia (TOP 3):',
+                    rider_tech_label: 'Sprzęt',
+                    rider_not_specified: 'Nie podano',
+                    rider_pts_progression_title: 'Rozwój punktowy w sezonie (Tours)',
+                    rider_skills_profile_title: 'Profil umiejętności (1–10)',
+                    rider_race_by_race_title: 'Wyniki wyścig po wyścigu ({count})',
+                    rider_no_race_results: 'Zawodnik nie ma jeszcze zapisanych wyników.',
+                    rider_th_round_race: 'Runda i Wyścig',
+                    rider_th_series: 'Seria',
+                    rider_th_rank: 'Miejsce',
+                    rider_th_points: 'Punkty',
+                    rider_h2h_pick_opponent: 'Wybierz rywala do porównania Head-to-Head.',
+                    rider_h2h_tours_total: 'Tours łącznie (pkt)',
+                    rider_h2h_virtual_total: 'Virtual ROUVY (pkt)',
+                    rider_h2h_races_done: 'Ukończone wyścigi',
+                    rider_h2h_podiums: 'Podia (TOP 3)',
+                    rider_h2h_best_rank: 'Najlepsza pozycja',
+                    rider_skill_cond: 'Kondycja',
+                    rider_skill_tech: 'Technika',
+                    rider_skill_battery: 'Zjazdy / Bateria',
+                    rider_skill_sprint: 'Sprint',
+                    rider_skill_kom: 'KOM (Podjazdy)',
+                    emtb_cmp_selected_count: 'Wybrano do porównania ({count}/3)',
+                    emtb_cmp_btn_open: 'Porównaj obok siebie',
+                    emtb_cmp_btn_clear: 'Wyczyść',
+                    emtb_cmp_modal_title: 'Porównanie rowerów e-MTB obok siebie',
+                    emtb_cmp_need_two: 'Wybierz co najmniej 2 rowery e-MTB przyciskiem Porównaj.',
+                    emtb_cmp_mode_tuned: 'Tryb: Tuning wyścigowy',
+                    emtb_cmp_mode_stock: 'Tryb: Wersja seryjna',
+                    emtb_cmp_weight: 'Waga',
+                    emtb_cmp_motor_torque: 'Silnik / Moment',
+                    emtb_cmp_battery_no_ext: 'Bateria (bez ext.)',
+                    emtb_cmp_travel_fr: 'Skok (P / T)',
+                    emtb_cmp_score_climb: 'Podjazdy',
+                    emtb_cmp_score_handling: 'Zwrotność',
+                    emtb_cmp_score_over25: 'Powyżej 25 km/h',
+                    emtb_cmp_score_range: 'Zasięg wyścigowy',
+                    emtb_cmp_top_riders: 'TOP zawodnicy Tours na tym modelu',
+                    emtb_cmp_no_riders: 'Brak punktujących zawodników',
+                    emtb_cmp_open_review: 'Otwórz recenzję',
+                    emtb_cmp_remove_tip: 'Usuń z porównania',
+                    emtb_slot_official_partner: 'Oficjalny partner:',
+                    emtb_slot_demo_buy_short: 'Jazda testowa / Kup →',
+                    emtb_slot_demo_buy_cta: 'Umów jazdę testową / Gdzie kupić',
+                    emtb_slot_free_position: 'Wolna pozycja: Oficjalny partner modelu / Jazdy demo',
+                    live_default_badge: 'NA ŻYWO • ROUVY / YOUTUBE',
+                    live_default_title: 'Transmisja na żywo Central Europe e-MTB Tour 2027',
+                    live_default_subtitle: 'Oglądaj wyścig e-MTB na żywo prosto z trasy.',
+                    live_mode_channel: 'Kanał YouTube na żywo',
+                    live_btn_open_yt: 'Otwórz na YouTube',
+                    live_btn_share: 'Udostępnij transmisję',
+                    live_chat_title: 'Czat YouTube na żywo',
+                    live_chat_open_app: 'Otwórz w aplikacji',
+                    live_next_race_prefix: 'Najbliższy wyścig:',
+                    live_btn_calendar: 'Kalendarz 2027',
+                    presenter_default_label: 'Transmisję i wyniki wspiera',
+                    news_link_read_original: 'Czytaj oryginalny artykuł',
+                    news_link_show_offer: 'Zobacz ofertę',
+                    battle_title: 'Walka marek i silników 2027',
+                    battle_btn_catalog_full: 'Katalog rowerów e-MTB',
+                    battle_btn_catalog_short: 'Katalog e-MTB',
+                    battle_btn_join_full: 'Dołącz swoją markę',
+                    battle_btn_join_short: 'Dołącz markę',
+                    battle_top5_brands_full: 'TOP 5 marek e-MTB (Konstruktorzy)',
+                    battle_top5_brands_short: 'TOP 5 marek e-MTB',
+                    battle_click_brand_full: 'Kliknij, aby zobaczyć testy marki',
+                    battle_click_brand_short: 'Klik = testy marki',
+                    battle_top3_motors_full: 'TOP 3 silniki i napędy',
+                    battle_top3_motors_short: 'TOP 3 silniki',
+                    battle_season_perf: 'Wyniki w sezonie',
+                    battle_season_2027: 'Sezon 2027',
+                    battle_riders_count: '{count} zawodników',
+                    battle_racers_in_field: '{count} zawodników w stawce',
+                    battle_empty_brands: 'Brak punktujących marek.',
+                    battle_empty_motors: 'Brak punktujących silników.',
+                    slider_pause_tip: 'Wstrzymaj przewijanie',
+                    slider_play_tip: 'Wznów automatyczne przewijanie',
+                    slider_prev_tip: 'Poprzedni slajd',
+                    slider_next_tip: 'Następny slajd',
+                    partners_cta_eyebrow: 'Dla producentów e-MTB, sklepów i partnerów',
+                    partners_cta_title: 'Zostań partnerem Central Europe e-MTB Tour 2027',
+                    partners_cta_desc: 'Wesprzyj rozwój wyścigowych tras e-MTB u organizatorów w CZ, SK i PL, zyskaj własną strefę Demo na wyścigach, branding w transmisjach ROUVY oraz bezpośrednie przekierowania z recenzji rowerów.',
+                    partners_cta_btn_packages: 'Zobacz pakiety 2027',
+                    partners_cta_btn_pdf: 'Pobierz Media Kit (PDF)',
+                    mk_modal_title: 'Dla partnerów & Media Kit 2027',
+                    mk_btn_download_pdf: 'Pobierz ofertę w PDF',
+                    mk_default_reach: '3 kraje (CZ • SK • PL) • 13 wyścigów (10 Tours + 3 ROUVY) • Transmisje YouTube Live • Katalog wyścigowych e-MTB',
+                    mk_ctx_brand_slot: 'Wolna pozycja oficjalnego partnera dla modelu <strong>{bike}</strong> (bezpośredni link do sklepu + rezerwacja jazd demo).',
+                    mk_ctx_test_ride: 'Zapytanie o jazdę testową / sprzedawcę dla modelu <strong>{bike}</strong> — napisz do nas, połączymy Cię z najbliższym centrum testowym.',
+                    mk_kpi_races: 'wyścigów (10 Tours + 3 ROUVY)',
+                    mk_kpi_region: 'Zasięg środkowoeuropejski',
+                    mk_kpi_riders: 'zarejestrowanych e-bikerów',
+                    mk_kpi_reviews: 'recenzji rowerów e-MTB',
+                    mk_pkg1_tier: 'Patron 1 wyścigu / Strefa Demo',
+                    mk_pkg1_tag: 'DLA SKLEPÓW I REGIONÓW',
+                    mk_pkg1_sub: 'Bezpośrednio finansuje trasę e-MTB u organizatora wyścigu i przyciąga klientów na jazdy testowe Demo.',
+                    mk_pkg1_b1: 'Nazwa trasy e-MTB danego wyścigu („powered by Twoja firma”)',
+                    mk_pkg1_b2: 'Ekskluzywne stoisko Demo na mecie + rezerwacja jazd przez portal',
+                    mk_pkg1_b3: 'Oficjalny link „Umów jazdę testową / Kup” przy wybranych modelach',
+                    mk_pkg1_b4: 'Branding w zaproszeniu na wyścig oraz na grafikach wyników PNG',
+                    mk_pkg2_tier: 'Partner koszulki / ROUVY Live',
+                    mk_pkg2_tag: 'CAŁOROCZNA WIDOCZNOŚĆ',
+                    mk_pkg2_sub: 'Dominuj w rankingach oraz zimowych transmisjach ROUVY w okresie przygotowań do sezonu.',
+                    mk_pkg2_b1: 'Naming Rights wybranej koszulki (Sprint / KOM / Konstruktorzy / ROUVY)',
+                    mk_pkg2_b2: 'Odznaka „Transmisję wspiera [Twoja marka]” w oknie YouTube Live',
+                    mk_pkg2_b3: 'Kod rabatowy dla widzów podczas transmisji na żywo i w newsletterze',
+                    mk_pkg2_b4: 'Miesięczny raport oglądalności, wyświetleń modeli i kliknięć w sklep',
+                    mk_pkg3_tier: 'Partner Generalny sezonu 2027',
+                    mk_pkg3_tag: 'POZYCJA EKSKLUZYWNA',
+                    mk_pkg3_sub: 'Główny partner mistrzostw Europy Środkowej (CZ • SK • PL) w Tours, ROUVY i katalogu e-MTB.',
+                    mk_pkg3_b1: 'Pozycja nr 1 w sekcji Partnerzy, sliderze oraz na wszystkich grafikach PNG',
+                    mk_pkg3_b2: 'Stała odznaka „Transmisję i wyniki wspiera” w każdym streamie na żywo',
+                    mk_pkg3_b3: 'Priorytetowa strefa Demo na wszystkich 10 realnych wyścigach Tours',
+                    mk_pkg3_b4: 'Współfinansowanie tras e-MTB oraz głównych nagród dla zwycięzców',
+                    mk_btn_inquire_pkg: 'Zapytaj o ten pakiet',
+                    mk_contact_heading: 'Bezpośredni kontakt dla partnerów, dystrybutorów i organizatorów',
+                    mk_btn_share_link: 'Udostępnij link',
+                    mk_btn_download_pdf_short: 'Pobierz PDF',
+                    reg_team_individual: 'Indywidualny / Bez zespołu'
+                },
+                de: {
+                    footer_mediakit_btn: 'Für Partner & Media Kit 2027',
+                    footer_all_rights_reserved: 'Alle Rechte vorbehalten.',
+                    btn_share_short: 'Teilen',
+                    vrules_sprint_green: 'Sprint (Grün)',
+                    vrules_kom_red: 'KOM (Berg)',
+                    place_1st: '1. Platz',
+                    place_2nd: '2. Platz',
+                    place_3rd: '3. Platz',
+                    lb_tours_real_paren: '(Real)',
+                    emtb_filter_all_batteries: 'Alle Akkus',
+                    cal_ics_season_btn: 'Ganze Saison (.ics)',
+                    cal_ics_season_title: 'Alle Rennen der Saison 2027 in den Kalender exportieren (Apple / Google / Outlook)',
+                    cal_map_heading: 'Interaktive Serienkarte • Mitteleuropa (CZ • SK • PL)',
+                    cal_map_hint: 'Klicke auf einen Rennpunkt für Streckendetails und Höhenprofil',
+                    cal_map_empty: 'Noch keine realen Tours-Rennen eingetragen.',
+                    cal_map_round_prefix: 'Lauf',
+                    cal_map_elev_title: 'Richtwert-Höhenprofil der Strecke',
+                    cal_ics_add_btn: 'Hinzufügen (.ics)',
+                    cal_map_show_in_list: 'In Liste zeigen',
+                    cal_type_virtual: 'VIRTUELLES RENNEN',
+                    cal_type_queen: 'KÖNIGSETAPPE',
+                    cal_type_monument: 'MONUMENT',
+                    cal_type_classic: 'KLASSIKER',
+                    btn_detail_h2h: 'Profil / H2H',
+                    tip_detail_h2h: 'Fahrerprofil und Head-to-Head-Vergleich',
+                    rider_modal_tab_profile: 'Profil & Ergebnisse',
+                    rider_modal_tab_h2h: 'Head-to-Head Vergleich',
+                    rider_h2h_opponent_label: 'Gegner:',
+                    rider_card_tours_yellow: 'Tours (Gelb)',
+                    rider_card_virtual_rouvy: 'Virtual (ROUVY)',
+                    rider_rank_current: 'Aktuell Platz {rank}',
+                    rider_no_pts_tours: 'Keine Tours-Punkte',
+                    rider_no_pts_virtual: 'Keine Virtual-Punkte',
+                    rider_best_finish: 'Bestes Ergebnis',
+                    rider_place_n: '{rank}. Platz',
+                    rider_podiums_label: 'Podien (TOP 3):',
+                    rider_tech_label: 'Bike & Antrieb',
+                    rider_not_specified: 'Nicht angegeben',
+                    rider_pts_progression_title: 'Punkteverlauf in der Saison (Tours)',
+                    rider_skills_profile_title: 'Fähigkeitenprofil (1–10)',
+                    rider_race_by_race_title: 'Ergebnisse Rennen für Rennen ({count})',
+                    rider_no_race_results: 'Für diesen Fahrer sind noch keine Rennergebnisse erfasst.',
+                    rider_th_round_race: 'Lauf & Rennen',
+                    rider_th_series: 'Serie',
+                    rider_th_rank: 'Platz',
+                    rider_th_points: 'Punkte',
+                    rider_h2h_pick_opponent: 'Wähle einen Gegner für den Head-to-Head-Vergleich.',
+                    rider_h2h_tours_total: 'Tours Gesamt (Pkt.)',
+                    rider_h2h_virtual_total: 'Virtual ROUVY (Pkt.)',
+                    rider_h2h_races_done: 'Gefahrene Rennen',
+                    rider_h2h_podiums: 'Podien (TOP 3)',
+                    rider_h2h_best_rank: 'Beste Platzierung',
+                    rider_skill_cond: 'Ausdauer',
+                    rider_skill_tech: 'Technik',
+                    rider_skill_battery: 'Abfahrt / Akku',
+                    rider_skill_sprint: 'Sprint',
+                    rider_skill_kom: 'KOM (Berg)',
+                    emtb_cmp_selected_count: 'Zum Vergleich gewählt ({count}/3)',
+                    emtb_cmp_btn_open: 'Nebeneinander vergleichen',
+                    emtb_cmp_btn_clear: 'Leeren',
+                    emtb_cmp_modal_title: 'e-MTB Bikes im Direktvergleich',
+                    emtb_cmp_need_two: 'Wähle mindestens 2 e-MTBs über die Schaltfläche Vergleichen.',
+                    emtb_cmp_mode_tuned: 'Modus: Race-Tuning',
+                    emtb_cmp_mode_stock: 'Modus: Serienausstattung',
+                    emtb_cmp_weight: 'Gewicht',
+                    emtb_cmp_motor_torque: 'Motor / Drehmoment',
+                    emtb_cmp_battery_no_ext: 'Akku (ohne Ext.)',
+                    emtb_cmp_travel_fr: 'Federweg (V / H)',
+                    emtb_cmp_score_climb: 'Klettern',
+                    emtb_cmp_score_handling: 'Handling',
+                    emtb_cmp_score_over25: 'Über 25 km/h',
+                    emtb_cmp_score_range: 'Renn-Reichweite',
+                    emtb_cmp_top_riders: 'TOP Tours-Fahrer auf diesem Modell',
+                    emtb_cmp_no_riders: 'Noch keine punktenden Fahrer',
+                    emtb_cmp_open_review: 'Testbericht öffnen',
+                    emtb_cmp_remove_tip: 'Aus Vergleich entfernen',
+                    emtb_slot_official_partner: 'Offizieller Partner:',
+                    emtb_slot_demo_buy_short: 'Probefahrt / Kaufen →',
+                    emtb_slot_demo_buy_cta: 'Probefahrt vereinbaren / Wo kaufen',
+                    emtb_slot_free_position: 'Freier Slot: Offizieller Modell-Partner / Demo-Rides',
+                    live_default_badge: 'LIVE • ROUVY / YOUTUBE',
+                    live_default_title: 'Livestream Central Europe e-MTB Tour 2027',
+                    live_default_subtitle: 'Verfolge das e-MTB-Rennen live direkt von der Strecke.',
+                    live_mode_channel: 'YouTube Live-Kanal',
+                    live_btn_open_yt: 'Auf YouTube öffnen',
+                    live_btn_share: 'Stream teilen',
+                    live_chat_title: 'YouTube Live-Chat',
+                    live_chat_open_app: 'In App öffnen',
+                    live_next_race_prefix: 'Nächstes Rennen:',
+                    live_btn_calendar: 'Kalender 2027',
+                    presenter_default_label: 'Stream & Ergebnisse präsentiert von',
+                    news_link_read_original: 'Originalartikel lesen',
+                    news_link_show_offer: 'Angebot ansehen',
+                    battle_title: 'Marken- & Motoren-Duell 2027',
+                    battle_btn_catalog_full: 'e-MTB Bike-Katalog',
+                    battle_btn_catalog_short: 'e-MTB Katalog',
+                    battle_btn_join_full: 'Eigene Marke einbinden',
+                    battle_btn_join_short: 'Marke einbinden',
+                    battle_top5_brands_full: 'TOP 5 e-MTB Marken (Konstrukteure)',
+                    battle_top5_brands_short: 'TOP 5 e-MTB Marken',
+                    battle_click_brand_full: 'Klicken für Bike-Tests der Marke',
+                    battle_click_brand_short: 'Klick = Markentests',
+                    battle_top3_motors_full: 'TOP 3 Motoren & Antriebe',
+                    battle_top3_motors_short: 'TOP 3 Motoren',
+                    battle_season_perf: 'Saisonleistung',
+                    battle_season_2027: 'Saison 2027',
+                    battle_riders_count: '{count} Fahrer',
+                    battle_racers_in_field: '{count} Fahrer im Feld',
+                    battle_empty_brands: 'Noch keine punktenden Marken.',
+                    battle_empty_motors: 'Noch keine punktenden Motoren.',
+                    slider_pause_tip: 'Wechsel pausieren',
+                    slider_play_tip: 'Automatischen Wechsel starten',
+                    slider_prev_tip: 'Vorherige Folie',
+                    slider_next_tip: 'Nächste Folie',
+                    partners_cta_eyebrow: 'Für e-MTB Hersteller, Händler & Partner',
+                    partners_cta_title: 'Werden Sie Partner der Central Europe e-MTB Tour 2027',
+                    partners_cta_desc: 'Unterstützen Sie den Ausbau von e-MTB-Rennstrecken in CZ, SK und PL, sichern Sie sich Ihre eigene Demo-Zone bei den Rennen, Branding in ROUVY-Livestreams und direkte Klicks aus Bike-Tests.',
+                    partners_cta_btn_packages: 'Pakete 2027 ansehen',
+                    partners_cta_btn_pdf: 'Media Kit herunterladen (PDF)',
+                    mk_modal_title: 'Für Partner & Media Kit 2027',
+                    mk_btn_download_pdf: 'Angebot als PDF laden',
+                    mk_default_reach: '3 Länder (CZ • SK • PL) • 13 Rennen (10 Tours + 3 ROUVY) • YouTube Live-Streams • Race e-MTB Katalog',
+                    mk_ctx_brand_slot: 'Freier Partner-Slot für das Modell <strong>{bike}</strong> (direkter Shop-Link + Demo-Probefahrten).',
+                    mk_ctx_test_ride: 'Anfrage zu Probefahrt / Händler für <strong>{bike}</strong> — schreiben Sie uns und wir verbinden Sie mit dem nächsten Testcenter.',
+                    mk_kpi_races: 'Rennen (10 Tours + 3 ROUVY)',
+                    mk_kpi_region: 'Mitteleuropäische Reichweite',
+                    mk_kpi_riders: 'registrierte e-Biker',
+                    mk_kpi_reviews: 'e-MTB Testberichte',
+                    mk_pkg1_tier: 'Patron 1 Rennen / Demo-Zone',
+                    mk_pkg1_tag: 'FÜR HÄNDLER & REGIONEN',
+                    mk_pkg1_sub: 'Finanziert direkt die e-MTB-Strecke beim Veranstalter und bringt Kaufinteressenten zu Ihren Demo-Fahrten.',
+                    mk_pkg1_b1: 'Namensrecht der e-MTB-Strecke des Rennens („powered by Ihre Firma“)',
+                    mk_pkg1_b2: 'Exklusiver Demo-Teststand im Ziel + Vorab-Buchung über das Portal',
+                    mk_pkg1_b3: 'Offizieller Link „Probefahrt / Kaufen“ bei ausgewählten e-MTBs',
+                    mk_pkg1_b4: 'Branding in Renneinladungen und auf Social-Media-Ergebnisgrafiken (PNG)',
+                    mk_pkg2_tier: 'Trikot-Partner / ROUVY Live',
+                    mk_pkg2_tag: 'GANZJAHRES-SICHTBARKEIT',
+                    mk_pkg2_sub: 'Dominieren Sie die Wertungen und Winter-Livestreams auf ROUVY in der Saisonvorbereitung.',
+                    mk_pkg2_b1: 'Naming Rights eines Wertungstrikots (Sprint / KOM / Konstrukteure / ROUVY)',
+                    mk_pkg2_b2: 'Badge „Präsentiert von [Ihre Marke]“ direkt im YouTube-Live-Fenster',
+                    mk_pkg2_b3: 'Rabattcode für Zuschauer während der Livestreams und im Newsletter',
+                    mk_pkg2_b4: 'Monatlicher Report zu Reichweite, Modellaufrufen und Shop-Klicks',
+                    mk_pkg3_tier: 'Generalpartner Saison 2027',
+                    mk_pkg3_tag: 'EXKLUSIVE POSITION',
+                    mk_pkg3_sub: 'Hauptpartner der gesamten mitteleuropäischen Meisterschaft (CZ • SK • PL) in Tours, ROUVY & Katalog.',
+                    mk_pkg3_b1: 'Position Nr. 1 im Partnerbereich, Logo-Slider und auf allen Ergebnis-PNGs',
+                    mk_pkg3_b2: 'Dauerhaftes Badge „Stream & Ergebnisse präsentiert von“ in jedem Livestream',
+                    mk_pkg3_b3: 'Bevorzugte Demo-Zone und Präsenz bei allen 10 realen Tours-Rennen',
+                    mk_pkg3_b4: 'Mitfinanzierung der e-MTB-Strecken und Hauptpreise für Tours & ROUVY',
+                    mk_btn_inquire_pkg: 'Dieses Paket anfragen',
+                    mk_contact_heading: 'Direktkontakt für Partner, Importeure & Rennveranstalter',
+                    mk_btn_share_link: 'Link teilen',
+                    mk_btn_download_pdf_short: 'PDF laden',
+                    reg_team_individual: 'Einzelfahrer / Ohne Team'
+                },
+                en: {
+                    footer_mediakit_btn: 'For Partners & Media Kit 2027',
+                    footer_all_rights_reserved: 'All rights reserved.',
+                    btn_share_short: 'Share',
+                    vrules_sprint_green: 'Sprint (Green)',
+                    vrules_kom_red: 'KOM (Mountain)',
+                    place_1st: '1st place',
+                    place_2nd: '2nd place',
+                    place_3rd: '3rd place',
+                    lb_tours_real_paren: '(Real)',
+                    emtb_filter_all_batteries: 'All batteries',
+                    cal_ics_season_btn: 'Full Season (.ics)',
+                    cal_ics_season_title: 'Download all 2027 season races to your calendar (Apple / Google / Outlook)',
+                    cal_map_heading: 'Interactive Series Map • Central Europe (CZ • SK • PL)',
+                    cal_map_hint: 'Click a race marker for course details and elevation profile',
+                    cal_map_empty: 'No real Tours races scheduled yet.',
+                    cal_map_round_prefix: 'Round',
+                    cal_map_elev_title: 'Estimated Course Elevation Profile',
+                    cal_ics_add_btn: 'Add (.ics)',
+                    cal_map_show_in_list: 'Show in list',
+                    cal_type_virtual: 'VIRTUAL RACE',
+                    cal_type_queen: 'QUEEN STAGE',
+                    cal_type_monument: 'MONUMENT',
+                    cal_type_classic: 'CLASSIC',
+                    btn_detail_h2h: 'Profile / H2H',
+                    tip_detail_h2h: 'Rider profile and Head-to-Head comparison',
+                    rider_modal_tab_profile: 'Profile & Results',
+                    rider_modal_tab_h2h: 'Head-to-Head Comparison',
+                    rider_h2h_opponent_label: 'Opponent:',
+                    rider_card_tours_yellow: 'Tours (Yellow)',
+                    rider_card_virtual_rouvy: 'Virtual (ROUVY)',
+                    rider_rank_current: 'Currently #{rank} overall',
+                    rider_no_pts_tours: 'No Tours points yet',
+                    rider_no_pts_virtual: 'No Virtual points yet',
+                    rider_best_finish: 'Best Finish',
+                    rider_place_n: '#{rank} place',
+                    rider_podiums_label: 'Podiums (TOP 3):',
+                    rider_tech_label: 'Equipment',
+                    rider_not_specified: 'Not specified',
+                    rider_pts_progression_title: 'Season Points Progression (Tours)',
+                    rider_skills_profile_title: 'Rider Skills Profile (1–10)',
+                    rider_race_by_race_title: 'Race-by-Race Results ({count})',
+                    rider_no_race_results: 'No recorded race results for this rider yet.',
+                    rider_th_round_race: 'Round & Race',
+                    rider_th_series: 'Series',
+                    rider_th_rank: 'Rank',
+                    rider_th_points: 'Points',
+                    rider_h2h_pick_opponent: 'Select an opponent for Head-to-Head comparison.',
+                    rider_h2h_tours_total: 'Tours Total (pts)',
+                    rider_h2h_virtual_total: 'Virtual ROUVY (pts)',
+                    rider_h2h_races_done: 'Races Completed',
+                    rider_h2h_podiums: 'Podiums (TOP 3)',
+                    rider_h2h_best_rank: 'Best Finish',
+                    rider_skill_cond: 'Endurance',
+                    rider_skill_tech: 'Technique',
+                    rider_skill_battery: 'Downhill / Battery',
+                    rider_skill_sprint: 'Sprint',
+                    rider_skill_kom: 'KOM (Climbing)',
+                    emtb_cmp_selected_count: 'Selected to compare ({count}/3)',
+                    emtb_cmp_btn_open: 'Compare Side-by-Side',
+                    emtb_cmp_btn_clear: 'Clear',
+                    emtb_cmp_modal_title: 'Side-by-Side e-MTB Comparison',
+                    emtb_cmp_need_two: 'Select at least 2 e-MTBs using the Compare button.',
+                    emtb_cmp_mode_tuned: 'Mode: Race Tuning',
+                    emtb_cmp_mode_stock: 'Mode: Stock Spec',
+                    emtb_cmp_weight: 'Weight',
+                    emtb_cmp_motor_torque: 'Motor / Torque',
+                    emtb_cmp_battery_no_ext: 'Battery (no ext.)',
+                    emtb_cmp_travel_fr: 'Travel (F / R)',
+                    emtb_cmp_score_climb: 'Climbing',
+                    emtb_cmp_score_handling: 'Handling',
+                    emtb_cmp_score_over25: 'Over 25 km/h',
+                    emtb_cmp_score_range: 'Race Range',
+                    emtb_cmp_top_riders: 'TOP Tours riders on this model',
+                    emtb_cmp_no_riders: 'No scored riders yet',
+                    emtb_cmp_open_review: 'Open Review',
+                    emtb_cmp_remove_tip: 'Remove from comparison',
+                    emtb_slot_official_partner: 'Official Partner:',
+                    emtb_slot_demo_buy_short: 'Test Ride / Buy →',
+                    emtb_slot_demo_buy_cta: 'Book a Test Ride / Where to Buy',
+                    emtb_slot_free_position: 'Open Slot: Official Model Partner / Demo Rides',
+                    live_default_badge: 'LIVE • ROUVY / YOUTUBE',
+                    live_default_title: 'Central Europe e-MTB Tour 2027 Live Broadcast',
+                    live_default_subtitle: 'Watch the e-MTB race live directly from the course.',
+                    live_mode_channel: 'Live YouTube Channel',
+                    live_btn_open_yt: 'Open on YouTube',
+                    live_btn_share: 'Share Stream',
+                    live_chat_title: 'YouTube Live Chat',
+                    live_chat_open_app: 'Open in app',
+                    live_next_race_prefix: 'Next Race:',
+                    live_btn_calendar: 'Calendar 2027',
+                    presenter_default_label: 'Broadcast & Results Presented By',
+                    news_link_read_original: 'Read original article',
+                    news_link_show_offer: 'View offer',
+                    battle_title: 'Battle of Brands & Motors 2027',
+                    battle_btn_catalog_full: 'e-MTB Bikes Catalog',
+                    battle_btn_catalog_short: 'e-MTB Catalog',
+                    battle_btn_join_full: 'Feature Your Brand',
+                    battle_btn_join_short: 'Feature Brand',
+                    battle_top5_brands_full: 'TOP 5 e-MTB Brands (Constructors)',
+                    battle_top5_brands_short: 'TOP 5 e-MTB Brands',
+                    battle_click_brand_full: 'Click to view brand reviews',
+                    battle_click_brand_short: 'Click = brand tests',
+                    battle_top3_motors_full: 'TOP 3 Motors & Drive Units',
+                    battle_top3_motors_short: 'TOP 3 Motors',
+                    battle_season_perf: 'Season Performance',
+                    battle_season_2027: 'Season 2027',
+                    battle_riders_count: '{count} riders',
+                    battle_racers_in_field: '{count} racers in field',
+                    battle_empty_brands: 'No scored brands yet.',
+                    battle_empty_motors: 'No scored motors yet.',
+                    slider_pause_tip: 'Pause auto-rotation',
+                    slider_play_tip: 'Resume auto-rotation',
+                    slider_prev_tip: 'Previous slide',
+                    slider_next_tip: 'Next slide',
+                    partners_cta_eyebrow: 'For e-MTB Manufacturers, Dealers & Partners',
+                    partners_cta_title: 'Become a Partner of Central Europe e-MTB Tour 2027',
+                    partners_cta_desc: 'Support dedicated e-MTB marathon courses across CZ, SK & PL, get your own Demo Zone at races, branding in ROUVY live streams, and direct links from pro e-MTB bike reviews.',
+                    partners_cta_btn_packages: 'View 2027 Packages',
+                    partners_cta_btn_pdf: 'Download Media Kit (PDF)',
+                    mk_modal_title: 'For Partners & Media Kit 2027',
+                    mk_btn_download_pdf: 'Download PDF Proposal',
+                    mk_default_reach: '3 countries (CZ • SK • PL) • 13 races (10 Tours + 3 ROUVY) • YouTube Live Streams • Pro e-MTB Bike Catalog',
+                    mk_ctx_brand_slot: 'Open official partner slot for <strong>{bike}</strong> (direct e-shop link + demo test ride bookings).',
+                    mk_ctx_test_ride: 'Test ride / dealer inquiry for <strong>{bike}</strong> — message us and we will connect you with the nearest test center.',
+                    mk_kpi_races: 'races (10 Tours + 3 ROUVY)',
+                    mk_kpi_region: 'Central European reach',
+                    mk_kpi_riders: 'registered e-bikers',
+                    mk_kpi_reviews: 'e-MTB race bike reviews',
+                    mk_pkg1_tier: 'Single Race Patron / Demo Zone',
+                    mk_pkg1_tag: 'FOR DEALERS & REGIONS',
+                    mk_pkg1_sub: 'Directly funds the dedicated e-MTB course with the race organizer and brings buyers to your Demo rides.',
+                    mk_pkg1_b1: 'Naming rights for the race e-MTB course (“powered by Your Company”)',
+                    mk_pkg1_b2: 'Exclusive Demo test booth at the finish + online test-ride pre-bookings',
+                    mk_pkg1_b3: 'Official “Book a Test Ride / Buy” link on selected e-MTB models',
+                    mk_pkg1_b4: 'Branding in race invitations and social media result graphics (PNG)',
+                    mk_pkg2_tier: 'Jersey Partner / ROUVY Live',
+                    mk_pkg2_tag: 'FULL-SEASON VISIBILITY',
+                    mk_pkg2_sub: 'Dominate standings and winter ROUVY live broadcasts during spring pre-season buying.',
+                    mk_pkg2_b1: 'Naming rights for a classification jersey (Sprint / KOM / Constructors / ROUVY)',
+                    mk_pkg2_b2: '“Broadcast Presented By [Your Brand]” badge inside the Hero YouTube Live box',
+                    mk_pkg2_b3: 'Viewer promo code featured during live broadcasts and newsletters',
+                    mk_pkg2_b4: 'Monthly report on viewership, bike model views, and e-shop clicks',
+                    mk_pkg3_tier: '2027 Season General Partner',
+                    mk_pkg3_tag: 'EXCLUSIVE POSITION',
+                    mk_pkg3_sub: 'Title partner of the entire Central European championship (CZ • SK • PL) across Tours, ROUVY & Catalog.',
+                    mk_pkg3_b1: '#1 placement in Partners section, logo slider, and all result PNG graphics',
+                    mk_pkg3_b2: 'Permanent “Broadcast & Results Presented By” badge on every live stream',
+                    mk_pkg3_b3: 'Priority Demo Zone and on-site presence at all 10 real Tours races',
+                    mk_pkg3_b4: 'Co-funding of e-MTB race courses and main prizes for Tours & ROUVY winners',
+                    mk_btn_inquire_pkg: 'Inquire About This Package',
+                    mk_contact_heading: 'Direct contact for partners, distributors & race organizers',
+                    mk_btn_share_link: 'Share Link',
+                    mk_btn_download_pdf_short: 'Download PDF',
+                    reg_team_individual: 'Individual / No Team'
+                }
+            };
+            if (typeof translations === 'object' && translations) {
+                Object.keys(fullExtra).forEach(langKey => {
+                    if (translations[langKey]) Object.assign(translations[langKey], fullExtra[langKey]);
+                });
+            }
+        })();
+
+        function getLocalizedCountryName(code, fallbackName) {
+            const cc = String(code || '').trim().toUpperCase();
+            if (!cc) return String(fallbackName || '');
+            try {
+                if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+                    const langMap = { cs: 'cs', sk: 'sk', pl: 'pl', de: 'de', en: 'en' };
+                    const loc = langMap[currentLang] || 'cs';
+                    const dn = new Intl.DisplayNames([loc], { type: 'region' });
+                    const localized = dn.of(cc);
+                    if (localized && localized !== cc) return localized;
+                }
+            } catch (e) { /* fallback */ }
+            return String(fallbackName || cc);
+        }
+
+        function localizeDefaultCzechText(rawVal, defaultCsVal, i18nKey) {
+            const v = String(rawVal || '').trim();
+            if (!v || v === String(defaultCsVal || '').trim()) {
+                return t(i18nKey);
+            }
+            return v;
+        }
+
+        function localizeNewsLinkLabel(rawLabel) {
+            const v = String(rawLabel || '').trim();
+            if (!v || currentLang === 'cs') return v;
+            const norm = v.toLowerCase();
+            if (norm === 'číst původní článek') return t('news_link_read_original');
+            if (norm === 'zobrazit nabídku') return t('news_link_show_offer');
+            return v;
+        }
+
+        function localizeRaceParamsText(rawParams) {
+            let s = String(rawParams || '');
+            if (!s || currentLang === 'cs') return s;
+            s = s.replace(/\(Klasika\)/gi, `(${t('cal_type_classic')})`);
+            s = s.replace(/\(Královská\)/gi, `(${t('cal_type_queen')})`);
+            s = s.replace(/\(Monument\)/gi, `(${t('cal_type_monument')})`);
+            return s;
+        }
+
         function closeLeaderboardsNavDropdown() {
             const dd = document.getElementById('nav-leaderboards-dropdown');
             const btn = document.getElementById('nav-link-leaderboards');
@@ -9304,9 +10136,24 @@
                 openGdprPolicyModal(false);
             }
             if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
+            if (typeof populatePublicRegistrationHelpers === 'function') populatePublicRegistrationHelpers();
             if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
+            if (typeof updateEmtbCompareFloatingBar === 'function') updateEmtbCompareFloatingBar();
             if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
+            if (typeof renderAllSponsorMonetizationUI === 'function') renderAllSponsorMonetizationUI();
             if (typeof renderHeaderMainMenu === 'function') renderHeaderMainMenu(headerConfig);
+            const mkModal = document.getElementById('media-kit-modal');
+            if (mkModal && !mkModal.classList.contains('hidden') && typeof openMediaKitModal === 'function') {
+                openMediaKitModal({ ...(activeMediaKitContext || {}), skipHashUpdate: true });
+            }
+            const rModal = document.getElementById('rider-detail-modal');
+            if (rModal && !rModal.classList.contains('hidden') && typeof activeRiderDetailModalId !== 'undefined' && activeRiderDetailModalId && typeof openRiderDetailModal === 'function') {
+                openRiderDetailModal(activeRiderDetailModalId, { initialTab: activeRiderDetailModalTab, skipHashUpdate: true });
+            }
+            const cmpModal = document.getElementById('emtb-compare-modal');
+            if (cmpModal && !cmpModal.classList.contains('hidden') && typeof openEmtbCompareModal === 'function') {
+                openEmtbCompareModal();
+            }
         }
 
         window.addEventListener('click', function(e) {
@@ -12122,18 +12969,18 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
         function inferCalendarRaceTypeBadge(race, metrics) {
             if (race && race.isVirtual) {
-                return { label: 'VIRTUÁLNÍ ZÁVOD', cls: 'bg-[#38BDF8]/12 text-[#38BDF8] border-[#38BDF8]/30' };
+                return { label: t('cal_type_virtual'), cls: 'bg-[#38BDF8]/12 text-[#38BDF8] border-[#38BDF8]/30' };
             }
             const combined = normalizeImportText(`${race.name || ''} ${race.params || ''} ${race.location || ''}`);
             const elevNum = metrics && metrics.elev ? parseInt(metrics.elev.replace(/[^\d]/g, ''), 10) || 0 : 0;
             const kmNum = metrics && metrics.km ? parseFloat(metrics.km) || 0 : 0;
             if (combined.includes('kralov') || combined.includes('queen') || elevNum >= 1800) {
-                return { label: 'KRÁLOVSKÁ', cls: 'bg-[#EF4444]/12 text-red-300 border-[#EF4444]/30' };
+                return { label: t('cal_type_queen'), cls: 'bg-[#EF4444]/12 text-red-300 border-[#EF4444]/30' };
             }
             if (combined.includes('monument') || combined.includes('alpy') || combined.includes('dolomit') || kmNum >= 65 || elevNum >= 1450) {
-                return { label: 'MONUMENT', cls: 'bg-[#FACC15]/12 text-[#FACC15] border-[#FACC15]/30' };
+                return { label: t('cal_type_monument'), cls: 'bg-[#FACC15]/12 text-[#FACC15] border-[#FACC15]/30' };
             }
-            return { label: 'KLASIKA', cls: 'bg-white/[0.06] text-slate-300 border-white/10' };
+            return { label: t('cal_type_classic'), cls: 'bg-white/[0.06] text-slate-300 border-white/10' };
         }
 
         function renderCalendar() {
@@ -12193,7 +13040,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             ${metrics.elev ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#090C10] border border-white/[0.08] text-sm font-extrabold text-slate-200 tabular-nums"><i class="fa-solid fa-mountain text-[10px] text-[#94A3B8]"></i> ${escapeHtml(metrics.elev)}</span>` : ''}
                         </div>
                     `
-                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#090C10] border border-white/[0.08] text-xs font-bold text-slate-300"><i class="fa-solid fa-route text-[10px] ${isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'}"></i> ${escapeHtml(c.params || '—')}</span>`;
+                    : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#090C10] border border-white/[0.08] text-xs font-bold text-slate-300"><i class="fa-solid fa-route text-[10px] ${isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'}"></i> ${escapeHtml(localizeRaceParamsText(c.params) || '—')}</span>`;
 
                 row.innerHTML = `
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-4 items-start lg:items-center">
@@ -12895,8 +13742,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                                     <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="font-racing font-bold text-white hover:text-[#FACC15] transition text-xl leading-tight tracking-wide uppercase text-left cursor-pointer">${escapeHtml(r.name)}</button>
                                                     ${hasAnySponsors ? `<i class="fa-solid fa-handshake text-[11px] text-[#38BDF8]/80 shrink-0" title="${escapeHtml(t('tip_rider_has_sponsors'))}"></i>` : ''}
                                                 </div>
-                                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#94A3B8] hover:text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[10px] font-extrabold uppercase tracking-wider transition whitespace-nowrap shrink-0" title="Detail jezdce a srovnání Head-to-Head">
-                                                    <i class="fa-solid fa-chart-line mr-1"></i>Detail / H2H
+                                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#94A3B8] hover:text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[10px] font-extrabold uppercase tracking-wider transition whitespace-nowrap shrink-0" title="${escapeHtml(t('tip_detail_h2h'))}">
+                                                    <i class="fa-solid fa-chart-line mr-1"></i>${escapeHtml(t('btn_detail_h2h'))}
                                                 </button>
                                             </div>
                                             <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-[#94A3B8] font-medium mt-0.5">
@@ -18008,7 +18855,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             }
             if (copyEl) {
                 const rawCopy = String(cfg.copyright || '').trim();
-                const displayCopy = (rawCopy === defaultFooterConfig.copyright && currentLang !== 'cs') ? t('footer_default_copyright') : rawCopy;
+                let displayCopy = (rawCopy === defaultFooterConfig.copyright && currentLang !== 'cs') ? t('footer_default_copyright') : rawCopy;
+                if (currentLang !== 'cs') {
+                    displayCopy = displayCopy.replace(/Všechna práva vyhrazena\.?/gi, t('footer_all_rights_reserved'));
+                }
                 copyEl.textContent = displayCopy;
                 copyEl.classList.toggle('hidden', !displayCopy);
             }
@@ -20349,7 +21199,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         ${metrics.elevation ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#090C10] border border-white/[0.08] font-racing text-sm font-bold text-white tabular-nums"><i class="fa-solid fa-mountain text-[10px] text-[#22C55E]"></i> ${escapeHtml(metrics.elevation)}</span>` : ''}
                     `;
                 } else if (metrics.raw) {
-                    paramsEl.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#090C10] border border-white/[0.08] text-[11px] font-semibold text-[#94A3B8]">${escapeHtml(metrics.raw)}</span>`;
+                    paramsEl.innerHTML = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#090C10] border border-white/[0.08] text-[11px] font-semibold text-[#94A3B8]">${escapeHtml(localizeRaceParamsText(metrics.raw))}</span>`;
                 } else {
                     paramsEl.innerHTML = '';
                 }
@@ -20554,7 +21404,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         <span>${escapeHtml(ytId ? ui.detailVideo : (isLongText ? ui.readMore : ui.showDetail))}</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </span>
-                    ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-bold text-[#94A3B8] hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 py-1 rounded-md inline-flex items-center gap-1 transition"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> ${escapeHtml(String(item.linkLabel || '').trim() || ui.linkShort)}</a>` : ''}
+                    ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-bold text-[#94A3B8] hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 py-1 rounded-md inline-flex items-center gap-1 transition"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> ${escapeHtml(localizeNewsLinkLabel(item.linkLabel) || ui.linkShort)}</a>` : ''}
                 </div>
             `;
 
@@ -20576,7 +21426,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             <span>${escapeHtml(ytId ? ui.detailVideo : (isLongText ? ui.readMore : ui.showDetail))}</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </span>
-                        ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-bold text-[#94A3B8] hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 py-1 rounded-md inline-flex items-center gap-1 transition"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> ${escapeHtml(String(item.linkLabel || '').trim() || ui.linkShort)}</a>` : ''}
+                        ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-bold text-[#94A3B8] hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 py-1 rounded-md inline-flex items-center gap-1 transition"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> ${escapeHtml(localizeNewsLinkLabel(item.linkLabel) || ui.linkShort)}</a>` : ''}
                     </div>
                 `;
             }
@@ -21155,7 +22005,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     const dayDate = formatCalendarRaceDayAndDate(r.date, lang);
                     const timePart = String(r.startTime || '').trim() ? ` (${String(r.startTime).trim()})` : '';
                     const locPart = String(r.location || '').trim();
-                    const paramsPart = String(r.params || '').trim();
+                    const paramsPart = localizeRaceParamsText(String(r.params || '').trim());
                     let countdownPill = '';
                     if (!nearest.isPast) {
                         if (nearest.daysUntil === 0) {
@@ -25016,15 +25866,17 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
             const natEl = document.getElementById('pub-reg-nationality');
             if (natEl && typeof availableCountries !== 'undefined' && Array.isArray(availableCountries)) {
                 const prev = natEl.value || 'CZ';
-                natEl.innerHTML = availableCountries.map(c =>
-                    `<option value="${escapeHtml(c.code)}">${escapeHtml(c.label)}</option>`
-                ).join('');
+                natEl.innerHTML = availableCountries.map(c => {
+                    const locName = (typeof getLocalizedCountryName === 'function') ? getLocalizedCountryName(c.code, c.name) : c.name;
+                    const locLabel = `${c.emoji} ${locName} (${c.code})`;
+                    return `<option value="${escapeHtml(c.code)}">${escapeHtml(locLabel)}</option>`;
+                }).join('');
                 natEl.value = availableCountries.some(c => c.code === prev) ? prev : 'CZ';
             }
 
             const teamsDl = document.getElementById('pub-reg-teams-datalist');
             if (teamsDl && Array.isArray(teams)) {
-                const teamOpts = ['Individuální / Bez týmu', ...teams.map(t => t && t.name).filter(Boolean)];
+                const teamOpts = [t('reg_team_individual'), ...teams.map(tm => tm && tm.name).filter(Boolean)];
                 teamsDl.innerHTML = [...new Set(teamOpts)].map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
             }
 
@@ -30405,8 +31257,8 @@ Pravidla:
             return `
                 <div class="space-y-1">
                     <div class="flex items-center justify-between text-[10px] font-bold text-[#64748B] uppercase tracking-wider">
-                        <span>Orientační výškový profil tratě</span>
-                        <span class="tabular-nums text-slate-300">${kmNum} km • +${elevNum.toLocaleString('cs-CZ')} m</span>
+                        <span>${escapeHtml(t('cal_map_elev_title'))}</span>
+                        <span class="tabular-nums text-slate-300">${kmNum} km • +${elevNum.toLocaleString(currentLang === 'en' ? 'en-US' : 'cs-CZ')} m</span>
                     </div>
                     <svg viewBox="0 0 280 70" class="w-full h-16 rounded-lg bg-[#090C10] border border-white/[0.06]">
                         <defs>
@@ -30431,7 +31283,7 @@ Pravidla:
 
             const realRaces = (allSorted || []).filter(x => x.race && !x.race.isVirtual);
             if (!realRaces.length) {
-                svgWrap.innerHTML = '<div class="text-xs text-[#64748B] italic">Zatím nejsou zadané žádné reálné závody Tours.</div>';
+                svgWrap.innerHTML = `<div class="text-xs text-[#64748B] italic">${escapeHtml(t('cal_map_empty'))}</div>`;
                 detailWrap.innerHTML = '';
                 return;
             }
@@ -30471,7 +31323,7 @@ Pravidla:
             }).join('');
 
             svgWrap.innerHTML = `
-                <svg viewBox="0 0 600 260" class="w-full h-auto max-h-[250px] select-none" role="img" aria-label="Mapa závodů Central Europe e-MTB Tour 2027">
+                <svg viewBox="0 0 600 260" class="w-full h-auto max-h-[250px] select-none" role="img" aria-label="Central Europe e-MTB Tour 2027 Map">
                     <polygon points="${toPoly(plBelt)}" fill="rgba(56,189,248,0.06)" stroke="rgba(148,163,184,0.22)" stroke-width="1.1"/>
                     <polygon points="${toPoly(czOutline)}" fill="rgba(250,204,21,0.07)" stroke="rgba(250,204,21,0.32)" stroke-width="1.3"/>
                     <polygon points="${toPoly(skOutline)}" fill="rgba(34,197,94,0.07)" stroke="rgba(34,197,94,0.32)" stroke-width="1.3"/>
@@ -30491,7 +31343,7 @@ Pravidla:
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#FACC15]/15 border border-[#FACC15]/35 text-[#FACC15] text-[10px] font-extrabold uppercase tracking-wider">
-                            Kolo #${roundPadded} • ${escapeHtml(activeEntry.geo.country)}
+                            ${escapeHtml(t('cal_map_round_prefix'))} #${roundPadded} • ${escapeHtml(activeEntry.geo.country)}
                         </span>
                         <span class="text-xs font-bold text-slate-300 tabular-nums">${escapeHtml(formatCalendarDateDisplay(c.date))} • ${escapeHtml(c.startTime || '09:30')}</span>
                     </div>
@@ -30506,10 +31358,10 @@ Pravidla:
                 </div>
                 <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/[0.07]">
                     <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(c.id)}')" class="flex-1 px-3 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
-                        <i class="fa-regular fa-calendar-plus"></i> Přidat (.ics)
+                        <i class="fa-regular fa-calendar-plus"></i> ${escapeHtml(t('cal_ics_add_btn'))}
                     </button>
                     <button type="button" onclick="highlightCalendarRaceRow('${escapeHtml(c.id)}')" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-slate-200 border border-white/15 font-bold text-xs transition inline-flex items-center gap-1.5 whitespace-nowrap">
-                        <i class="fa-solid fa-arrow-down text-[#FACC15] text-[10px]"></i> Zobrazit v seznamu
+                        <i class="fa-solid fa-arrow-down text-[#FACC15] text-[10px]"></i> ${escapeHtml(t('cal_map_show_in_list'))}
                     </button>
                 </div>
             `;
@@ -30683,7 +31535,7 @@ Pravidla:
                     .filter(item => item.id !== riderId && isRiderActiveInLeaderboard(item))
                     .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'cs'));
                 const prevSel = h2hSelect.value;
-                h2hSelect.innerHTML = others.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.name)} (${escapeHtml(o.team || 'Jednotlivec')})</option>`).join('');
+                h2hSelect.innerHTML = others.map(o => `<option value="${escapeHtml(o.id)}">${escapeHtml(o.name)} (${escapeHtml(o.team || t('lbl_individual_rider'))})</option>`).join('');
                 if (prevSel && others.some(o => o.id === prevSel)) {
                     h2hSelect.value = prevSel;
                 }
@@ -30706,7 +31558,7 @@ Pravidla:
         function shareCurrentRiderProfile() {
             if (!activeRiderDetailModalId) return;
             const r = (Array.isArray(riders) ? riders : []).find(x => x.id === activeRiderDetailModalId);
-            sharePortalUrl(`#/rider/${encodeURIComponent(activeRiderDetailModalId)}`, r ? `${r.name} – Central Europe e-MTB Tour 2027` : 'Profil jezdce');
+            sharePortalUrl(`#/rider/${encodeURIComponent(activeRiderDetailModalId)}`, r ? `${r.name} – Central Europe e-MTB Tour 2027` : t('rider_modal_tab_profile'));
         }
 
         function switchRiderDetailModalTab(tab) {
@@ -30739,47 +31591,47 @@ Pravidla:
             const ptsUnit = t('pts_unit');
             const allHist = [...st.toursHistory, ...st.virtualHistory].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
             const skillDefs = [
-                { key: 'cond', label: t('skill_cond') || 'Kondice' },
-                { key: 'tech', label: t('skill_tech') || 'Technika' },
-                { key: 'battery', label: t('skill_battery') || 'Sjezdy / Baterie' },
-                { key: 'sprint', label: t('skill_sprint') || 'Sprint' },
-                { key: 'kom', label: t('skill_kom') || 'KOM (Kopce)' }
+                { key: 'cond', label: t('rider_skill_cond') },
+                { key: 'tech', label: t('rider_skill_tech') },
+                { key: 'battery', label: t('rider_skill_battery') },
+                { key: 'sprint', label: t('rider_skill_sprint') },
+                { key: 'kom', label: t('rider_skill_kom') }
             ];
 
             container.innerHTML = `
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] border-t-2 border-t-[#FACC15] p-3">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Tours (Žlutý)</div>
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(t('rider_card_tours_yellow'))}</div>
                         <div class="font-racing text-2xl font-black text-[#FACC15] tabular-nums mt-0.5">${st.toursPts} <span class="text-xs opacity-75">${escapeHtml(ptsUnit)}</span></div>
-                        <div class="text-[11px] text-[#64748B] font-semibold">${st.toursRank ? `Průběžně ${st.toursRank}. místo` : 'Bez bodů v Tours'}</div>
+                        <div class="text-[11px] text-[#64748B] font-semibold">${st.toursRank ? escapeHtml(t('rider_rank_current', { rank: st.toursRank })) : escapeHtml(t('rider_no_pts_tours'))}</div>
                     </div>
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] border-t-2 border-t-[#38BDF8] p-3">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Virtual (ROUVY)</div>
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(t('rider_card_virtual_rouvy'))}</div>
                         <div class="font-racing text-2xl font-black text-[#38BDF8] tabular-nums mt-0.5">${st.virtualPts} <span class="text-xs opacity-75">${escapeHtml(ptsUnit)}</span></div>
-                        <div class="text-[11px] text-[#64748B] font-semibold">${st.virtualRank ? `Průběžně ${st.virtualRank}. místo` : 'Bez bodů ve Virtualu'}</div>
+                        <div class="text-[11px] text-[#64748B] font-semibold">${st.virtualRank ? escapeHtml(t('rider_rank_current', { rank: st.virtualRank })) : escapeHtml(t('rider_no_pts_virtual'))}</div>
                     </div>
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Nejlepší cíl</div>
-                        <div class="font-racing text-2xl font-black text-white tabular-nums mt-0.5">${st.bestRank ? `${st.bestRank}. místo` : '—'}</div>
-                        <div class="text-[11px] text-[#64748B] font-semibold">Pódií (TOP 3): <strong class="text-slate-200">${st.podiums}×</strong></div>
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(t('rider_best_finish'))}</div>
+                        <div class="font-racing text-2xl font-black text-white tabular-nums mt-0.5">${st.bestRank ? escapeHtml(t('rider_place_n', { rank: st.bestRank })) : '—'}</div>
+                        <div class="text-[11px] text-[#64748B] font-semibold">${escapeHtml(t('rider_podiums_label'))} <strong class="text-slate-200">${st.podiums}×</strong></div>
                     </div>
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Technika</div>
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(t('rider_tech_label'))}</div>
                         <div class="text-xs font-extrabold text-white truncate mt-1">${escapeHtml(st.rider.ebike || '—')} ${escapeHtml(st.rider.ebikeModel || '')}</div>
-                        <div class="text-[11px] text-[#64748B] truncate mt-0.5"><i class="fa-solid fa-bolt text-[#FACC15] mr-1"></i>${escapeHtml(st.rider.motor || 'Neuvedeno')}</div>
+                        <div class="text-[11px] text-[#64748B] truncate mt-0.5"><i class="fa-solid fa-bolt text-[#FACC15] mr-1"></i>${escapeHtml(st.rider.motor || t('rider_not_specified'))}</div>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                     <div class="lg:col-span-7 rounded-xl bg-[#090C10]/60 border border-white/[0.07] p-3.5 space-y-2">
                         <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8] flex items-center gap-1.5">
-                            <i class="fa-solid fa-chart-area text-[#FACC15]"></i> Bodový vývoj v sezóně (Tours)
+                            <i class="fa-solid fa-chart-area text-[#FACC15]"></i> ${escapeHtml(t('rider_pts_progression_title'))}
                         </div>
                         ${buildRiderPointsProgressionSvg(st.toursHistory)}
                     </div>
                     <div class="lg:col-span-5 rounded-xl bg-[#090C10]/60 border border-white/[0.07] p-3.5 space-y-2">
                         <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8] flex items-center gap-1.5">
-                            <i class="fa-solid fa-sliders text-[#38BDF8]"></i> Profil dovedností (1–10)
+                            <i class="fa-solid fa-sliders text-[#38BDF8]"></i> ${escapeHtml(t('rider_skills_profile_title'))}
                         </div>
                         <div class="space-y-2">
                             ${skillDefs.map(sd => {
@@ -30801,17 +31653,17 @@ Pravidla:
 
                 <div class="rounded-xl bg-[#090C10]/60 border border-white/[0.07] overflow-hidden">
                     <div class="px-3.5 py-2.5 border-b border-white/[0.06] flex items-center justify-between">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Výsledky závod po závodu (${allHist.length})</span>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(t('rider_race_by_race_title', { count: allHist.length }))}</span>
                     </div>
                     ${allHist.length === 0
-                        ? '<div class="p-4 text-xs text-[#64748B] italic text-center">Jezdec zatím nemá zapsané výsledky závodů.</div>'
+                        ? `<div class="p-4 text-xs text-[#64748B] italic text-center">${escapeHtml(t('rider_no_race_results'))}</div>`
                         : `<div class="overflow-x-auto"><table class="w-full text-xs">
                             <thead class="text-[10px] uppercase text-[#64748B] bg-[#090C10]">
                                 <tr>
-                                    <th class="px-3 py-2 text-left">Kolo &amp; Závod</th>
-                                    <th class="px-3 py-2 text-center">Série</th>
-                                    <th class="px-3 py-2 text-center">Pořadí</th>
-                                    <th class="px-3 py-2 text-right">Body</th>
+                                    <th class="px-3 py-2 text-left">${escapeHtml(t('rider_th_round_race'))}</th>
+                                    <th class="px-3 py-2 text-center">${escapeHtml(t('rider_th_series'))}</th>
+                                    <th class="px-3 py-2 text-center">${escapeHtml(t('rider_th_rank'))}</th>
+                                    <th class="px-3 py-2 text-right">${escapeHtml(t('rider_th_points'))}</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-white/[0.05]">
@@ -30836,20 +31688,21 @@ Pravidla:
             const a = collectRiderDetailedStats(activeRiderDetailModalId);
             const b = collectRiderDetailedStats(sel.value);
             if (!a || !b) {
-                container.innerHTML = '<div class="text-xs text-[#64748B] italic p-6 text-center">Vyberte soupeře pro srovnání Head-to-Head.</div>';
+                container.innerHTML = `<div class="text-xs text-[#64748B] italic p-6 text-center">${escapeHtml(t('rider_h2h_pick_opponent'))}</div>`;
                 return;
             }
+            const ptsUnit = t('pts_unit');
             const rows = [
-                { label: 'Tours celkem (body)', va: a.toursPts, vb: b.toursPts, higherBetter: true, fmt: v => `${v} b.` },
-                { label: 'Virtual ROUVY (body)', va: a.virtualPts, vb: b.virtualPts, higherBetter: true, fmt: v => `${v} b.` },
-                { label: 'Odjeté závody', va: a.racesCount, vb: b.racesCount, higherBetter: true, fmt: v => `${v}` },
-                { label: 'Pódia (TOP 3)', va: a.podiums, vb: b.podiums, higherBetter: true, fmt: v => `${v}×` },
-                { label: 'Nejlepší umístění', va: a.bestRank || 999, vb: b.bestRank || 999, higherBetter: false, fmt: v => v < 999 ? `${v}.` : '—' },
-                { label: 'Kondice', va: Number(a.skills.cond) || 0, vb: Number(b.skills.cond) || 0, higherBetter: true, fmt: v => `${v}/10` },
-                { label: 'Technika', va: Number(a.skills.tech) || 0, vb: Number(b.skills.tech) || 0, higherBetter: true, fmt: v => `${v}/10` },
-                { label: 'Sjezdy / Baterie', va: Number(a.skills.battery) || 0, vb: Number(b.skills.battery) || 0, higherBetter: true, fmt: v => `${v}/10` },
-                { label: 'Sprint', va: Number(a.skills.sprint) || 0, vb: Number(b.skills.sprint) || 0, higherBetter: true, fmt: v => `${v}/10` },
-                { label: 'KOM (Kopce)', va: Number(a.skills.kom) || 0, vb: Number(b.skills.kom) || 0, higherBetter: true, fmt: v => `${v}/10` }
+                { label: t('rider_h2h_tours_total'), va: a.toursPts, vb: b.toursPts, higherBetter: true, fmt: v => `${v} ${ptsUnit}` },
+                { label: t('rider_h2h_virtual_total'), va: a.virtualPts, vb: b.virtualPts, higherBetter: true, fmt: v => `${v} ${ptsUnit}` },
+                { label: t('rider_h2h_races_done'), va: a.racesCount, vb: b.racesCount, higherBetter: true, fmt: v => `${v}` },
+                { label: t('rider_h2h_podiums'), va: a.podiums, vb: b.podiums, higherBetter: true, fmt: v => `${v}×` },
+                { label: t('rider_h2h_best_rank'), va: a.bestRank || 999, vb: b.bestRank || 999, higherBetter: false, fmt: v => v < 999 ? `${v}.` : '—' },
+                { label: t('rider_skill_cond'), va: Number(a.skills.cond) || 0, vb: Number(b.skills.cond) || 0, higherBetter: true, fmt: v => `${v}/10` },
+                { label: t('rider_skill_tech'), va: Number(a.skills.tech) || 0, vb: Number(b.skills.tech) || 0, higherBetter: true, fmt: v => `${v}/10` },
+                { label: t('rider_skill_battery'), va: Number(a.skills.battery) || 0, vb: Number(b.skills.battery) || 0, higherBetter: true, fmt: v => `${v}/10` },
+                { label: t('rider_skill_sprint'), va: Number(a.skills.sprint) || 0, vb: Number(b.skills.sprint) || 0, higherBetter: true, fmt: v => `${v}/10` },
+                { label: t('rider_skill_kom'), va: Number(a.skills.kom) || 0, vb: Number(b.skills.kom) || 0, higherBetter: true, fmt: v => `${v}/10` }
             ];
 
             container.innerHTML = `
@@ -30859,7 +31712,7 @@ Pravidla:
                             ${getFlagIcon(a.rider.country)}
                             <div class="min-w-0">
                                 <div class="font-racing text-lg sm:text-xl font-black uppercase text-white truncate">${escapeHtml(a.rider.name)}</div>
-                                <div class="text-[11px] text-[#94A3B8] truncate">${escapeHtml(a.rider.team || 'Jednotlivec')} • ${escapeHtml(a.rider.ebike || '—')}</div>
+                                <div class="text-[11px] text-[#94A3B8] truncate">${escapeHtml(a.rider.team || t('lbl_individual_rider'))} • ${escapeHtml(a.rider.ebike || '—')}</div>
                             </div>
                         </div>
                     </div>
@@ -30868,7 +31721,7 @@ Pravidla:
                             ${getFlagIcon(b.rider.country)}
                             <div class="min-w-0">
                                 <div class="font-racing text-lg sm:text-xl font-black uppercase text-white truncate">${escapeHtml(b.rider.name)}</div>
-                                <div class="text-[11px] text-[#94A3B8] truncate">${escapeHtml(b.rider.team || 'Jednotlivec')} • ${escapeHtml(b.rider.ebike || '—')}</div>
+                                <div class="text-[11px] text-[#94A3B8] truncate">${escapeHtml(b.rider.team || t('lbl_individual_rider'))} • ${escapeHtml(b.rider.ebike || '—')}</div>
                             </div>
                         </div>
                     </div>
@@ -30911,7 +31764,7 @@ Pravidla:
                 bar.classList.add('hidden');
                 return;
             }
-            if (titleEl) titleEl.textContent = `Vybráno ke srovnání (${selected.length}/3)`;
+            if (titleEl) titleEl.textContent = t('emtb_cmp_selected_count', { count: selected.length });
             if (namesEl) namesEl.textContent = selected.map(b => `${b.brand} ${b.model}`).join('  vs.  ');
             bar.classList.remove('hidden');
         }
@@ -30927,13 +31780,14 @@ Pravidla:
                 .filter(Boolean)
                 .slice(0, 3);
             if (selected.length < 2) {
-                showProToast('Vyberte alespoň 2 e-biky pomocí tlačítka Porovnat.', 'info');
+                showProToast(t('emtb_cmp_need_two'), 'info');
                 return;
             }
             const mode = (typeof currentEmtbSpecMode !== 'undefined' && currentEmtbSpecMode === 'tuned') ? 'tuned' : 'stock';
             if (modePill) {
-                modePill.textContent = mode === 'tuned' ? 'Režim: Závodní tuning' : 'Režim: Sériový stav';
+                modePill.textContent = mode === 'tuned' ? t('emtb_cmp_mode_tuned') : t('emtb_cmp_mode_stock');
             }
+            const ptsUnit = t('pts_unit');
 
             const enriched = selected.map(bike => {
                 const dm = getEmtbDisplayMetrics(bike, mode);
@@ -30976,49 +31830,49 @@ Pravidla:
                                     </div>
                                     <div class="grid grid-cols-2 gap-2 text-xs">
                                         <div class="rounded-lg bg-[#12161F] p-2.5 border ${wWin ? 'border-[#22C55E]/60' : 'border-white/[0.06]'}">
-                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">Hmotnost</div>
+                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">${escapeHtml(t('emtb_cmp_weight'))}</div>
                                             <div class="font-racing text-lg font-black ${wWin ? 'text-[#22C55E]' : 'text-white'} tabular-nums">${dm.weightKg ? dm.weightKg.toFixed(1) + ' kg' : '—'}${dm.weightSavedKg > 0 ? ` <span class="text-[10px] text-[#38BDF8]">(-${dm.weightSavedKg} kg)</span>` : ''}</div>
                                         </div>
                                         <div class="rounded-lg bg-[#12161F] p-2.5 border ${tWin ? 'border-[#22C55E]/60' : 'border-white/[0.06]'}">
-                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">Motor / Moment</div>
+                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">${escapeHtml(t('emtb_cmp_motor_torque'))}</div>
                                             <div class="font-racing text-lg font-black ${tWin ? 'text-[#22C55E]' : 'text-white'} tabular-nums">${bike.motorNm ? bike.motorNm + ' Nm' : '—'}${bike.motorW ? ` <span class="text-[11px] font-bold text-[#94A3B8]">/ ${bike.motorW} W</span>` : ''}</div>
                                             <div class="text-[10px] text-[#94A3B8] truncate">${escapeHtml(bike.motorName || '')}</div>
                                         </div>
                                         <div class="rounded-lg bg-[#12161F] p-2.5 border ${bWin ? 'border-[#22C55E]/60' : 'border-white/[0.06]'}">
-                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">Baterie (bez ext.)</div>
+                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">${escapeHtml(t('emtb_cmp_battery_no_ext'))}</div>
                                             <div class="font-racing text-lg font-black ${bWin ? 'text-[#22C55E]' : 'text-white'} tabular-nums">${bike.batteryWh ? bike.batteryWh + ' Wh' : '—'}</div>
                                         </div>
                                         <div class="rounded-lg bg-[#12161F] p-2.5 border border-white/[0.06]">
-                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">Zdvihy (P / Z)</div>
+                                            <div class="text-[10px] text-[#64748B] font-bold uppercase">${escapeHtml(t('emtb_cmp_travel_fr'))}</div>
                                             <div class="font-racing text-lg font-black text-white tabular-nums">${escapeHtml(travelStr)}</div>
                                         </div>
                                     </div>
                                     <div class="space-y-1.5 pt-1">
                                         ${[
-                                            { l: 'Výjezdy', v: dm.scoreClimbing },
-                                            { l: 'Obratnost', v: dm.scoreHandling },
-                                            { l: 'Nad 25 km/h', v: dm.scoreOver25 },
-                                            { l: 'Závodní dojezd', v: dm.scoreRaceRange }
+                                            { l: t('emtb_cmp_score_climb'), v: dm.scoreClimbing },
+                                            { l: t('emtb_cmp_score_handling'), v: dm.scoreHandling },
+                                            { l: t('emtb_cmp_score_over25'), v: dm.scoreOver25 },
+                                            { l: t('emtb_cmp_score_range'), v: dm.scoreRaceRange }
                                         ].map(sc => `
                                             <div class="flex items-center gap-2 text-[11px]">
-                                                <span class="text-[#94A3B8] w-24 shrink-0">${sc.l}</span>
+                                                <span class="text-[#94A3B8] w-24 shrink-0 truncate">${escapeHtml(sc.l)}</span>
                                                 <div class="flex-1 h-1.5 rounded-full bg-[#12161F] overflow-hidden"><div class="h-full rounded-full ${getEmtbScoreBarColor(sc.v)}" style="width:${Math.min(100, sc.v * 10)}%"></div></div>
                                                 <span class="font-racing text-sm font-extrabold text-white w-7 text-right tabular-nums">${sc.v.toFixed(1)}</span>
                                             </div>
                                         `).join('')}
                                     </div>
                                     <div class="pt-2 border-t border-white/[0.07]">
-                                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#FACC15] mb-1">TOP jezdci Tours na tomto modelu</div>
+                                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#FACC15] mb-1">${escapeHtml(t('emtb_cmp_top_riders'))}</div>
                                         ${topRiders.length
-                                            ? topRiders.map(tr => `<div class="text-[11px] text-slate-200 flex items-center justify-between py-0.5"><span class="truncate">${tr.rank}. ${escapeHtml(tr.rider.name)}</span><span class="font-racing font-bold text-[#FACC15] tabular-nums ml-2">${tr.pts} b.</span></div>`).join('')
-                                            : '<div class="text-[11px] text-[#64748B] italic">Zatím bez bodovaných jezdců</div>'}
+                                            ? topRiders.map(tr => `<div class="text-[11px] text-slate-200 flex items-center justify-between py-0.5"><span class="truncate">${tr.rank}. ${escapeHtml(tr.rider.name)}</span><span class="font-racing font-bold text-[#FACC15] tabular-nums ml-2">${tr.pts} ${escapeHtml(ptsUnit)}</span></div>`).join('')
+                                            : `<div class="text-[11px] text-[#64748B] italic">${escapeHtml(t('emtb_cmp_no_riders'))}</div>`}
                                     </div>
                                 </div>
                                 <div class="p-3 bg-[#12161F] border-t border-white/[0.07] flex items-center gap-2">
                                     <button type="button" onclick="closeEmtbCompareModal(); navigateToEmtbDetail('${escapeHtml(bike.slug || bike.id)}')" class="flex-1 py-2 px-3 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition">
-                                        Otevřít recenzi
+                                        ${escapeHtml(t('emtb_cmp_open_review'))}
                                     </button>
-                                    <button type="button" onclick="toggleEmtbCompare('${escapeHtml(bike.id)}'); if(selectedEmtbCompareIds.length>=2){openEmtbCompareModal();}else{closeEmtbCompareModal();}" class="py-2 px-2.5 rounded-lg bg-[#090C10] hover:bg-red-500/20 text-slate-400 hover:text-red-300 border border-white/10 text-xs font-bold transition" title="Odebrat ze srovnání">
+                                    <button type="button" onclick="toggleEmtbCompare('${escapeHtml(bike.id)}'); if(selectedEmtbCompareIds.length>=2){openEmtbCompareModal();}else{closeEmtbCompareModal();}" class="py-2 px-2.5 rounded-lg bg-[#090C10] hover:bg-red-500/20 text-slate-400 hover:text-red-300 border border-white/10 text-xs font-bold transition" title="${escapeHtml(t('emtb_cmp_remove_tip'))}">
                                         <i class="fa-solid fa-trash-can"></i>
                                     </button>
                                 </div>
@@ -31529,10 +32383,10 @@ Pravidla:
                 presenterHtml
             });
 
-            const badgeTxt = String(cfg.badgeText || 'ŽIVĚ • ROUVY / YOUTUBE').trim();
-            const titleTxt = String(cfg.title || 'Živý přenos Central Europe e-MTB Tour 2027').trim();
-            const subTxt = String(cfg.subtitle || '').trim();
-            const modeLabel = info.mode === 'channel' ? 'Živý YouTube kanál' : 'YouTube Live';
+            const badgeTxt = localizeDefaultCzechText(cfg.badgeText, defaultHeroLiveStreamConfig.badgeText, 'live_default_badge');
+            const titleTxt = localizeDefaultCzechText(cfg.title, defaultHeroLiveStreamConfig.title, 'live_default_title');
+            const subTxt = cfg.subtitle ? localizeDefaultCzechText(cfg.subtitle, defaultHeroLiveStreamConfig.subtitle, 'live_default_subtitle') : '';
+            const modeLabel = info.mode === 'channel' ? t('live_mode_channel') : 'YouTube Live';
 
             if (cfg.layout === 'side_by_side') {
                 fullWrap.classList.add('hidden');
@@ -31565,10 +32419,10 @@ Pravidla:
                         </div>
                         <div class="flex items-center justify-between gap-2 pt-0.5">
                             <button type="button" onclick="navigateProSection('registration')" class="flex-1 py-2 px-3 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-flag-checkered text-[11px]"></i> Registrovat se
+                                <i class="fa-solid fa-flag-checkered text-[11px]"></i> ${escapeHtml(t('hero_btn_register'))}
                             </button>
                             <button type="button" onclick="sharePortalUrl('#/news', '${escapeHtml(titleTxt)}')" class="py-2 px-3 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] text-slate-200 border border-white/15 font-bold text-xs transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-share-nodes text-[#FACC15] text-[11px]"></i> Sdílet
+                                <i class="fa-solid fa-share-nodes text-[#FACC15] text-[11px]"></i> ${escapeHtml(t('btn_share_short'))}
                             </button>
                         </div>
                     </div>
@@ -31605,10 +32459,10 @@ Pravidla:
                     </div>
                     <div class="flex items-center gap-2 flex-wrap shrink-0">
                         <a href="${escapeHtml(info.watchUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/35 text-red-200 border border-red-500/45 font-bold text-xs transition inline-flex items-center gap-1.5 whitespace-nowrap">
-                            <i class="fa-brands fa-youtube text-red-500"></i> Otevřít na YouTube
+                            <i class="fa-brands fa-youtube text-red-500"></i> ${escapeHtml(t('live_btn_open_yt'))}
                         </a>
                         <button type="button" onclick="sharePortalUrl('#/news', '${escapeHtml(titleTxt)}')" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 font-bold text-xs transition inline-flex items-center gap-1.5 whitespace-nowrap">
-                            <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> Sdílet přenos
+                            <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> ${escapeHtml(t('live_btn_share'))}
                         </button>
                     </div>
                 </div>
@@ -31620,8 +32474,8 @@ Pravidla:
                     ${showChatPanel ? `
                     <div class="lg:col-span-4 rounded-xl overflow-hidden bg-[#090C10] border border-white/10 flex flex-col min-h-[340px] lg:min-h-0">
                         <div class="px-3 py-2 bg-[#12161F] border-b border-white/[0.08] flex items-center justify-between text-[11px] font-extrabold text-slate-200">
-                            <span><i class="fa-regular fa-comments text-[#38BDF8] mr-1.5"></i>Živý YouTube Chat</span>
-                            <a href="${escapeHtml(info.watchUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-sky-400 hover:text-sky-300 font-bold">Otevřít v aplikaci</a>
+                            <span><i class="fa-regular fa-comments text-[#38BDF8] mr-1.5"></i>${escapeHtml(t('live_chat_title'))}</span>
+                            <a href="${escapeHtml(info.watchUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-sky-400 hover:text-sky-300 font-bold">${escapeHtml(t('live_chat_open_app'))}</a>
                         </div>
                         <iframe src="${escapeHtml(info.chatUrl)}" title="YouTube Live Chat" class="w-full flex-1 border-0 min-h-[300px]"></iframe>
                     </div>` : ''}
@@ -31630,17 +32484,17 @@ Pravidla:
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2 border-t border-white/[0.08]">
                     <div class="text-xs text-[#94A3B8] flex items-center gap-2 flex-wrap">
                         ${nextRace
-                            ? `<span class="text-[#FACC15] font-extrabold uppercase text-[10px] tracking-wider"><i class="fa-solid fa-stopwatch mr-1"></i>Nejbližší závod:</span>
+                            ? `<span class="text-[#FACC15] font-extrabold uppercase text-[10px] tracking-wider"><i class="fa-solid fa-stopwatch mr-1"></i>${escapeHtml(t('live_next_race_prefix'))}</span>
                                <span class="text-white font-bold">${escapeHtml(nextRace.name)}</span>
                                <span class="text-[#64748B]">(${escapeHtml(formatCalendarDateDisplay(nextRace.date))})</span>`
                             : `<span class="text-[#FACC15] font-bold">Official Pro Series • Central Europe e-MTB Tour 2027</span>`}
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <button type="button" onclick="navigateProSection('calendar')" class="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/15 font-bold text-xs transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-calendar-days text-[#FACC15] text-[11px]"></i> Kalendář 2027
+                            <i class="fa-solid fa-calendar-days text-[#FACC15] text-[11px]"></i> ${escapeHtml(t('live_btn_calendar'))}
                         </button>
                         <button type="button" onclick="navigateProSection('registration')" class="px-3 py-1.5 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-flag-checkered text-[11px]"></i> Registrovat se
+                            <i class="fa-solid fa-flag-checkered text-[11px]"></i> ${escapeHtml(t('hero_btn_register'))}
                         </button>
                     </div>
                 </div>
@@ -31849,6 +32703,8 @@ Pravidla:
             };
         }
 
+        let activeMediaKitContext = {};
+
         function getActivePresenterPartnerInfo() {
             const cfg = getNormalizedSponsorMonetizationConfig();
             if (!cfg.presenterBadgeEnabled) return { enabled: false, label: '', partnerName: '', partnerUrl: '' };
@@ -31865,10 +32721,10 @@ Pravidla:
                 name = String(webPartners[0].name).trim();
                 if (!url && webPartners[0].website) url = normalizeRaceWebsiteUrl(webPartners[0].website);
             }
-            if (!name) name = 'Oficiální partner sezóny 2027';
+            if (!name) name = t('mk_pkg3_tier');
             return {
                 enabled: true,
-                label: String(cfg.presenterLabel || 'Přenos & Výsledky přináší').trim(),
+                label: localizeDefaultCzechText(cfg.presenterLabel, defaultSponsorMonetizationConfig.presenterLabel, 'presenter_default_label'),
                 partnerName: name,
                 partnerUrl: url
             };
@@ -31906,7 +32762,7 @@ Pravidla:
                         <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-2 rounded-lg bg-[#38BDF8]/10 hover:bg-[#38BDF8]/20 border border-[#38BDF8]/35 text-[11px] font-bold text-sky-200 transition flex items-center justify-between gap-2">
                             <span class="inline-flex items-center gap-1.5 min-w-0">
                                 <i class="fa-solid fa-store text-[#38BDF8] text-[10px] shrink-0"></i>
-                                <span class="truncate">Domluvit testovací jízdu / Koupit • <strong class="text-white">${escapeHtml(assignedName)}</strong></span>
+                                <span class="truncate">${escapeHtml(t('emtb_slot_demo_buy_short').replace(' →', ''))} • <strong class="text-white">${escapeHtml(assignedName)}</strong></span>
                             </span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#38BDF8] shrink-0"></i>
                         </a>
@@ -31918,14 +32774,14 @@ Pravidla:
                 ? `<a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-[11px] font-semibold text-slate-200 hover:text-white transition flex items-center justify-between gap-2">
                         <span class="inline-flex items-center gap-1.5 min-w-0">
                             <i class="fa-solid fa-route text-[#22C55E] text-[10px] shrink-0"></i>
-                            <span class="truncate">Domluvit testovací jízdu / Kde koupit</span>
+                            <span class="truncate">${escapeHtml(t('emtb_slot_demo_buy_cta'))}</span>
                         </span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-[#94A3B8] shrink-0"></i>
                    </a>`
                 : `<button type="button" onclick="openMediaKitModal({ focusBike: '${safeBikeArg}', inquiryMode: 'test_ride' })" class="w-full px-3 py-1.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-[11px] font-semibold text-slate-200 hover:text-white transition flex items-center justify-between gap-2 text-left">
                         <span class="inline-flex items-center gap-1.5 min-w-0">
                             <i class="fa-solid fa-route text-[#22C55E] text-[10px] shrink-0"></i>
-                            <span class="truncate">Domluvit testovací jízdu / Kde koupit</span>
+                            <span class="truncate">${escapeHtml(t('emtb_slot_demo_buy_cta'))}</span>
                         </span>
                         <i class="fa-solid fa-chevron-right text-[9px] text-[#94A3B8] shrink-0"></i>
                    </button>`;
@@ -31934,7 +32790,7 @@ Pravidla:
                 <button type="button" onclick="openMediaKitModal({ focusBike: '${safeBikeArg}', inquiryMode: 'brand_slot' })" class="w-full px-2.5 py-1.5 rounded-lg bg-[#090C10]/85 hover:bg-[#FACC15]/10 border border-dashed border-white/15 hover:border-[#FACC15]/45 text-[10px] font-bold text-[#94A3B8] hover:text-[#FACC15] transition flex items-center justify-between gap-2 text-left">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                         <i class="fa-solid fa-sparkles text-[#FACC15]/80 text-[9px] shrink-0"></i>
-                        <span class="truncate">Volná pozice: Oficiální partner modelu / Demo jízdy</span>
+                        <span class="truncate">${escapeHtml(t('emtb_slot_free_position'))}</span>
                     </span>
                     <span class="text-[#FACC15] font-extrabold shrink-0">→</span>
                 </button>
@@ -32018,15 +32874,15 @@ Pravidla:
                         <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#EC4899] inline-flex items-center gap-1.5">
                             <i class="fa-solid fa-fire-flame-curved"></i> Constructors &amp; Power Units Championship
                         </span>
-                        <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-none mt-0.5">Souboj značek &amp; motorů 2027</h3>
+                        <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-none mt-0.5">${escapeHtml(t('battle_title'))}</h3>
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <button type="button" onclick="navigateProSection('emtb')" class="px-3 py-1.5 rounded-lg bg-[#090C10] hover:bg-white/[0.06] text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-bicycle"></i> Katalog e-MTB Speciálů
+                            <i class="fa-solid fa-bicycle"></i> ${escapeHtml(t('battle_btn_catalog_full'))}
                         </button>
                         ${cfg.mediaKitSectionEnabled ? `
                         <button type="button" onclick="openMediaKitModal()" class="px-3 py-1.5 rounded-lg bg-[#EC4899]/15 hover:bg-[#EC4899]/25 text-pink-200 border border-[#EC4899]/40 text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-handshake"></i> Zapojit svou značku
+                            <i class="fa-solid fa-handshake"></i> ${escapeHtml(t('battle_btn_join_full'))}
                         </button>` : ''}
                     </div>
                 </div>
@@ -32035,8 +32891,8 @@ Pravidla:
                     <!-- TOP 5 Brands -->
                     <div class="lg:col-span-7 space-y-2.5">
                         <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">
-                            <span><i class="fa-solid fa-award text-[#EC4899] mr-1"></i>TOP 5 značek e-biků (Konstruktéři)</span>
-                            <span>Kliknutím zobrazíte testy značky</span>
+                            <span><i class="fa-solid fa-award text-[#EC4899] mr-1"></i>${escapeHtml(t('battle_top5_brands_full'))}</span>
+                            <span>${escapeHtml(t('battle_click_brand_full'))}</span>
                         </div>
                         <div class="space-y-2">
                             ${topBrands.length ? topBrands.map((b, idx) => {
@@ -32048,7 +32904,7 @@ Pravidla:
                                             <div class="flex items-center gap-2 min-w-0">
                                                 <span class="font-racing text-base font-black w-5 text-center tabular-nums ${idx === 0 ? 'text-[#FACC15]' : 'text-[#94A3B8]'}">${idx + 1}.</span>
                                                 <span class="font-extrabold text-white group-hover:text-[#FACC15] transition uppercase tracking-wide truncate">${escapeHtml(b.name)}</span>
-                                                <span class="text-[10px] text-[#64748B] font-semibold whitespace-nowrap">(${b.riders} ${b.riders === 1 ? 'jezdec' : (b.riders < 5 ? 'jezdci' : 'jezdců')})</span>
+                                                <span class="text-[10px] text-[#64748B] font-semibold whitespace-nowrap">(${escapeHtml(t('battle_riders_count', { count: b.riders }))})</span>
                                             </div>
                                             <span class="font-racing text-base font-black ${idx === 0 ? 'text-[#FACC15]' : 'text-pink-300'} tabular-nums whitespace-nowrap">${b.pts} ${escapeHtml(ptsUnit)}</span>
                                         </div>
@@ -32057,15 +32913,15 @@ Pravidla:
                                         </div>
                                     </button>
                                 `;
-                            }).join('') : '<div class="text-xs text-[#64748B] italic p-3">Zatím bez bodovaných značek.</div>'}
+                            }).join('') : `<div class="text-xs text-[#64748B] italic p-3">${escapeHtml(t('battle_empty_brands'))}</div>`}
                         </div>
                     </div>
 
                     <!-- TOP 3 Motors -->
                     <div class="lg:col-span-5 space-y-2.5">
                         <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">
-                            <span><i class="fa-solid fa-bolt text-[#38BDF8] mr-1"></i>TOP 3 motory &amp; pohony</span>
-                            <span>Výkon v sezóně</span>
+                            <span><i class="fa-solid fa-bolt text-[#38BDF8] mr-1"></i>${escapeHtml(t('battle_top3_motors_full'))}</span>
+                            <span>${escapeHtml(t('battle_season_perf'))}</span>
                         </div>
                         <div class="space-y-2">
                             ${topMotors.length ? topMotors.map((m, idx) => {
@@ -32078,7 +32934,7 @@ Pravidla:
                                                     <span class="px-1.5 py-0.5 rounded bg-[#38BDF8]/15 text-[#38BDF8] font-racing text-xs font-black tabular-nums">#${idx + 1}</span>
                                                     <span class="text-xs sm:text-sm font-extrabold text-white group-hover:text-[#38BDF8] transition truncate">${escapeHtml(m.name)}</span>
                                                 </div>
-                                                <div class="text-[10px] text-[#64748B] font-semibold mt-0.5">${m.riders} aktivních závodníků v poli</div>
+                                                <div class="text-[10px] text-[#64748B] font-semibold mt-0.5">${escapeHtml(t('battle_racers_in_field', { count: m.riders }))}</div>
                                             </div>
                                             <span class="font-racing text-lg font-black text-[#38BDF8] tabular-nums whitespace-nowrap">${m.pts} ${escapeHtml(ptsUnit)}</span>
                                         </div>
@@ -32087,7 +32943,7 @@ Pravidla:
                                         </div>
                                     </button>
                                 `;
-                            }).join('') : '<div class="text-xs text-[#64748B] italic p-3">Zatím bez bodovaných motorů.</div>'}
+                            }).join('') : `<div class="text-xs text-[#64748B] italic p-3">${escapeHtml(t('battle_empty_motors'))}</div>`}
                         </div>
                     </div>
                 </div>
@@ -32101,51 +32957,36 @@ Pravidla:
             return [
                 {
                     id: 'stage_patron',
-                    tier: 'Patron 1 závodu / Demo zóna',
-                    tag: 'PRO PRODEJCE & REGIONY',
+                    tier: t('mk_pkg1_tier'),
+                    tag: t('mk_pkg1_tag'),
                     price: prices.stage_patron || '29 000 Kč / 1 190 €',
                     accent: '#22C55E',
                     borderCls: 'border-[#22C55E]/40',
                     badgeCls: 'bg-[#22C55E]/15 text-[#22C55E] border-[#22C55E]/35',
-                    subtitle: 'Přímo financuje vypsání e-MTB trasy u pořadatele daného závodu a přivede vám kupce na Demo jízdy.',
-                    benefits: [
-                        'Název e-MTB trasy daného závodu („powered by Vaše firma“)',
-                        'Exkluzivní testovací Demo stánek v cíli + předrezervace jízd přes portál',
-                        'Oficiální proklik „Domluvit testovací jízdu / Koupit“ u vybraných e-biků',
-                        'Branding v pozvánce na závod a na výsledkové PNG grafice pro sítě'
-                    ]
+                    subtitle: t('mk_pkg1_sub'),
+                    benefits: [t('mk_pkg1_b1'), t('mk_pkg1_b2'), t('mk_pkg1_b3'), t('mk_pkg1_b4')]
                 },
                 {
                     id: 'jersey_live',
-                    tier: 'Partner dresu / ROUVY Live',
-                    tag: 'CELOSEZÓNNÍ VIDITELNOST',
+                    tier: t('mk_pkg2_tier'),
+                    tag: t('mk_pkg2_tag'),
                     price: prices.jersey_live || '65 000 Kč / 2 650 €',
                     accent: '#38BDF8',
                     borderCls: 'border-[#38BDF8]/45',
                     badgeCls: 'bg-[#38BDF8]/15 text-[#38BDF8] border-[#38BDF8]/35',
-                    subtitle: 'Dominujte v žebříčcích i zimních živých přenosech ROUVY v období přípravy na jarní sezónu.',
-                    benefits: [
-                        'Naming Rights vybraného dresu (Sprint / KOM / Konstruktéři / ROUVY)',
-                        'Badge „Přenos přináší [Vaše značka]“ přímo v YouTube Live okně v Hero',
-                        'Slevový kód pro diváky během živých přenosů a v newsletteru',
-                        'Měsíční přehled sledovanosti, zobrazení modelů a prokliků na e-shop'
-                    ]
+                    subtitle: t('mk_pkg2_sub'),
+                    benefits: [t('mk_pkg2_b1'), t('mk_pkg2_b2'), t('mk_pkg2_b3'), t('mk_pkg2_b4')]
                 },
                 {
                     id: 'general_partner',
-                    tier: 'Generální partner sezóny 2027',
-                    tag: 'EXKLUZIVNÍ POZICE',
+                    tier: t('mk_pkg3_tier'),
+                    tag: t('mk_pkg3_tag'),
                     price: prices.general_partner || '149 000 Kč / 5 990 €',
                     accent: '#FACC15',
                     borderCls: 'border-[#FACC15]/55',
                     badgeCls: 'bg-[#FACC15]/15 text-[#FACC15] border-[#FACC15]/40',
-                    subtitle: 'Hlavní partner celého středoevropského šampionátu (CZ • SK • PL) napříč Tours, ROUVY i katalogem.',
-                    benefits: [
-                        'Pozice č. 1 v sekci Partneři, běžícím slideru i na všech výsledkových PNG kartách',
-                        'Trvalý badge „Přenos & Výsledky přináší“ v každém živém přenosu',
-                        'Přednostní Demo zóna a prezentace na všech 10 reálných závodech Tours',
-                        'Spolufinancování e-MTB tratí i hlavních cen pro vítěze Tours & ROUVY'
-                    ]
+                    subtitle: t('mk_pkg3_sub'),
+                    benefits: [t('mk_pkg3_b1'), t('mk_pkg3_b2'), t('mk_pkg3_b3'), t('mk_pkg3_b4')]
                 }
             ];
         }
@@ -32167,19 +33008,19 @@ Pravidla:
                 <div class="pro-panel p-5 sm:p-7 border border-[#FACC15]/30 bg-gradient-to-br from-[#FACC15]/[0.07] via-[#12161F] to-[#090C10] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="space-y-1.5 max-w-2xl">
                         <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">
-                            <i class="fa-solid fa-handshake"></i> Pro výrobce e-biků, prodejce &amp; partnery
+                            <i class="fa-solid fa-handshake"></i> ${escapeHtml(t('partners_cta_eyebrow'))}
                         </span>
-                        <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">Staňte se partnerem Central Europe e-MTB Tour 2027</h3>
+                        <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(t('partners_cta_title'))}</h3>
                         <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
-                            Podpořte vznik závodních e-MTB tratí u pořadatelů v CZ, SK a PL, získejte vlastní Demo zónu na závodech, branding v živých přenosech ROUVY a přímé prokliky z recenzí e-MTB speciálů.
+                            ${escapeHtml(t('partners_cta_desc'))}
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                         <button type="button" onclick="openMediaKitModal()" class="px-5 py-3 rounded-xl bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shadow-lg">
-                            <i class="fa-solid fa-layer-group"></i> Zobrazit balíčky 2027
+                            <i class="fa-solid fa-layer-group"></i> ${escapeHtml(t('partners_cta_btn_packages'))}
                         </button>
                         <button type="button" onclick="downloadMediaKitPdf()" class="px-4 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] text-white border border-white/15 font-bold text-xs transition inline-flex items-center gap-2">
-                            <i class="fa-solid fa-file-pdf text-[#FACC15]"></i> Stáhnout Media Kit (PDF)
+                            <i class="fa-solid fa-file-pdf text-[#FACC15]"></i> ${escapeHtml(t('partners_cta_btn_pdf'))}
                         </button>
                     </div>
                 </div>
@@ -32189,6 +33030,7 @@ Pravidla:
         function openMediaKitModal(options = {}) {
             const modal = document.getElementById('media-kit-modal');
             if (!modal) return;
+            activeMediaKitContext = { focusBike: options.focusBike || '', inquiryMode: options.inquiryMode || '' };
             const cfg = getNormalizedSponsorMonetizationConfig();
             const subEl = document.getElementById('media-kit-reach-subtitle');
             const ctxEl = document.getElementById('media-kit-context-banner');
@@ -32198,14 +33040,15 @@ Pravidla:
 
             const focusBike = String(options.focusBike || '').trim();
             const inquiryMode = options.inquiryMode || '';
-            if (subEl) subEl.textContent = cfg.mediaKitReachSummary || defaultSponsorMonetizationConfig.mediaKitReachSummary;
+            if (subEl) subEl.textContent = localizeDefaultCzechText(cfg.mediaKitReachSummary, defaultSponsorMonetizationConfig.mediaKitReachSummary, 'mk_default_reach');
 
             if (ctxEl) {
                 if (focusBike) {
                     ctxEl.classList.remove('hidden');
+                    const safeBikeHtml = escapeHtml(focusBike);
                     ctxEl.innerHTML = inquiryMode === 'test_ride'
-                        ? `<span><i class="fa-solid fa-route text-[#22C55E] mr-1.5"></i>Poptávka testovací jízdy / prodejce pro model: <strong class="text-white">${escapeHtml(focusBike)}</strong> – napište nám a propojíme vás s nejbližším partnerem.</span>`
-                        : `<span><i class="fa-solid fa-sparkles text-[#FACC15] mr-1.5"></i>Volná pozice oficiálního partnera pro model <strong class="text-white">${escapeHtml(focusBike)}</strong> (přímý odkaz na váš e-shop + rezervace demo jízd).</span>`;
+                        ? `<span><i class="fa-solid fa-route text-[#22C55E] mr-1.5"></i>${t('mk_ctx_test_ride', { bike: safeBikeHtml })}</span>`
+                        : `<span><i class="fa-solid fa-sparkles text-[#FACC15] mr-1.5"></i>${t('mk_ctx_brand_slot', { bike: safeBikeHtml })}</span>`;
                 } else {
                     ctxEl.classList.add('hidden');
                     ctxEl.innerHTML = '';
@@ -32213,8 +33056,6 @@ Pravidla:
             }
 
             const totalRaces = Array.isArray(calendar) ? calendar.length : 13;
-            const toursRaces = Array.isArray(calendar) ? calendar.filter(c => !c.isVirtual).length : 10;
-            const virtRaces = totalRaces - toursRaces;
             const totalRiders = Array.isArray(riders) ? riders.length : 0;
             const totalBikes = (typeof getNormalizedEmtbModels === 'function') ? getNormalizedEmtbModels().length : 0;
 
@@ -32222,19 +33063,19 @@ Pravidla:
                 kpiEl.innerHTML = `
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3 text-center">
                         <div class="font-racing text-2xl sm:text-3xl font-black text-[#FACC15] tabular-nums">${totalRaces}</div>
-                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">Závodů (${toursRaces} Tours + ${virtRaces} ROUVY)</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(t('mk_kpi_races'))}</div>
                     </div>
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3 text-center">
                         <div class="font-racing text-2xl sm:text-3xl font-black text-white tabular-nums">CZ • SK • PL</div>
-                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">Středoevropský dosah</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(t('mk_kpi_region'))}</div>
                     </div>
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3 text-center">
                         <div class="font-racing text-2xl sm:text-3xl font-black text-[#38BDF8] tabular-nums">${totalRiders}+</div>
-                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">Registrovaných e-bikerů</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(t('mk_kpi_riders'))}</div>
                     </div>
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3 text-center">
                         <div class="font-racing text-2xl sm:text-3xl font-black text-[#22C55E] tabular-nums">${totalBikes}</div>
-                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">Recenzí e-MTB speciálů</div>
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(t('mk_kpi_reviews'))}</div>
                     </div>
                 `;
             }
@@ -32243,8 +33084,8 @@ Pravidla:
             const contactEmail = String(cfg.mediaKitContactEmail || 'info@ceemtbtour.eu').trim();
             if (pkgEl) {
                 pkgEl.innerHTML = packages.map(pkg => {
-                    const subj = encodeURIComponent(`Partnerství 2027: ${pkg.tier}${focusBike ? ' (' + focusBike + ')' : ''}`);
-                    const body = encodeURIComponent(`Dobrý den,\n\nmáme zájem o bližší informace k balíčku „${pkg.tier}“ (${pkg.price}) v rámci Central Europe e-MTB Tour 2027${focusBike ? ' (model: ' + focusBike + ')' : ''}.\n\nFirma / značka:\nKontakt:\n`);
+                    const subj = encodeURIComponent(`Central Europe e-MTB Tour 2027: ${pkg.tier}${focusBike ? ' (' + focusBike + ')' : ''}`);
+                    const body = encodeURIComponent(`${pkg.tier} (${pkg.price})${focusBike ? ' – ' + focusBike : ''}\n\nCompany / Brand:\nContact:\n`);
                     return `
                         <div class="rounded-2xl bg-[#090C10] border ${pkg.borderCls} p-4 sm:p-5 flex flex-col justify-between gap-4">
                             <div class="space-y-3">
@@ -32259,7 +33100,7 @@ Pravidla:
                                 </ul>
                             </div>
                             <a href="mailto:${encodeURIComponent(contactEmail)}?subject=${subj}&body=${body}" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.05] hover:bg-[#FACC15] text-white hover:text-[#090C10] border border-white/15 hover:border-[#FACC15] font-extrabold text-xs transition inline-flex items-center justify-center gap-2">
-                                <i class="fa-regular fa-envelope"></i> Poptat tento balíček
+                                <i class="fa-regular fa-envelope"></i> ${escapeHtml(t('mk_btn_inquire_pkg'))}
                             </a>
                         </div>
                     `;
@@ -32270,7 +33111,7 @@ Pravidla:
                 const phone = String(cfg.mediaKitContactPhone || '').trim();
                 contactEl.innerHTML = `
                     <div class="text-xs text-[#94A3B8] space-y-1">
-                        <div class="text-white font-extrabold">Přímý kontakt pro partnery, dovozce a pořadatele závodů</div>
+                        <div class="text-white font-extrabold">${escapeHtml(t('mk_contact_heading'))}</div>
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                             <span><i class="fa-regular fa-envelope text-[#FACC15] mr-1.5"></i><a href="mailto:${escapeHtml(contactEmail)}" class="text-[#FACC15] font-bold hover:underline">${escapeHtml(contactEmail)}</a></span>
                             ${phone ? `<span><i class="fa-solid fa-phone text-[#38BDF8] mr-1.5"></i><span class="text-slate-200 font-bold">${escapeHtml(phone)}</span></span>` : ''}
@@ -32278,10 +33119,10 @@ Pravidla:
                     </div>
                     <div class="flex items-center gap-2 flex-wrap shrink-0">
                         <button type="button" onclick="sharePortalUrl('#/media-kit', 'Media Kit 2027 – Central Europe e-MTB Tour')" class="px-3.5 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] text-slate-200 border border-white/15 text-xs font-bold transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> Sdílet odkaz
+                            <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> ${escapeHtml(t('mk_btn_share_link'))}
                         </button>
                         <button type="button" onclick="downloadMediaKitPdf()" class="px-4 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] text-xs font-extrabold transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-pdf"></i> Stáhnout PDF
+                            <i class="fa-solid fa-file-pdf"></i> ${escapeHtml(t('mk_btn_download_pdf_short'))}
                         </button>
                     </div>
                 `;
@@ -32743,15 +33584,15 @@ Pravidla:
                         <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#EC4899] inline-flex items-center gap-1.5">
                             <i class="fa-solid fa-fire-flame-curved"></i> Constructors &amp; Power Units Championship
                         </span>
-                        <h3 class="font-racing text-2xl sm:text-[26px] font-black uppercase tracking-wide text-white leading-none mt-0.5">Souboj značek &amp; motorů 2027</h3>
+                        <h3 class="font-racing text-2xl sm:text-[26px] font-black uppercase tracking-wide text-white leading-none mt-0.5">${escapeHtml(t('battle_title'))}</h3>
                     </div>
                     <div class="flex items-center gap-1.5 flex-wrap shrink-0">
                         <button type="button" onclick="navigateProSection('emtb')" class="px-2.5 py-1.5 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-bicycle text-[10px]"></i> Katalog e-MTB
+                            <i class="fa-solid fa-bicycle text-[10px]"></i> ${escapeHtml(t('battle_btn_catalog_short'))}
                         </button>
                         ${smCfg.mediaKitSectionEnabled ? `
                         <button type="button" onclick="openMediaKitModal()" class="px-2.5 py-1.5 rounded-lg bg-[#EC4899]/15 hover:bg-[#EC4899]/25 text-pink-200 border border-[#EC4899]/40 text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-handshake text-[10px]"></i> Zapojit značku
+                            <i class="fa-solid fa-handshake text-[10px]"></i> ${escapeHtml(t('battle_btn_join_short'))}
                         </button>` : ''}
                     </div>
                 </div>
@@ -32759,8 +33600,8 @@ Pravidla:
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start flex-1">
                     <div class="md:col-span-7 space-y-1">
                         <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">
-                            <span><i class="fa-solid fa-award text-[#EC4899] mr-1"></i>TOP 5 značek e-biků</span>
-                            <span class="hidden sm:inline text-[#64748B]">Klik = testy značky</span>
+                            <span><i class="fa-solid fa-award text-[#EC4899] mr-1"></i>${escapeHtml(t('battle_top5_brands_short'))}</span>
+                            <span class="hidden sm:inline text-[#64748B]">${escapeHtml(t('battle_click_brand_short'))}</span>
                         </div>
                         <div class="space-y-1.5">
                             ${topBrands.length ? topBrands.map((b, idx) => {
@@ -32781,14 +33622,14 @@ Pravidla:
                                         </div>
                                     </button>
                                 `;
-                            }).join('') : '<div class="text-xs text-[#64748B] italic p-3">Zatím bez bodovaných značek.</div>'}
+                            }).join('') : `<div class="text-xs text-[#64748B] italic p-3">${escapeHtml(t('battle_empty_brands'))}</div>`}
                         </div>
                     </div>
 
                     <div class="md:col-span-5 space-y-1">
                         <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">
-                            <span><i class="fa-solid fa-bolt text-[#38BDF8] mr-1"></i>TOP 3 motory</span>
-                            <span class="text-[#64748B]">Sezóna 2027</span>
+                            <span><i class="fa-solid fa-bolt text-[#38BDF8] mr-1"></i>${escapeHtml(t('battle_top3_motors_short'))}</span>
+                            <span class="text-[#64748B]">${escapeHtml(t('battle_season_2027'))}</span>
                         </div>
                         <div class="space-y-1.5">
                             ${topMotors.length ? topMotors.map((m, idx) => {
@@ -32801,7 +33642,7 @@ Pravidla:
                                                     <span class="px-1.5 py-0.5 rounded bg-[#38BDF8]/15 text-[#38BDF8] font-racing text-[11px] font-black tabular-nums">#${idx + 1}</span>
                                                     <span class="text-xs font-extrabold text-white group-hover:text-[#38BDF8] transition truncate">${escapeHtml(m.name)}</span>
                                                 </div>
-                                                <div class="text-[10px] text-[#64748B] mt-0.5">${m.riders} ${m.riders === 1 ? 'závodník' : (m.riders < 5 ? 'závodníci' : 'závodníků')} v poli</div>
+                                                <div class="text-[10px] text-[#64748B] mt-0.5">${escapeHtml(t('battle_racers_in_field', { count: m.riders }))}</div>
                                             </div>
                                             <span class="font-racing text-base font-black text-[#38BDF8] tabular-nums whitespace-nowrap">${m.pts} ${escapeHtml(ptsUnit)}</span>
                                         </div>
@@ -32810,7 +33651,7 @@ Pravidla:
                                         </div>
                                     </button>
                                 `;
-                            }).join('') : '<div class="text-xs text-[#64748B] italic p-3">Zatím bez bodovaných motorů.</div>'}
+                            }).join('') : `<div class="text-xs text-[#64748B] italic p-3">${escapeHtml(t('battle_empty_motors'))}</div>`}
                         </div>
                     </div>
                 </div>
@@ -32860,7 +33701,7 @@ Pravidla:
             if (pauseBtn) {
                 const paused = homeBentoSliderState.manualPaused || homeBentoSliderState.videoPaused;
                 pauseBtn.innerHTML = paused ? '<i class="fa-solid fa-play text-[10px]"></i>' : '<i class="fa-solid fa-pause text-[10px]"></i>';
-                pauseBtn.title = paused ? 'Spustit automatické přepínání' : 'Pozastavit přepínání';
+                pauseBtn.title = paused ? t('slider_play_tip') : t('slider_pause_tip');
                 pauseBtn.className = paused
                     ? 'w-7 h-7 rounded-lg bg-[#FACC15]/20 text-[#FACC15] border border-[#FACC15]/45 flex items-center justify-center transition'
                     : 'w-7 h-7 rounded-lg bg-white/[0.04] hover:bg-white/[0.1] text-[#94A3B8] hover:text-white border border-white/10 flex items-center justify-center transition';
@@ -32921,7 +33762,7 @@ Pravidla:
                 slides.push({
                     type: 'brand_motor_battle',
                     id: '__brand_motor_battle__',
-                    label: 'Souboj značek & motorů 2027'
+                    label: t('battle_title')
                 });
             }
 
