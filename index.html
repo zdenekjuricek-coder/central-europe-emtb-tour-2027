@@ -2721,7 +2721,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-[#0f172a] p-5 rounded-2xl border border-slate-800">
                         <div>
                             <label class="block text-xs uppercase font-black text-slate-400 mb-1.5" data-i18n="admin_rider_name">Jméno a příjmení</label>
-                            <input type="text" id="new-rider-name" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. Jan Novák">
+                            <input type="text" id="new-rider-name" oninput="checkNewRiderDuplicateLive()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. Jan Novák">
                         </div>
                         <div>
                             <label class="block text-xs uppercase font-black text-slate-400 mb-1.5" data-i18n="admin_rider_country">Stát (Vlajka – celý svět)</label>
@@ -2735,7 +2735,7 @@
                         </div>
                         <div>
                             <label class="block text-xs uppercase font-black text-slate-400 mb-1.5">Rok narození <span id="new-rider-age-hint" class="text-amber-400 font-semibold normal-case"></span></label>
-                            <input type="number" id="new-rider-birthyear" min="1930" max="2020" oninput="autoSelectCategoryByBirthYear()" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. 1988">
+                            <input type="number" id="new-rider-birthyear" min="1930" max="2020" oninput="autoSelectCategoryByBirthYear(); checkNewRiderDuplicateLive();" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="např. 1988">
                         </div>
                         <div>
                             <label class="block text-xs uppercase font-black text-slate-400 mb-1.5">Věková kategorie</label>
@@ -2783,6 +2783,8 @@
                             <div id="new-rider-sponsors-preview" class="flex flex-wrap gap-1.5 mt-2"></div>
                         </div>
                     </div>
+                    <!-- Live Duplicate Rider Detection Alert (Name + Birth Year / Age) -->
+                    <div id="new-rider-duplicate-alert" class="hidden rounded-2xl p-4 border space-y-2.5"></div>
                     <div class="flex flex-wrap items-center gap-3">
                         <button onclick="addNewRider()" id="btn-save-rider" class="w-full sm:w-auto px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition">
                             Vytvořit a uložit jezdce
@@ -6738,11 +6740,15 @@
 
                                 <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300">
                                     <label class="inline-flex items-center gap-2 cursor-pointer">
-                                        <input type="checkbox" id="admin-lb2026-only-ebikers" checked class="w-4 h-4 rounded accent-amber-400">
+                                        <input type="checkbox" id="admin-lb2026-only-ebikers" checked onchange="if (document.getElementById('admin-lb2026-paste-text')?.value.trim()) parseSeason2026TextAndMatch()" class="w-4 h-4 rounded accent-amber-400">
                                         <span class="font-semibold">Párovat jen e-bikery z DB (E-Biker + Obojí)</span>
                                     </label>
                                     <label class="inline-flex items-center gap-2 cursor-pointer">
-                                        <input type="checkbox" id="admin-lb2026-ebike-keyword-only" class="w-4 h-4 rounded accent-sky-400">
+                                        <input type="checkbox" id="admin-lb2026-fuzzy-match" checked onchange="if (document.getElementById('admin-lb2026-paste-text')?.value.trim()) parseSeason2026TextAndMatch()" class="w-4 h-4 rounded accent-emerald-400">
+                                        <span class="font-semibold">Tolerantní hledání (překlepy, poškozené fonty PDF, víceřádkové buňky)</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" id="admin-lb2026-ebike-keyword-only" onchange="if (document.getElementById('admin-lb2026-paste-text')?.value.trim()) parseSeason2026TextAndMatch()" class="w-4 h-4 rounded accent-sky-400">
                                         <span class="font-semibold">Filtrovat jen řádky obsahující „e-bike / elektro“</span>
                                     </label>
                                 </div>
@@ -6796,6 +6802,18 @@
                                     </thead>
                                     <tbody id="admin-lb2026-match-tbody" class="divide-y divide-slate-800/80 bg-[#0d1424]"></tbody>
                                 </table>
+                            </div>
+
+                            <!-- Possible partial/surname matches (e.g. "Honza" vs "Jan", "J. Novák", broken PDF accents) -->
+                            <div id="admin-lb2026-surname-hints-wrap" class="hidden rounded-xl border border-amber-400/35 bg-amber-400/[0.06] p-3.5 space-y-2.5">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div class="text-xs font-black text-amber-300 flex items-center gap-2">
+                                        <i class="fa-solid fa-lightbulb"></i>
+                                        <span id="admin-lb2026-surname-hints-title">Možné další shody v PDF (nalezeno příjmení — např. zkratka křestního jména nebo přezdívka):</span>
+                                    </div>
+                                    <span class="text-[11px] text-slate-400">Kliknutím na „+ Přidat“ zařadíte jezdce do tabulky výše</span>
+                                </div>
+                                <div id="admin-lb2026-surname-hints-list" class="space-y-1.5"></div>
                             </div>
                         </div>
                     </div>
@@ -15360,6 +15378,181 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             return map[k];
         }
 
+        function levenshteinDistance(a, b) {
+            const s = String(a || '');
+            const t = String(b || '');
+            if (s === t) return 0;
+            if (!s.length) return t.length;
+            if (!t.length) return s.length;
+            const prev = new Array(t.length + 1);
+            const curr = new Array(t.length + 1);
+            for (let j = 0; j <= t.length; j++) prev[j] = j;
+            for (let i = 1; i <= s.length; i++) {
+                curr[0] = i;
+                const sc = s.charCodeAt(i - 1);
+                for (let j = 1; j <= t.length; j++) {
+                    const cost = sc === t.charCodeAt(j - 1) ? 0 : 1;
+                    curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+                }
+                for (let j = 0; j <= t.length; j++) prev[j] = curr[j];
+            }
+            return prev[t.length];
+        }
+
+        function cleanPersonNameTokens(rawName) {
+            const stripped = String(rawName || '')
+                .replace(/\([^)]*\)/g, ' ')
+                .replace(/\b(?:ing|mgr|bc|mudr|rndr|phdr|judr|phd|csc|dis|prof|doc|jr|sr|ml|st)\.?\b/gi, ' ');
+            const norm = (typeof normalizeImportText === 'function')
+                ? normalizeImportText(stripped)
+                : stripped.toLowerCase().trim();
+            return norm.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+        }
+
+        function findPotentialDuplicateRiders(rawName, birthYear, excludeRiderId = '') {
+            const tokens = cleanPersonNameTokens(rawName);
+            if (tokens.length === 0) return [];
+            const fullKey = tokens.join(' ');
+            const reversedKey = tokens.length >= 2 ? [...tokens].reverse().join(' ') : '';
+            const sortedKey = [...tokens].sort().join(' ');
+            const firstTok = tokens[0] || '';
+            const lastTok = tokens.length >= 2 ? tokens[tokens.length - 1] : '';
+            const parsedYear = (birthYear && !isNaN(birthYear) && birthYear >= 1930 && birthYear <= 2020) ? parseInt(birthYear, 10) : null;
+
+            const matches = [];
+            (Array.isArray(riders) ? riders : []).forEach(r => {
+                if (!r || !r.id || (excludeRiderId && r.id === excludeRiderId)) return;
+                const rTokens = cleanPersonNameTokens(r.name);
+                if (rTokens.length === 0) return;
+                const rFull = rTokens.join(' ');
+                const rSorted = [...rTokens].sort().join(' ');
+                const rFirst = rTokens[0] || '';
+                const rLast = rTokens.length >= 2 ? rTokens[rTokens.length - 1] : '';
+                const rYear = (r.birthYear && !isNaN(parseInt(r.birthYear, 10))) ? parseInt(r.birthYear, 10) : null;
+
+                const exactNameMatch = (fullKey === rFull) || (reversedKey && reversedKey === rFull) || (tokens.length >= 2 && sortedKey === rSorted);
+                const sameYear = !!(parsedYear && rYear && parsedYear === rYear);
+                const diffYear = !!(parsedYear && rYear && parsedYear !== rYear);
+
+                if (exactNameMatch) {
+                    if (sameYear) {
+                        matches.push({
+                            rider: r,
+                            severity: 'exact',
+                            reason: `Shodné jméno i ročník narození (${rYear}, věk ${2027 - rYear} let)`
+                        });
+                    } else if (diffYear) {
+                        matches.push({
+                            rider: r,
+                            severity: 'namesake',
+                            reason: `Shodné jméno, ale jiný ročník (v DB ${rYear} / věk ${2027 - rYear} let, zadáno ${parsedYear})`
+                        });
+                    } else {
+                        matches.push({
+                            rider: r,
+                            severity: 'exact_no_year',
+                            reason: rYear
+                                ? `Shodné jméno v DB (v DB ročník ${rYear} / věk ${2027 - rYear} let — doplňte ročník pro ověření)`
+                                : `Shodné jméno již v databázi existuje (bez uvedeného ročníku)`
+                        });
+                    }
+                    return;
+                }
+
+                // Fuzzy 1-letter typo check or same surname + same birth year
+                if (tokens.length >= 2 && rTokens.length >= 2) {
+                    const fwdFuzzy = (firstTok.length >= 3 && rFirst.length >= 3 && levenshteinDistance(firstTok, rFirst) <= 1) &&
+                                     (lastTok.length >= 4 && rLast.length >= 4 && levenshteinDistance(lastTok, rLast) <= 1);
+                    const revFuzzy = (firstTok.length >= 4 && rLast.length >= 4 && levenshteinDistance(firstTok, rLast) <= 1) &&
+                                     (lastTok.length >= 3 && rFirst.length >= 3 && levenshteinDistance(lastTok, rFirst) <= 1);
+                    const sameSurnameSameYear = sameYear && ((lastTok.length >= 4 && lastTok === rLast) || (firstTok.length >= 4 && firstTok === rLast));
+
+                    if (fwdFuzzy || revFuzzy) {
+                        matches.push({
+                            rider: r,
+                            severity: sameYear ? 'exact' : 'similar',
+                            reason: sameYear
+                                ? `Velmi podobné jméno (možný překlep) a shodný ročník (${rYear}, věk ${2027 - rYear} let)`
+                                : `Velmi podobné jméno v databázi (možný překlep${rYear ? `, ročník ${rYear}` : ''})`
+                        });
+                    } else if (sameSurnameSameYear) {
+                        matches.push({
+                            rider: r,
+                            severity: 'similar',
+                            reason: `Shodné příjmení i ročník narození (${rYear}, věk ${2027 - rYear} let — zkontrolujte křestní jméno/přezdívku)`
+                        });
+                    }
+                }
+            });
+
+            const rankOrder = { exact: 0, exact_no_year: 1, namesake: 2, similar: 3 };
+            matches.sort((a, b) => (rankOrder[a.severity] ?? 9) - (rankOrder[b.severity] ?? 9));
+            return matches;
+        }
+
+        function checkNewRiderDuplicateLive() {
+            const alertEl = document.getElementById('new-rider-duplicate-alert');
+            const nameEl = document.getElementById('new-rider-name');
+            const birthYearEl = document.getElementById('new-rider-birthyear');
+            const editIdEl = document.getElementById('edit-rider-id');
+            if (!alertEl) return [];
+
+            const name = nameEl ? nameEl.value.trim() : '';
+            const birthYearRaw = birthYearEl ? birthYearEl.value.trim() : '';
+            const birthYear = birthYearRaw ? parseInt(birthYearRaw, 10) : null;
+            const editId = editIdEl ? editIdEl.value.trim() : '';
+
+            if (name.length < 3) {
+                alertEl.classList.add('hidden');
+                alertEl.innerHTML = '';
+                return [];
+            }
+
+            const matches = findPotentialDuplicateRiders(name, birthYear, editId);
+            if (matches.length === 0) {
+                alertEl.classList.add('hidden');
+                alertEl.innerHTML = '';
+                return [];
+            }
+
+            const hasCritical = matches.some(m => m.severity === 'exact' || m.severity === 'exact_no_year');
+            alertEl.className = hasCritical
+                ? 'rounded-2xl p-4 border border-red-500/60 bg-red-950/40 space-y-2.5 shadow-lg'
+                : 'rounded-2xl p-4 border border-amber-400/50 bg-amber-950/30 space-y-2.5 shadow-lg';
+            alertEl.classList.remove('hidden');
+
+            const titleHtml = hasCritical
+                ? `<div class="flex items-center gap-2 text-xs sm:text-sm font-black text-red-300"><i class="fa-solid fa-triangle-exclamation text-red-400"></i> Pozor: Tento jezdec je pravděpodobně již v databázi evidován!</div>`
+                : `<div class="flex items-center gap-2 text-xs sm:text-sm font-black text-amber-300"><i class="fa-solid fa-circle-info text-amber-400"></i> Upozornění: Nalezen podobný jezdec / jmenovec v databázi</div>`;
+
+            const rowsHtml = matches.slice(0, 5).map(m => {
+                const r = m.rider;
+                const rtMeta = getRiderTypeMeta(getRiderType(r));
+                const ageTxt = r.birthYear ? `ročník ${r.birthYear} (${2027 - r.birthYear} let)` : 'ročník neuveden';
+                const lbTxt = isRiderActiveInLeaderboard(r) ? 'Aktivní v žebříčku' : 'Skrytý v DB';
+                return `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#0b1120]/80 border border-white/10 rounded-xl px-3 py-2.5 text-xs">
+                        <div class="space-y-0.5 min-w-0">
+                            <div class="font-black text-white flex items-center gap-2 flex-wrap">
+                                ${getFlagIcon(r.country)}
+                                <span>${escapeHtml(r.name)}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${rtMeta.badgeClass}">${escapeHtml(rtMeta.label)}</span>
+                                <span class="text-[10px] text-slate-400 font-semibold">${escapeHtml(ageTxt)} • ${escapeHtml(lbTxt)}</span>
+                            </div>
+                            <div class="text-[11px] ${m.severity === 'exact' ? 'text-red-300 font-bold' : 'text-amber-200/90'}">${escapeHtml(m.reason)}</div>
+                            <div class="text-[11px] text-slate-400">${escapeHtml(r.team || 'Individuální')} • ${escapeHtml(r.ebike || '-')} ${escapeHtml(r.ebikeModel || '')} (${escapeHtml(r.motor || '-')})</div>
+                        </div>
+                        <button type="button" onclick="editRider('${escapeHtml(r.id)}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400 text-amber-300 hover:text-slate-950 border border-amber-400/40 font-black text-[11px] transition whitespace-nowrap">
+                            <i class="fa-solid fa-pen mr-1"></i> Upravit existujícího
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            alertEl.innerHTML = `${titleHtml}<div class="space-y-2">${rowsHtml}</div>`;
+            return matches;
+        }
+
         async function addNewRider() {
             const editIdEl = document.getElementById('edit-rider-id');
             const nameEl = document.getElementById('new-rider-name');
@@ -15397,6 +15590,32 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 return;
             }
 
+            // Duplicate check against Firebase riders database (by Name + Birth Year / Age)
+            const dupMatches = checkNewRiderDuplicateLive();
+            if (dupMatches.length > 0) {
+                const exactDup = dupMatches.find(m => m.severity === 'exact');
+                if (exactDup) {
+                    const ex = exactDup.rider;
+                    const ageInfo = ex.birthYear ? ` (ročník ${ex.birthYear}, věk ${2027 - ex.birthYear} let)` : '';
+                    showModal(
+                        "Duplicitní jezdec již v databázi existuje!",
+                        `Jezdec „${ex.name}“${ageInfo} je již v databázi evidován (${ex.team || 'Individuální'}, ${ex.ebike || '-'}). Pro změnu jeho údajů klikněte v upozornění výše na tlačítko „Upravit existujícího“.`
+                    );
+                    return;
+                }
+                const firstWarn = dupMatches[0];
+                const ex = firstWarn.rider;
+                const ageInfo = ex.birthYear ? `ročník ${ex.birthYear} (${2027 - ex.birthYear} let)` : 'ročník neuveden';
+                const proceed = confirm(
+                    `POZOR — podobný jezdec je již v databázi evidován:\n\n` +
+                    `• ${ex.name} (${ageInfo})\n` +
+                    `• Tým: ${ex.team || 'Individuální'} • E-Bike: ${ex.ebike || '-'}\n` +
+                    `• Důvod: ${firstWarn.reason}\n\n` +
+                    `Chcete přesto uložit „${name}“ jako nového samostatného jezdce (např. jmenovec)?\n(Klikněte Zrušit, pokud chcete raději upravit existujícího jezdce.)`
+                );
+                if (!proceed) return;
+            }
+
             if (editId) {
                 const existing = riders.find(r => r.id === editId);
                 if (existing) {
@@ -15426,6 +15645,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 renderAdminSponsorsSection();
                 renderPublicLeaderboards();
                 if (typeof renderPublicVirtualLeaderboards === 'function') renderPublicVirtualLeaderboards();
+                if (typeof renderAdminSeason2026Panel === 'function') renderAdminSeason2026Panel();
                 renderPublicRaceResults();
                 renderTeamsAndRidersView();
                 const res = await saveData();
@@ -15468,6 +15688,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (stravaIdEl) stravaIdEl.value = '';
             if (sponsorsEl) sponsorsEl.value = '';
             if (sponsorsPreviewEl) sponsorsPreviewEl.innerHTML = '';
+            const dupAlertEl = document.getElementById('new-rider-duplicate-alert');
+            if (dupAlertEl) { dupAlertEl.classList.add('hidden'); dupAlertEl.innerHTML = ''; }
             populateAdminSelects();
             renderAdminRidersTable();
             renderAdminRidersDbTable();
@@ -15476,6 +15698,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             renderAdminSponsorsSection();
             renderPublicLeaderboards();
             if (typeof renderPublicVirtualLeaderboards === 'function') renderPublicVirtualLeaderboards();
+            if (typeof renderAdminSeason2026Panel === 'function') renderAdminSeason2026Panel();
             renderPublicRaceResults();
             renderTeamsAndRidersView();
             const res = await saveData();
@@ -15535,6 +15758,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             document.getElementById('btn-save-rider').textContent = 'Uložit změny jezdce';
             document.getElementById('btn-cancel-edit-rider').classList.remove('hidden');
             document.getElementById('rider-edit-badge').classList.remove('hidden');
+            checkNewRiderDuplicateLive();
             document.getElementById('new-rider-name').focus();
         }
 
@@ -15552,6 +15776,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const btnSave = document.getElementById('btn-save-rider');
             const btnCancel = document.getElementById('btn-cancel-edit-rider');
             const badge = document.getElementById('rider-edit-badge');
+            const dupAlertEl = document.getElementById('new-rider-duplicate-alert');
 
             if (editIdEl) editIdEl.value = '';
             if (nameEl) nameEl.value = '';
@@ -15566,6 +15791,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (btnSave) btnSave.textContent = 'Vytvořit a uložit jezdce';
             if (btnCancel) btnCancel.classList.add('hidden');
             if (badge) badge.classList.add('hidden');
+            if (dupAlertEl) { dupAlertEl.classList.add('hidden'); dupAlertEl.innerHTML = ''; }
         }
 
         async function updateRiderField(riderId, field, newValue) {
@@ -15741,6 +15967,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
         function normalizeImportText(val) {
             return String(val ?? '')
+                .replace(/[\u00AD\u200B\u200C\u200D\uFEFF]/g, '')
+                .replace(/\u00A0/g, ' ')
+                .replace(/[łŁ]/g, 'l')
+                .replace(/ß/g, 'ss')
+                .replace(/[đĐ]/g, 'd')
+                .replace(/[øØ]/g, 'o')
+                .replace(/[æÆ]/g, 'ae')
+                .replace(/[œŒ]/g, 'oe')
                 .normalize('NFD')
                 .replace(/[\u0300-\u036f]/g, '')
                 .toLowerCase()
@@ -35468,6 +35702,8 @@ Pravidla:
         }
 
         // --- PDF / EXCEL / CSV EXTRACTION & SMART DB E-BIKER MATCHING ---
+        let season2026SurnameHints = [];
+
         async function extractLinesFromPdfFile(file) {
             if (typeof window.pdfjsLib === 'undefined' || !window.pdfjsLib.getDocument) {
                 throw new Error('Knihovna pdf.js se ještě nenačetla (zkontrolujte internetové připojení nebo zkopírujte text z PDF do pole vpravo).');
@@ -35481,20 +35717,71 @@ Pravidla:
             for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
                 const page = await pdf.getPage(pageNum);
                 const textContent = await page.getTextContent();
-                const rowsMap = new Map();
-                (textContent.items || []).forEach(item => {
-                    const str = String(item.str || '').trim();
-                    if (!str) return;
-                    const y = item.transform ? Math.round(item.transform[5] / 3.5) * 3.5 : 0;
-                    const x = item.transform ? item.transform[4] : 0;
-                    if (!rowsMap.has(y)) rowsMap.set(y, []);
-                    rowsMap.get(y).push({ x, str });
+                const rawItems = (textContent.items || [])
+                    .map(item => {
+                        const rawStr = String(item.str || '')
+                            .replace(/[\u00AD\u200B\u200C\u200D\uFEFF]/g, '')
+                            .replace(/\u00A0/g, ' ');
+                        if (!rawStr.trim()) return null;
+                        const tr = item.transform || [10, 0, 0, 10, 0, 0];
+                        const fontSize = Math.max(6, Math.abs(tr[0]) || Math.abs(tr[3]) || Number(item.height) || 10);
+                        return {
+                            x: Number(tr[4]) || 0,
+                            y: Number(tr[5]) || 0,
+                            width: Number(item.width) || (rawStr.length * fontSize * 0.45),
+                            fontSize,
+                            str: rawStr
+                        };
+                    })
+                    .filter(Boolean);
+
+                // Dynamic Y-clustering (avoids splitting a single table row across quantization grid boundaries)
+                rawItems.sort((a, b) => (b.y - a.y) || (a.x - b.x));
+                const clusters = [];
+                rawItems.forEach(it => {
+                    let target = null;
+                    for (let i = clusters.length - 1; i >= Math.max(0, clusters.length - 6); i--) {
+                        const cl = clusters[i];
+                        const tol = Math.max(3.2, Math.min(cl.fontSize, it.fontSize) * 0.48);
+                        if (Math.abs(it.y - cl.y) <= tol) {
+                            target = cl;
+                            break;
+                        }
+                    }
+                    if (!target) {
+                        clusters.push({ y: it.y, fontSize: it.fontSize, items: [it] });
+                    } else {
+                        target.items.push(it);
+                    }
                 });
-                const sortedYs = Array.from(rowsMap.keys()).sort((a, b) => b - a);
-                sortedYs.forEach(y => {
-                    const rowItems = rowsMap.get(y).sort((a, b) => a.x - b.x);
-                    const line = rowItems.map(i => i.str).join('  ').replace(/\s{3,}/g, '  ').trim();
-                    if (line) allLines.push(line);
+
+                clusters.sort((a, b) => b.y - a.y);
+                clusters.forEach(cl => {
+                    cl.items.sort((a, b) => a.x - b.x);
+                    let line = '';
+                    let prevEnd = null;
+                    let prevFontSize = cl.fontSize;
+                    cl.items.forEach(it => {
+                        const piece = it.str;
+                        if (prevEnd === null) {
+                            line = piece.trimStart();
+                        } else {
+                            const dx = it.x - prevEnd;
+                            const refFs = Math.max(6, Math.min(prevFontSize, it.fontSize));
+                            // Kerning / split accented character inside a single word (e.g. "Kov" + "á" + "ř")
+                            if (dx <= refFs * 0.22) {
+                                line += piece;
+                            } else if (dx <= refFs * 1.15) {
+                                line += (line.endsWith(' ') || piece.startsWith(' ')) ? piece : (' ' + piece);
+                            } else {
+                                line += '  ' + piece.trimStart();
+                            }
+                        }
+                        prevEnd = Math.max(prevEnd === null ? 0 : prevEnd, it.x + it.width);
+                        prevFontSize = it.fontSize;
+                    });
+                    const cleaned = line.replace(/\s{3,}/g, '  ').trim();
+                    if (cleaned) allLines.push(cleaned);
                 });
             }
             return { lines: allLines, pages: pdf.numPages };
@@ -35580,35 +35867,47 @@ Pravidla:
             return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         }
 
-        function extractRankFromResultLine(rawLine, normRiderFirst, normRiderLast) {
-            const line = String(rawLine || '').trim();
-            // 1. Classic rank at start of row: "1.", "1 ", "1 |", "1\t", "#1"
-            const startMatch = line.match(/^\s*#?(\d{1,3})\.?(?=[\s|;,\t]+|$)/);
-            if (startMatch) {
-                const n = parseInt(startMatch[1], 10);
-                if (n >= 1 && n <= 999) return n;
-            }
-            // 2. Column-separated table (Excel/CSV joined with | or ; or tab)
-            const cols = line.split(/[|;\t]+/).map(c => c.trim()).filter(Boolean);
-            for (let i = 0; i < Math.min(3, cols.length); i++) {
-                const cm = cols[i].match(/^#?(\d{1,3})\.?$/);
-                if (cm) {
-                    const n = parseInt(cm[1], 10);
+        function extractRankFromResultLine(rawLine, normRiderFirst, normRiderLast, fallbackPrevLine = '') {
+            const tryLine = (src) => {
+                const line = String(src || '').trim();
+                if (!line) return 0;
+                // 1. Classic rank at start of row: "1.", "1 ", "1/15", "1 |", "1\t", "#1"
+                const startSlash = line.match(/^\s*#?(\d{1,3})\s*\/\s*\d{1,4}(?=[\s|;,\t]+|$)/);
+                if (startSlash) {
+                    const n = parseInt(startSlash[1], 10);
                     if (n >= 1 && n <= 999) return n;
                 }
-            }
-            // 3. Ordinal number with dot before rider name (e.g. "E-BIKE  3.  Jan Novák")
-            const normLine = normalizeImportText(line);
-            const nameIdx = Math.min(
-                normRiderFirst ? (normLine.indexOf(normRiderFirst) >= 0 ? normLine.indexOf(normRiderFirst) : 9999) : 9999,
-                normRiderLast ? (normLine.indexOf(normRiderLast) >= 0 ? normLine.indexOf(normRiderLast) : 9999) : 9999
-            );
-            const beforeName = nameIdx < 9999 ? line.slice(0, nameIdx) : line;
-            const dotMatch = beforeName.match(/\b(\d{1,3})\./);
-            if (dotMatch) {
-                const n = parseInt(dotMatch[1], 10);
-                if (n >= 1 && n <= 999) return n;
-            }
+                const startMatch = line.match(/^\s*#?(\d{1,3})\.?(?=[\s|;,\t]+|$)/);
+                if (startMatch) {
+                    const n = parseInt(startMatch[1], 10);
+                    if (n >= 1 && n <= 999) return n;
+                }
+                // 2. Column-separated table (Excel/CSV joined with | or ; or tab)
+                const cols = line.split(/[|;\t]+/).map(c => c.trim()).filter(Boolean);
+                for (let i = 0; i < Math.min(3, cols.length); i++) {
+                    const cm = cols[i].match(/^#?(\d{1,3})(?:\.|\/\d+)?$/);
+                    if (cm) {
+                        const n = parseInt(cm[1], 10);
+                        if (n >= 1 && n <= 999) return n;
+                    }
+                }
+                // 3. Ordinal number with dot before rider name (e.g. "E-BIKE  3.  Jan Novák")
+                const normLine = normalizeImportText(line);
+                const nameIdx = Math.min(
+                    normRiderFirst ? (normLine.indexOf(normRiderFirst) >= 0 ? normLine.indexOf(normRiderFirst) : 9999) : 9999,
+                    normRiderLast ? (normLine.indexOf(normRiderLast) >= 0 ? normLine.indexOf(normRiderLast) : 9999) : 9999
+                );
+                const beforeName = nameIdx < 9999 ? line.slice(0, nameIdx) : line;
+                const dotMatch = beforeName.match(/\b(\d{1,3})\./);
+                if (dotMatch) {
+                    const n = parseInt(dotMatch[1], 10);
+                    if (n >= 1 && n <= 999) return n;
+                }
+                return 0;
+            };
+            const r1 = tryLine(rawLine);
+            if (r1 > 0) return r1;
+            if (fallbackPrevLine) return tryLine(fallbackPrevLine);
             return 0;
         }
 
@@ -35625,9 +35924,86 @@ Pravidla:
             return matches ? matches.map(y => parseInt(y, 10)) : [];
         }
 
+        const czechFirstNameVariants = {
+            jan: ['honza', 'jenda', 'janek', 'honzik'],
+            honza: ['jan', 'jenda'],
+            josef: ['pepa', 'pepek', 'jozka', 'jozef'],
+            pepa: ['josef', 'jozef'],
+            jiri: ['jirka', 'jura', 'juraj'],
+            jirka: ['jiri'],
+            frantisek: ['franta', 'fanda'],
+            franta: ['frantisek'],
+            miroslav: ['mira', 'mirek'],
+            mira: ['miroslav', 'mirek'],
+            mirek: ['miroslav', 'mira'],
+            jaroslav: ['jarda', 'jara'],
+            jarda: ['jaroslav'],
+            vaclav: ['vasek', 'venda'],
+            vasek: ['vaclav'],
+            tomas: ['tom', 'tomasz'],
+            tom: ['tomas'],
+            petr: ['peta', 'peter', 'piotr'],
+            peter: ['petr', 'piotr'],
+            pavel: ['paja', 'pawel'],
+            pawel: ['pavel'],
+            zdenek: ['zdena', 'zdenko'],
+            stanislav: ['standa', 'stano'],
+            standa: ['stanislav'],
+            vladimir: ['vlada', 'vlado'],
+            vlada: ['vladimir'],
+            ladislav: ['lada', 'laco'],
+            lada: ['ladislav'],
+            ondrej: ['ondra', 'andrej'],
+            ondra: ['ondrej'],
+            jakub: ['kuba', 'kubo'],
+            kuba: ['jakub'],
+            lukas: ['luky', 'lukasz'],
+            lukasz: ['lukas'],
+            michal: ['misa', 'miso', 'michael'],
+            martin: ['martas', 'marcin'],
+            marek: ['mara'],
+            katerina: ['katka', 'kaca'],
+            katka: ['katerina'],
+            tereza: ['terka', 'terezka'],
+            terka: ['tereza'],
+            barbora: ['bara', 'barka'],
+            bara: ['barbora'],
+            veronika: ['verca', 'verka'],
+            michaela: ['misa', 'miska'],
+            lucie: ['lucka', 'lucia'],
+            lucka: ['lucie', 'lucia']
+        };
+
+        function getFirstNameAliases(normFirst) {
+            const set = new Set([normFirst]);
+            if (czechFirstNameVariants[normFirst]) {
+                czechFirstNameVariants[normFirst].forEach(v => set.add(v));
+            }
+            return Array.from(set);
+        }
+
+        function tokenMatchesFuzzyPdf(wordFromPdf, targetNorm, allowFuzzy) {
+            if (!wordFromPdf || !targetNorm) return false;
+            if (wordFromPdf === targetNorm) return true;
+            if (!allowFuzzy) return false;
+            // Handle broken PDF Czech font encoding where accented letter became '?' or non-alnum placeholder (e.g. "dvo?ak" vs "dvorak")
+            if (wordFromPdf.includes('?') || wordFromPdf.includes('\ufffd')) {
+                const wildcardRx = new RegExp('^' + escapeRegExpForMatch(wordFromPdf).replace(/\\\?|\ufffd/g, '.?') + '$');
+                if (wildcardRx.test(targetNorm)) return true;
+            }
+            const cleanPdf = wordFromPdf.replace(/[^a-z0-9]/g, '');
+            if (!cleanPdf) return false;
+            if (cleanPdf === targetNorm) return true;
+            if (targetNorm.length >= 4 && cleanPdf.length >= 4 && Math.abs(cleanPdf.length - targetNorm.length) <= 1) {
+                return levenshteinDistance(cleanPdf, targetNorm) <= 1;
+            }
+            return false;
+        }
+
         function parseSeason2026TextAndMatch() {
             const pasteEl = document.getElementById('admin-lb2026-paste-text');
             const onlyEbikers = !!document.getElementById('admin-lb2026-only-ebikers')?.checked;
+            const allowFuzzy = document.getElementById('admin-lb2026-fuzzy-match') ? !!document.getElementById('admin-lb2026-fuzzy-match').checked : true;
             const ebikeKeywordOnly = !!document.getElementById('admin-lb2026-ebike-keyword-only')?.checked;
             const metaEl = document.getElementById('admin-lb2026-extract-meta');
 
@@ -35637,98 +36013,208 @@ Pravidla:
                 return;
             }
 
-            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 4);
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 3);
             const candidateRiders = (Array.isArray(riders) ? riders : []).filter(r => r && r.name && (!onlyEbikers || getRiderType(r) !== 'virtual'));
 
-            // Prepare normalized patterns for every rider in DB
+            // Prepare normalized matchers for every rider in Firebase DB
             const riderMatchers = candidateRiders.map(r => {
-                const normFull = normalizeImportText(r.name);
-                const tokens = normFull.split(/\s+/).filter(Boolean);
+                const tokens = cleanPersonNameTokens(r.name);
                 const first = tokens[0] || '';
                 const last = tokens.length > 1 ? tokens[tokens.length - 1] : '';
+                const firstAliases = first ? getFirstNameAliases(first) : [];
                 const normTeam = normalizeImportText(r.team || '');
                 const teamWords = normTeam.split(/\s+/).filter(w => w.length >= 3);
-                const forwardPattern = tokens.length >= 2
-                    ? new RegExp(`(?:^|[^a-z0-9])${escapeRegExpForMatch(first)}[\\s,;._-]+(?:[a-z0-9]+[\\s,;._-]+)?${escapeRegExpForMatch(last)}(?:[^a-z0-9]|$)`)
-                    : null;
-                const reversePattern = tokens.length >= 2
-                    ? new RegExp(`(?:^|[^a-z0-9])${escapeRegExpForMatch(last)}[\\s,;._-]+${escapeRegExpForMatch(first)}(?:[^a-z0-9]|$)`)
-                    : null;
+                const adjacentPatterns = [];
+                if (first && last) {
+                    firstAliases.forEach(fa => {
+                        adjacentPatterns.push(new RegExp(`(?:^|[^a-z0-9])${escapeRegExpForMatch(fa)}[\\s,;.|/_-]+(?:[a-z0-9]{1,12}[\\s,;.|/_-]+)?${escapeRegExpForMatch(last)}(?:[^a-z0-9]|$)`));
+                        adjacentPatterns.push(new RegExp(`(?:^|[^a-z0-9])${escapeRegExpForMatch(last)}[\\s,;.|/_-]+${escapeRegExpForMatch(fa)}(?:[^a-z0-9]|$)`));
+                    });
+                }
                 return {
                     rider: r,
+                    tokens,
                     first,
                     last,
+                    firstAliases,
                     birthYear: parseInt(r.birthYear, 10) || 0,
                     teamWords,
-                    forwardPattern,
-                    reversePattern
+                    adjacentPatterns
                 };
-            }).filter(m => m.forwardPattern && m.reversePattern);
+            }).filter(m => m.first && m.last);
+
+            // Pre-normalize lines + tokenize (preserving '?' for broken PDF fonts)
+            const preppedLines = lines.map((rawLine, idx) => {
+                const normLine = normalizeImportText(rawLine);
+                const rawWords = normLine
+                    .replace(/[^a-z0-9?\ufffd\s]/g, ' ')
+                    .split(/\s+/)
+                    .filter(Boolean);
+                const cleanWords = normLine
+                    .replace(/[^a-z0-9\s]/g, ' ')
+                    .split(/\s+/)
+                    .filter(Boolean);
+                return {
+                    idx,
+                    rawLine,
+                    normLine,
+                    rawWords,
+                    cleanWords,
+                    wordSet: new Set(cleanWords),
+                    years: extractYearsFromResultLine(rawLine)
+                };
+            });
 
             const bestByRiderId = {};
+            const surnameHintByRiderId = {};
             let scannedLines = 0;
 
-            lines.forEach((rawLine, lineIdx) => {
-                const normLine = normalizeImportText(rawLine);
-                if (ebikeKeywordOnly && !/(ebike|e-bike|e bike|emtb|e-mtb|elektro|pedelec)/.test(normLine)) {
+            const evaluateMatchOnContext = (m, rawLine, normLine, rawWords, wordSet, lineYears, matchTier, lineIdx, fallbackPrevLine) => {
+                let confidence = matchTier === 1 ? 84 : (matchTier === 2 ? 80 : (matchTier === 3 ? 76 : 70));
+                let reason = matchTier === 1
+                    ? 'Shoda jména v DB'
+                    : (matchTier === 2
+                        ? 'Shoda v oddělených sloupcích PDF'
+                        : (matchTier === 3 ? 'Shoda přes 2 řádky PDF' : 'Tolerantní shoda (překlep/font PDF)'));
+                let yearMismatch = false;
+
+                if (m.birthYear && lineYears.length > 0) {
+                    if (lineYears.includes(m.birthYear)) {
+                        confidence = matchTier <= 3 ? 100 : 92;
+                        reason = `Ověřeno dle ročníku (${m.birthYear}) ✓`;
+                    } else {
+                        confidence = 45;
+                        reason = `⚠ Jiný ročník v řádku (${lineYears.join('/')}, v DB ${m.birthYear})`;
+                        yearMismatch = true;
+                    }
+                } else if (m.teamWords.length > 0 && m.teamWords.some(tw => normLine.includes(tw))) {
+                    confidence = matchTier <= 3 ? 94 : 86;
+                    reason = matchTier <= 3 ? 'Jméno + Tým z DB ✓' : 'Přibližné jméno + Tým z DB ✓';
+                }
+
+                const rank = extractRankFromResultLine(rawLine, m.first, m.last, fallbackPrevLine);
+                const time = extractTimeFromResultLine(rawLine);
+                const catMatch = rawLine.match(/\b(E-?BIKE[^\s|;]*|E-?MTB[^\s|;]*|ELEKTRO[^\s|;]*)\b/i);
+                const category = catMatch ? catMatch[1].toUpperCase() : 'E-BIKE';
+
+                const candidate = {
+                    uid: `m_${lineIdx}_${m.rider.id}`,
+                    checked: !yearMismatch && rank > 0 && confidence >= 72,
+                    riderId: m.rider.id,
+                    confidence,
+                    reason,
+                    yearMismatch,
+                    rank: rank || 1,
+                    rankDetected: rank > 0,
+                    time,
+                    category,
+                    rawLine
+                };
+
+                const existing = bestByRiderId[m.rider.id];
+                if (!existing || candidate.confidence > existing.confidence || (candidate.confidence === existing.confidence && candidate.rankDetected && !existing.rankDetected)) {
+                    bestByRiderId[m.rider.id] = candidate;
+                }
+            };
+
+            preppedLines.forEach((pl, i) => {
+                if (ebikeKeywordOnly && !/(ebike|e-bike|e bike|emtb|e-mtb|elektro|pedelec)/.test(pl.normLine)) {
                     return;
                 }
                 scannedLines += 1;
-                const lineYears = extractYearsFromResultLine(rawLine);
+                const prevRaw = i > 0 ? preppedLines[i - 1].rawLine : '';
+                const nextPl = (i + 1 < preppedLines.length) ? preppedLines[i + 1] : null;
 
                 riderMatchers.forEach(m => {
-                    const matched = m.forwardPattern.test(normLine) || m.reversePattern.test(normLine);
-                    if (!matched) return;
-
-                    let confidence = 82;
-                    let reason = 'Shoda jména v DB';
-                    let yearMismatch = false;
-
-                    if (m.birthYear && lineYears.length > 0) {
-                        if (lineYears.includes(m.birthYear)) {
-                            confidence = 100;
-                            reason = `Ověřeno dle ročníku (${m.birthYear}) ✓`;
-                        } else {
-                            confidence = 45;
-                            reason = `⚠ Jiný ročník v řádku (${lineYears.join('/')}, v DB ${m.birthYear})`;
-                            yearMismatch = true;
-                        }
-                    } else if (m.teamWords.length > 0 && m.teamWords.some(tw => normLine.includes(tw))) {
-                        confidence = 94;
-                        reason = 'Jméno + Tým z DB ✓';
+                    // Tier 1: Exact adjacent First+Last or Last+First (including nicknames)
+                    if (m.adjacentPatterns.some(rx => rx.test(pl.normLine))) {
+                        evaluateMatchOnContext(m, pl.rawLine, pl.normLine, pl.rawWords, pl.wordSet, pl.years, 1, i, prevRaw);
+                        return;
                     }
 
-                    const rank = extractRankFromResultLine(rawLine, m.first, m.last);
-                    const time = extractTimeFromResultLine(rawLine);
-                    const catMatch = rawLine.match(/\b(E-?BIKE[^\s|;]*|E-?MTB[^\s|;]*|ELEKTRO[^\s|;]*)\b/i);
-                    const category = catMatch ? catMatch[1].toUpperCase() : 'E-BIKE';
+                    // Tier 2: Same-row non-adjacent words (e.g. separate Surname / Bib / FirstName columns)
+                    const hasLastExact = pl.wordSet.has(m.last);
+                    const hasFirstExact = m.firstAliases.some(fa => pl.wordSet.has(fa));
+                    if (hasLastExact && hasFirstExact) {
+                        evaluateMatchOnContext(m, pl.rawLine, pl.normLine, pl.rawWords, pl.wordSet, pl.years, 2, i, prevRaw);
+                        return;
+                    }
 
-                    const candidate = {
-                        uid: `m_${lineIdx}_${m.rider.id}`,
-                        checked: !yearMismatch && rank > 0,
-                        riderId: m.rider.id,
-                        confidence,
-                        reason,
-                        yearMismatch,
-                        rank: rank || 1,
-                        rankDetected: rank > 0,
-                        time,
-                        category,
-                        rawLine
-                    };
+                    // Tier 3: 2-line wrapped row (First on line i, Last on line i+1, or vice versa)
+                    if (allowFuzzy && nextPl) {
+                        const pairHasLast = hasLastExact || nextPl.wordSet.has(m.last);
+                        const pairHasFirst = hasFirstExact || m.firstAliases.some(fa => nextPl.wordSet.has(fa));
+                        if (pairHasLast && pairHasFirst && !(nextPl.wordSet.has(m.last) && m.firstAliases.some(fa => nextPl.wordSet.has(fa)))) {
+                            const combinedRaw = `${pl.rawLine}  ${nextPl.rawLine}`;
+                            const combinedNorm = `${pl.normLine} ${nextPl.normLine}`;
+                            const combinedYears = Array.from(new Set([...pl.years, ...nextPl.years]));
+                            evaluateMatchOnContext(m, combinedRaw, combinedNorm, [...pl.rawWords, ...nextPl.rawWords], new Set([...pl.wordSet, ...nextPl.wordSet]), combinedYears, 3, i, prevRaw);
+                            return;
+                        }
+                    }
 
-                    const existing = bestByRiderId[m.rider.id];
-                    if (!existing || candidate.confidence > existing.confidence || (candidate.confidence === existing.confidence && candidate.rankDetected && !existing.rankDetected)) {
-                        bestByRiderId[m.rider.id] = candidate;
+                    // Tier 4: Fuzzy typo / broken PDF accent tolerance (e.g. "Kov?r" / "Dvorak" 1-letter typo, or initial "J. Novák" + birthYear/team)
+                    if (allowFuzzy) {
+                        const lastWordHit = pl.rawWords.some(w => tokenMatchesFuzzyPdf(w, m.last, true));
+                        if (lastWordHit) {
+                            const firstWordHit = pl.rawWords.some(w => m.firstAliases.some(fa => tokenMatchesFuzzyPdf(w, fa, true)));
+                            const initialHit = m.first.length >= 2 && pl.cleanWords.some(w => w === m.first[0]);
+                            const yearOrTeamConfirms = (m.birthYear && pl.years.includes(m.birthYear)) || (m.teamWords.length > 0 && m.teamWords.some(tw => pl.normLine.includes(tw)));
+                            if (firstWordHit || (initialHit && yearOrTeamConfirms)) {
+                                evaluateMatchOnContext(m, pl.rawLine, pl.normLine, pl.rawWords, pl.wordSet, pl.years, 4, i, prevRaw);
+                                return;
+                            }
+                            // Save as a possible Surname Hint if surname length >= 4 and not already full-matched
+                            if (m.last.length >= 4 && !bestByRiderId[m.rider.id] && !surnameHintByRiderId[m.rider.id]) {
+                                const rank = extractRankFromResultLine(pl.rawLine, m.first, m.last, prevRaw);
+                                const time = extractTimeFromResultLine(pl.rawLine);
+                                surnameHintByRiderId[m.rider.id] = {
+                                    rider: m.rider,
+                                    riderId: m.rider.id,
+                                    rank: rank || 1,
+                                    rankDetected: rank > 0,
+                                    time,
+                                    yearMatch: !!(m.birthYear && pl.years.includes(m.birthYear)),
+                                    rawLine: pl.rawLine
+                                };
+                            }
+                        }
                     }
                 });
             });
 
             season2026MatchDraft = Object.values(bestByRiderId).sort((a, b) => (a.rank || 999) - (b.rank || 999));
+            season2026SurnameHints = Object.values(surnameHintByRiderId)
+                .filter(h => !bestByRiderId[h.riderId])
+                .sort((a, b) => (b.yearMatch ? 1 : 0) - (a.yearMatch ? 1 : 0) || (a.rank || 999) - (b.rank || 999));
 
             if (metaEl) {
-                metaEl.textContent = `Prohledáno ${scannedLines} řádků proti ${riderMatchers.length} e-bikerům z databáze → nalezeno ${season2026MatchDraft.length} shod.`;
+                const hintSuffix = season2026SurnameHints.length > 0 ? ` (+ ${season2026SurnameHints.length} možných shod podle příjmení níže)` : '';
+                metaEl.textContent = `Prohledáno ${scannedLines} řádků proti ${riderMatchers.length} e-bikerům z Firebase → nalezeno ${season2026MatchDraft.length} shod${hintSuffix}.`;
             }
+            renderSeason2026MatchReviewTable();
+        }
+
+        function promoteSeason2026SurnameHint(hintIdx) {
+            const h = season2026SurnameHints[hintIdx];
+            if (!h) return;
+            if (!season2026MatchDraft.some(m => m.riderId === h.riderId)) {
+                season2026MatchDraft.push({
+                    uid: `hint_${Date.now()}_${h.riderId}`,
+                    checked: true,
+                    riderId: h.riderId,
+                    confidence: h.yearMatch ? 90 : 75,
+                    reason: h.yearMatch ? 'Přidáno ze shody příjmení + ročníku ✓' : 'Přidáno ručně ze shody příjmení',
+                    yearMismatch: false,
+                    rank: h.rank || 1,
+                    rankDetected: !!h.rankDetected,
+                    time: h.time || '',
+                    category: 'E-BIKE',
+                    rawLine: h.rawLine
+                });
+                season2026MatchDraft.sort((a, b) => (a.rank || 999) - (b.rank || 999));
+            }
+            season2026SurnameHints.splice(hintIdx, 1);
             renderSeason2026MatchReviewTable();
         }
 
@@ -35736,60 +36222,89 @@ Pravidla:
             const wrap = document.getElementById('admin-lb2026-match-review-wrap');
             const tbody = document.getElementById('admin-lb2026-match-tbody');
             const summaryEl = document.getElementById('admin-lb2026-match-summary');
+            const hintsWrap = document.getElementById('admin-lb2026-surname-hints-wrap');
+            const hintsList = document.getElementById('admin-lb2026-surname-hints-list');
+            const hintsTitle = document.getElementById('admin-lb2026-surname-hints-title');
             if (!wrap || !tbody) return;
-
-            if (!season2026MatchDraft || season2026MatchDraft.length === 0) {
-                wrap.classList.remove('hidden');
-                if (summaryEl) summaryEl.textContent = 'Nebyla nalezena žádná shoda s aktuální databází e-bikerů. Zkontrolujte formát textu nebo vypněte filtr „e-bike / elektro“.';
-                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 italic">Žádný z e-bikerů v databázi nebyl v nahraném textu nalezen.</td></tr>`;
-                return;
-            }
 
             wrap.classList.remove('hidden');
             const data = getNormalizedSeason2026Data();
             const rc = data.races.find(r => r.id === season2026SelectedRaceId);
             const raceWeight = rc ? rc.weight : 1.0;
-            const checkedCount = season2026MatchDraft.filter(x => x.checked).length;
 
-            if (summaryEl) {
-                summaryEl.textContent = `Nalezeno ${season2026MatchDraft.length} e-bikerů z databáze (${checkedCount} označeno k uložení do závodu „${rc ? rc.name : 'nový závod 2026'}“).`;
+            if (!season2026MatchDraft || season2026MatchDraft.length === 0) {
+                if (summaryEl) summaryEl.textContent = 'Nebyla nalezena žádná přesná shoda s aktuální databází e-bikerů. Zkontrolujte možné shody podle příjmení níže nebo vypněte filtr „e-bike / elektro“.';
+                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 italic">Žádný z e-bikerů v databázi nebyl přesně spárován v nahraném textu.</td></tr>`;
+            } else {
+                const checkedCount = season2026MatchDraft.filter(x => x.checked).length;
+                if (summaryEl) {
+                    summaryEl.textContent = `Nalezeno ${season2026MatchDraft.length} e-bikerů z databáze (${checkedCount} označeno k uložení do závodu „${rc ? rc.name : 'nový závod 2026'}“).`;
+                }
+
+                const riderOptions = (Array.isArray(riders) ? riders : [])
+                    .slice()
+                    .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'cs'));
+
+                tbody.innerHTML = season2026MatchDraft.map((m, idx) => {
+                    const pts = calculateSeason2026EntryPoints(m.rank, raceWeight, data.scoring);
+                    const badgeClass = m.yearMismatch
+                        ? 'bg-red-500/20 text-red-300 border-red-500/40'
+                        : (m.confidence >= 90 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-amber-400/15 text-amber-300 border-amber-400/35');
+                    const optsHtml = riderOptions.map(r => `<option value="${escapeHtml(r.id)}" ${r.id === m.riderId ? 'selected' : ''}>${escapeHtml(r.name)}${r.birthYear ? ' (' + r.birthYear + ')' : ''}</option>`).join('');
+                    return `
+                        <tr class="hover:bg-slate-800/40">
+                            <td class="p-2.5 text-center">
+                                <input type="checkbox" ${m.checked ? 'checked' : ''} onchange="updateSeason2026MatchField(${idx}, 'checked', this.checked)" class="w-4 h-4 rounded accent-emerald-400 cursor-pointer">
+                            </td>
+                            <td class="p-2.5 min-w-[180px]">
+                                <select onchange="updateSeason2026MatchField(${idx}, 'riderId', this.value)" class="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-lg px-2 py-1.5 outline-none focus:border-amber-400">
+                                    ${optsHtml}
+                                </select>
+                            </td>
+                            <td class="p-2.5">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold whitespace-nowrap ${badgeClass}">${escapeHtml(m.reason)}</span>
+                                ${!m.rankDetected ? '<div class="text-[10px] text-amber-300 mt-0.5">⚠ Doplňte pořadí ručně</div>' : ''}
+                            </td>
+                            <td class="p-2.5 text-center">
+                                <input type="number" min="1" max="999" value="${m.rank}" onchange="updateSeason2026MatchField(${idx}, 'rank', parseInt(this.value, 10) || 1)" class="w-16 text-center bg-slate-900 border border-slate-700 text-amber-300 text-xs font-black rounded-lg px-2 py-1 outline-none focus:border-amber-400">
+                            </td>
+                            <td class="p-2.5 text-center">
+                                <input type="text" value="${escapeHtml(m.time || '')}" onchange="updateSeason2026MatchField(${idx}, 'time', this.value.trim())" placeholder="02:14:35" class="w-24 text-center bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono rounded-lg px-2 py-1 outline-none focus:border-sky-400">
+                            </td>
+                            <td class="p-2.5 text-right font-racing text-base font-black text-amber-400 tabular-nums whitespace-nowrap">${pts} b.</td>
+                            <td class="p-2.5 text-[11px] font-mono text-slate-400 max-w-[260px] truncate" title="${escapeHtml(m.rawLine)}">${escapeHtml(m.rawLine)}</td>
+                        </tr>
+                    `;
+                }).join('');
             }
 
-            const riderOptions = (Array.isArray(riders) ? riders : [])
-                .slice()
-                .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'cs'));
-
-            tbody.innerHTML = season2026MatchDraft.map((m, idx) => {
-                const pts = calculateSeason2026EntryPoints(m.rank, raceWeight, data.scoring);
-                const badgeClass = m.yearMismatch
-                    ? 'bg-red-500/20 text-red-300 border-red-500/40'
-                    : (m.confidence >= 90 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-amber-400/15 text-amber-300 border-amber-400/35');
-                const optsHtml = riderOptions.map(r => `<option value="${escapeHtml(r.id)}" ${r.id === m.riderId ? 'selected' : ''}>${escapeHtml(r.name)}${r.birthYear ? ' (' + r.birthYear + ')' : ''}</option>`).join('');
-                return `
-                    <tr class="hover:bg-slate-800/40">
-                        <td class="p-2.5 text-center">
-                            <input type="checkbox" ${m.checked ? 'checked' : ''} onchange="updateSeason2026MatchField(${idx}, 'checked', this.checked)" class="w-4 h-4 rounded accent-emerald-400 cursor-pointer">
-                        </td>
-                        <td class="p-2.5 min-w-[180px]">
-                            <select onchange="updateSeason2026MatchField(${idx}, 'riderId', this.value)" class="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-lg px-2 py-1.5 outline-none focus:border-amber-400">
-                                ${optsHtml}
-                            </select>
-                        </td>
-                        <td class="p-2.5">
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold whitespace-nowrap ${badgeClass}">${escapeHtml(m.reason)}</span>
-                            ${!m.rankDetected ? '<div class="text-[10px] text-amber-300 mt-0.5">⚠ Doplňte pořadí ručně</div>' : ''}
-                        </td>
-                        <td class="p-2.5 text-center">
-                            <input type="number" min="1" max="999" value="${m.rank}" onchange="updateSeason2026MatchField(${idx}, 'rank', parseInt(this.value, 10) || 1)" class="w-16 text-center bg-slate-900 border border-slate-700 text-amber-300 text-xs font-black rounded-lg px-2 py-1 outline-none focus:border-amber-400">
-                        </td>
-                        <td class="p-2.5 text-center">
-                            <input type="text" value="${escapeHtml(m.time || '')}" onchange="updateSeason2026MatchField(${idx}, 'time', this.value.trim())" placeholder="02:14:35" class="w-24 text-center bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono rounded-lg px-2 py-1 outline-none focus:border-sky-400">
-                        </td>
-                        <td class="p-2.5 text-right font-racing text-base font-black text-amber-400 tabular-nums whitespace-nowrap">${pts} b.</td>
-                        <td class="p-2.5 text-[11px] font-mono text-slate-400 max-w-[260px] truncate" title="${escapeHtml(m.rawLine)}">${escapeHtml(m.rawLine)}</td>
-                    </tr>
-                `;
-            }).join('');
+            // Render Surname Hints panel for partial matches (e.g. initials "J. Novák" or different nickname)
+            if (hintsWrap && hintsList) {
+                if (season2026SurnameHints && season2026SurnameHints.length > 0) {
+                    hintsWrap.classList.remove('hidden');
+                    if (hintsTitle) {
+                        hintsTitle.textContent = `Možné další shody v PDF (${season2026SurnameHints.length}) — nalezeno příjmení z databáze (zkratka jména / přezdívka):`;
+                    }
+                    hintsList.innerHTML = season2026SurnameHints.slice(0, 15).map((h, idx) => `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#0b1120]/80 border border-amber-400/20 rounded-lg px-3 py-2 text-xs">
+                            <div class="min-w-0 space-y-0.5">
+                                <div class="font-bold text-white flex items-center gap-2 flex-wrap">
+                                    <span>${escapeHtml(h.rider.name)}${h.rider.birthYear ? ` (${h.rider.birthYear})` : ''}</span>
+                                    <span class="text-[10px] font-black text-amber-300 bg-amber-400/15 px-1.5 py-0.5 rounded">${h.rankDetected ? `${h.rank}. místo` : 'pořadí doplnit'}</span>
+                                    ${h.yearMatch ? '<span class="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded">Shodný ročník ✓</span>' : ''}
+                                </div>
+                                <div class="text-[11px] font-mono text-slate-400 truncate" title="${escapeHtml(h.rawLine)}">${escapeHtml(h.rawLine)}</div>
+                            </div>
+                            <button type="button" onclick="promoteSeason2026SurnameHint(${idx})" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] transition whitespace-nowrap">
+                                <i class="fa-solid fa-plus mr-1"></i> Přidat do tabulky
+                            </button>
+                        </div>
+                    `).join('');
+                } else {
+                    hintsWrap.classList.add('hidden');
+                    hintsList.innerHTML = '';
+                }
+            }
         }
 
         function updateSeason2026MatchField(idx, field, val) {
@@ -35809,8 +36324,11 @@ Pravidla:
             const pasteEl = document.getElementById('admin-lb2026-paste-text');
             if (pasteEl) pasteEl.value = '';
             season2026MatchDraft = [];
+            season2026SurnameHints = [];
             const wrap = document.getElementById('admin-lb2026-match-review-wrap');
             if (wrap) wrap.classList.add('hidden');
+            const hintsWrap = document.getElementById('admin-lb2026-surname-hints-wrap');
+            if (hintsWrap) hintsWrap.classList.add('hidden');
             const metaEl = document.getElementById('admin-lb2026-extract-meta');
             if (metaEl) metaEl.textContent = 'Připraveno ke skenování proti aktuální databázi e-bikerů.';
         }
