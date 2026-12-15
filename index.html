@@ -12070,6 +12070,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             return !!(r && r.showInLeaderboard !== false);
         }
 
+        function isRiderEligibleForToursLeaderboard(r) {
+            if (!isRiderActiveInLeaderboard(r)) return false;
+            const rt = (typeof getRiderType === 'function')
+                ? getRiderType(r)
+                : String((r && r.riderType) || 'ebiker').trim().toLowerCase();
+            return rt !== 'virtual';
+        }
+
         function formatHeroRiderStackedHtml(rider, countryFallback) {
             const nameVal = (rider && typeof rider === 'object') ? rider.name : rider;
             const countryVal = (rider && typeof rider === 'object') ? rider.country : countryFallback;
@@ -12107,7 +12115,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const searchQuery = normalizeImportText(searchEl ? searchEl.value : '');
             const ptsUnit = t('pts_unit');
             let statsObj = calculateRiderTotals();
-            let arr = Object.values(statsObj).filter(item => isRiderActiveInLeaderboard(item.rider));
+            let arr = Object.values(statsObj).filter(item => isRiderEligibleForToursLeaderboard(item.rider));
 
             if (catFilter !== 'all') {
                 arr = arr.filter(item => riderMatchesCategory(item.rider, catFilter));
@@ -12223,7 +12231,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     let manualRiderObj = null;
                     teams.forEach(tm => {
                         if (tm.brand === bItem.brand && tm.featuredRiderId) {
-                            let found = riders.find(r => r.id === tm.featuredRiderId && isRiderActiveInLeaderboard(r));
+                            let found = riders.find(r => r.id === tm.featuredRiderId && isRiderEligibleForToursLeaderboard(r));
                             if (found) manualRiderObj = found;
                         }
                     });
@@ -12332,6 +12340,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 tbody.appendChild(tr);
             }
             if (typeof renderHomeTop5Widget === 'function') renderHomeTop5Widget();
+            if (typeof renderHomeBrandMotorBattle === 'function') renderHomeBrandMotorBattle();
         }
 
         // ============================================================
@@ -13183,7 +13192,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
             for (let riderId in rRes) {
                 let r = riders.find(item => item.id === riderId);
-                if (r && riderMatchesCategory(r, catFilter)) {
+                if (r && (isVirtualRace || getRiderType(r) !== 'virtual') && riderMatchesCategory(r, catFilter)) {
                     let data = rRes[riderId];
                     if (isVirtualRace) {
                         const calc = calculateVirtualStagePoints(data);
@@ -13834,7 +13843,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const opt = document.createElement('option');
                 opt.value = r.id;
                 const hiddenTag = isRiderActiveInLeaderboard(r) ? '' : ' [Skrytý v žebříčku]';
-                opt.textContent = `${r.name} (${r.team || 'Indiv.'})${hiddenTag}`;
+                const virtualTag = getRiderType(r) === 'virtual' ? ' [Pouze virtuální — mimo Tours]' : '';
+                opt.textContent = `${r.name} (${r.team || 'Indiv.'})${virtualTag}${hiddenTag}`;
                 riderResSelect.appendChild(opt);
             });
 
@@ -13989,7 +13999,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const inactiveNote = (riderObj && !isRiderActiveInLeaderboard(riderObj))
                     ? " Jezdec je zatím v sekci Databáze jezdců neaktivní — pro zobrazení v Žebříčcích u něj zapněte aktivní tlačítko."
                     : "";
-                showModal("Úspěch", `Výsledek jezdce byl úspěšně uložen do Firebase!${inactiveNote}`);
+                const virtualNote = (riderObj && getRiderType(riderObj) === 'virtual')
+                    ? " Upozornění: jezdec má nastaven typ „Virtuální jezdec“, proto se v veřejném Žebříčku Tours nezobrazí (pro zobrazení v Tours mu nastavte typ „E-Biker“ nebo „E-Biker + Virtuální“)."
+                    : "";
+                showModal("Úspěch", `Výsledek jezdce byl úspěšně uložen do Firebase!${inactiveNote}${virtualNote}`);
             } else {
                 showModal("Chyba databáze Firebase", `Výsledek jezdce se neuložil (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
             }
@@ -14166,6 +14179,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const hiddenBadge = (row.rider && !isRiderActiveInLeaderboard(row.rider))
                     ? `<span class="text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700 px-1.5 py-0.5 rounded-md">Skrytý v žebříčku</span>`
                     : '';
+                const virtualOnlyBadge = (row.rider && getRiderType(row.rider) === 'virtual')
+                    ? `<span class="text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/40 px-1.5 py-0.5 rounded-md">Pouze virtuální (mimo Tours)</span>`
+                    : '';
                 const subMeta = row.rider
                     ? `${escapeHtml(row.rider.team || 'Individuální')} • ${escapeHtml(row.rider.ebike || '-')} (${escapeHtml(row.rider.motor || '-')})`
                     : 'Jezdec mimo databázi';
@@ -14175,7 +14191,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 tr.innerHTML = `
                     <td class="p-3 font-black ${row.finish > 0 ? 'text-amber-400' : 'text-slate-500'}">${row.finish > 0 ? row.finish + '.' : '—'}</td>
                     <td class="p-3">
-                        <div class="font-bold text-white flex items-center gap-2 flex-wrap">${flagHtml}<span>${riderName}</span>${hiddenBadge}</div>
+                        <div class="font-bold text-white flex items-center gap-2 flex-wrap">${flagHtml}<span>${riderName}</span>${virtualOnlyBadge}${hiddenBadge}</div>
                         <div class="text-[11px] text-slate-400">${subMeta}</div>
                     </td>
                     <td class="p-3 text-center font-bold text-slate-200 tabular-nums">${row.fPts} b.</td>
@@ -14787,8 +14803,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         }
 
         function getRiderType(r) {
-            if (r && (r.riderType === 'ebiker' || r.riderType === 'virtual' || r.riderType === 'both')) {
-                return r.riderType;
+            const raw = r && r.riderType ? String(r.riderType).trim().toLowerCase() : '';
+            if (raw === 'ebiker' || raw === 'virtual' || raw === 'both') {
+                return raw;
             }
             if (r && r.rouvyId && String(r.rouvyId).trim()) {
                 return 'both';
@@ -21279,7 +21296,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             } else {
                 const totals = (typeof calculateRiderTotals === 'function') ? calculateRiderTotals() : {};
                 activeRiders = (Array.isArray(riders) ? riders : [])
-                    .filter(r => isRiderActiveInLeaderboard(r))
+                    .filter(r => isRiderEligibleForToursLeaderboard(r))
                     .map(r => {
                         const st = totals[r.id] || {};
                         return { rider: r, pts: st.totalYellow || 0 };
@@ -27744,7 +27761,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             }
 
             const activeList = Object.values(statsObj)
-                .filter(item => typeof isRiderActiveInLeaderboard === 'function' ? isRiderActiveInLeaderboard(item.rider) : (item.rider && item.rider.showInLeaderboard !== false))
+                .filter(item => typeof isRiderEligibleForToursLeaderboard === 'function'
+                    ? isRiderEligibleForToursLeaderboard(item.rider)
+                    : (item.rider && item.rider.showInLeaderboard !== false && String(item.rider.riderType || '').trim().toLowerCase() !== 'virtual'))
                 .map(item => {
                     const rm = raceMetaByRider[item.rider.id] || { wins: 0, podiums: 0, races: 0, bestFinish: 0 };
                     return {
@@ -31386,7 +31405,7 @@ Pravidla:
             const vTotals = (vRes && vRes.stats) ? vRes.stats : {};
 
             const allToursRanked = (Array.isArray(riders) ? riders : [])
-                .filter(r => isRiderActiveInLeaderboard(r))
+                .filter(r => isRiderEligibleForToursLeaderboard(r))
                 .map(r => ({ id: r.id, pts: (toursTotals[r.id] || {}).totalYellow || 0 }))
                 .sort((a, b) => b.pts - a.pts);
             const toursRankIdx = allToursRanked.findIndex(x => x.id === riderId && x.pts > 0);
@@ -32044,7 +32063,7 @@ Pravidla:
                 } else {
                     const tr = calculateRiderTotals();
                     list = (Array.isArray(riders) ? riders : [])
-                        .filter(r => isRiderActiveInLeaderboard(r))
+                        .filter(r => isRiderEligibleForToursLeaderboard(r))
                         .map(r => ({ name: r.name, team: r.team || 'Jednotlivec', pts: (tr[r.id] || {}).totalYellow || 0 }))
                         .filter(x => x.pts > 0)
                         .sort((a, b) => b.pts - a.pts)
@@ -32132,9 +32151,10 @@ Pravidla:
                 const podium = Object.keys(map)
                     .map(rid => {
                         const riderObj = riders.find(x => x.id === rid);
+                        if (!riderObj || (!r.isVirtual && getRiderType(riderObj) === 'virtual')) return null;
                         const rec = map[rid];
                         const rank = Number(r.isVirtual ? rec.rank : rec.finish) || 999;
-                        return riderObj && rank >= 1 && rank <= 3 ? { rank, name: riderObj.name, team: riderObj.team || 'Jednotlivec', bike: riderObj.ebike || '' } : null;
+                        return rank >= 1 && rank <= 3 ? { rank, name: riderObj.name, team: riderObj.team || 'Jednotlivec', bike: riderObj.ebike || '' } : null;
                     })
                     .filter(Boolean)
                     .sort((a, b) => a.rank - b.rank)
@@ -32835,7 +32855,7 @@ Pravidla:
             }
 
             const totals = (typeof calculateRiderTotals === 'function') ? calculateRiderTotals() : {};
-            const activeList = (Array.isArray(riders) ? riders : []).filter(r => isRiderActiveInLeaderboard(r));
+            const activeList = (Array.isArray(riders) ? riders : []).filter(r => isRiderEligibleForToursLeaderboard(r));
 
             const brandMap = {};
             const motorMap = {};
@@ -33544,7 +33564,7 @@ Pravidla:
         function buildBrandMotorBattleSlideElement() {
             const smCfg = (typeof getNormalizedSponsorMonetizationConfig === 'function') ? getNormalizedSponsorMonetizationConfig() : { mediaKitSectionEnabled: true };
             const totals = (typeof calculateRiderTotals === 'function') ? calculateRiderTotals() : {};
-            const activeList = (Array.isArray(riders) ? riders : []).filter(r => isRiderActiveInLeaderboard(r));
+            const activeList = (Array.isArray(riders) ? riders : []).filter(r => isRiderEligibleForToursLeaderboard(r));
 
             const brandMap = {};
             const motorMap = {};
