@@ -11238,9 +11238,20 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             return range ? `${name} (${range})` : name;
         }
 
+        function isWomenCategoryObj(cat) {
+            if (!cat) return false;
+            const label = String(cat.name || '').trim() || String(cat.id || '').trim();
+            const norm = (typeof normalizeImportText === 'function')
+                ? normalizeImportText(label)
+                : label.toLowerCase();
+            return /(women|woman|zeny|zena|damen|frauen|kobiety|female|ladies|damy)/i.test(norm);
+        }
+
         function getCategoryByIdOrName(catId) {
             if (!catId) return null;
-            return ageCategories.find(c => c.id === catId || c.name === catId) || null;
+            return ageCategories.find(c => c.id === catId)
+                || ageCategories.find(c => c.name === catId)
+                || null;
         }
 
         function getCategoryLabelById(catId) {
@@ -11250,10 +11261,15 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
         function riderMatchesCategory(rider, catFilter) {
             if (!catFilter || catFilter === 'all') return true;
+            if (!rider) return false;
             const cat = ageCategories.find(c => c.id === catFilter);
             if (rider.category === catFilter) return true;
-            if (cat && rider.category === cat.name) return true;
+            // Only fall back to matching by category name if rider.category is NOT already an existing category ID
+            // (prevents collision when a renamed category keeps legacy id "Women" while another category has name "Women")
+            const riderCatMatchesExistingId = !!(rider.category && ageCategories.some(c => c.id === rider.category));
+            if (cat && !riderCatMatchesExistingId && rider.category === cat.name) return true;
             if (!rider.category && cat && rider.birthYear) {
+                if (isWomenCategoryObj(cat)) return false;
                 const age = 2027 - parseInt(rider.birthYear, 10);
                 const fromOk = cat.ageFrom === null || cat.ageFrom === undefined || cat.ageFrom === '' || age >= cat.ageFrom;
                 const toOk = cat.ageTo === null || cat.ageTo === undefined || cat.ageTo === '' || age <= cat.ageTo;
@@ -11346,7 +11362,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const age = 2027 - year;
             hintEl.textContent = `(věk v 2027: ${age} let)`;
 
+            // Keep women category if admin already chose it explicitly
+            const currentCatObj = ageCategories.find(c => c.id === catEl.value);
+            if (currentCatObj && isWomenCategoryObj(currentCatObj)) return;
+
             const matched = ageCategories.find(c => {
+                if (isWomenCategoryObj(c)) return false;
                 const fromOk = c.ageFrom === null || c.ageFrom === undefined || c.ageFrom === '' || age >= c.ageFrom;
                 const toOk = c.ageTo === null || c.ageTo === undefined || c.ageTo === '' || age <= c.ageTo;
                 return fromOk && toOk;
@@ -12766,7 +12787,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     let manualRiderObj = null;
                     teams.forEach(tm => {
                         if (tm.brand === bItem.brand && tm.featuredRiderId) {
-                            let found = riders.find(r => r.id === tm.featuredRiderId && isRiderEligibleForToursLeaderboard(r));
+                            let found = riders.find(r => r.id === tm.featuredRiderId && isRiderEligibleForToursLeaderboard(r) && riderMatchesCategory(r, catFilter));
                             if (found) manualRiderObj = found;
                         }
                     });
@@ -16035,15 +16056,15 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         function resolveCategoryFromImport(rawCat, birthYear) {
             const catText = String(rawCat ?? '').trim();
             if (catText) {
-                const direct = getCategoryByIdOrName(catText);
-                if (direct) return direct.id;
+                const byExactName = ageCategories.find(c => c.name === catText);
+                if (byExactName) return byExactName.id;
                 const norm = normalizeImportText(catText);
-                const byNorm = ageCategories.find(c =>
-                    normalizeImportText(c.id) === norm || normalizeImportText(c.name) === norm
-                );
-                if (byNorm) return byNorm.id;
+                const byNormName = ageCategories.find(c => normalizeImportText(c.name) === norm);
+                if (byNormName) return byNormName.id;
+                const byExactId = ageCategories.find(c => c.id === catText || normalizeImportText(c.id) === norm);
+                if (byExactId) return byExactId.id;
                 if (['zeny', 'zena', 'women', 'woman', 'female', 'f', 'w', 'damy'].includes(norm)) {
-                    const womenCat = ageCategories.find(c => /women|zen|damen|kobiety/i.test(normalizeImportText(c.name || c.id)));
+                    const womenCat = ageCategories.find(c => isWomenCategoryObj(c));
                     if (womenCat) return womenCat.id;
                 }
                 if (norm.includes('grandmaster')) {
