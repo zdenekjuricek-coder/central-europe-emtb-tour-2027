@@ -60,6 +60,7 @@
     <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     
     <!-- Firebase SDKs (Modular) & Auth Binding -->
     <script type="module">
@@ -572,6 +573,10 @@
                             <span class="w-2 h-2 rounded-full bg-[#38BDF8] shrink-0"></span>
                             <span data-i18n="sub_virtual_leaderboards">Žebříčky (Virtual)</span>
                         </button>
+                        <button type="button" id="nav-dd-lb2026" onclick="navigateProSection('leaderboard_2026')" class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-200 hover:bg-white/[0.06] hover:text-amber-300 flex items-center gap-2.5 transition">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                            <span data-i18n="sub_lb_2026">Žebříček 2026 (Úspěchy)</span>
+                        </button>
                         <div class="my-1 border-t border-white/[0.08]"></div>
                         <button type="button" id="nav-dd-results" onclick="navigateProSection('race_results')" class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-slate-200 hover:bg-white/[0.06] hover:text-white flex items-center gap-2.5 transition">
                             <i class="fa-solid fa-list-check text-[11px] text-[#94A3B8] w-3 text-center"></i>
@@ -680,6 +685,9 @@
             </button>
             <button type="button" id="mnav-virtual_leaderboards" onclick="navigateProSection('virtual_leaderboards')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/[0.06] flex items-center gap-3 transition">
                 <i class="fa-solid fa-vr-cardboard w-4 text-center text-[#38BDF8]"></i> <span data-i18n="sub_virtual_leaderboards">Žebříčky (Virtual)</span>
+            </button>
+            <button type="button" id="mnav-leaderboard_2026" onclick="navigateProSection('leaderboard_2026')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/[0.06] flex items-center gap-3 transition">
+                <i class="fa-solid fa-medal w-4 text-center text-amber-400"></i> <span data-i18n="sub_lb_2026">Žebříček 2026 (Úspěchy)</span>
             </button>
             <button type="button" id="mnav-race_results" onclick="navigateProSection('race_results')" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/[0.06] flex items-center gap-3 transition">
                 <i class="fa-solid fa-list-check w-4 text-center text-[#94A3B8]"></i> <span data-i18n="sub_race_results">Výsledky dle závodů</span>
@@ -1359,6 +1367,9 @@
                             <button type="button" onclick="switchPublicSubTab('virtual_leaderboards')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-[#38BDF8] transition whitespace-nowrap inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-vr-cardboard text-[11px] text-[#38BDF8]"></i> <span>VIRTUAL</span> <span class="hidden sm:inline opacity-75">(ROUVY)</span>
                             </button>
+                            <button type="button" id="seg-btn-lb2026-from-tours" onclick="switchPublicSubTab('leaderboard_2026')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-amber-300 transition whitespace-nowrap inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-medal text-[11px] text-amber-400"></i> <span>2026</span>
+                            </button>
                         </div>
                         <button type="button" onclick="switchPublicSubTab('race_results')" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-[#12161F] hover:bg-[#171C28] text-slate-300 hover:text-white border border-white/10 transition whitespace-nowrap inline-flex items-center gap-1.5">
                             <i class="fa-solid fa-list-check text-[#94A3B8]"></i> <span data-i18n="sub_race_results">Výsledky dle závodů</span>
@@ -1519,6 +1530,9 @@
                             <button type="button" onclick="switchPublicSubTab('virtual_leaderboards')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-[#38BDF8] text-[#090C10] transition whitespace-nowrap inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-vr-cardboard text-[11px]"></i> <span>VIRTUAL</span> <span class="hidden sm:inline font-bold opacity-80">(ROUVY)</span>
                             </button>
+                            <button type="button" id="seg-btn-lb2026-from-virtual" onclick="switchPublicSubTab('leaderboard_2026')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-amber-300 transition whitespace-nowrap inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-medal text-[11px] text-amber-400"></i> <span>2026</span>
+                            </button>
                         </div>
                         <span id="virtual-series-rounds-badge" class="text-[11px] font-extrabold text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/25 px-3 py-2 rounded-xl whitespace-nowrap">ROUVY Série • 0 kol</span>
                     </div>
@@ -1646,6 +1660,114 @@
                                 <tr id="virtual-table-header-row" class="bg-[#0D1118] text-[#64748B] uppercase text-[11px] font-extrabold tracking-wider border-b border-white/[0.08]"></tr>
                             </thead>
                             <tbody id="virtual-public-table-body" class="divide-y divide-white/[0.06]"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBVIEW: ŽEBŘÍČEK 2026 (HISTORICKÉ ÚSPĚCHY E-BIKERŮ) -->
+            <div id="subview-leaderboard-2026" class="hidden space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Season 2026 Archive • e-MTB Marathon Achievements</span>
+                        <h2 class="font-racing text-2xl sm:text-4xl font-black uppercase tracking-wide text-white leading-none mt-0.5" data-i18n="lb2026_title">Žebříček 2026 — Úspěchy e-bikerů</h2>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <div class="inline-flex items-center bg-[#12161F] border border-white/10 p-1 rounded-xl">
+                            <button type="button" onclick="switchPublicSubTab('leaderboards')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-[#FACC15] transition whitespace-nowrap inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-trophy text-[11px] text-[#FACC15]"></i> <span>TOURS</span> <span class="hidden sm:inline opacity-75" data-i18n="lb_tours_real_paren">(Reálné)</span>
+                            </button>
+                            <button type="button" onclick="switchPublicSubTab('virtual_leaderboards')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-[#38BDF8] transition whitespace-nowrap inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-vr-cardboard text-[11px] text-[#38BDF8]"></i> <span>VIRTUAL</span> <span class="hidden sm:inline opacity-75">(ROUVY)</span>
+                            </button>
+                            <button type="button" onclick="switchPublicSubTab('leaderboard_2026')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-amber-400 text-[#090C10] transition whitespace-nowrap inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-medal text-[11px]"></i> <span>2026</span>
+                            </button>
+                        </div>
+                        <span id="lb2026-races-count-badge" class="text-[11px] font-extrabold text-amber-300 bg-amber-400/10 border border-amber-400/25 px-3 py-2 rounded-xl whitespace-nowrap">Sezóna 2026 • 0 závodů</span>
+                    </div>
+                </div>
+
+                <!-- 3 Hero Cards 2026 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 items-stretch">
+                    <div class="pro-card border-t-2 border-t-[#FACC15] p-4 sm:p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]" data-i18n="lb2026_card_leader">Lídr Žebříčku 2026</span>
+                                <i class="fa-solid fa-crown text-[#FACC15] text-lg"></i>
+                            </div>
+                            <div id="lb2026-hero-leader-name" class="min-h-[38px] flex items-center gap-2 text-white">--</div>
+                            <div id="lb2026-hero-leader-sub" class="text-[11px] text-[#94A3B8] font-medium truncate mt-1">--</div>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-white/[0.08] flex justify-between items-baseline">
+                            <span class="text-[10px] text-[#64748B] uppercase font-bold tracking-wider" data-i18n="lb2026_card_pts">Body 2026</span>
+                            <span id="lb2026-hero-leader-pts" class="font-racing text-2xl font-black text-[#FACC15] tabular-nums">0 b.</span>
+                        </div>
+                    </div>
+
+                    <div class="pro-card border-t-2 border-t-[#22C55E] p-4 sm:p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#22C55E]" data-i18n="lb2026_card_wins">Nejvíce vítězství 2026</span>
+                                <i class="fa-solid fa-trophy text-[#22C55E] text-lg"></i>
+                            </div>
+                            <div id="lb2026-hero-wins-name" class="min-h-[38px] flex items-center gap-2 text-white">--</div>
+                            <div id="lb2026-hero-wins-sub" class="text-[11px] text-[#94A3B8] font-medium truncate mt-1">--</div>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-white/[0.08] flex justify-between items-baseline">
+                            <span class="text-[10px] text-[#64748B] uppercase font-bold tracking-wider" data-i18n="lb2026_card_wins_lbl">Vítězství</span>
+                            <span id="lb2026-hero-wins-val" class="font-racing text-2xl font-black text-[#22C55E] tabular-nums">0×</span>
+                        </div>
+                    </div>
+
+                    <div class="pro-card border-t-2 border-t-[#38BDF8] p-4 sm:p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]" data-i18n="lb2026_card_podiums">Nejvíce pódií 2026</span>
+                                <i class="fa-solid fa-medal text-[#38BDF8] text-lg"></i>
+                            </div>
+                            <div id="lb2026-hero-podiums-name" class="min-h-[38px] flex items-center gap-2 text-white">--</div>
+                            <div id="lb2026-hero-podiums-sub" class="text-[11px] text-[#94A3B8] font-medium truncate mt-1">--</div>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-white/[0.08] flex justify-between items-baseline">
+                            <span class="text-[10px] text-[#64748B] uppercase font-bold tracking-wider" data-i18n="lb2026_card_podiums_lbl">Pódia (TOP 3)</span>
+                            <span id="lb2026-hero-podiums-val" class="font-racing text-2xl font-black text-[#38BDF8] tabular-nums">0×</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scoring Summary Strip -->
+                <div id="lb2026-scoring-summary-bar" class="pro-panel px-4 py-3 border-l-4 border-l-[#FACC15] flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]"></div>
+
+                <!-- Filters & Standings Table -->
+                <div class="pro-panel p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-wrap">
+                            <div class="flex items-center gap-2">
+                                <label for="lb2026-race-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap" data-i18n="lb2026_filter_race">Závod 2026:</label>
+                                <select id="lb2026-race-filter" onchange="renderPublicLeaderboard2026()" class="pro-input flex-1 sm:w-56 rounded-lg px-3 py-2 text-xs font-bold">
+                                    <option value="all">Celkový žebříček 2026</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label for="lb2026-category-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap" data-i18n="filter_cat">Kategorie:</label>
+                                <select id="lb2026-category-filter" onchange="renderPublicLeaderboard2026()" class="pro-input flex-1 sm:w-44 rounded-lg px-3 py-2 text-xs font-bold">
+                                    <option value="all">Všechny kategorie</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="relative w-full lg:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B] text-xs pointer-events-none"></i>
+                            <input type="text" id="lb2026-search" oninput="renderPublicLeaderboard2026()" class="pro-input w-full rounded-lg pl-8 pr-3 py-2 text-xs font-semibold" placeholder="Hledat e-bikera, tým, kolo…">
+                        </div>
+                    </div>
+
+                    <div class="responsive-table-wrap rounded-xl border border-white/[0.08] bg-[#12161F]">
+                        <table class="responsive-data-table w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr id="lb2026-table-header-row" class="bg-[#0D1118] text-[#64748B] uppercase text-[11px] font-extrabold tracking-wider border-b border-white/[0.08]"></tr>
+                            </thead>
+                            <tbody id="lb2026-table-body" class="divide-y divide-white/[0.06]"></tbody>
                         </table>
                     </div>
                 </div>
@@ -2219,6 +2341,9 @@
                     </button>
                     <button onclick="switchAdminSubTab('virtual-lb')" id="admin-sub-btn-virtual-lb" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
                         <i class="fa-solid fa-vr-cardboard"></i> <span data-i18n="admin_tab_virtual_lb">Žebříček Virtuální</span>
+                    </button>
+                    <button onclick="switchAdminSubTab('lb-2026')" id="admin-sub-btn-lb-2026" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-medal text-amber-400"></i> <span>Žebříček 2026</span>
                     </button>
                     <button onclick="switchAdminSubTab('skills')" id="admin-sub-btn-skills" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
                         <i class="fa-solid fa-sliders"></i> <span data-i18n="admin_tab_skills">Nastavení skillů</span>
@@ -6418,6 +6543,342 @@
                         <div id="admin-emtb-list" class="space-y-3"></div>
                     </div>
                 </div>
+
+                <!-- Admin Sub-Content: Žebříček 2026 (PDF/Excel Import + Bodovací systém 2026) -->
+                <div id="admin-sub-lb-2026" class="admin-sub-content hidden bg-[#111827] p-5 sm:p-7 rounded-3xl shadow-2xl border border-slate-800 space-y-6">
+                    <!-- Header + Public Toggle + Export -->
+                    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-base sm:text-xl font-black text-white">
+                                    <i class="fa-solid fa-medal mr-2 text-amber-400"></i>Žebříček 2026 &amp; PDF/Excel Importér úspěchů
+                                </h3>
+                                <span id="admin-lb2026-public-badge" class="text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Aktivní pro diváky</span>
+                            </div>
+                            <p class="text-xs text-slate-400 max-w-3xl">
+                                Nahrajte výsledkové <strong>PDF, Excel (.xlsx/.xls) nebo CSV</strong> z e-MTB závodů roku 2026. Importér automaticky projde vaši <strong>aktuální databázi e-bikerů</strong> (včetně prohozeného Příjmení Jméno, bez diakritiky a ověření ročníku/týmu), spočítá body dle bodovacího systému 2026 a propíše úspěchy do <strong>Žebříčku 2026</strong> i přímo do <strong>karet a detailů jednotlivých jezdců</strong>.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" id="btn-toggle-lb2026-enabled" onclick="toggleSeason2026PublicEnabled()" class="px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition inline-flex items-center gap-2 whitespace-nowrap">
+                                <i class="fa-solid fa-eye-slash"></i> Skrýt pro diváky
+                            </button>
+                            <button type="button" onclick="exportSeason2026ToExcel()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition inline-flex items-center gap-2 whitespace-nowrap">
+                                <i class="fa-solid fa-file-excel"></i> Export Žebříčku 2026 (.xlsx)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KPI Summary Cards -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-3.5">
+                            <div class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Závodů 2026</div>
+                            <div id="admin-lb2026-kpi-races" class="font-racing text-2xl font-black text-amber-400 tabular-nums mt-0.5">0</div>
+                        </div>
+                        <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-3.5">
+                            <div class="text-[10px] uppercase font-bold tracking-wider text-slate-400">E-bikerů v databázi</div>
+                            <div id="admin-lb2026-kpi-db-ebikers" class="font-racing text-2xl font-black text-sky-400 tabular-nums mt-0.5">0</div>
+                        </div>
+                        <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-3.5">
+                            <div class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Ohodnocených e-bikerů 2026</div>
+                            <div id="admin-lb2026-kpi-ranked" class="font-racing text-2xl font-black text-emerald-400 tabular-nums mt-0.5">0</div>
+                        </div>
+                        <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-3.5">
+                            <div class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Celkem uložených výsledků</div>
+                            <div id="admin-lb2026-kpi-entries" class="font-racing text-2xl font-black text-white tabular-nums mt-0.5">0</div>
+                        </div>
+                    </div>
+
+                    <!-- 1) BODOVACÍ SYSTÉM ŽEBŘÍČEK 2026 -->
+                    <div class="bg-[#0b1120] border border-amber-400/30 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-sm font-black uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-calculator"></i> 1. Bodovací systém Žebříček 2026
+                                </h4>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Nastavte body za pořadí, bonusy za pódium/dokončení a váhu závodů. Změna okamžitě přepočítá celý Žebříček 2026 i karty jezdců.</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="applySeason2026ScoringPreset('tour2027')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 text-[11px] font-bold transition whitespace-nowrap">
+                                    Preset: Tour 2027 (100-90-80…)
+                                </button>
+                                <button type="button" onclick="applySeason2026ScoringPreset('f1_top10')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/30 text-[11px] font-bold transition whitespace-nowrap">
+                                    Preset: TOP 10 (50-40-35…)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                            <div>
+                                <label for="lb2026-cfg-max-races" class="block text-[11px] font-bold text-slate-300 mb-1">Počet započítávaných závodů</label>
+                                <select id="lb2026-cfg-max-races" class="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2.5 outline-none focus:border-amber-400">
+                                    <option value="0">Všechny odjeté závody 2026</option>
+                                    <option value="5">TOP 5 nejlepších výsledků</option>
+                                    <option value="7" selected>TOP 7 nejlepších výsledků</option>
+                                    <option value="10">TOP 10 nejlepších výsledků</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="lb2026-cfg-finish-bonus" class="block text-[11px] font-bold text-slate-300 mb-1">Bonus za dokončení závodu</label>
+                                <input type="number" id="lb2026-cfg-finish-bonus" min="0" max="100" value="5" class="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2.5 outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label for="lb2026-cfg-podium1" class="block text-[11px] font-bold text-amber-300 mb-1">Bonus 1. místo 🥇</label>
+                                <input type="number" id="lb2026-cfg-podium1" min="0" max="100" value="15" class="w-full bg-slate-900 border border-slate-700 text-amber-300 text-xs font-bold rounded-xl px-3 py-2.5 outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label for="lb2026-cfg-podium2" class="block text-[11px] font-bold text-slate-300 mb-1">Bonus 2. místo 🥈</label>
+                                <input type="number" id="lb2026-cfg-podium2" min="0" max="100" value="10" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs font-bold rounded-xl px-3 py-2.5 outline-none focus:border-amber-400">
+                            </div>
+                            <div>
+                                <label for="lb2026-cfg-podium3" class="block text-[11px] font-bold text-orange-300 mb-1">Bonus 3. místo 🥉</label>
+                                <input type="number" id="lb2026-cfg-podium3" min="0" max="100" value="5" class="w-full bg-slate-900 border border-slate-700 text-orange-300 text-xs font-bold rounded-xl px-3 py-2.5 outline-none focus:border-amber-400">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+                            <div class="lg:col-span-8">
+                                <label for="lb2026-cfg-points-table" class="block text-[11px] font-bold text-slate-300 mb-1">Bodová tabulka za pořadí v cíli (1., 2., 3. místo… odděleno čárkou)</label>
+                                <input type="text" id="lb2026-cfg-points-table" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono rounded-xl px-3 py-2.5 outline-none focus:border-amber-400" value="100, 90, 80, 70, 60, 50, 45, 40, 36, 32, 29, 26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 7, 6, 5, 4, 3, 2, 1">
+                            </div>
+                            <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center justify-between gap-2.5">
+                                <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-300">
+                                    <input type="checkbox" id="lb2026-cfg-use-weight" checked class="w-4 h-4 rounded accent-amber-400">
+                                    <span>Násobit koeficientem závodu (×1.0 / ×1.25 / ×1.5)</span>
+                                </label>
+                                <button type="button" onclick="saveSeason2026ScoringConfig()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider transition whitespace-nowrap shrink-0 shadow">
+                                    <i class="fa-solid fa-floppy-disk mr-1"></i> Uložit bodování
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2) SPRÁVA ZÁVODŮ 2026 -->
+                    <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-sm font-black uppercase tracking-wider text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-flag-checkered text-amber-400"></i> 2. Závody sezóny 2026
+                                </h4>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Přidejte závod z roku 2026 (nebo jedním kliknutím vytvořte šablony z vašeho kalendáře) a pak jej vyberte pro import PDF/Excel.</p>
+                            </div>
+                            <button type="button" onclick="seedSeason2026RacesFromCalendar()" class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Načíst šablony závodů z Kalendáře (2026)
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                            <div class="md:col-span-4">
+                                <label for="lb2026-new-race-name" class="block text-[11px] font-bold text-slate-300 mb-1">Název závodu 2026 *</label>
+                                <input type="text" id="lb2026-new-race-name" placeholder="např. Bikemaraton Drásal 2026" class="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2.5 outline-none focus:border-amber-400">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="lb2026-new-race-date" class="block text-[11px] font-bold text-slate-300 mb-1">Datum závodu</label>
+                                <input type="date" id="lb2026-new-race-date" value="2026-06-20" class="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2.5 outline-none focus:border-amber-400">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="lb2026-new-race-country" class="block text-[11px] font-bold text-slate-300 mb-1">Země</label>
+                                <select id="lb2026-new-race-country" class="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2.5 outline-none focus:border-amber-400">
+                                    <option value="CZ">🇨🇿 CZ</option>
+                                    <option value="SK">🇸🇰 SK</option>
+                                    <option value="PL">🇵🇱 PL</option>
+                                    <option value="DE">🇩🇪 DE</option>
+                                    <option value="AT">🇦🇹 AT</option>
+                                    <option value="HU">🇭🇺 HU</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="lb2026-new-race-weight" class="block text-[11px] font-bold text-slate-300 mb-1">Koeficient / Typ</label>
+                                <select id="lb2026-new-race-weight" class="w-full bg-slate-900 border border-slate-700 text-amber-300 text-xs font-bold rounded-xl px-3 py-2.5 outline-none focus:border-amber-400">
+                                    <option value="1">Klasika (×1.0)</option>
+                                    <option value="1.25">Monument (×1.25)</option>
+                                    <option value="1.5">Královská (×1.5)</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="button" onclick="addSeason2026Race()" class="w-full px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-plus"></i> Přidat závod
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="admin-lb2026-races-chips" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <!-- 3) PDF / EXCEL / CSV / TEXT IMPORTÉR -->
+                    <div class="bg-[#0b1120] border border-sky-500/35 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                            <div>
+                                <h4 class="text-sm font-black uppercase tracking-wider text-sky-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-file-pdf text-red-400"></i> 3. PDF / Excel / CSV Importér &amp; Automatické párování e-bikerů z databáze
+                                </h4>
+                                <p class="text-[11px] text-slate-400 mt-0.5">
+                                    Vyberte cílový závod 2026 a nahrajte PDF/Excel/CSV z časomíry (Sportsoft, Datasport, Onlinesystem, Vos-tpk, RaceResult…). Systém vyhledá všechny vaše e-bikery v databázi (zvládne i prohozené Příjmení Jméno a ověří ročník/tým).
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <label for="admin-lb2026-active-race-select" class="text-[11px] font-bold text-slate-400 whitespace-nowrap">Cílový závod:</label>
+                                <select id="admin-lb2026-active-race-select" onchange="onAdminSeason2026RaceSelectChange()" class="bg-slate-900 border border-amber-400/50 text-amber-300 text-xs font-black rounded-xl px-3 py-2 outline-none min-w-[230px]"></select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                            <!-- Left: File Upload Dropzone -->
+                            <div class="lg:col-span-6 space-y-3">
+                                <label for="admin-lb2026-import-file" class="flex flex-col items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed border-sky-500/40 hover:border-amber-400/70 bg-slate-900/70 hover:bg-slate-900 transition cursor-pointer text-center">
+                                    <div class="flex items-center gap-3 text-2xl">
+                                        <i class="fa-solid fa-file-pdf text-red-400"></i>
+                                        <i class="fa-solid fa-file-excel text-emerald-400"></i>
+                                        <i class="fa-solid fa-file-csv text-sky-400"></i>
+                                    </div>
+                                    <div class="text-xs font-black text-white">Klikněte pro nahrání PDF / Excel (.xlsx, .xls) / CSV výsledků</div>
+                                    <div id="admin-lb2026-file-status" class="text-[11px] text-slate-400">Zpracování probíhá lokálně v prohlížeči (pdf.js + SheetJS) • Podpora více stran PDF</div>
+                                    <input type="file" id="admin-lb2026-import-file" accept=".pdf,.xlsx,.xls,.csv,.txt" onchange="handleSeason2026FileUpload(event)" class="hidden">
+                                </label>
+
+                                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" id="admin-lb2026-only-ebikers" checked class="w-4 h-4 rounded accent-amber-400">
+                                        <span class="font-semibold">Párovat jen e-bikery z DB (E-Biker + Obojí)</span>
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" id="admin-lb2026-ebike-keyword-only" class="w-4 h-4 rounded accent-sky-400">
+                                        <span class="font-semibold">Filtrovat jen řádky obsahující „e-bike / elektro“</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Right: Paste Text / Raw Extracted Preview -->
+                            <div class="lg:col-span-6 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="admin-lb2026-paste-text" class="text-[11px] font-bold text-slate-300">Nebo vložte / upravte extrahovaný text z PDF / webu časomíry:</label>
+                                    <button type="button" onclick="clearSeason2026ImportDraft()" class="text-[11px] text-slate-400 hover:text-red-300 font-bold">Vyčistit</button>
+                                </div>
+                                <textarea id="admin-lb2026-paste-text" rows="5" placeholder="Příklad řádků z PDF / výsledkovky:&#10;1.  Kovář Lukáš  1988  eMTB Vamos Rápido  02:14:35&#10;2.  Varga Martin  1985  Tatry e-Bike Squad  02:16:12" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-[11px] font-mono rounded-xl p-3 outline-none focus:border-sky-400"></textarea>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span id="admin-lb2026-extract-meta" class="text-[11px] text-slate-400">Připraveno ke skenování proti aktuální databázi e-bikerů.</span>
+                                    <button type="button" onclick="parseSeason2026TextAndMatch()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-1.5 shadow">
+                                        <i class="fa-solid fa-magnifying-glass"></i> Spárovat e-bikery z databáze
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Matched Candidates Verification Table -->
+                        <div id="admin-lb2026-match-review-wrap" class="hidden space-y-3 pt-3 border-t border-slate-800">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="space-y-0.5">
+                                    <h5 class="text-xs font-black uppercase tracking-wider text-emerald-300 flex items-center gap-2">
+                                        <i class="fa-solid fa-check-double"></i> Nalezené shody e-bikerů z databáze — zkontrolujte před uložením
+                                    </h5>
+                                    <p id="admin-lb2026-match-summary" class="text-[11px] text-slate-400"></p>
+                                </div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <button type="button" onclick="toggleAllSeason2026Matches(true)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold">Označit vše</button>
+                                    <button type="button" onclick="toggleAllSeason2026Matches(false)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-[11px] font-bold">Odznačit</button>
+                                    <button type="button" onclick="commitSeason2026MatchedResults()" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-1.5 shadow">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i> Uložit vybrané do Žebříčku 2026 &amp; karet jezdců
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto rounded-xl border border-slate-800">
+                                <table class="w-full text-left text-xs border-collapse">
+                                    <thead class="bg-slate-900 text-[10px] uppercase tracking-wider text-slate-400">
+                                        <tr>
+                                            <th class="p-2.5 text-center w-10">✓</th>
+                                            <th class="p-2.5">E-biker v databázi</th>
+                                            <th class="p-2.5">Spolehlivost shody</th>
+                                            <th class="p-2.5 w-24 text-center">Pořadí</th>
+                                            <th class="p-2.5 w-28 text-center">Čas</th>
+                                            <th class="p-2.5 w-24 text-right">Body 2026</th>
+                                            <th class="p-2.5">Řádek z PDF/Excel</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-lb2026-match-tbody" class="divide-y divide-slate-800/80 bg-[#0d1424]"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4) RUČNÍ ZÁPIS & ULOŽENÉ VÝSLEDKY VYBRANÉHO ZÁVODU 2026 -->
+                    <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h4 class="text-sm font-black uppercase tracking-wider text-white flex items-center gap-2">
+                                <i class="fa-solid fa-pen-to-square text-amber-400"></i> 4. Uložené výsledky vybraného závodu 2026 &amp; ruční přidání
+                            </h4>
+                            <button type="button" onclick="clearSelectedSeason2026RaceResults()" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 text-[11px] font-bold transition">
+                                <i class="fa-solid fa-trash mr-1"></i> Vymazat výsledky tohoto závodu
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
+                            <div class="md:col-span-4">
+                                <label for="admin-lb2026-manual-rider" class="block text-[11px] font-bold text-slate-300 mb-1">E-biker z databáze</label>
+                                <select id="admin-lb2026-manual-rider" class="w-full bg-slate-950 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2 outline-none focus:border-amber-400"></select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="admin-lb2026-manual-rank" class="block text-[11px] font-bold text-slate-300 mb-1">Pořadí *</label>
+                                <input type="number" id="admin-lb2026-manual-rank" min="1" max="999" value="1" class="w-full bg-slate-950 border border-slate-700 text-amber-300 text-xs font-black rounded-xl px-3 py-2 outline-none focus:border-amber-400">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="admin-lb2026-manual-time" class="block text-[11px] font-bold text-slate-300 mb-1">Čas (volitelně)</label>
+                                <input type="text" id="admin-lb2026-manual-time" placeholder="02:14:35" class="w-full bg-slate-950 border border-slate-700 text-white text-xs font-mono rounded-xl px-3 py-2 outline-none focus:border-amber-400">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="admin-lb2026-manual-cat" class="block text-[11px] font-bold text-slate-300 mb-1">Kategorie / Poznámka</label>
+                                <input type="text" id="admin-lb2026-manual-cat" placeholder="E-BIKE" class="w-full bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 outline-none focus:border-amber-400">
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="button" onclick="saveManualSeason2026Result()" class="w-full px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> Zapsat
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border border-slate-800">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead class="bg-slate-900 text-[10px] uppercase tracking-wider text-slate-400">
+                                    <tr>
+                                        <th class="p-2.5 w-16">Pořadí</th>
+                                        <th class="p-2.5">E-biker</th>
+                                        <th class="p-2.5">Tým / E-Bike</th>
+                                        <th class="p-2.5 text-center">Čas</th>
+                                        <th class="p-2.5">Kategorie</th>
+                                        <th class="p-2.5 text-right">Body 2026</th>
+                                        <th class="p-2.5 text-right w-20">Akce</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-lb2026-race-results-tbody" class="divide-y divide-slate-800/80"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 5) ŽIVÝ NÁHLED CELKOVÉHO ŽEBŘÍČKU 2026 -->
+                    <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h4 class="text-sm font-black uppercase tracking-wider text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-ranking-star"></i> 5. Aktuální Žebříček 2026 (přiřazeno do karet jezdců)
+                            </h4>
+                            <span class="text-[11px] text-slate-400">Úspěchy níže se automaticky zobrazují divákům v sekci Žebříček 2026, Týmy &amp; Jezdci a v Detailu jezdce.</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-xl border border-slate-800">
+                            <table class="w-full text-left text-xs border-collapse">
+                                <thead class="bg-slate-900 text-[10px] uppercase tracking-wider text-slate-400">
+                                    <tr>
+                                        <th class="p-2.5 w-14">Poř.</th>
+                                        <th class="p-2.5">E-biker</th>
+                                        <th class="p-2.5">Tým &amp; E-Bike</th>
+                                        <th class="p-2.5 text-center">Starty</th>
+                                        <th class="p-2.5 text-center">🥇 / 🥈 / 🥉</th>
+                                        <th class="p-2.5 text-center">Nejlepší</th>
+                                        <th class="p-2.5 text-right">Body 2026</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-lb2026-standings-tbody" class="divide-y divide-slate-800/80"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -9956,7 +10417,7 @@
             closeLeaderboardsNavDropdown();
             closeMainMenuDropdown();
             closeMobileNavDrawer();
-            const publicSubs = ['news', 'leaderboards', 'virtual_leaderboards', 'race_results', 'calendar', 'teams'];
+            const publicSubs = ['news', 'leaderboards', 'virtual_leaderboards', 'leaderboard_2026', 'race_results', 'calendar', 'teams'];
             if (publicSubs.includes(target)) {
                 currentPublicSubTab = target;
                 switchMainTab('public');
@@ -9979,7 +10440,7 @@
         function updateActiveProNavUI() {
             const navMap = {
                 'nav-link-news': currentMainTab === 'public' && currentPublicSubTab === 'news',
-                'nav-link-leaderboards': currentMainTab === 'public' && (currentPublicSubTab === 'leaderboards' || currentPublicSubTab === 'virtual_leaderboards' || currentPublicSubTab === 'race_results'),
+                'nav-link-leaderboards': currentMainTab === 'public' && (currentPublicSubTab === 'leaderboards' || currentPublicSubTab === 'virtual_leaderboards' || currentPublicSubTab === 'leaderboard_2026' || currentPublicSubTab === 'race_results'),
                 'nav-link-calendar': currentMainTab === 'public' && currentPublicSubTab === 'calendar',
                 'nav-link-teams': currentMainTab === 'public' && currentPublicSubTab === 'teams',
                 'nav-link-emtb': currentMainTab === 'emtb',
@@ -9997,6 +10458,12 @@
             if (deskPartners) deskPartners.classList.toggle('hidden', !isPartnersOn);
             if (mobPartners) mobPartners.classList.toggle('hidden', !isPartnersOn);
 
+            const isLb2026On = (typeof getNormalizedSeason2026Data === 'function') ? !!getNormalizedSeason2026Data().enabled : true;
+            ['nav-dd-lb2026', 'mnav-leaderboard_2026', 'seg-btn-lb2026-from-tours', 'seg-btn-lb2026-from-virtual'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', !isLb2026On);
+            });
+
             // Registration CTA active ring
             const regBtn = document.getElementById('nav-btn-registration');
             if (regBtn) {
@@ -10009,6 +10476,7 @@
                 'mnav-news': currentMainTab === 'public' && currentPublicSubTab === 'news',
                 'mnav-leaderboards': currentMainTab === 'public' && currentPublicSubTab === 'leaderboards',
                 'mnav-virtual_leaderboards': currentMainTab === 'public' && currentPublicSubTab === 'virtual_leaderboards',
+                'mnav-leaderboard_2026': currentMainTab === 'public' && currentPublicSubTab === 'leaderboard_2026',
                 'mnav-race_results': currentMainTab === 'public' && currentPublicSubTab === 'race_results',
                 'mnav-calendar': currentMainTab === 'public' && currentPublicSubTab === 'calendar',
                 'mnav-teams': currentMainTab === 'public' && currentPublicSubTab === 'teams',
@@ -10113,6 +10581,7 @@
             if (typeof populateCategorySelects === 'function') populateCategorySelects();
             if (typeof renderPublicLeaderboards === 'function') renderPublicLeaderboards();
             if (typeof renderPublicVirtualLeaderboards === 'function') renderPublicVirtualLeaderboards();
+            if (typeof renderPublicLeaderboard2026 === 'function') renderPublicLeaderboard2026();
             if (typeof renderPublicRaceResults === 'function') renderPublicRaceResults();
             if (typeof renderCalendar === 'function') renderCalendar();
             if (typeof renderHomeHeroNextRace === 'function') renderHomeHeroNextRace();
@@ -10429,6 +10898,22 @@
 
         let raceResults = {};
         let virtualRaceResults = {};
+        const defaultSeason2026Data = {
+            enabled: true,
+            scoring: {
+                preset: 'tour2027',
+                pointsTable: [100, 90, 80, 70, 60, 50, 45, 40, 36, 32, 29, 26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 7, 6, 5, 4, 3, 2, 1],
+                maxCountedRaces: 7,
+                finishBonus: 5,
+                podiumBonus1: 15,
+                podiumBonus2: 10,
+                podiumBonus3: 5,
+                useRaceWeight: true
+            },
+            races: [],
+            results: {}
+        };
+        let season2026Data = JSON.parse(JSON.stringify(defaultSeason2026Data));
 
         const defaultNewsItems = [
             {
@@ -10800,6 +11285,19 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 raceCatFilter.value = (prev === 'all' || ageCategories.some(c => c.id === prev)) ? prev : 'all';
             }
 
+            const lb2026CatFilter = document.getElementById('lb2026-category-filter');
+            if (lb2026CatFilter) {
+                const prev = lb2026CatFilter.value || 'all';
+                lb2026CatFilter.innerHTML = `<option value="all">${allCatsLabel}</option>`;
+                ageCategories.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.id;
+                    opt.textContent = formatAgeCategoryLabel(c);
+                    lb2026CatFilter.appendChild(opt);
+                });
+                lb2026CatFilter.value = (prev === 'all' || ageCategories.some(c => c.id === prev)) ? prev : 'all';
+            }
+
             const newRiderCat = document.getElementById('new-rider-cat');
             if (newRiderCat) {
                 const prev = newRiderCat.value;
@@ -10980,6 +11478,11 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (data.virtualRaceResults && typeof data.virtualRaceResults === 'object') {
                         virtualRaceResults = data.virtualRaceResults;
                     }
+                    if (data.season2026Data && typeof data.season2026Data === 'object') {
+                        season2026Data = (typeof normalizeSeason2026Data === 'function')
+                            ? normalizeSeason2026Data(data.season2026Data)
+                            : { ...JSON.parse(JSON.stringify(defaultSeason2026Data)), ...data.season2026Data };
+                    }
                     if (data.availableBrands && Array.isArray(data.availableBrands)) availableBrands = data.availableBrands;
                     if (data.brandFlags && typeof data.brandFlags === 'object') {
                         brandFlags = { ...defaultBrandFlags, ...data.brandFlags };
@@ -11119,6 +11622,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 populateAdminSelects();
                 renderPublicLeaderboards();
                 renderPublicVirtualLeaderboards();
+                if (typeof renderPublicLeaderboard2026 === 'function') renderPublicLeaderboard2026();
                 populatePublicRaceResultsSelect();
                 renderPublicRaceResults();
                 renderCalendar();
@@ -11136,6 +11640,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
                 if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
                 if (typeof renderAllSponsorMonetizationUI === 'function') renderAllSponsorMonetizationUI();
+                if (typeof updateActiveProNavUI === 'function') updateActiveProNavUI();
                 if (typeof updateAdminFirebaseUsageMeter === 'function') updateAdminFirebaseUsageMeter();
                 if (typeof resolvePendingPortalDeepLink === 'function') resolvePendingPortalDeepLink();
                 if (!document.getElementById('view-admin').classList.contains('hidden')) {
@@ -11146,6 +11651,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     };
                     if (!isEditingIn('admin-sub-results')) renderAdminClassicResultsTable();
                     if (!isEditingIn('admin-sub-virtual-lb')) renderAdminVirtualStageTable();
+                    if (!isEditingIn('admin-sub-lb-2026') && typeof renderAdminSeason2026Panel === 'function') renderAdminSeason2026Panel();
                     if (!isEditingIn('admin-riders-tbody')) renderAdminRidersTable();
                     if (!isEditingIn('admin-sub-riders-db')) renderAdminRidersDbTable();
                     renderAdminCategoriesTable();
@@ -11203,6 +11709,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             motorSpecs = JSON.parse(JSON.stringify(defaultMotorSpecs));
             raceResults = {};
             virtualRaceResults = {};
+            season2026Data = JSON.parse(JSON.stringify(defaultSeason2026Data));
             newsItems = JSON.parse(JSON.stringify(defaultNewsItems));
             newsHideCaptionUntilHover = false;
             newsHideHeaderCompletely = false;
@@ -11230,6 +11737,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             populateAdminSelects();
             renderPublicLeaderboards();
             renderPublicVirtualLeaderboards();
+            if (typeof renderPublicLeaderboard2026 === 'function') renderPublicLeaderboard2026();
             populatePublicRaceResultsSelect();
             renderPublicRaceResults();
             renderCalendar();
@@ -11420,6 +11928,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     sponsorsHideBadgesUntilHover,
                     raceResults,
                     virtualRaceResults,
+                    season2026Data,
                     newsItems,
                     newsHideCaptionUntilHover,
                     newsHideHeaderCompletely,
@@ -11760,7 +12269,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
         function switchPublicSubTab(sub) {
             currentPublicSubTab = sub;
-            ['subview-leaderboards', 'subview-virtual-leaderboards', 'subview-race-results', 'subview-calendar', 'subview-teams', 'subview-news'].forEach(id => {
+            ['subview-leaderboards', 'subview-virtual-leaderboards', 'subview-leaderboard-2026', 'subview-race-results', 'subview-calendar', 'subview-teams', 'subview-news'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.add('hidden');
             });
@@ -11774,6 +12283,11 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (target) target.classList.remove('hidden');
                 populateCategorySelects();
                 renderPublicVirtualLeaderboards();
+            } else if (sub === 'leaderboard_2026') {
+                const target = document.getElementById('subview-leaderboard-2026');
+                if (target) target.classList.remove('hidden');
+                populateCategorySelects();
+                if (typeof renderPublicLeaderboard2026 === 'function') renderPublicLeaderboard2026();
             } else if (sub === 'race_results') {
                 const target = document.getElementById('subview-race-results');
                 if (target) target.classList.remove('hidden');
@@ -11924,7 +12438,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         function switchAdminSubTab(sub) {
             currentAdminSubTab = sub;
             document.querySelectorAll('.admin-sub-content').forEach(el => el.classList.add('hidden'));
-            ['results', 'virtual-lb', 'skills', 'riders', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news', 'seo', 'pdf', 'emtb'].forEach(s => {
+            ['results', 'virtual-lb', 'lb-2026', 'skills', 'riders', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news', 'seo', 'pdf', 'emtb'].forEach(s => {
                 const btn = document.getElementById(`admin-sub-btn-${s}`);
                 if (btn) {
                     if (s === sub) {
@@ -11945,6 +12459,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 populateAdminSelects();
                 renderAdminVirtualStageTable();
                 updateVirtualSinglePointsPreview();
+            }
+            if (sub === 'lb-2026' && typeof renderAdminSeason2026Panel === 'function') {
+                renderAdminSeason2026Panel();
             }
             if (sub === 'skills') loadRiderSkillsToForm();
             if (sub === 'riders') populateRiderCountrySelect();
@@ -13734,6 +14251,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             : (rt === 'both' ? 'border-l-[#22C55E]' : 'border-l-[#FACC15]');
 
                         const riderFlagIcon = r.country ? getFlagIcon(r.country) : '<i class="fa-solid fa-user text-[#FACC15] text-xs"></i>';
+                        const season2026CardBadgeHtml = (typeof buildRiderCardSeason2026BadgeHtml === 'function') ? buildRiderCardSeason2026BadgeHtml(r.id) : '';
                         let card = document.createElement('div');
                         card.className = `sponsor-reveal-row pro-card border-l-4 ${stripeClass} p-4 sm:p-5 outline-none flex flex-col justify-between gap-3.5`;
                         card.setAttribute('tabindex', '0');
@@ -13782,6 +14300,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                             <span class="truncate">${escapeHtml(r.motor)}</span>
                                         </div>
                                     </div>
+                                    ${season2026CardBadgeHtml}
                                 </div>
 
                                 <!-- Right: Compact 5-Skill Telemetry Bars -->
@@ -31014,6 +31533,7 @@ Pravidla:
                     news: '#/news',
                     leaderboards: '#/leaderboards/tours',
                     virtual_leaderboards: '#/leaderboards/virtual',
+                    leaderboard_2026: '#/leaderboards/2026',
                     race_results: '#/results',
                     calendar: '#/calendar',
                     teams: '#/teams'
@@ -31064,7 +31584,8 @@ Pravidla:
                         }
                     }
                 } else if (head === 'leaderboards') {
-                    currentPublicSubTab = (param.toLowerCase() === 'virtual') ? 'virtual_leaderboards' : 'leaderboards';
+                    const pLow = param.toLowerCase();
+                    currentPublicSubTab = (pLow === 'virtual') ? 'virtual_leaderboards' : (pLow === '2026' ? 'leaderboard_2026' : 'leaderboards');
                     switchMainTab('public');
                 } else if (head === 'results') {
                     currentPublicSubTab = 'race_results';
@@ -31697,6 +32218,8 @@ Pravidla:
                             </tbody>
                         </table></div>`}
                 </div>
+
+                ${typeof buildRiderModalSeason2026SectionHtml === 'function' ? buildRiderModalSeason2026SectionHtml(activeRiderDetailModalId) : ''}
             `;
         }
 
@@ -34012,9 +34535,1413 @@ Pravidla:
             }
         }
 
+        // =========================================================================
+        // ŽEBŘÍČEK 2026 MODULE — SCORING ENGINE, PDF/EXCEL IMPORTER & PUBLIC VIEWS
+        // =========================================================================
+        let season2026MatchDraft = [];
+        let season2026SelectedRaceId = '';
+
+        function registerSeason2026FiveLangI18n() {
+            if (typeof translations !== 'object' || !translations) return;
+            const pack = {
+                cs: {
+                    sub_lb_2026: 'Žebříček 2026 (Úspěchy)',
+                    lb2026_title: 'Žebříček 2026 — Úspěchy e-bikerů',
+                    lb2026_card_leader: 'Lídr Žebříčku 2026',
+                    lb2026_card_pts: 'Body 2026',
+                    lb2026_card_wins: 'Nejvíce vítězství 2026',
+                    lb2026_card_wins_lbl: 'Vítězství',
+                    lb2026_card_podiums: 'Nejvíce pódií 2026',
+                    lb2026_card_podiums_lbl: 'Pódia (TOP 3)',
+                    lb2026_filter_race: 'Závod 2026:',
+                    lb2026_all_races: 'Celkový žebříček 2026',
+                    lb2026_races_badge: 'Sezóna 2026 • {count} závodů',
+                    lb2026_th_starts: 'Starty',
+                    lb2026_th_medals: '🥇 / 🥈 / 🥉',
+                    lb2026_th_best: 'Nejlepší',
+                    lb2026_th_time: 'Čas',
+                    lb2026_th_pts: 'Body 2026',
+                    lb2026_empty: 'V Žebříčku 2026 zatím nejsou nahrané žádné výsledky. Administrátor může nahrát PDF/Excel ze závodů 2026.',
+                    lb2026_scoring_info_top: 'Bodovací systém 2026: započítává se TOP {n} nejlepších závodů • Bonus za dojetí +{fin} b. • Pódium +{p1}/+{p2}/+{p3} b.',
+                    lb2026_scoring_info_all: 'Bodovací systém 2026: započítávají se všechny závody • Bonus za dojetí +{fin} b. • Pódium +{p1}/+{p2}/+{p3} b.',
+                    lb2026_scoring_weight_on: 'Koeficient závodu aktivní (×1.0 / ×1.25 / ×1.5)',
+                    lb2026_card_badge_title: 'Sezóna 2026',
+                    lb2026_card_podiums_short: 'pódií',
+                    lb2026_modal_title: 'Úspěchy ze sezóny 2026 (Žebříček 2026)',
+                    lb2026_modal_rank: 'Pořadí 2026: #{rank}',
+                    lb2026_modal_starts: 'Startů: {count}',
+                    lb2026_modal_th_race: 'Závod 2026',
+                    lb2026_modal_th_date: 'Datum',
+                    lb2026_modal_th_rank: 'Pořadí',
+                    lb2026_modal_th_time: 'Čas',
+                    lb2026_modal_th_pts: 'Body 2026'
+                },
+                sk: {
+                    sub_lb_2026: 'Rebríček 2026 (Úspechy)',
+                    lb2026_title: 'Rebríček 2026 — Úspechy e-bikerov',
+                    lb2026_card_leader: 'Líder Rebríčka 2026',
+                    lb2026_card_pts: 'Body 2026',
+                    lb2026_card_wins: 'Najviac víťazstiev 2026',
+                    lb2026_card_wins_lbl: 'Víťazstvá',
+                    lb2026_card_podiums: 'Najviac pódií 2026',
+                    lb2026_card_podiums_lbl: 'Pódiá (TOP 3)',
+                    lb2026_filter_race: 'Preteky 2026:',
+                    lb2026_all_races: 'Celkový rebríček 2026',
+                    lb2026_races_badge: 'Sezóna 2026 • {count} pretekov',
+                    lb2026_th_starts: 'Štarty',
+                    lb2026_th_medals: '🥇 / 🥈 / 🥉',
+                    lb2026_th_best: 'Najlepšie',
+                    lb2026_th_time: 'Čas',
+                    lb2026_th_pts: 'Body 2026',
+                    lb2026_empty: 'V Rebríčku 2026 zatiaľ nie sú nahrané žiadne výsledky.',
+                    lb2026_scoring_info_top: 'Bodovací systém 2026: počíta sa TOP {n} najlepších pretekov • Bonus za cieľ +{fin} b. • Pódium +{p1}/+{p2}/+{p3} b.',
+                    lb2026_scoring_info_all: 'Bodovací systém 2026: počítajú sa všetky preteky • Bonus za cieľ +{fin} b. • Pódium +{p1}/+{p2}/+{p3} b.',
+                    lb2026_scoring_weight_on: 'Koeficient pretekov aktívny (×1.0 / ×1.25 / ×1.5)',
+                    lb2026_card_badge_title: 'Sezóna 2026',
+                    lb2026_card_podiums_short: 'pódií',
+                    lb2026_modal_title: 'Úspechy zo sezóny 2026 (Rebríček 2026)',
+                    lb2026_modal_rank: 'Poradie 2026: #{rank}',
+                    lb2026_modal_starts: 'Štartov: {count}',
+                    lb2026_modal_th_race: 'Preteky 2026',
+                    lb2026_modal_th_date: 'Dátum',
+                    lb2026_modal_th_rank: 'Poradie',
+                    lb2026_modal_th_time: 'Čas',
+                    lb2026_modal_th_pts: 'Body 2026'
+                },
+                pl: {
+                    sub_lb_2026: 'Ranking 2026 (Sukcesy)',
+                    lb2026_title: 'Ranking 2026 — Sukcesy e-bikerów',
+                    lb2026_card_leader: 'Lider Rankingu 2026',
+                    lb2026_card_pts: 'Punkty 2026',
+                    lb2026_card_wins: 'Najwięcej zwycięstw 2026',
+                    lb2026_card_wins_lbl: 'Zwycięstwa',
+                    lb2026_card_podiums: 'Najwięcej podiów 2026',
+                    lb2026_card_podiums_lbl: 'Podia (TOP 3)',
+                    lb2026_filter_race: 'Wyścig 2026:',
+                    lb2026_all_races: 'Klasyfikacja generalna 2026',
+                    lb2026_races_badge: 'Sezon 2026 • {count} wyścigów',
+                    lb2026_th_starts: 'Starty',
+                    lb2026_th_medals: '🥇 / 🥈 / 🥉',
+                    lb2026_th_best: 'Najlepsze',
+                    lb2026_th_time: 'Czas',
+                    lb2026_th_pts: 'Punkty 2026',
+                    lb2026_empty: 'Brak zapisanych wyników w Rankingu 2026.',
+                    lb2026_scoring_info_top: 'Punktacja 2026: liczy się TOP {n} najlepszych wyścigów • Bonus za metę +{fin} pkt • Podium +{p1}/+{p2}/+{p3} pkt',
+                    lb2026_scoring_info_all: 'Punktacja 2026: liczą się wszystkie wyścigi • Bonus za metę +{fin} pkt • Podium +{p1}/+{p2}/+{p3} pkt',
+                    lb2026_scoring_weight_on: 'Mnożnik rangi wyścigu aktywny (×1.0 / ×1.25 / ×1.5)',
+                    lb2026_card_badge_title: 'Sezon 2026',
+                    lb2026_card_podiums_short: 'podiów',
+                    lb2026_modal_title: 'Sukcesy z sezonu 2026 (Ranking 2026)',
+                    lb2026_modal_rank: 'Pozycja 2026: #{rank}',
+                    lb2026_modal_starts: 'Starty: {count}',
+                    lb2026_modal_th_race: 'Wyścig 2026',
+                    lb2026_modal_th_date: 'Data',
+                    lb2026_modal_th_rank: 'Miejsce',
+                    lb2026_modal_th_time: 'Czas',
+                    lb2026_modal_th_pts: 'Punkty 2026'
+                },
+                de: {
+                    sub_lb_2026: 'Rangliste 2026 (Erfolge)',
+                    lb2026_title: 'Rangliste 2026 — E-Biker Erfolge',
+                    lb2026_card_leader: 'Führender Rangliste 2026',
+                    lb2026_card_pts: 'Punkte 2026',
+                    lb2026_card_wins: 'Meiste Siege 2026',
+                    lb2026_card_wins_lbl: 'Siege',
+                    lb2026_card_podiums: 'Meiste Podien 2026',
+                    lb2026_card_podiums_lbl: 'Podien (TOP 3)',
+                    lb2026_filter_race: 'Rennen 2026:',
+                    lb2026_all_races: 'Gesamtwertung 2026',
+                    lb2026_races_badge: 'Saison 2026 • {count} Rennen',
+                    lb2026_th_starts: 'Starts',
+                    lb2026_th_medals: '🥇 / 🥈 / 🥉',
+                    lb2026_th_best: 'Bestes',
+                    lb2026_th_time: 'Zeit',
+                    lb2026_th_pts: 'Punkte 2026',
+                    lb2026_empty: 'Noch keine Ergebnisse für die Rangliste 2026 hinterlegt.',
+                    lb2026_scoring_info_top: 'Punktesystem 2026: TOP {n} beste Rennen zählen • Finish-Bonus +{fin} Pkt • Podium +{p1}/+{p2}/+{p3} Pkt',
+                    lb2026_scoring_info_all: 'Punktesystem 2026: alle Rennen zählen • Finish-Bonus +{fin} Pkt • Podium +{p1}/+{p2}/+{p3} Pkt',
+                    lb2026_scoring_weight_on: 'Renn-Koeffizient aktiv (×1.0 / ×1.25 / ×1.5)',
+                    lb2026_card_badge_title: 'Saison 2026',
+                    lb2026_card_podiums_short: 'Podien',
+                    lb2026_modal_title: 'Erfolge der Saison 2026 (Rangliste 2026)',
+                    lb2026_modal_rank: 'Rang 2026: #{rank}',
+                    lb2026_modal_starts: 'Starts: {count}',
+                    lb2026_modal_th_race: 'Rennen 2026',
+                    lb2026_modal_th_date: 'Datum',
+                    lb2026_modal_th_rank: 'Platz',
+                    lb2026_modal_th_time: 'Zeit',
+                    lb2026_modal_th_pts: 'Punkte 2026'
+                },
+                en: {
+                    sub_lb_2026: '2026 Standings (Achievements)',
+                    lb2026_title: '2026 Standings — e-Biker Achievements',
+                    lb2026_card_leader: '2026 Standings Leader',
+                    lb2026_card_pts: '2026 Points',
+                    lb2026_card_wins: 'Most Wins 2026',
+                    lb2026_card_wins_lbl: 'Victories',
+                    lb2026_card_podiums: 'Most Podiums 2026',
+                    lb2026_card_podiums_lbl: 'Podiums (TOP 3)',
+                    lb2026_filter_race: '2026 Race:',
+                    lb2026_all_races: 'Overall 2026 Standings',
+                    lb2026_races_badge: 'Season 2026 • {count} races',
+                    lb2026_th_starts: 'Starts',
+                    lb2026_th_medals: '🥇 / 🥈 / 🥉',
+                    lb2026_th_best: 'Best',
+                    lb2026_th_time: 'Time',
+                    lb2026_th_pts: '2026 Points',
+                    lb2026_empty: 'No 2026 race results have been imported yet.',
+                    lb2026_scoring_info_top: '2026 Scoring: best TOP {n} races count • Finisher bonus +{fin} pts • Podium +{p1}/+{p2}/+{p3} pts',
+                    lb2026_scoring_info_all: '2026 Scoring: all races count • Finisher bonus +{fin} pts • Podium +{p1}/+{p2}/+{p3} pts',
+                    lb2026_scoring_weight_on: 'Race weight multiplier active (×1.0 / ×1.25 / ×1.5)',
+                    lb2026_card_badge_title: 'Season 2026',
+                    lb2026_card_podiums_short: 'podiums',
+                    lb2026_modal_title: 'Season 2026 Achievements (2026 Standings)',
+                    lb2026_modal_rank: '2026 Rank: #{rank}',
+                    lb2026_modal_starts: 'Starts: {count}',
+                    lb2026_modal_th_race: '2026 Race',
+                    lb2026_modal_th_date: 'Date',
+                    lb2026_modal_th_rank: 'Rank',
+                    lb2026_modal_th_time: 'Time',
+                    lb2026_modal_th_pts: '2026 Points'
+                }
+            };
+            Object.keys(pack).forEach(lang => {
+                if (!translations[lang]) translations[lang] = {};
+                Object.assign(translations[lang], pack[lang]);
+            });
+        }
+
+        function normalizeSeason2026Data(raw) {
+            const base = JSON.parse(JSON.stringify(defaultSeason2026Data));
+            if (!raw || typeof raw !== 'object') return base;
+            const srcScoring = (raw.scoring && typeof raw.scoring === 'object') ? raw.scoring : {};
+            let ptsTable = Array.isArray(srcScoring.pointsTable)
+                ? srcScoring.pointsTable.map(n => Math.max(0, Math.round(Number(n) || 0))).filter(n => n > 0)
+                : base.scoring.pointsTable;
+            if (!ptsTable.length) ptsTable = base.scoring.pointsTable;
+            const races = Array.isArray(raw.races)
+                ? raw.races.filter(rc => rc && rc.id && rc.name).map(rc => ({
+                    id: String(rc.id),
+                    name: String(rc.name).trim(),
+                    date: String(rc.date || '').trim(),
+                    country: String(rc.country || 'CZ').trim().toUpperCase(),
+                    weight: Number(rc.weight) > 0 ? Number(rc.weight) : 1.0,
+                    sourceFileName: String(rc.sourceFileName || '').trim(),
+                    createdAt: Number(rc.createdAt) || Date.now()
+                }))
+                : [];
+            const results = (raw.results && typeof raw.results === 'object') ? raw.results : {};
+            return {
+                enabled: raw.enabled !== false,
+                scoring: {
+                    preset: String(srcScoring.preset || 'tour2027'),
+                    pointsTable: ptsTable,
+                    maxCountedRaces: Math.max(0, parseInt(srcScoring.maxCountedRaces !== undefined ? srcScoring.maxCountedRaces : base.scoring.maxCountedRaces, 10) || 0),
+                    finishBonus: Math.max(0, parseInt(srcScoring.finishBonus !== undefined ? srcScoring.finishBonus : base.scoring.finishBonus, 10) || 0),
+                    podiumBonus1: Math.max(0, parseInt(srcScoring.podiumBonus1 !== undefined ? srcScoring.podiumBonus1 : base.scoring.podiumBonus1, 10) || 0),
+                    podiumBonus2: Math.max(0, parseInt(srcScoring.podiumBonus2 !== undefined ? srcScoring.podiumBonus2 : base.scoring.podiumBonus2, 10) || 0),
+                    podiumBonus3: Math.max(0, parseInt(srcScoring.podiumBonus3 !== undefined ? srcScoring.podiumBonus3 : base.scoring.podiumBonus3, 10) || 0),
+                    useRaceWeight: srcScoring.useRaceWeight !== false
+                },
+                races,
+                results
+            };
+        }
+
+        function getNormalizedSeason2026Data() {
+            season2026Data = normalizeSeason2026Data(season2026Data);
+            return season2026Data;
+        }
+
+        function calculateSeason2026EntryPoints(rank, raceWeight = 1.0, scoringOverride = null) {
+            const r = parseInt(rank, 10) || 0;
+            if (r <= 0) return 0;
+            const cfg = scoringOverride || getNormalizedSeason2026Data().scoring;
+            const table = Array.isArray(cfg.pointsTable) ? cfg.pointsTable : defaultSeason2026Data.scoring.pointsTable;
+            const basePts = (r >= 1 && r <= table.length) ? (Number(table[r - 1]) || 0) : 0;
+            const finishBonus = Number(cfg.finishBonus) || 0;
+            const podiumBonus = r === 1 ? (Number(cfg.podiumBonus1) || 0)
+                : (r === 2 ? (Number(cfg.podiumBonus2) || 0) : (r === 3 ? (Number(cfg.podiumBonus3) || 0) : 0));
+            const weight = cfg.useRaceWeight ? (Number(raceWeight) > 0 ? Number(raceWeight) : 1.0) : 1.0;
+            return Math.round((basePts + finishBonus + podiumBonus) * weight);
+        }
+
+        function calculateSeason2026Standings() {
+            const data = getNormalizedSeason2026Data();
+            const scoring = data.scoring;
+            const racesSorted = [...data.races].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || String(a.name || '').localeCompare(String(b.name || ''), 'cs'));
+            const raceById = {};
+            racesSorted.forEach(rc => { raceById[rc.id] = rc; });
+
+            const riderById = {};
+            (Array.isArray(riders) ? riders : []).forEach(r => { if (r && r.id) riderById[r.id] = r; });
+
+            const map = {};
+            let totalEntries = 0;
+
+            Object.keys(data.results || {}).forEach(raceId => {
+                const rc = raceById[raceId];
+                if (!rc) return;
+                const rMap = data.results[raceId];
+                if (!rMap || typeof rMap !== 'object') return;
+                Object.keys(rMap).forEach(riderId => {
+                    const riderObj = riderById[riderId];
+                    if (!riderObj) return;
+                    const entry = rMap[riderId] || {};
+                    const rank = parseInt(entry.rank, 10) || 0;
+                    if (rank <= 0) return;
+                    totalEntries += 1;
+                    const pts = calculateSeason2026EntryPoints(rank, rc.weight, scoring);
+                    if (!map[riderId]) {
+                        map[riderId] = {
+                            rider: riderObj,
+                            totalPoints: 0,
+                            allPointsSum: 0,
+                            starts: 0,
+                            wins: 0,
+                            seconds: 0,
+                            thirds: 0,
+                            podiums: 0,
+                            top5: 0,
+                            bestRank: 9999,
+                            rankSum: 0,
+                            history: []
+                        };
+                    }
+                    const rec = map[riderId];
+                    rec.starts += 1;
+                    rec.allPointsSum += pts;
+                    rec.rankSum += rank;
+                    if (rank === 1) rec.wins += 1;
+                    if (rank === 2) rec.seconds += 1;
+                    if (rank === 3) rec.thirds += 1;
+                    if (rank <= 3) rec.podiums += 1;
+                    if (rank <= 5) rec.top5 += 1;
+                    if (rank < rec.bestRank) rec.bestRank = rank;
+                    rec.history.push({
+                        raceId: rc.id,
+                        raceName: rc.name,
+                        date: rc.date || '',
+                        country: rc.country || 'CZ',
+                        weight: rc.weight || 1.0,
+                        rank,
+                        time: String(entry.time || '').trim(),
+                        category: String(entry.category || '').trim(),
+                        points: pts
+                    });
+                });
+            });
+
+            const list = Object.values(map).map(rec => {
+                rec.history.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || String(a.raceName || '').localeCompare(String(b.raceName || ''), 'cs'));
+                const sortedScores = rec.history.map(h => h.points).sort((a, b) => b - a);
+                const maxN = scoring.maxCountedRaces > 0 ? scoring.maxCountedRaces : sortedScores.length;
+                rec.totalPoints = sortedScores.slice(0, maxN).reduce((acc, v) => acc + v, 0);
+                rec.avgRank = rec.starts > 0 ? Math.round((rec.rankSum / rec.starts) * 10) / 10 : 0;
+                if (rec.bestRank === 9999) rec.bestRank = 0;
+                return rec;
+            });
+
+            list.sort((a, b) =>
+                (b.totalPoints - a.totalPoints) ||
+                (b.wins - a.wins) ||
+                (b.podiums - a.podiums) ||
+                ((a.bestRank || 9999) - (b.bestRank || 9999)) ||
+                (b.starts - a.starts) ||
+                String(a.rider.name || '').localeCompare(String(b.rider.name || ''), 'cs')
+            );
+
+            const byRiderId = {};
+            list.forEach((item, idx) => {
+                item.rank2026 = idx + 1;
+                byRiderId[item.rider.id] = item;
+            });
+
+            return { list, byRiderId, racesSorted, scoring, totalEntries };
+        }
+
+        function getRiderSeason2026Summary(riderId) {
+            const data = getNormalizedSeason2026Data();
+            if (!data.enabled || !riderId) return null;
+            const snap = calculateSeason2026Standings();
+            return snap.byRiderId[riderId] || null;
+        }
+
+        function buildRiderCardSeason2026BadgeHtml(riderId) {
+            const st = getRiderSeason2026Summary(riderId);
+            if (!st) return '';
+            const ptsUnit = t('pts_unit');
+            const medalsParts = [];
+            if (st.wins > 0) medalsParts.push(`🥇 ${st.wins}×`);
+            if (st.seconds > 0) medalsParts.push(`🥈 ${st.seconds}×`);
+            if (st.thirds > 0) medalsParts.push(`🥉 ${st.thirds}×`);
+            const medalsStr = medalsParts.length ? medalsParts.join(' ') : `${st.starts}× ${t('lb2026_th_starts').toLowerCase()}`;
+            return `
+                <button type="button" onclick="openRiderDetailModal('${escapeHtml(riderId)}')" class="w-full text-left rounded-lg bg-amber-400/[0.08] hover:bg-amber-400/[0.15] border border-amber-400/30 px-2.5 py-1.5 flex items-center justify-between gap-2 transition group">
+                    <div class="flex items-center gap-1.5 min-w-0 flex-wrap text-[11px]">
+                        <span class="inline-flex items-center gap-1 font-extrabold uppercase tracking-wider text-amber-300">
+                            <i class="fa-solid fa-medal text-[10px]"></i> ${escapeHtml(t('lb2026_card_badge_title'))}:
+                        </span>
+                        <span class="font-racing font-black text-white text-sm tabular-nums">#${st.rank2026}</span>
+                        <span class="text-[#64748B]">•</span>
+                        <span class="text-slate-200 font-bold">${escapeHtml(medalsStr)}</span>
+                    </div>
+                    <span class="font-racing text-sm font-black text-[#FACC15] tabular-nums whitespace-nowrap shrink-0">${st.totalPoints} ${escapeHtml(ptsUnit)}</span>
+                </button>
+            `;
+        }
+
+        function buildRiderModalSeason2026SectionHtml(riderId) {
+            const st = getRiderSeason2026Summary(riderId);
+            if (!st || !st.history || st.history.length === 0) return '';
+            const ptsUnit = t('pts_unit');
+            return `
+                <div class="rounded-xl bg-[#090C10]/80 border border-amber-400/30 overflow-hidden">
+                    <div class="px-3.5 py-2.5 border-b border-amber-400/20 bg-amber-400/[0.07] flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-medal"></i> ${escapeHtml(t('lb2026_modal_title'))}
+                        </span>
+                        <div class="flex items-center gap-2 text-[11px] font-bold">
+                            <span class="px-2 py-0.5 rounded bg-amber-400 text-[#090C10] font-black">${escapeHtml(t('lb2026_modal_rank', { rank: st.rank2026 }))}</span>
+                            <span class="text-white font-racing text-sm font-black tabular-nums">${st.totalPoints} ${escapeHtml(ptsUnit)}</span>
+                            <span class="text-[#94A3B8]">•</span>
+                            <span class="text-slate-300">🥇 ${st.wins} • 🥈 ${st.seconds} • 🥉 ${st.thirds}</span>
+                            <span class="text-[#94A3B8]">•</span>
+                            <span class="text-[#94A3B8]">${escapeHtml(t('lb2026_modal_starts', { count: st.starts }))}</span>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs">
+                            <thead class="text-[10px] uppercase text-[#64748B] bg-[#090C10]">
+                                <tr>
+                                    <th class="px-3 py-2 text-left">${escapeHtml(t('lb2026_modal_th_race'))}</th>
+                                    <th class="px-3 py-2 text-center">${escapeHtml(t('lb2026_modal_th_date'))}</th>
+                                    <th class="px-3 py-2 text-center">${escapeHtml(t('lb2026_modal_th_rank'))}</th>
+                                    <th class="px-3 py-2 text-center">${escapeHtml(t('lb2026_modal_th_time'))}</th>
+                                    <th class="px-3 py-2 text-right">${escapeHtml(t('lb2026_modal_th_pts'))}</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/[0.05]">
+                                ${st.history.map(h => `
+                                    <tr class="hover:bg-white/[0.02]">
+                                        <td class="px-3 py-2 font-bold text-white flex items-center gap-1.5">
+                                            ${getFlagIcon(h.country)}
+                                            <span>${escapeHtml(h.raceName)}</span>
+                                            ${h.weight > 1 ? `<span class="text-[10px] font-extrabold text-amber-300 bg-amber-400/10 border border-amber-400/25 px-1.5 py-0.5 rounded">×${h.weight}</span>` : ''}
+                                        </td>
+                                        <td class="px-3 py-2 text-center text-[#94A3B8] tabular-nums whitespace-nowrap">${h.date ? escapeHtml(formatCalendarDateDisplay(h.date)) : '2026'}</td>
+                                        <td class="px-3 py-2 text-center font-racing text-sm font-black ${h.rank === 1 ? 'text-[#FACC15]' : (h.rank === 2 ? 'text-slate-200' : (h.rank === 3 ? 'text-amber-500' : 'text-slate-300'))} tabular-nums">${h.rank}.</td>
+                                        <td class="px-3 py-2 text-center font-mono text-[11px] text-[#94A3B8] whitespace-nowrap">${h.time ? escapeHtml(h.time) : '—'}</td>
+                                        <td class="px-3 py-2 text-right font-racing text-sm font-black text-[#FACC15] tabular-nums whitespace-nowrap">${h.points} ${escapeHtml(ptsUnit)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- PUBLIC RENDERER: ŽEBŘÍČEK 2026 ---
+        function renderPublicLeaderboard2026() {
+            const data = getNormalizedSeason2026Data();
+            const snap = calculateSeason2026Standings();
+            const ptsUnit = t('pts_unit');
+
+            const badgeEl = document.getElementById('lb2026-races-count-badge');
+            if (badgeEl) {
+                badgeEl.textContent = t('lb2026_races_badge', { count: snap.racesSorted.length });
+            }
+
+            const raceFilterEl = document.getElementById('lb2026-race-filter');
+            const prevRaceVal = raceFilterEl ? raceFilterEl.value : 'all';
+            if (raceFilterEl) {
+                raceFilterEl.innerHTML = `<option value="all">${escapeHtml(t('lb2026_all_races'))}</option>` +
+                    snap.racesSorted.map(rc => `<option value="${escapeHtml(rc.id)}">${escapeHtml(rc.name)}${rc.date ? ' (' + escapeHtml(rc.date.slice(0, 10)) + ')' : ''}</option>`).join('');
+                raceFilterEl.value = (prevRaceVal === 'all' || snap.racesSorted.some(rc => rc.id === prevRaceVal)) ? prevRaceVal : 'all';
+            }
+            const selectedRaceId = raceFilterEl ? raceFilterEl.value : 'all';
+
+            const catFilterEl = document.getElementById('lb2026-category-filter');
+            const catFilter = catFilterEl ? catFilterEl.value : 'all';
+            const searchEl = document.getElementById('lb2026-search');
+            const searchQuery = normalizeImportText(searchEl ? searchEl.value : '');
+
+            // Scoring info strip
+            const stripEl = document.getElementById('lb2026-scoring-summary-bar');
+            if (stripEl) {
+                const sc = snap.scoring;
+                const infoText = sc.maxCountedRaces > 0
+                    ? t('lb2026_scoring_info_top', { n: sc.maxCountedRaces, fin: sc.finishBonus, p1: sc.podiumBonus1, p2: sc.podiumBonus2, p3: sc.podiumBonus3 })
+                    : t('lb2026_scoring_info_all', { fin: sc.finishBonus, p1: sc.podiumBonus1, p2: sc.podiumBonus2, p3: sc.podiumBonus3 });
+                stripEl.innerHTML = `
+                    <span class="flex items-center gap-2 font-semibold text-slate-200">
+                        <i class="fa-solid fa-calculator text-[#FACC15]"></i>
+                        <span>${escapeHtml(infoText)}</span>
+                    </span>
+                    ${sc.useRaceWeight ? `<span class="text-[11px] font-bold text-amber-300 bg-amber-400/10 border border-amber-400/25 px-2.5 py-1 rounded-lg">${escapeHtml(t('lb2026_scoring_weight_on'))}</span>` : ''}
+                `;
+            }
+
+            let filteredOverall = snap.list;
+            if (catFilter !== 'all') {
+                filteredOverall = filteredOverall.filter(item => riderMatchesCategory(item.rider, catFilter));
+            }
+
+            // Populate 3 Hero cards
+            const leader = filteredOverall[0] || null;
+            const mostWins = [...filteredOverall].sort((a, b) => (b.wins - a.wins) || (b.totalPoints - a.totalPoints))[0] || null;
+            const mostPodiums = [...filteredOverall].sort((a, b) => (b.podiums - a.podiums) || (b.wins - a.wins) || (b.totalPoints - a.totalPoints))[0] || null;
+
+            const setHero2026 = (prefix, rec, valText) => {
+                const nEl = document.getElementById(`lb2026-hero-${prefix}-name`);
+                const sEl = document.getElementById(`lb2026-hero-${prefix}-sub`);
+                const vEl = document.getElementById(`lb2026-hero-${prefix}-${prefix === 'leader' ? 'pts' : 'val'}`);
+                if (!nEl || !sEl || !vEl) return;
+                if (rec) {
+                    nEl.innerHTML = formatHeroRiderStackedHtml(rec.rider);
+                    sEl.textContent = `${rec.rider.team || t('lbl_individual_short')} • ${rec.rider.ebike || ''}`.replace(/\s*•\s*$/, '');
+                    vEl.textContent = valText;
+                } else {
+                    nEl.textContent = '--';
+                    sEl.textContent = '--';
+                    vEl.textContent = prefix === 'leader' ? `0 ${ptsUnit}` : '0×';
+                }
+            };
+            setHero2026('leader', leader, leader ? `${leader.totalPoints} ${ptsUnit}` : `0 ${ptsUnit}`);
+            setHero2026('wins', mostWins && mostWins.wins > 0 ? mostWins : null, mostWins ? `${mostWins.wins}×` : '0×');
+            setHero2026('podiums', mostPodiums && mostPodiums.podiums > 0 ? mostPodiums : null, mostPodiums ? `${mostPodiums.podiums}×` : '0×');
+
+            const headerRow = document.getElementById('lb2026-table-header-row');
+            const tbody = document.getElementById('lb2026-table-body');
+            if (!headerRow || !tbody) return;
+            tbody.innerHTML = '';
+
+            const matchesSearch = (r) => {
+                if (!searchQuery) return true;
+                const hay = normalizeImportText(`${r.name || ''} ${r.team || ''} ${r.ebike || ''} ${r.ebikeModel || ''} ${r.country || ''}`);
+                return hay.includes(searchQuery);
+            };
+
+            if (selectedRaceId !== 'all') {
+                // Single 2026 race breakdown
+                const rc = snap.racesSorted.find(x => x.id === selectedRaceId);
+                headerRow.innerHTML = `
+                    <th class="px-4 py-3 sticky-col-left min-w-[200px]">${escapeHtml(t('th_rank'))} / ${escapeHtml(t('th_rider'))}</th>
+                    <th class="px-4 py-3">${escapeHtml(t('th_team'))}</th>
+                    <th class="px-4 py-3">${escapeHtml(t('th_ebike'))}</th>
+                    <th class="px-4 py-3 text-center">${escapeHtml(t('lb2026_th_time'))}</th>
+                    <th class="px-4 py-3 text-right">${escapeHtml(t('lb2026_th_pts'))}</th>
+                `;
+                const rMap = (data.results && data.results[selectedRaceId]) || {};
+                const rows = Object.keys(rMap).map(rid => {
+                    const r = (Array.isArray(riders) ? riders : []).find(item => item.id === rid);
+                    if (!r || (catFilter !== 'all' && !riderMatchesCategory(r, catFilter)) || !matchesSearch(r)) return null;
+                    const rec = rMap[rid] || {};
+                    const rank = parseInt(rec.rank, 10) || 0;
+                    if (rank <= 0) return null;
+                    return {
+                        rider: r,
+                        rank,
+                        time: String(rec.time || '').trim(),
+                        points: calculateSeason2026EntryPoints(rank, rc ? rc.weight : 1.0, snap.scoring)
+                    };
+                }).filter(Boolean).sort((a, b) => a.rank - b.rank);
+
+                rows.forEach((row, idx) => {
+                    const tr = document.createElement('tr');
+                    tr.className = `${getPodiumRowClass(row.rank - 1)} hover:bg-white/[0.03] transition`;
+                    const rankColor = getPodiumRankColor(row.rank - 1, 'text-[#94A3B8]');
+                    tr.innerHTML = `
+                        <td class="px-4 py-3.5 sticky-col-left">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-racing text-lg font-black w-7 text-right shrink-0 tabular-nums ${rankColor}">${row.rank}.</span>
+                                <span class="shrink-0">${getFlagIcon(row.rider.country)}</span>
+                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(row.rider.id)}')" class="font-bold text-white hover:text-[#FACC15] transition whitespace-nowrap text-left cursor-pointer">${escapeHtml(row.rider.name)}</button>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3.5 text-[#94A3B8] font-medium whitespace-nowrap">${escapeHtml(row.rider.team || t('lbl_individual_short'))}</td>
+                        <td class="px-4 py-3.5 text-xs font-bold text-slate-200 whitespace-nowrap">${escapeHtml(row.rider.ebike || '—')} ${row.rider.ebikeModel ? `<span class="text-[#94A3B8] font-normal">${escapeHtml(row.rider.ebikeModel)}</span>` : ''}</td>
+                        <td class="px-4 py-3.5 text-center font-mono text-xs text-slate-300 whitespace-nowrap">${row.time ? escapeHtml(row.time) : '—'}</td>
+                        <td class="px-4 py-3.5 text-right font-racing font-black text-[#FACC15] text-lg tabular-nums whitespace-nowrap">${row.points} <span class="text-xs font-sans font-bold opacity-75">${escapeHtml(ptsUnit)}</span></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } else {
+                // Overall 2026 Standings
+                headerRow.innerHTML = `
+                    <th class="px-4 py-3 sticky-col-left min-w-[200px]">${escapeHtml(t('th_rank'))} / ${escapeHtml(t('th_rider'))}</th>
+                    <th class="px-4 py-3">${escapeHtml(t('th_team'))}</th>
+                    <th class="px-4 py-3">${escapeHtml(t('th_ebike'))}</th>
+                    <th class="px-4 py-3 text-center">${escapeHtml(t('lb2026_th_starts'))}</th>
+                    <th class="px-4 py-3 text-center">${escapeHtml(t('lb2026_th_medals'))}</th>
+                    <th class="px-4 py-3 text-center">${escapeHtml(t('lb2026_th_best'))}</th>
+                    <th class="px-4 py-3 text-right">${escapeHtml(t('lb2026_th_pts'))}</th>
+                `;
+                filteredOverall.forEach((item, index) => {
+                    if (!matchesSearch(item.rider)) return;
+                    const tr = document.createElement('tr');
+                    tr.className = `${getPodiumRowClass(index)} hover:bg-white/[0.03] transition`;
+                    const rankColor = getPodiumRankColor(index, 'text-[#64748B]');
+                    tr.innerHTML = `
+                        <td class="px-4 py-3.5 sticky-col-left">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-racing text-lg font-black w-7 text-right shrink-0 tabular-nums ${rankColor}">${index + 1}.</span>
+                                <span class="shrink-0">${getFlagIcon(item.rider.country)}</span>
+                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(item.rider.id)}')" class="font-bold text-white hover:text-[#FACC15] transition whitespace-nowrap text-left cursor-pointer">${escapeHtml(item.rider.name)}</button>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3.5 text-[#94A3B8] font-medium whitespace-nowrap">${escapeHtml(item.rider.team || t('lbl_individual_short'))}</td>
+                        <td class="px-4 py-3.5 text-xs font-bold text-slate-200 whitespace-nowrap">${escapeHtml(item.rider.ebike || '—')} ${item.rider.ebikeModel ? `<span class="text-[#94A3B8] font-normal">${escapeHtml(item.rider.ebikeModel)}</span>` : ''}</td>
+                        <td class="px-4 py-3.5 text-center font-racing font-bold text-base text-slate-200 tabular-nums">${item.starts}</td>
+                        <td class="px-4 py-3.5 text-center text-xs font-bold whitespace-nowrap tabular-nums">
+                            <span class="${item.wins > 0 ? 'text-[#FACC15]' : 'text-[#64748B]'}">${item.wins}</span> /
+                            <span class="${item.seconds > 0 ? 'text-slate-200' : 'text-[#64748B]'}">${item.seconds}</span> /
+                            <span class="${item.thirds > 0 ? 'text-amber-500' : 'text-[#64748B]'}">${item.thirds}</span>
+                        </td>
+                        <td class="px-4 py-3.5 text-center font-racing font-bold text-base text-white tabular-nums">${item.bestRank ? item.bestRank + '.' : '—'}</td>
+                        <td class="px-4 py-3.5 text-right font-racing font-black text-[#FACC15] text-lg tabular-nums whitespace-nowrap">${item.totalPoints} <span class="text-xs font-sans font-bold opacity-75">${escapeHtml(ptsUnit)}</span></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            if (tbody.children.length === 0) {
+                const colCount = headerRow.querySelectorAll('th').length || 5;
+                tbody.innerHTML = `<tr><td colspan="${colCount}" class="p-8 text-center text-[#64748B] italic text-xs">${escapeHtml(t('lb2026_empty'))}</td></tr>`;
+            }
+        }
+
+        // --- ADMIN RENDERERS & ACTIONS FOR ŽEBŘÍČEK 2026 ---
+        function renderAdminSeason2026Panel() {
+            const data = getNormalizedSeason2026Data();
+            const snap = calculateSeason2026Standings();
+            const dbEbikers = (Array.isArray(riders) ? riders : []).filter(r => getRiderType(r) !== 'virtual');
+
+            // Public toggle button & badge
+            const badgeEl = document.getElementById('admin-lb2026-public-badge');
+            const toggleBtn = document.getElementById('btn-toggle-lb2026-enabled');
+            if (badgeEl) {
+                badgeEl.textContent = data.enabled ? 'Aktivní pro diváky' : 'Skryto pro diváky';
+                badgeEl.className = data.enabled
+                    ? 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                    : 'text-[10px] uppercase tracking-wider font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+            }
+            if (toggleBtn) {
+                toggleBtn.className = data.enabled
+                    ? 'px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 transition inline-flex items-center gap-2 whitespace-nowrap'
+                    : 'px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 transition inline-flex items-center gap-2 whitespace-nowrap';
+                toggleBtn.innerHTML = data.enabled
+                    ? '<i class="fa-solid fa-eye-slash"></i> Skrýt pro diváky'
+                    : '<i class="fa-solid fa-eye"></i> Aktivovat pro diváky';
+            }
+
+            // KPIs
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+            setTxt('admin-lb2026-kpi-races', snap.racesSorted.length);
+            setTxt('admin-lb2026-kpi-db-ebikers', dbEbikers.length);
+            setTxt('admin-lb2026-kpi-ranked', snap.list.length);
+            setTxt('admin-lb2026-kpi-entries', snap.totalEntries);
+
+            // Scoring form inputs
+            const sc = data.scoring;
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+            setVal('lb2026-cfg-max-races', sc.maxCountedRaces);
+            setVal('lb2026-cfg-finish-bonus', sc.finishBonus);
+            setVal('lb2026-cfg-podium1', sc.podiumBonus1);
+            setVal('lb2026-cfg-podium2', sc.podiumBonus2);
+            setVal('lb2026-cfg-podium3', sc.podiumBonus3);
+            setVal('lb2026-cfg-points-table', sc.pointsTable.join(', '));
+            const wChk = document.getElementById('lb2026-cfg-use-weight');
+            if (wChk) wChk.checked = !!sc.useRaceWeight;
+
+            // Active race select + chips
+            if (!season2026SelectedRaceId || !snap.racesSorted.some(r => r.id === season2026SelectedRaceId)) {
+                season2026SelectedRaceId = snap.racesSorted[0] ? snap.racesSorted[0].id : '';
+            }
+
+            const raceSelect = document.getElementById('admin-lb2026-active-race-select');
+            if (raceSelect) {
+                if (snap.racesSorted.length === 0) {
+                    raceSelect.innerHTML = '<option value="">-- Nejprve přidejte závod 2026 (nebo nahrajte PDF) --</option>';
+                } else {
+                    raceSelect.innerHTML = snap.racesSorted.map(rc => {
+                        const cnt = data.results[rc.id] ? Object.keys(data.results[rc.id]).length : 0;
+                        return `<option value="${escapeHtml(rc.id)}">${escapeHtml(rc.name)} (${rc.date || '2026'} • ×${rc.weight} • ${cnt} jezdců)</option>`;
+                    }).join('');
+                    raceSelect.value = season2026SelectedRaceId;
+                }
+            }
+
+            const chipsEl = document.getElementById('admin-lb2026-races-chips');
+            if (chipsEl) {
+                if (snap.racesSorted.length === 0) {
+                    chipsEl.innerHTML = '<span class="text-xs text-slate-500 italic">Zatím nejsou přidané žádné závody 2026. Klikněte na „Načíst šablony závodů z Kalendáře (2026)“ nebo přidejte závod výše.</span>';
+                } else {
+                    chipsEl.innerHTML = snap.racesSorted.map(rc => {
+                        const active = rc.id === season2026SelectedRaceId;
+                        const cnt = data.results[rc.id] ? Object.keys(data.results[rc.id]).length : 0;
+                        return `
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition ${active ? 'bg-amber-400/20 border-amber-400/60 text-amber-200' : 'bg-slate-900 border-slate-700 text-slate-300'}">
+                                <button type="button" onclick="selectAdminSeason2026Race('${escapeHtml(rc.id)}')" class="inline-flex items-center gap-1.5 text-left">
+                                    ${getFlagIcon(rc.country)}
+                                    <span>${escapeHtml(rc.name)}</span>
+                                    <span class="text-[10px] opacity-75">(${cnt})</span>
+                                    ${rc.weight > 1 ? `<span class="text-[10px] text-amber-300">×${rc.weight}</span>` : ''}
+                                </button>
+                                <button type="button" onclick="deleteSeason2026Race('${escapeHtml(rc.id)}')" class="ml-1 text-slate-500 hover:text-red-400 transition" title="Smazat závod 2026">
+                                    <i class="fa-solid fa-xmark text-[11px]"></i>
+                                </button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            // Manual rider dropdown (e-bikers first)
+            const manualRiderSel = document.getElementById('admin-lb2026-manual-rider');
+            if (manualRiderSel) {
+                const prevR = manualRiderSel.value;
+                const sortedRiders = [...(Array.isArray(riders) ? riders : [])].sort((a, b) => {
+                    const aVirt = getRiderType(a) === 'virtual' ? 1 : 0;
+                    const bVirt = getRiderType(b) === 'virtual' ? 1 : 0;
+                    if (aVirt !== bVirt) return aVirt - bVirt;
+                    return String(a.name || '').localeCompare(String(b.name || ''), 'cs');
+                });
+                manualRiderSel.innerHTML = sortedRiders.map(r => {
+                    const tag = getRiderType(r) === 'virtual' ? ' [Virtual]' : '';
+                    return `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)} (${escapeHtml(r.team || 'Indiv.')}${r.birthYear ? ', ' + r.birthYear : ''})${tag}</option>`;
+                }).join('');
+                if (prevR && sortedRiders.some(r => r.id === prevR)) manualRiderSel.value = prevR;
+            }
+
+            // Race results table for selected 2026 race
+            const raceTbody = document.getElementById('admin-lb2026-race-results-tbody');
+            if (raceTbody) {
+                const rc = snap.racesSorted.find(r => r.id === season2026SelectedRaceId);
+                const rMap = (rc && data.results[rc.id]) ? data.results[rc.id] : {};
+                const rows = Object.keys(rMap).map(rid => {
+                    const rObj = (Array.isArray(riders) ? riders : []).find(x => x.id === rid);
+                    const rec = rMap[rid] || {};
+                    const rank = parseInt(rec.rank, 10) || 0;
+                    return {
+                        riderId: rid,
+                        rider: rObj,
+                        rank,
+                        time: String(rec.time || '').trim(),
+                        category: String(rec.category || '').trim(),
+                        points: calculateSeason2026EntryPoints(rank, rc ? rc.weight : 1.0, snap.scoring)
+                    };
+                }).sort((a, b) => (a.rank || 9999) - (b.rank || 9999));
+
+                if (!rc || rows.length === 0) {
+                    raceTbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500 italic">Pro vybraný závod 2026 zatím nejsou uložené žádné výsledky. Nahrajte PDF/Excel výše nebo zapište ručně.</td></tr>`;
+                } else {
+                    raceTbody.innerHTML = rows.map(row => `
+                        <tr class="hover:bg-slate-800/40">
+                            <td class="p-2.5 font-racing text-base font-black ${row.rank <= 3 ? 'text-amber-400' : 'text-slate-300'} tabular-nums">${row.rank}.</td>
+                            <td class="p-2.5 font-bold text-white">${row.rider ? `${getFlagIcon(row.rider.country)} ${escapeHtml(row.rider.name)}` : escapeHtml(row.riderId)}</td>
+                            <td class="p-2.5 text-slate-400">${row.rider ? `${escapeHtml(row.rider.team || 'Indiv.')} • ${escapeHtml(row.rider.ebike || '-')}` : '—'}</td>
+                            <td class="p-2.5 text-center font-mono text-slate-300">${row.time ? escapeHtml(row.time) : '—'}</td>
+                            <td class="p-2.5 text-slate-400">${row.category ? escapeHtml(row.category) : 'E-BIKE'}</td>
+                            <td class="p-2.5 text-right font-racing text-base font-black text-amber-400 tabular-nums">${row.points} b.</td>
+                            <td class="p-2.5 text-right">
+                                <button type="button" onclick="deleteSeason2026RiderResult('${escapeHtml(rc.id)}', '${escapeHtml(row.riderId)}')" class="px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white transition" title="Smazat záznam">
+                                    <i class="fa-solid fa-trash text-[11px]"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            }
+
+            // Live Overall 2026 Standings preview in Admin
+            const stTbody = document.getElementById('admin-lb2026-standings-tbody');
+            if (stTbody) {
+                if (snap.list.length === 0) {
+                    stTbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500 italic">Žebříček 2026 je zatím prázdný. Po importu PDF/Excel se zde ihned spočítá pořadí e-bikerů.</td></tr>`;
+                } else {
+                    stTbody.innerHTML = snap.list.map((item, idx) => `
+                        <tr class="hover:bg-slate-800/40">
+                            <td class="p-2.5 font-racing text-base font-black ${idx === 0 ? 'text-amber-400' : (idx === 1 ? 'text-slate-200' : (idx === 2 ? 'text-amber-500' : 'text-slate-400'))} tabular-nums">${idx + 1}.</td>
+                            <td class="p-2.5 font-bold text-white">${getFlagIcon(item.rider.country)} ${escapeHtml(item.rider.name)}</td>
+                            <td class="p-2.5 text-slate-400">${escapeHtml(item.rider.team || 'Indiv.')} • ${escapeHtml(item.rider.ebike || '-')}</td>
+                            <td class="p-2.5 text-center font-bold text-slate-200 tabular-nums">${item.starts}</td>
+                            <td class="p-2.5 text-center font-bold tabular-nums"><span class="text-amber-400">${item.wins}</span> / <span class="text-slate-200">${item.seconds}</span> / <span class="text-amber-500">${item.thirds}</span></td>
+                            <td class="p-2.5 text-center font-bold text-white tabular-nums">${item.bestRank ? item.bestRank + '.' : '—'}</td>
+                            <td class="p-2.5 text-right font-racing text-base font-black text-amber-400 tabular-nums">${item.totalPoints} b.</td>
+                        </tr>
+                    `).join('');
+                }
+            }
+        }
+
+        function refreshAllSeason2026Views() {
+            renderAdminSeason2026Panel();
+            renderPublicLeaderboard2026();
+            renderTeamsAndRidersView();
+            if (typeof updateActiveProNavUI === 'function') updateActiveProNavUI();
+            const rModal = document.getElementById('rider-detail-modal');
+            if (rModal && !rModal.classList.contains('hidden') && typeof activeRiderDetailModalId !== 'undefined' && activeRiderDetailModalId && typeof renderRiderProfilePanel === 'function') {
+                renderRiderProfilePanel();
+            }
+        }
+
+        async function toggleSeason2026PublicEnabled() {
+            const data = getNormalizedSeason2026Data();
+            const prev = data.enabled;
+            data.enabled = !prev;
+            refreshAllSeason2026Views();
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast(data.enabled ? 'Žebříček 2026 a úspěchy v kartách jezdců byly aktivovány pro diváky.' : 'Žebříček 2026 byl skryt z veřejného webu.', 'success');
+            } else {
+                data.enabled = prev;
+                refreshAllSeason2026Views();
+                showModal('Chyba databáze Firebase', `Změna viditelnosti se neuložila (${res?.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        function applySeason2026ScoringPreset(preset) {
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+            if (preset === 'f1_top10') {
+                setVal('lb2026-cfg-max-races', '0');
+                setVal('lb2026-cfg-finish-bonus', '2');
+                setVal('lb2026-cfg-podium1', '10');
+                setVal('lb2026-cfg-podium2', '6');
+                setVal('lb2026-cfg-podium3', '3');
+                setVal('lb2026-cfg-points-table', '50, 40, 35, 30, 25, 20, 16, 12, 8, 5, 4, 3, 2, 1');
+            } else {
+                setVal('lb2026-cfg-max-races', '7');
+                setVal('lb2026-cfg-finish-bonus', '5');
+                setVal('lb2026-cfg-podium1', '15');
+                setVal('lb2026-cfg-podium2', '10');
+                setVal('lb2026-cfg-podium3', '5');
+                setVal('lb2026-cfg-points-table', '100, 90, 80, 70, 60, 50, 45, 40, 36, 32, 29, 26, 24, 22, 20, 18, 16, 14, 12, 10, 8, 7, 6, 5, 4, 3, 2, 1');
+            }
+            showProToast('Šablona bodování byla načtena do formuláře — klikněte na „Uložit bodování“.', 'info');
+        }
+
+        async function saveSeason2026ScoringConfig() {
+            const data = getNormalizedSeason2026Data();
+            const prev = JSON.parse(JSON.stringify(data.scoring));
+            const rawTable = String(document.getElementById('lb2026-cfg-points-table')?.value || '');
+            const parsedTable = rawTable.split(/[\s,;]+/).map(s => parseInt(s.trim(), 10)).filter(n => Number.isFinite(n) && n > 0);
+            if (parsedTable.length < 3) {
+                showModal('Neplatná bodová tabulka', 'Zadejte alespoň 3 kladné bodové hodnoty oddělené čárkou (např. 100, 90, 80…).');
+                return;
+            }
+            data.scoring = {
+                preset: 'custom',
+                pointsTable: parsedTable,
+                maxCountedRaces: Math.max(0, parseInt(document.getElementById('lb2026-cfg-max-races')?.value || '7', 10) || 0),
+                finishBonus: Math.max(0, parseInt(document.getElementById('lb2026-cfg-finish-bonus')?.value || '0', 10) || 0),
+                podiumBonus1: Math.max(0, parseInt(document.getElementById('lb2026-cfg-podium1')?.value || '0', 10) || 0),
+                podiumBonus2: Math.max(0, parseInt(document.getElementById('lb2026-cfg-podium2')?.value || '0', 10) || 0),
+                podiumBonus3: Math.max(0, parseInt(document.getElementById('lb2026-cfg-podium3')?.value || '0', 10) || 0),
+                useRaceWeight: !!document.getElementById('lb2026-cfg-use-weight')?.checked
+            };
+            refreshAllSeason2026Views();
+            if (season2026MatchDraft.length > 0) renderSeason2026MatchReviewTable();
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast('Bodovací systém Žebříčku 2026 byl uložen a celý žebříček přepočítán!', 'success');
+            } else {
+                data.scoring = prev;
+                refreshAllSeason2026Views();
+                showModal('Chyba databáze Firebase', `Bodovací systém se neuložil (${res?.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        function selectAdminSeason2026Race(raceId) {
+            season2026SelectedRaceId = raceId;
+            renderAdminSeason2026Panel();
+            if (season2026MatchDraft.length > 0) renderSeason2026MatchReviewTable();
+        }
+
+        function onAdminSeason2026RaceSelectChange() {
+            const sel = document.getElementById('admin-lb2026-active-race-select');
+            if (sel) selectAdminSeason2026Race(sel.value);
+        }
+
+        async function addSeason2026Race() {
+            const nameEl = document.getElementById('lb2026-new-race-name');
+            const dateEl = document.getElementById('lb2026-new-race-date');
+            const countryEl = document.getElementById('lb2026-new-race-country');
+            const weightEl = document.getElementById('lb2026-new-race-weight');
+            const name = String(nameEl ? nameEl.value : '').trim();
+            if (!name) {
+                showModal('Chybí název závodu', 'Zadejte prosím název závodu ze sezóny 2026 (např. Bikemaraton Drásal 2026).');
+                return;
+            }
+            const data = getNormalizedSeason2026Data();
+            const newRace = {
+                id: 'r2026_' + Date.now(),
+                name,
+                date: String(dateEl ? dateEl.value : '2026-06-01').trim(),
+                country: String(countryEl ? countryEl.value : 'CZ').trim().toUpperCase(),
+                weight: Number(weightEl ? weightEl.value : 1) || 1.0,
+                sourceFileName: '',
+                createdAt: Date.now()
+            };
+            data.races.push(newRace);
+            season2026SelectedRaceId = newRace.id;
+            if (nameEl) nameEl.value = '';
+            refreshAllSeason2026Views();
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast(`Závod „${name}“ byl přidán do sezóny 2026.`, 'success');
+            } else {
+                data.races = data.races.filter(r => r.id !== newRace.id);
+                refreshAllSeason2026Views();
+                showModal('Chyba databáze Firebase', `Závod se neuložil (${res?.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function seedSeason2026RacesFromCalendar() {
+            const data = getNormalizedSeason2026Data();
+            const classicCal = (Array.isArray(calendar) ? calendar : []).filter(c => c && !c.isVirtual);
+            if (classicCal.length === 0) {
+                showModal('Kalendář je prázdný', 'V Kalendáři 2027 nejsou žádné klasické závody k převodu.');
+                return;
+            }
+            let added = 0;
+            classicCal.forEach((c, idx) => {
+                const name2026 = String(c.name || '').replace(/2027/g, '2026').trim() + (String(c.name || '').includes('2026') ? '' : ' 2026');
+                const exists = data.races.some(r => normalizeImportText(r.name) === normalizeImportText(name2026));
+                if (exists) return;
+                const loc = String(c.location || '').toUpperCase();
+                let cc = 'CZ';
+                if (loc.includes('SK')) cc = 'SK';
+                else if (loc.includes('PL')) cc = 'PL';
+                else if (loc.includes('DE')) cc = 'DE';
+                else if (loc.includes('AT')) cc = 'AT';
+                else if (loc.includes('HU')) cc = 'HU';
+                const pLow = normalizeImportText(c.params || '');
+                let weight = 1.0;
+                if (pLow.includes('kralovska')) weight = 1.5;
+                else if (pLow.includes('monument')) weight = 1.25;
+                const d2026 = String(c.date || '2026-06-01').replace(/^2027/, '2026');
+                data.races.push({
+                    id: `r2026_cal_${Date.now()}_${idx}`,
+                    name: name2026,
+                    date: d2026,
+                    country: cc,
+                    weight,
+                    sourceFileName: '',
+                    createdAt: Date.now() + idx
+                });
+                added += 1;
+            });
+            if (added === 0) {
+                showProToast('Všechny závody z kalendáře už v sezóně 2026 existují.', 'info');
+                return;
+            }
+            if (!season2026SelectedRaceId && data.races[0]) season2026SelectedRaceId = data.races[0].id;
+            refreshAllSeason2026Views();
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast(`Vytvořeno ${added} šablon závodů pro sezónu 2026. Nyní můžete ke každému nahrát PDF/Excel výsledky.`, 'success');
+            }
+        }
+
+        async function deleteSeason2026Race(raceId) {
+            const data = getNormalizedSeason2026Data();
+            const target = data.races.find(r => r.id === raceId);
+            if (!target) return;
+            if (!confirm(`Opravdu chcete smazat závod „${target.name}“ a všechny jeho uložené výsledky z Žebříčku 2026?`)) return;
+            const prevRaces = JSON.parse(JSON.stringify(data.races));
+            const prevResults = JSON.parse(JSON.stringify(data.results));
+            data.races = data.races.filter(r => r.id !== raceId);
+            if (data.results[raceId]) delete data.results[raceId];
+            if (season2026SelectedRaceId === raceId) {
+                season2026SelectedRaceId = data.races[0] ? data.races[0].id : '';
+            }
+            refreshAllSeason2026Views();
+            const res = await saveData();
+            if (!res || !res.ok) {
+                data.races = prevRaces;
+                data.results = prevResults;
+                refreshAllSeason2026Views();
+                showModal('Chyba databáze Firebase', 'Smazání závodu se neuložilo.');
+            }
+        }
+
+        // --- PDF / EXCEL / CSV EXTRACTION & SMART DB E-BIKER MATCHING ---
+        async function extractLinesFromPdfFile(file) {
+            if (typeof window.pdfjsLib === 'undefined' || !window.pdfjsLib.getDocument) {
+                throw new Error('Knihovna pdf.js se ještě nenačetla (zkontrolujte internetové připojení nebo zkopírujte text z PDF do pole vpravo).');
+            }
+            if (window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+                window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            }
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            const allLines = [];
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                const page = await pdf.getPage(pageNum);
+                const textContent = await page.getTextContent();
+                const rowsMap = new Map();
+                (textContent.items || []).forEach(item => {
+                    const str = String(item.str || '').trim();
+                    if (!str) return;
+                    const y = item.transform ? Math.round(item.transform[5] / 3.5) * 3.5 : 0;
+                    const x = item.transform ? item.transform[4] : 0;
+                    if (!rowsMap.has(y)) rowsMap.set(y, []);
+                    rowsMap.get(y).push({ x, str });
+                });
+                const sortedYs = Array.from(rowsMap.keys()).sort((a, b) => b - a);
+                sortedYs.forEach(y => {
+                    const rowItems = rowsMap.get(y).sort((a, b) => a.x - b.x);
+                    const line = rowItems.map(i => i.str).join('  ').replace(/\s{3,}/g, '  ').trim();
+                    if (line) allLines.push(line);
+                });
+            }
+            return { lines: allLines, pages: pdf.numPages };
+        }
+
+        async function extractLinesFromSpreadsheetFile(file) {
+            if (typeof XLSX === 'undefined' || !XLSX.read) {
+                throw new Error('Knihovna SheetJS (XLSX) není načtena.');
+            }
+            const buf = await file.arrayBuffer();
+            const wb = XLSX.read(buf, { type: 'array' });
+            const allLines = [];
+            (wb.SheetNames || []).forEach(sheetName => {
+                const ws = wb.Sheets[sheetName];
+                const rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: '' });
+                rows.forEach(cols => {
+                    if (!Array.isArray(cols)) return;
+                    const cleaned = cols.map(c => String(c || '').trim()).filter(Boolean);
+                    if (cleaned.length > 0) allLines.push(cleaned.join(' | '));
+                });
+            });
+            return { lines: allLines, sheets: (wb.SheetNames || []).length };
+        }
+
+        async function handleSeason2026FileUpload(event) {
+            const input = event && event.target;
+            const file = input && input.files && input.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById('admin-lb2026-file-status');
+            const pasteEl = document.getElementById('admin-lb2026-paste-text');
+            const metaEl = document.getElementById('admin-lb2026-extract-meta');
+
+            // Auto-create a 2026 race from filename if none exists yet
+            const data = getNormalizedSeason2026Data();
+            if (data.races.length === 0) {
+                const cleanTitle = file.name.replace(/\.(pdf|xlsx|xls|csv|txt)$/i, '').replace(/[_-]+/g, ' ').trim() || 'Importovaný závod 2026';
+                const autoRace = {
+                    id: 'r2026_' + Date.now(),
+                    name: cleanTitle.includes('2026') ? cleanTitle : `${cleanTitle} 2026`,
+                    date: '2026-06-15',
+                    country: 'CZ',
+                    weight: 1.0,
+                    sourceFileName: file.name,
+                    createdAt: Date.now()
+                };
+                data.races.push(autoRace);
+                season2026SelectedRaceId = autoRace.id;
+                renderAdminSeason2026Panel();
+            }
+
+            if (statusEl) statusEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-amber-400 mr-1"></i> Čtu soubor <strong>${escapeHtml(file.name)}</strong>…`;
+            try {
+                const ext = (file.name.split('.').pop() || '').toLowerCase();
+                let lines = [];
+                let infoText = '';
+                if (ext === 'pdf') {
+                    const out = await extractLinesFromPdfFile(file);
+                    lines = out.lines;
+                    infoText = `PDF „${file.name}“ (${out.pages} stran, ${lines.length} řádků)`;
+                } else if (ext === 'xlsx' || ext === 'xls') {
+                    const out = await extractLinesFromSpreadsheetFile(file);
+                    lines = out.lines;
+                    infoText = `Excel „${file.name}“ (${out.sheets} listů, ${lines.length} řádků)`;
+                } else {
+                    const rawTxt = await file.text();
+                    lines = rawTxt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                    infoText = `Soubor „${file.name}“ (${lines.length} řádků)`;
+                }
+                if (pasteEl) pasteEl.value = lines.join('\n');
+                if (statusEl) statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Načteno: <strong>${escapeHtml(infoText)}</strong>`;
+                if (metaEl) metaEl.textContent = `${infoText} — probíhá párování proti databázi…`;
+                parseSeason2026TextAndMatch();
+            } catch (err) {
+                console.error('Season 2026 file parse error:', err);
+                if (statusEl) statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-400 mr-1"></i> Chyba čtení: ${escapeHtml(err.message || 'neznámá chyba')}`;
+                showModal('Chyba načtení souboru', err.message || 'Soubor se nepodařilo přečíst.');
+            } finally {
+                if (input) input.value = '';
+            }
+        }
+
+        function escapeRegExpForMatch(s) {
+            return String(s || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function extractRankFromResultLine(rawLine, normRiderFirst, normRiderLast) {
+            const line = String(rawLine || '').trim();
+            // 1. Classic rank at start of row: "1.", "1 ", "1 |", "1\t", "#1"
+            const startMatch = line.match(/^\s*#?(\d{1,3})\.?(?=[\s|;,\t]+|$)/);
+            if (startMatch) {
+                const n = parseInt(startMatch[1], 10);
+                if (n >= 1 && n <= 999) return n;
+            }
+            // 2. Column-separated table (Excel/CSV joined with | or ; or tab)
+            const cols = line.split(/[|;\t]+/).map(c => c.trim()).filter(Boolean);
+            for (let i = 0; i < Math.min(3, cols.length); i++) {
+                const cm = cols[i].match(/^#?(\d{1,3})\.?$/);
+                if (cm) {
+                    const n = parseInt(cm[1], 10);
+                    if (n >= 1 && n <= 999) return n;
+                }
+            }
+            // 3. Ordinal number with dot before rider name (e.g. "E-BIKE  3.  Jan Novák")
+            const normLine = normalizeImportText(line);
+            const nameIdx = Math.min(
+                normRiderFirst ? (normLine.indexOf(normRiderFirst) >= 0 ? normLine.indexOf(normRiderFirst) : 9999) : 9999,
+                normRiderLast ? (normLine.indexOf(normRiderLast) >= 0 ? normLine.indexOf(normRiderLast) : 9999) : 9999
+            );
+            const beforeName = nameIdx < 9999 ? line.slice(0, nameIdx) : line;
+            const dotMatch = beforeName.match(/\b(\d{1,3})\./);
+            if (dotMatch) {
+                const n = parseInt(dotMatch[1], 10);
+                if (n >= 1 && n <= 999) return n;
+            }
+            return 0;
+        }
+
+        function extractTimeFromResultLine(rawLine) {
+            const mFull = String(rawLine || '').match(/\b(\d{1,2}:\d{2}:\d{2}(?:[.,]\d{1,2})?)\b/);
+            if (mFull) return mFull[1];
+            const mShort = String(rawLine || '').match(/\b(\d{2}:\d{2}[.,]\d{1,2})\b/);
+            if (mShort) return mShort[1];
+            return '';
+        }
+
+        function extractYearsFromResultLine(rawLine) {
+            const matches = String(rawLine || '').match(/\b(19[4-9]\d|20[0-1]\d)\b/g);
+            return matches ? matches.map(y => parseInt(y, 10)) : [];
+        }
+
+        function parseSeason2026TextAndMatch() {
+            const pasteEl = document.getElementById('admin-lb2026-paste-text');
+            const onlyEbikers = !!document.getElementById('admin-lb2026-only-ebikers')?.checked;
+            const ebikeKeywordOnly = !!document.getElementById('admin-lb2026-ebike-keyword-only')?.checked;
+            const metaEl = document.getElementById('admin-lb2026-extract-meta');
+
+            const rawText = String(pasteEl ? pasteEl.value : '').trim();
+            if (!rawText) {
+                showModal('Žádný text k analýze', 'Nahrajte PDF / Excel / CSV soubor nebo vložte řádky z výsledkové listiny.');
+                return;
+            }
+
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 4);
+            const candidateRiders = (Array.isArray(riders) ? riders : []).filter(r => r && r.name && (!onlyEbikers || getRiderType(r) !== 'virtual'));
+
+            // Prepare normalized patterns for every rider in DB
+            const riderMatchers = candidateRiders.map(r => {
+                const normFull = normalizeImportText(r.name);
+                const tokens = normFull.split(/\s+/).filter(Boolean);
+                const first = tokens[0] || '';
+                const last = tokens.length > 1 ? tokens[tokens.length - 1] : '';
+                const normTeam = normalizeImportText(r.team || '');
+                const teamWords = normTeam.split(/\s+/).filter(w => w.length >= 3);
+                const forwardPattern = tokens.length >= 2
+                    ? new RegExp(`(?:^|[^a-z0-9])${escapeRegExpForMatch(first)}[\\s,;._-]+(?:[a-z0-9]+[\\s,;._-]+)?${escapeRegExpForMatch(last)}(?:[^a-z0-9]|$)`)
+                    : null;
+                const reversePattern = tokens.length >= 2
+                    ? new RegExp(`(?:^|[^a-z0-9])${escapeRegExpForMatch(last)}[\\s,;._-]+${escapeRegExpForMatch(first)}(?:[^a-z0-9]|$)`)
+                    : null;
+                return {
+                    rider: r,
+                    first,
+                    last,
+                    birthYear: parseInt(r.birthYear, 10) || 0,
+                    teamWords,
+                    forwardPattern,
+                    reversePattern
+                };
+            }).filter(m => m.forwardPattern && m.reversePattern);
+
+            const bestByRiderId = {};
+            let scannedLines = 0;
+
+            lines.forEach((rawLine, lineIdx) => {
+                const normLine = normalizeImportText(rawLine);
+                if (ebikeKeywordOnly && !/(ebike|e-bike|e bike|emtb|e-mtb|elektro|pedelec)/.test(normLine)) {
+                    return;
+                }
+                scannedLines += 1;
+                const lineYears = extractYearsFromResultLine(rawLine);
+
+                riderMatchers.forEach(m => {
+                    const matched = m.forwardPattern.test(normLine) || m.reversePattern.test(normLine);
+                    if (!matched) return;
+
+                    let confidence = 82;
+                    let reason = 'Shoda jména v DB';
+                    let yearMismatch = false;
+
+                    if (m.birthYear && lineYears.length > 0) {
+                        if (lineYears.includes(m.birthYear)) {
+                            confidence = 100;
+                            reason = `Ověřeno dle ročníku (${m.birthYear}) ✓`;
+                        } else {
+                            confidence = 45;
+                            reason = `⚠ Jiný ročník v řádku (${lineYears.join('/')}, v DB ${m.birthYear})`;
+                            yearMismatch = true;
+                        }
+                    } else if (m.teamWords.length > 0 && m.teamWords.some(tw => normLine.includes(tw))) {
+                        confidence = 94;
+                        reason = 'Jméno + Tým z DB ✓';
+                    }
+
+                    const rank = extractRankFromResultLine(rawLine, m.first, m.last);
+                    const time = extractTimeFromResultLine(rawLine);
+                    const catMatch = rawLine.match(/\b(E-?BIKE[^\s|;]*|E-?MTB[^\s|;]*|ELEKTRO[^\s|;]*)\b/i);
+                    const category = catMatch ? catMatch[1].toUpperCase() : 'E-BIKE';
+
+                    const candidate = {
+                        uid: `m_${lineIdx}_${m.rider.id}`,
+                        checked: !yearMismatch && rank > 0,
+                        riderId: m.rider.id,
+                        confidence,
+                        reason,
+                        yearMismatch,
+                        rank: rank || 1,
+                        rankDetected: rank > 0,
+                        time,
+                        category,
+                        rawLine
+                    };
+
+                    const existing = bestByRiderId[m.rider.id];
+                    if (!existing || candidate.confidence > existing.confidence || (candidate.confidence === existing.confidence && candidate.rankDetected && !existing.rankDetected)) {
+                        bestByRiderId[m.rider.id] = candidate;
+                    }
+                });
+            });
+
+            season2026MatchDraft = Object.values(bestByRiderId).sort((a, b) => (a.rank || 999) - (b.rank || 999));
+
+            if (metaEl) {
+                metaEl.textContent = `Prohledáno ${scannedLines} řádků proti ${riderMatchers.length} e-bikerům z databáze → nalezeno ${season2026MatchDraft.length} shod.`;
+            }
+            renderSeason2026MatchReviewTable();
+        }
+
+        function renderSeason2026MatchReviewTable() {
+            const wrap = document.getElementById('admin-lb2026-match-review-wrap');
+            const tbody = document.getElementById('admin-lb2026-match-tbody');
+            const summaryEl = document.getElementById('admin-lb2026-match-summary');
+            if (!wrap || !tbody) return;
+
+            if (!season2026MatchDraft || season2026MatchDraft.length === 0) {
+                wrap.classList.remove('hidden');
+                if (summaryEl) summaryEl.textContent = 'Nebyla nalezena žádná shoda s aktuální databází e-bikerů. Zkontrolujte formát textu nebo vypněte filtr „e-bike / elektro“.';
+                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 italic">Žádný z e-bikerů v databázi nebyl v nahraném textu nalezen.</td></tr>`;
+                return;
+            }
+
+            wrap.classList.remove('hidden');
+            const data = getNormalizedSeason2026Data();
+            const rc = data.races.find(r => r.id === season2026SelectedRaceId);
+            const raceWeight = rc ? rc.weight : 1.0;
+            const checkedCount = season2026MatchDraft.filter(x => x.checked).length;
+
+            if (summaryEl) {
+                summaryEl.textContent = `Nalezeno ${season2026MatchDraft.length} e-bikerů z databáze (${checkedCount} označeno k uložení do závodu „${rc ? rc.name : 'nový závod 2026'}“).`;
+            }
+
+            const riderOptions = (Array.isArray(riders) ? riders : [])
+                .slice()
+                .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'cs'));
+
+            tbody.innerHTML = season2026MatchDraft.map((m, idx) => {
+                const pts = calculateSeason2026EntryPoints(m.rank, raceWeight, data.scoring);
+                const badgeClass = m.yearMismatch
+                    ? 'bg-red-500/20 text-red-300 border-red-500/40'
+                    : (m.confidence >= 90 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-amber-400/15 text-amber-300 border-amber-400/35');
+                const optsHtml = riderOptions.map(r => `<option value="${escapeHtml(r.id)}" ${r.id === m.riderId ? 'selected' : ''}>${escapeHtml(r.name)}${r.birthYear ? ' (' + r.birthYear + ')' : ''}</option>`).join('');
+                return `
+                    <tr class="hover:bg-slate-800/40">
+                        <td class="p-2.5 text-center">
+                            <input type="checkbox" ${m.checked ? 'checked' : ''} onchange="updateSeason2026MatchField(${idx}, 'checked', this.checked)" class="w-4 h-4 rounded accent-emerald-400 cursor-pointer">
+                        </td>
+                        <td class="p-2.5 min-w-[180px]">
+                            <select onchange="updateSeason2026MatchField(${idx}, 'riderId', this.value)" class="w-full bg-slate-900 border border-slate-700 text-white text-xs font-bold rounded-lg px-2 py-1.5 outline-none focus:border-amber-400">
+                                ${optsHtml}
+                            </select>
+                        </td>
+                        <td class="p-2.5">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold whitespace-nowrap ${badgeClass}">${escapeHtml(m.reason)}</span>
+                            ${!m.rankDetected ? '<div class="text-[10px] text-amber-300 mt-0.5">⚠ Doplňte pořadí ručně</div>' : ''}
+                        </td>
+                        <td class="p-2.5 text-center">
+                            <input type="number" min="1" max="999" value="${m.rank}" onchange="updateSeason2026MatchField(${idx}, 'rank', parseInt(this.value, 10) || 1)" class="w-16 text-center bg-slate-900 border border-slate-700 text-amber-300 text-xs font-black rounded-lg px-2 py-1 outline-none focus:border-amber-400">
+                        </td>
+                        <td class="p-2.5 text-center">
+                            <input type="text" value="${escapeHtml(m.time || '')}" onchange="updateSeason2026MatchField(${idx}, 'time', this.value.trim())" placeholder="02:14:35" class="w-24 text-center bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono rounded-lg px-2 py-1 outline-none focus:border-sky-400">
+                        </td>
+                        <td class="p-2.5 text-right font-racing text-base font-black text-amber-400 tabular-nums whitespace-nowrap">${pts} b.</td>
+                        <td class="p-2.5 text-[11px] font-mono text-slate-400 max-w-[260px] truncate" title="${escapeHtml(m.rawLine)}">${escapeHtml(m.rawLine)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateSeason2026MatchField(idx, field, val) {
+            if (!season2026MatchDraft[idx]) return;
+            season2026MatchDraft[idx][field] = val;
+            if (field === 'rank' || field === 'checked') {
+                renderSeason2026MatchReviewTable();
+            }
+        }
+
+        function toggleAllSeason2026Matches(state) {
+            season2026MatchDraft.forEach(m => { m.checked = !!state; });
+            renderSeason2026MatchReviewTable();
+        }
+
+        function clearSeason2026ImportDraft() {
+            const pasteEl = document.getElementById('admin-lb2026-paste-text');
+            if (pasteEl) pasteEl.value = '';
+            season2026MatchDraft = [];
+            const wrap = document.getElementById('admin-lb2026-match-review-wrap');
+            if (wrap) wrap.classList.add('hidden');
+            const metaEl = document.getElementById('admin-lb2026-extract-meta');
+            if (metaEl) metaEl.textContent = 'Připraveno ke skenování proti aktuální databázi e-bikerů.';
+        }
+
+        async function commitSeason2026MatchedResults() {
+            const data = getNormalizedSeason2026Data();
+            if (!season2026SelectedRaceId || !data.races.some(r => r.id === season2026SelectedRaceId)) {
+                showModal('Vyberte závod 2026', 'Nejprve vyberte nebo přidejte cílový závod ze sezóny 2026.');
+                return;
+            }
+            const selected = season2026MatchDraft.filter(m => m.checked && m.riderId && (parseInt(m.rank, 10) || 0) > 0);
+            if (selected.length === 0) {
+                showModal('Nic nevybráno', 'Zaškrtněte alespoň jednoho nalezeného e-bikera k uložení.');
+                return;
+            }
+            const prevResults = JSON.parse(JSON.stringify(data.results));
+            if (!data.results[season2026SelectedRaceId]) data.results[season2026SelectedRaceId] = {};
+            selected.forEach(m => {
+                data.results[season2026SelectedRaceId][m.riderId] = {
+                    rank: parseInt(m.rank, 10) || 1,
+                    time: String(m.time || '').trim(),
+                    category: String(m.category || 'E-BIKE').trim()
+                };
+            });
+            refreshAllSeason2026Views();
+            const res = await saveData();
+            if (res && res.ok) {
+                clearSeason2026ImportDraft();
+                showModal('Úspěšně přiřazeno!', `Bylo uloženo ${selected.length} výsledků e-bikerů do Žebříčku 2026 a ihned propisováno do jejich karet a profilů!`);
+            } else {
+                data.results = prevResults;
+                refreshAllSeason2026Views();
+                showModal('Chyba databáze Firebase', `Výsledky 2026 se neuložily (${res?.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function saveManualSeason2026Result() {
+            const data = getNormalizedSeason2026Data();
+            if (!season2026SelectedRaceId || !data.races.some(r => r.id === season2026SelectedRaceId)) {
+                showModal('Chybí závod 2026', 'Nejprve přidejte a vyberte závod ze sezóny 2026.');
+                return;
+            }
+            const riderId = document.getElementById('admin-lb2026-manual-rider')?.value || '';
+            const rank = parseInt(document.getElementById('admin-lb2026-manual-rank')?.value || '0', 10);
+            const time = String(document.getElementById('admin-lb2026-manual-time')?.value || '').trim();
+            const category = String(document.getElementById('admin-lb2026-manual-cat')?.value || 'E-BIKE').trim() || 'E-BIKE';
+            if (!riderId || rank <= 0) {
+                showModal('Neplatný záznam', 'Vyberte e-bikera a zadejte platné pořadí (1 a více).');
+                return;
+            }
+            const prevResults = JSON.parse(JSON.stringify(data.results));
+            if (!data.results[season2026SelectedRaceId]) data.results[season2026SelectedRaceId] = {};
+            data.results[season2026SelectedRaceId][riderId] = { rank, time, category };
+            refreshAllSeason2026Views();
+            const res = await saveData();
+            if (res && res.ok) {
+                showProToast('Výsledek 2026 byl zapsán do Žebříčku 2026 i do karty jezdce.', 'success');
+            } else {
+                data.results = prevResults;
+                refreshAllSeason2026Views();
+                showModal('Chyba databáze Firebase', `Zápis se neuložil (${res?.error?.message || 'neznámá chyba'}).`);
+            }
+        }
+
+        async function deleteSeason2026RiderResult(raceId, riderId) {
+            const data = getNormalizedSeason2026Data();
+            if (!data.results[raceId] || !data.results[raceId][riderId]) return;
+            const prevResults = JSON.parse(JSON.stringify(data.results));
+            delete data.results[raceId][riderId];
+            if (Object.keys(data.results[raceId]).length === 0) delete data.results[raceId];
+            refreshAllSeason2026Views();
+            const res = await saveData();
+            if (!res || !res.ok) {
+                data.results = prevResults;
+                refreshAllSeason2026Views();
+                showModal('Chyba databáze Firebase', 'Smazání výsledku se neuložilo.');
+            }
+        }
+
+        async function clearSelectedSeason2026RaceResults() {
+            const data = getNormalizedSeason2026Data();
+            if (!season2026SelectedRaceId || !data.results[season2026SelectedRaceId]) {
+                showModal('Info', 'Vybraný závod 2026 zatím nemá žádné uložené výsledky.');
+                return;
+            }
+            const rc = data.races.find(r => r.id === season2026SelectedRaceId);
+            if (!confirm(`Opravdu vymazat všechny výsledky závodu „${rc ? rc.name : season2026SelectedRaceId}“?`)) return;
+            const prevResults = JSON.parse(JSON.stringify(data.results));
+            delete data.results[season2026SelectedRaceId];
+            refreshAllSeason2026Views();
+            const res = await saveData();
+            if (!res || !res.ok) {
+                data.results = prevResults;
+                refreshAllSeason2026Views();
+                showModal('Chyba databáze Firebase', 'Vymazání se neuložilo.');
+            }
+        }
+
+        function exportSeason2026ToExcel() {
+            if (typeof XLSX === 'undefined' || !XLSX.utils) {
+                showModal('Export nedostupný', 'Knihovna Excel (SheetJS) není načtena.');
+                return;
+            }
+            const snap = calculateSeason2026Standings();
+            const rows = snap.list.map(item => ({
+                'Pořadí 2026': item.rank2026,
+                'Jezdec': item.rider.name || '',
+                'Stát': item.rider.country || 'CZ',
+                'Tým': item.rider.team || 'Individuální',
+                'Kategorie': getCategoryLabelById(item.rider.category),
+                'E-Bike': `${item.rider.ebike || ''} ${item.rider.ebikeModel || ''}`.trim(),
+                'Starty 2026': item.starts,
+                '1. místa': item.wins,
+                '2. místa': item.seconds,
+                '3. místa': item.thirds,
+                'Pódia': item.podiums,
+                'Nejlepší umístění': item.bestRank || '',
+                'Body 2026': item.totalPoints
+            }));
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Zebricek_2026');
+            XLSX.writeFile(wb, 'zebricek_uspechu_emtb_2026.xlsx');
+        }
+
+        registerSeason2026FiveLangI18n();
+
         window.onload = function() {
             initInlinePwaManifest();
             setTimeout(() => {
+                registerSeason2026FiveLangI18n();
                 applySeoAndDomainConfig();
                 updateHeroVideoPlayer();
                 updateSponsorsHoverModeUI();
@@ -34025,6 +35952,7 @@ Pravidla:
                 populateBrandFlagCountrySelect();
                 renderPublicLeaderboards();
                 renderPublicVirtualLeaderboards();
+                if (typeof renderPublicLeaderboard2026 === 'function') renderPublicLeaderboard2026();
                 populatePublicRaceResultsSelect();
                 renderCalendar();
                 renderPublicNews();
@@ -34037,6 +35965,7 @@ Pravidla:
                 renderAdminClassicResultsTable();
                 updateClassicSinglePointsPreview();
                 updateVirtualSinglePointsPreview();
+                if (typeof renderAdminSeason2026Panel === 'function') renderAdminSeason2026Panel();
                 initAdminNewsDefaultDate();
                 renderAdminAiNewsPanel();
                 if (typeof renderAdminNewsSliderPanel === 'function') renderAdminNewsSliderPanel();
