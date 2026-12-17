@@ -6886,7 +6886,6 @@
                                             <th class="p-2.5">E-biker v databázi</th>
                                             <th class="p-2.5">Spolehlivost shody</th>
                                             <th class="p-2.5 w-24 text-center">Pořadí</th>
-                                            <th class="p-2.5 w-28 text-center">Čas</th>
                                             <th class="p-2.5 w-24 text-right">Body 2026</th>
                                             <th class="p-2.5">Řádek z PDF/Excel</th>
                                         </tr>
@@ -6921,7 +6920,7 @@
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
-                            <div class="md:col-span-4">
+                            <div class="md:col-span-5">
                                 <label for="admin-lb2026-manual-rider" class="block text-[11px] font-bold text-slate-300 mb-1">E-biker z databáze</label>
                                 <select id="admin-lb2026-manual-rider" class="w-full bg-slate-950 border border-slate-700 text-white text-xs font-bold rounded-xl px-3 py-2 outline-none focus:border-amber-400"></select>
                             </div>
@@ -6929,11 +6928,7 @@
                                 <label for="admin-lb2026-manual-rank" class="block text-[11px] font-bold text-slate-300 mb-1">Pořadí *</label>
                                 <input type="number" id="admin-lb2026-manual-rank" min="1" max="999" value="1" class="w-full bg-slate-950 border border-slate-700 text-amber-300 text-xs font-black rounded-xl px-3 py-2 outline-none focus:border-amber-400">
                             </div>
-                            <div class="md:col-span-2">
-                                <label for="admin-lb2026-manual-time" class="block text-[11px] font-bold text-slate-300 mb-1">Čas (volitelně)</label>
-                                <input type="text" id="admin-lb2026-manual-time" placeholder="02:14:35" class="w-full bg-slate-950 border border-slate-700 text-white text-xs font-mono rounded-xl px-3 py-2 outline-none focus:border-amber-400">
-                            </div>
-                            <div class="md:col-span-2">
+                            <div class="md:col-span-3">
                                 <label for="admin-lb2026-manual-cat" class="block text-[11px] font-bold text-slate-300 mb-1">Kategorie / Poznámka</label>
                                 <input type="text" id="admin-lb2026-manual-cat" placeholder="E-BIKE" class="w-full bg-slate-950 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 outline-none focus:border-amber-400">
                             </div>
@@ -6951,7 +6946,6 @@
                                         <th class="p-2.5 w-16">Pořadí</th>
                                         <th class="p-2.5">E-biker</th>
                                         <th class="p-2.5">Tým / E-Bike</th>
-                                        <th class="p-2.5 text-center">Čas</th>
                                         <th class="p-2.5">Kategorie</th>
                                         <th class="p-2.5 text-right">Body 2026</th>
                                         <th class="p-2.5 text-right w-20">Akce</th>
@@ -35762,7 +35756,6 @@ Pravidla:
                                     <th class="px-3 py-2 text-left">${escapeHtml(t('lb2026_modal_th_race'))}</th>
                                     <th class="px-3 py-2 text-center">${escapeHtml(t('lb2026_modal_th_date'))}</th>
                                     <th class="px-3 py-2 text-center">${escapeHtml(t('lb2026_modal_th_rank'))}</th>
-                                    <th class="px-3 py-2 text-center">${escapeHtml(t('lb2026_modal_th_time'))}</th>
                                     <th class="px-3 py-2 text-right">${escapeHtml(t('lb2026_modal_th_pts'))}</th>
                                 </tr>
                             </thead>
@@ -35776,7 +35769,6 @@ Pravidla:
                                         </td>
                                         <td class="px-3 py-2 text-center text-[#94A3B8] tabular-nums whitespace-nowrap">${h.date ? escapeHtml(formatCalendarDateDisplay(h.date)) : '2026'}</td>
                                         <td class="px-3 py-2 text-center font-racing text-sm font-black ${h.rank === 1 ? 'text-[#FACC15]' : (h.rank === 2 ? 'text-slate-200' : (h.rank === 3 ? 'text-amber-500' : 'text-slate-300'))} tabular-nums">${h.rank}.</td>
-                                        <td class="px-3 py-2 text-center font-mono text-[11px] text-[#94A3B8] whitespace-nowrap">${h.time ? escapeHtml(h.time) : '—'}</td>
                                         <td class="px-3 py-2 text-right font-racing text-sm font-black text-[#FACC15] tabular-nums whitespace-nowrap">${h.points} ${escapeHtml(ptsUnit)}</td>
                                     </tr>
                                 `).join('')}
@@ -35875,7 +35867,6 @@ Pravidla:
                     <th class="px-4 py-3 sticky-col-left min-w-[200px]">${escapeHtml(t('th_rank'))} / ${escapeHtml(t('th_rider'))}</th>
                     <th class="px-4 py-3">${escapeHtml(t('th_team'))}</th>
                     <th class="px-4 py-3">${escapeHtml(t('th_ebike'))}</th>
-                    <th class="px-4 py-3 text-center">${escapeHtml(t('lb2026_th_time'))}</th>
                     <th class="px-4 py-3 text-right">${escapeHtml(t('lb2026_th_pts'))}</th>
                 `;
                 const rMap = (data.results && data.results[selectedRaceId]) || {};
@@ -35888,7 +35879,6 @@ Pravidla:
                     return {
                         rider: r,
                         rank,
-                        time: String(rec.time || '').trim(),
                         points: calculateSeason2026EntryPoints(rank, rc ? rc.weight : 1.0, snap.scoring)
                     };
                 }).filter(Boolean).sort((a, b) => a.rank - b.rank);
@@ -35907,7 +35897,6 @@ Pravidla:
                         </td>
                         <td class="px-4 py-3.5 text-[#94A3B8] font-medium whitespace-nowrap">${escapeHtml(row.rider.team || t('lbl_individual_short'))}</td>
                         <td class="px-4 py-3.5 text-xs font-bold text-slate-200 whitespace-nowrap">${escapeHtml(row.rider.ebike || '—')} ${row.rider.ebikeModel ? `<span class="text-[#94A3B8] font-normal">${escapeHtml(row.rider.ebikeModel)}</span>` : ''}</td>
-                        <td class="px-4 py-3.5 text-center font-mono text-xs text-slate-300 whitespace-nowrap">${row.time ? escapeHtml(row.time) : '—'}</td>
                         <td class="px-4 py-3.5 text-right font-racing font-black text-[#FACC15] text-lg tabular-nums whitespace-nowrap">${row.points} <span class="text-xs font-sans font-bold opacity-75">${escapeHtml(ptsUnit)}</span></td>
                     `;
                     tbody.appendChild(tr);
@@ -36073,21 +36062,19 @@ Pravidla:
                         riderId: rid,
                         rider: rObj,
                         rank,
-                        time: String(rec.time || '').trim(),
                         category: String(rec.category || '').trim(),
                         points: calculateSeason2026EntryPoints(rank, rc ? rc.weight : 1.0, snap.scoring)
                     };
                 }).sort((a, b) => (a.rank || 9999) - (b.rank || 9999));
 
                 if (!rc || rows.length === 0) {
-                    raceTbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500 italic">Pro vybraný závod 2026 zatím nejsou uložené žádné výsledky. Nahrajte PDF/Excel výše nebo zapište ručně.</td></tr>`;
+                    raceTbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-500 italic">Pro vybraný závod 2026 zatím nejsou uložené žádné výsledky. Nahrajte PDF/Excel výše nebo zapište ručně.</td></tr>`;
                 } else {
                     raceTbody.innerHTML = rows.map(row => `
                         <tr class="hover:bg-slate-800/40">
                             <td class="p-2.5 font-racing text-base font-black ${row.rank <= 3 ? 'text-amber-400' : 'text-slate-300'} tabular-nums">${row.rank}.</td>
                             <td class="p-2.5 font-bold text-white">${row.rider ? `${getFlagIcon(row.rider.country)} ${escapeHtml(row.rider.name)}` : escapeHtml(row.riderId)}</td>
                             <td class="p-2.5 text-slate-400">${row.rider ? `${escapeHtml(row.rider.team || 'Indiv.')} • ${escapeHtml(row.rider.ebike || '-')}` : '—'}</td>
-                            <td class="p-2.5 text-center font-mono text-slate-300">${row.time ? escapeHtml(row.time) : '—'}</td>
                             <td class="p-2.5 text-slate-400">${row.category ? escapeHtml(row.category) : 'E-BIKE'}</td>
                             <td class="p-2.5 text-right font-racing text-base font-black text-amber-400 tabular-nums">${row.points} b.</td>
                             <td class="p-2.5 text-right">
@@ -36845,7 +36832,7 @@ Pravidla:
 
             if (!season2026MatchDraft || season2026MatchDraft.length === 0) {
                 if (summaryEl) summaryEl.textContent = 'Nebyla nalezena žádná přesná shoda s aktuální databází e-bikerů. Zkontrolujte možné shody podle příjmení níže nebo vypněte filtr „e-bike / elektro“.';
-                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 italic">Žádný z e-bikerů v databázi nebyl přesně spárován v nahraném textu.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400 italic">Žádný z e-bikerů v databázi nebyl přesně spárován v nahraném textu.</td></tr>`;
             } else {
                 const checkedCount = season2026MatchDraft.filter(x => x.checked).length;
                 if (summaryEl) {
@@ -36878,9 +36865,6 @@ Pravidla:
                             </td>
                             <td class="p-2.5 text-center">
                                 <input type="number" min="1" max="999" value="${m.rank}" onchange="updateSeason2026MatchField(${idx}, 'rank', parseInt(this.value, 10) || 1)" class="w-16 text-center bg-slate-900 border border-slate-700 text-amber-300 text-xs font-black rounded-lg px-2 py-1 outline-none focus:border-amber-400">
-                            </td>
-                            <td class="p-2.5 text-center">
-                                <input type="text" value="${escapeHtml(m.time || '')}" onchange="updateSeason2026MatchField(${idx}, 'time', this.value.trim())" placeholder="02:14:35" class="w-24 text-center bg-slate-900 border border-slate-700 text-slate-200 text-xs font-mono rounded-lg px-2 py-1 outline-none focus:border-sky-400">
                             </td>
                             <td class="p-2.5 text-right font-racing text-base font-black text-amber-400 tabular-nums whitespace-nowrap">${pts} b.</td>
                             <td class="p-2.5 text-[11px] font-mono text-slate-400 max-w-[260px] truncate" title="${escapeHtml(m.rawLine)}">${escapeHtml(m.rawLine)}</td>
@@ -36960,7 +36944,6 @@ Pravidla:
             selected.forEach(m => {
                 data.results[season2026SelectedRaceId][m.riderId] = {
                     rank: parseInt(m.rank, 10) || 1,
-                    time: String(m.time || '').trim(),
                     category: String(m.category || 'E-BIKE').trim()
                 };
             });
@@ -36984,7 +36967,6 @@ Pravidla:
             }
             const riderId = document.getElementById('admin-lb2026-manual-rider')?.value || '';
             const rank = parseInt(document.getElementById('admin-lb2026-manual-rank')?.value || '0', 10);
-            const time = String(document.getElementById('admin-lb2026-manual-time')?.value || '').trim();
             const category = String(document.getElementById('admin-lb2026-manual-cat')?.value || 'E-BIKE').trim() || 'E-BIKE';
             if (!riderId || rank <= 0) {
                 showModal('Neplatný záznam', 'Vyberte e-bikera a zadejte platné pořadí (1 a více).');
@@ -36992,7 +36974,7 @@ Pravidla:
             }
             const prevResults = JSON.parse(JSON.stringify(data.results));
             if (!data.results[season2026SelectedRaceId]) data.results[season2026SelectedRaceId] = {};
-            data.results[season2026SelectedRaceId][riderId] = { rank, time, category };
+            data.results[season2026SelectedRaceId][riderId] = { rank, category };
             refreshAllSeason2026Views();
             const res = await saveData();
             if (res && res.ok) {
