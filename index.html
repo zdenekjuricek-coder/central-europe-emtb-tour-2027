@@ -2794,8 +2794,72 @@
                         </button>
                     </div>
 
+                    <!-- Automatic Age Category Audit & Bulk Fix Panel (by Birth Year -> Season 2027 Age) -->
+                    <div id="admin-riders-age-audit-panel" class="mt-6 bg-[#0f172a] border border-slate-800 rounded-2xl p-4 space-y-3">
+                        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-amber-400">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i> Automatická kontrola a oprava věkových kategorií
+                                    </span>
+                                    <span id="admin-riders-age-audit-badge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                                        Kontroluji…
+                                    </span>
+                                </div>
+                                <p id="admin-riders-age-audit-summary" class="text-[11px] text-slate-400 leading-relaxed">
+                                    Vyhodnocuje správnou věkovou kategorii podle ročníku narození pro sezónu 2027 (věk = 2027 − ročník). Kategorie Ženy jsou automaticky chráněny.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-200 cursor-pointer select-none hover:border-amber-400/50 transition" title="Při přidání nebo úpravě jezdce s vyplněným ročníkem automaticky srovná věkovou kategorii (kategorie Ženy zůstává chráněna)">
+                                    <input type="checkbox" id="admin-riders-auto-age-cat-toggle" checked onchange="toggleAdminAutoAgeCatEnabled(this.checked)" class="w-3.5 h-3.5 rounded accent-amber-400 cursor-pointer">
+                                    <span>Auto-oprava při uložení</span>
+                                </label>
+                                <button type="button" id="btn-toggle-age-audit-preview" onclick="toggleAdminAgeAuditPreview()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-list-check text-amber-400"></i>
+                                    <span>Náhled změn (<span id="admin-age-audit-preview-count">0</span>)</span>
+                                </button>
+                                <button type="button" id="btn-auto-fix-all-age-cats" onclick="autoFixAllRiderCategoriesByBirthYear()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-black text-xs uppercase tracking-wider shadow transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <span>Automaticky opravit vše (<span id="admin-age-audit-fix-count">0</span>)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Expandable Preview of Mismatched Riders -->
+                        <div id="admin-riders-age-audit-preview" class="hidden pt-3 border-t border-slate-800 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="text-xs font-bold text-slate-300">
+                                    Vyberte jezdce k automatickému přeřazení do správné věkové kategorie:
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="toggleAllAgeAuditCheckboxes(true)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold border border-slate-700 transition">Vybrat vše</button>
+                                    <button type="button" onclick="toggleAllAgeAuditCheckboxes(false)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold border border-slate-700 transition">Zrušit výběr</button>
+                                    <button type="button" onclick="applySelectedRiderCategoryFixes()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase tracking-wider transition inline-flex items-center gap-1.5">
+                                        <i class="fa-solid fa-check-double"></i> Opravit vybrané a uložit
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto rounded-xl border border-slate-800 max-h-72 overflow-y-auto">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead class="sticky top-0 bg-slate-900 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+                                        <tr>
+                                            <th class="p-2.5 w-10 text-center">✓</th>
+                                            <th class="p-2.5">Jezdec</th>
+                                            <th class="p-2.5">Ročník (věk 2027)</th>
+                                            <th class="p-2.5">Současná kategorie</th>
+                                            <th class="p-2.5 text-center w-8">→</th>
+                                            <th class="p-2.5 text-emerald-400">Nová správná kategorie</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-riders-age-audit-tbody" class="divide-y divide-slate-800 bg-slate-950/60"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Quick Rider Search & Filter Bar -->
-                    <div class="mt-6 bg-[#0f172a] border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="mt-4 bg-[#0f172a] border border-slate-800 rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div class="relative flex-1 min-w-0">
                             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400 text-xs pointer-events-none"></i>
                             <input type="text" id="admin-riders-search" oninput="renderAdminRidersTable()" onkeydown="handleAdminRidersSearchKeydown(event)" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 text-white placeholder-slate-500 rounded-xl pl-9 pr-9 py-2.5 text-xs sm:text-sm font-bold outline-none transition" placeholder="Rychlé hledání jezdce podle jména, příjmení, ročníku, týmu nebo e-biku… (Enter = upravit)">
@@ -2813,6 +2877,10 @@
                                 <option value="virtual">🥽 Virtuální</option>
                                 <option value="both">🔥 Obojí</option>
                             </select>
+                            <button type="button" id="admin-riders-mismatch-filter-btn" onclick="toggleAdminRidersMismatchFilter()" class="hidden px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 text-xs font-black whitespace-nowrap transition inline-flex items-center gap-1.5" title="Zobrazit pouze jezdce s chybnou věkovou kategorií podle ročníku">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span>Chybná kat. (<span id="admin-riders-mismatch-filter-count">0</span>)</span>
+                            </button>
                             <span id="admin-riders-search-count" class="text-[11px] font-black text-slate-300 bg-slate-900 border border-slate-700 px-3 py-2.5 rounded-xl whitespace-nowrap tabular-nums">0 jezdců</span>
                         </div>
                     </div>
@@ -11384,6 +11452,131 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             }
         }
 
+        const ADMIN_AUTO_AGE_CAT_STORAGE_KEY = 'ceemtb_admin_auto_age_cat_enabled';
+        let adminRidersOnlyMismatchFilter = false;
+        let adminAgeAuditPreviewOpen = false;
+
+        function isAdminAutoAgeCatEnabled() {
+            try {
+                const raw = localStorage.getItem(ADMIN_AUTO_AGE_CAT_STORAGE_KEY);
+                if (raw === null) return true; // Enabled by default
+                return raw === '1' || raw === 'true';
+            } catch (e) {
+                return true;
+            }
+        }
+
+        function toggleAdminAutoAgeCatEnabled(enabled) {
+            try {
+                localStorage.setItem(ADMIN_AUTO_AGE_CAT_STORAGE_KEY, enabled ? '1' : '0');
+            } catch (e) {}
+            const el = document.getElementById('admin-riders-auto-age-cat-toggle');
+            if (el) el.checked = !!enabled;
+            if (enabled) {
+                autoSelectCategoryByBirthYear();
+            }
+        }
+
+        function getAgeInTourSeason(birthYear, seasonYear = 2027) {
+            const y = parseInt(birthYear, 10);
+            if (!y || isNaN(y) || y < 1920 || y > seasonYear) return null;
+            return seasonYear - y;
+        }
+
+        function doesAgeFitCategory(age, cat) {
+            if (age === null || age === undefined || !cat) return false;
+            const hasFrom = cat.ageFrom !== null && cat.ageFrom !== undefined && cat.ageFrom !== '';
+            const hasTo = cat.ageTo !== null && cat.ageTo !== undefined && cat.ageTo !== '';
+            if (!hasFrom && !hasTo) return false;
+            const fromNum = hasFrom ? Number(cat.ageFrom) : -Infinity;
+            const toNum = hasTo ? Number(cat.ageTo) : Infinity;
+            if (isNaN(fromNum) || isNaN(toNum)) return false;
+            return age >= fromNum && age <= toNum;
+        }
+
+        function pickMostSpecificMatchingCategory(age, candidates) {
+            const matches = (candidates || []).filter(c => doesAgeFitCategory(age, c));
+            if (matches.length === 0) return null;
+            if (matches.length === 1) return matches[0];
+            return matches.slice().sort((a, b) => {
+                const aFrom = (a.ageFrom !== null && a.ageFrom !== undefined && a.ageFrom !== '') ? Number(a.ageFrom) : 0;
+                const aTo = (a.ageTo !== null && a.ageTo !== undefined && a.ageTo !== '') ? Number(a.ageTo) : 200;
+                const bFrom = (b.ageFrom !== null && b.ageFrom !== undefined && b.ageFrom !== '') ? Number(b.ageFrom) : 0;
+                const bTo = (b.ageTo !== null && b.ageTo !== undefined && b.ageTo !== '') ? Number(b.ageTo) : 200;
+                return (aTo - aFrom) - (bTo - bFrom);
+            })[0];
+        }
+
+        function getExpectedAgeCategoryForBirthYear(birthYear, currentCategoryIdOrName = null, seasonYear = 2027) {
+            const age = getAgeInTourSeason(birthYear, seasonYear);
+            if (age === null || !Array.isArray(ageCategories) || ageCategories.length === 0) return null;
+
+            const currentCat = currentCategoryIdOrName ? getCategoryByIdOrName(currentCategoryIdOrName) : null;
+            if (currentCat && isWomenCategoryObj(currentCat)) {
+                // Protect Women's categories: never reclassify a female rider into men's/general age groups.
+                if (doesAgeFitCategory(age, currentCat)) return currentCat;
+                const womenCats = ageCategories.filter(c => isWomenCategoryObj(c));
+                const bestWomen = pickMostSpecificMatchingCategory(age, womenCats);
+                return bestWomen || currentCat;
+            }
+
+            const generalCats = ageCategories.filter(c => !isWomenCategoryObj(c));
+            return pickMostSpecificMatchingCategory(age, generalCats);
+        }
+
+        function getRiderAgeCategoryAuditItem(rider, seasonYear = 2027) {
+            if (!rider) return null;
+            const year = parseInt(rider.birthYear, 10);
+            const age = getAgeInTourSeason(year, seasonYear);
+            const currentCat = getCategoryByIdOrName(rider.category);
+            if (age === null) {
+                return { rider, status: 'missing_birthyear', birthYear: null, age: null, currentCat, expectedCat: null };
+            }
+            const expectedCat = getExpectedAgeCategoryForBirthYear(year, rider.category, seasonYear);
+            if (!expectedCat) {
+                return { rider, status: 'no_matching_category', birthYear: year, age, currentCat, expectedCat: null };
+            }
+            if (rider.category === expectedCat.id) {
+                return { rider, status: 'ok', birthYear: year, age, currentCat, expectedCat };
+            }
+            return {
+                rider,
+                status: 'mismatch',
+                birthYear: year,
+                age,
+                currentCat,
+                expectedCat,
+                isLegacyIdOnly: !!(currentCat && currentCat.id === expectedCat.id && rider.category !== expectedCat.id)
+            };
+        }
+
+        function getAllRiderAgeCategoryAuditSummary(seasonYear = 2027) {
+            const mismatches = [];
+            let okCount = 0;
+            let missingBirthYearCount = 0;
+            let noMatchCount = 0;
+            let womenProtectedCount = 0;
+
+            riders.forEach(r => {
+                const item = getRiderAgeCategoryAuditItem(r, seasonYear);
+                if (!item) return;
+                if (item.currentCat && isWomenCategoryObj(item.currentCat)) womenProtectedCount++;
+                if (item.status === 'mismatch') mismatches.push(item);
+                else if (item.status === 'ok') okCount++;
+                else if (item.status === 'missing_birthyear') missingBirthYearCount++;
+                else if (item.status === 'no_matching_category') noMatchCount++;
+            });
+
+            return {
+                mismatches,
+                okCount,
+                missingBirthYearCount,
+                noMatchCount,
+                womenProtectedCount,
+                total: riders.length
+            };
+        }
+
         function autoSelectCategoryByBirthYear() {
             const yearEl = document.getElementById('new-rider-birthyear');
             const hintEl = document.getElementById('new-rider-age-hint');
@@ -11391,23 +11584,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (!yearEl || !hintEl || !catEl) return;
 
             const year = parseInt(yearEl.value, 10);
-            if (!year || year < 1930 || year > 2026) {
+            const age = getAgeInTourSeason(year, 2027);
+            if (age === null) {
                 hintEl.textContent = '';
                 return;
             }
-            const age = 2027 - year;
             hintEl.textContent = `(věk v 2027: ${age} let)`;
 
-            // Keep women category if admin already chose it explicitly
-            const currentCatObj = ageCategories.find(c => c.id === catEl.value);
-            if (currentCatObj && isWomenCategoryObj(currentCatObj)) return;
-
-            const matched = ageCategories.find(c => {
-                if (isWomenCategoryObj(c)) return false;
-                const fromOk = c.ageFrom === null || c.ageFrom === undefined || c.ageFrom === '' || age >= c.ageFrom;
-                const toOk = c.ageTo === null || c.ageTo === undefined || c.ageTo === '' || age <= c.ageTo;
-                return fromOk && toOk;
-            });
+            const matched = getExpectedAgeCategoryForBirthYear(year, catEl.value, 2027);
             if (matched) {
                 catEl.value = matched.id;
             }
@@ -15637,7 +15821,13 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const team = teamEl ? teamEl.value : '';
             const birthYearRaw = birthYearEl ? birthYearEl.value.trim() : '';
             const birthYear = birthYearRaw ? parseInt(birthYearRaw, 10) : null;
-            const category = catEl && catEl.value ? catEl.value : (ageCategories[0] ? ageCategories[0].id : 'Elite');
+            let category = catEl && catEl.value ? catEl.value : (ageCategories[0] ? ageCategories[0].id : 'Elite');
+            if (isAdminAutoAgeCatEnabled() && birthYear && !isNaN(birthYear)) {
+                const autoCat = getExpectedAgeCategoryForBirthYear(birthYear, category, 2027);
+                if (autoCat) {
+                    category = autoCat.id;
+                }
+            }
             const riderType = riderTypeEl && ['ebiker', 'virtual', 'both'].includes(riderTypeEl.value) ? riderTypeEl.value : 'ebiker';
             const ebike = ebikeEl ? ebikeEl.value : 'Crussis';
             const ebikeModel = ebikeModelEl ? ebikeModelEl.value.trim() : '';
@@ -15860,7 +16050,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (!r) return;
             r[field] = newValue;
             populateAdminSelects();
-            if (field === 'country') {
+            if (field === 'country' || field === 'category' || field === 'birthYear') {
                 renderAdminRidersTable();
             }
             renderAdminRidersDbTable();
@@ -15903,6 +16093,234 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             }
         }
 
+        function renderAdminRidersAgeAuditPanel() {
+            const panel = document.getElementById('admin-riders-age-audit-panel');
+            if (!panel) return;
+
+            const toggleEl = document.getElementById('admin-riders-auto-age-cat-toggle');
+            if (toggleEl) toggleEl.checked = isAdminAutoAgeCatEnabled();
+
+            const audit = getAllRiderAgeCategoryAuditSummary(2027);
+            const mismatchCount = audit.mismatches.length;
+
+            // Reset mismatch-only table filter automatically once 0 mismatches remain
+            if (mismatchCount === 0 && adminRidersOnlyMismatchFilter) {
+                adminRidersOnlyMismatchFilter = false;
+            }
+
+            const badgeEl = document.getElementById('admin-riders-age-audit-badge');
+            const summaryEl = document.getElementById('admin-riders-age-audit-summary');
+            const previewCountEl = document.getElementById('admin-age-audit-preview-count');
+            const fixCountEl = document.getElementById('admin-age-audit-fix-count');
+            const fixAllBtn = document.getElementById('btn-auto-fix-all-age-cats');
+            const previewToggleBtn = document.getElementById('btn-toggle-age-audit-preview');
+            const previewBox = document.getElementById('admin-riders-age-audit-preview');
+            const previewTbody = document.getElementById('admin-riders-age-audit-tbody');
+
+            if (previewCountEl) previewCountEl.textContent = String(mismatchCount);
+            if (fixCountEl) fixCountEl.textContent = String(mismatchCount);
+            if (fixAllBtn) fixAllBtn.disabled = mismatchCount === 0;
+            if (previewToggleBtn) previewToggleBtn.disabled = mismatchCount === 0;
+
+            if (badgeEl) {
+                if (mismatchCount > 0) {
+                    badgeEl.textContent = `⚠ ${mismatchCount} ${mismatchCount === 1 ? 'jezdec k opravě' : (mismatchCount >= 2 && mismatchCount <= 4 ? 'jezdci k opravě' : 'jezdců k opravě')}`;
+                    badgeEl.className = 'text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50';
+                    panel.className = 'mt-6 bg-[#0f172a] border border-amber-500/40 rounded-2xl p-4 space-y-3';
+                } else {
+                    badgeEl.textContent = '✓ Všichni jezdci s ročníkem v pořádku';
+                    badgeEl.className = 'text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                    panel.className = 'mt-6 bg-[#0f172a] border border-slate-800 rounded-2xl p-4 space-y-3';
+                }
+            }
+
+            if (summaryEl) {
+                const parts = [
+                    `Sezóna 2027 (věk = 2027 − ročník): <strong class="text-emerald-300">${audit.okCount} správně</strong>`
+                ];
+                if (mismatchCount > 0) {
+                    parts.push(`<strong class="text-amber-300">${mismatchCount} nesouhlasí s ročníkem</strong>`);
+                }
+                if (audit.missingBirthYearCount > 0) {
+                    parts.push(`<span class="text-slate-300">${audit.missingBirthYearCount} bez ročníku</span>`);
+                }
+                if (audit.noMatchCount > 0) {
+                    parts.push(`<span class="text-slate-300">${audit.noMatchCount} mimo rozsah kategorií</span>`);
+                }
+                if (audit.womenProtectedCount > 0) {
+                    parts.push(`<span class="text-pink-300">${audit.womenProtectedCount} v kat. Ženy (chráněno)</span>`);
+                }
+                summaryEl.innerHTML = parts.join(' • ');
+            }
+
+            // Update quick mismatch filter button in the search bar
+            const mismatchBtn = document.getElementById('admin-riders-mismatch-filter-btn');
+            const mismatchBtnCount = document.getElementById('admin-riders-mismatch-filter-count');
+            if (mismatchBtnCount) mismatchBtnCount.textContent = String(mismatchCount);
+            if (mismatchBtn) {
+                if (mismatchCount > 0) {
+                    mismatchBtn.classList.remove('hidden');
+                    if (adminRidersOnlyMismatchFilter) {
+                        mismatchBtn.className = 'px-3 py-2.5 rounded-xl bg-amber-400 text-slate-950 border border-amber-300 text-xs font-black whitespace-nowrap transition inline-flex items-center gap-1.5 shadow';
+                    } else {
+                        mismatchBtn.className = 'px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 text-xs font-black whitespace-nowrap transition inline-flex items-center gap-1.5';
+                    }
+                } else {
+                    mismatchBtn.classList.add('hidden');
+                }
+            }
+
+            if (mismatchCount === 0) {
+                adminAgeAuditPreviewOpen = false;
+            }
+            if (previewBox) {
+                if (adminAgeAuditPreviewOpen && mismatchCount > 0) {
+                    previewBox.classList.remove('hidden');
+                } else {
+                    previewBox.classList.add('hidden');
+                }
+            }
+
+            if (previewTbody) {
+                previewTbody.innerHTML = '';
+                audit.mismatches.forEach(item => {
+                    const r = item.rider;
+                    const currLabel = item.currentCat
+                        ? formatAgeCategoryLabel(item.currentCat)
+                        : (r.category || 'Nepřiřazeno');
+                    const expLabel = formatAgeCategoryLabel(item.expectedCat);
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-800/50 transition';
+                    tr.innerHTML = `
+                        <td class="p-2.5 text-center">
+                            <input type="checkbox" class="age-audit-row-cb w-4 h-4 rounded accent-amber-400 cursor-pointer" data-rider-id="${escapeHtml(r.id)}" checked>
+                        </td>
+                        <td class="p-2.5 font-bold text-white whitespace-nowrap">${getFlagIcon(r.country)} ${escapeHtml(r.name)}</td>
+                        <td class="p-2.5 text-slate-300 font-semibold whitespace-nowrap">Ročník ${item.birthYear} <span class="text-amber-400">(${item.age} let)</span></td>
+                        <td class="p-2.5">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-red-500/15 text-red-300 border border-red-500/30 font-bold">${escapeHtml(currLabel)}</span>
+                        </td>
+                        <td class="p-2.5 text-center text-slate-500 font-black">→</td>
+                        <td class="p-2.5">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-black">${escapeHtml(expLabel)}</span>
+                        </td>
+                    `;
+                    previewTbody.appendChild(tr);
+                });
+            }
+        }
+
+        function toggleAdminAgeAuditPreview() {
+            const audit = getAllRiderAgeCategoryAuditSummary(2027);
+            if (audit.mismatches.length === 0) {
+                showModal("Vše je v pořádku", "Všichni jezdci s vyplněným ročníkem narození jsou již správně zařazeni ve své věkové kategorii.");
+                return;
+            }
+            adminAgeAuditPreviewOpen = !adminAgeAuditPreviewOpen;
+            renderAdminRidersAgeAuditPanel();
+        }
+
+        function toggleAllAgeAuditCheckboxes(checked) {
+            document.querySelectorAll('.age-audit-row-cb').forEach(cb => {
+                cb.checked = !!checked;
+            });
+        }
+
+        function toggleAdminRidersMismatchFilter() {
+            adminRidersOnlyMismatchFilter = !adminRidersOnlyMismatchFilter;
+            renderAdminRidersTable();
+        }
+
+        async function applyRiderCategoryFixesByIds(riderIds, customTitle = null) {
+            const idSet = new Set(riderIds || []);
+            if (idSet.size === 0) return { fixedCount: 0, ok: true };
+
+            let fixedCount = 0;
+            const changedNames = [];
+
+            riders.forEach(r => {
+                if (!idSet.has(r.id)) return;
+                const item = getRiderAgeCategoryAuditItem(r, 2027);
+                if (item && item.status === 'mismatch' && item.expectedCat) {
+                    r.category = item.expectedCat.id;
+                    fixedCount++;
+                    if (changedNames.length < 8) {
+                        changedNames.push(`${r.name} → ${formatAgeCategoryLabel(item.expectedCat)}`);
+                    }
+                }
+            });
+
+            if (fixedCount === 0) {
+                renderAdminRidersTable();
+                return { fixedCount: 0, ok: true };
+            }
+
+            populateAdminSelects();
+            renderAdminRidersTable();
+            renderAdminRidersDbTable();
+            renderAdminCategoriesTable();
+            renderAdminTeamsGrid();
+            renderAdminSponsorsSection();
+            renderPublicLeaderboards();
+            if (typeof renderPublicVirtualLeaderboards === 'function') renderPublicVirtualLeaderboards();
+            if (typeof renderAdminSeason2026Panel === 'function') renderAdminSeason2026Panel();
+            renderPublicRaceResults();
+            renderTeamsAndRidersView();
+
+            const res = await saveData();
+            if (res.ok) {
+                const moreNote = fixedCount > changedNames.length ? ` (+ dalších ${fixedCount - changedNames.length})` : '';
+                showModal(
+                    customTitle || "Věkové kategorie opraveny",
+                    `Automaticky bylo přeřazeno ${fixedCount} ${fixedCount === 1 ? 'jezdec' : (fixedCount >= 2 && fixedCount <= 4 ? 'jezdci' : 'jezdců')} podle ročníku narození (sezóna 2027) a uloženo do Firebase databáze.\n\n${changedNames.join('\n')}${moreNote}`
+                );
+            } else {
+                showModal("Chyba databáze Firebase", `Kategorie se nepodařilo uložit do databáze (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            }
+            return { fixedCount, ok: !!res.ok };
+        }
+
+        async function applySelectedRiderCategoryFixes() {
+            const checkedIds = Array.from(document.querySelectorAll('.age-audit-row-cb:checked'))
+                .map(cb => cb.getAttribute('data-rider-id'))
+                .filter(Boolean);
+            if (checkedIds.length === 0) {
+                showModal("Nic není vybráno", "Zaškrtněte prosím alespoň jednoho jezdce v náhledu změn.");
+                return;
+            }
+            await applyRiderCategoryFixesByIds(checkedIds);
+        }
+
+        async function autoFixAllRiderCategoriesByBirthYear() {
+            const audit = getAllRiderAgeCategoryAuditSummary(2027);
+            if (audit.mismatches.length === 0) {
+                showModal("Vše je v pořádku", "Všichni jezdci s vyplněným ročníkem narození jsou již správně zařazeni ve své věkové kategorii.");
+                return;
+            }
+            const sample = audit.mismatches.slice(0, 6).map(m => {
+                const fromLabel = m.currentCat ? formatAgeCategoryLabel(m.currentCat) : (m.rider.category || 'Nepřiřazeno');
+                const toLabel = formatAgeCategoryLabel(m.expectedCat);
+                return `• ${m.rider.name} (${m.birthYear}, ${m.age} let): ${fromLabel} → ${toLabel}`;
+            }).join('\n');
+            const more = audit.mismatches.length > 6 ? `\n… a dalších ${audit.mismatches.length - 6} jezdců.` : '';
+            const ok = confirm(
+                `Automaticky opravit věkovou kategorii u ${audit.mismatches.length} jezdců podle jejich ročníku narození (věk v roce 2027)?\n\n` +
+                `${sample}${more}\n\n` +
+                `(Jezdkyně v kategorii Ženy a jezdci bez ročníku zůstanou nedotčeni.)`
+            );
+            if (!ok) return;
+            const ids = audit.mismatches.map(m => m.rider.id);
+            await applyRiderCategoryFixesByIds(ids);
+        }
+
+        async function fixSingleRiderCategoryByBirthYear(riderId) {
+            const r = riders.find(item => item.id === riderId);
+            if (!r) return;
+            const item = getRiderAgeCategoryAuditItem(r, 2027);
+            if (!item || item.status !== 'mismatch' || !item.expectedCat) return;
+            await updateRiderField(riderId, 'category', item.expectedCat.id);
+        }
+
         function getFilteredAdminRiders() {
             const searchEl = document.getElementById('admin-riders-search');
             const catEl = document.getElementById('admin-riders-cat-filter');
@@ -15916,9 +16334,13 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const catFilter = catEl ? (catEl.value || 'all') : 'all';
             const typeFilter = typeEl ? (typeEl.value || 'all') : 'all';
 
-            const hasFilter = tokens.length > 0 || catFilter !== 'all' || typeFilter !== 'all';
+            const hasFilter = tokens.length > 0 || catFilter !== 'all' || typeFilter !== 'all' || adminRidersOnlyMismatchFilter;
 
             const filtered = riders.filter(r => {
+                if (adminRidersOnlyMismatchFilter) {
+                    const auditItem = getRiderAgeCategoryAuditItem(r, 2027);
+                    if (!auditItem || auditItem.status !== 'mismatch') return false;
+                }
                 if (catFilter !== 'all' && !riderMatchesCategory(r, catFilter)) return false;
                 if (typeFilter !== 'all' && getRiderType(r) !== typeFilter) return false;
                 if (tokens.length > 0) {
@@ -15956,6 +16378,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const typeEl = document.getElementById('admin-riders-type-filter');
                 if (catEl) catEl.value = 'all';
                 if (typeEl) typeEl.value = 'all';
+                adminRidersOnlyMismatchFilter = false;
             }
             renderAdminRidersTable();
             if (searchEl && typeof searchEl.focus === 'function') searchEl.focus();
@@ -15984,6 +16407,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         function renderAdminRidersTable() {
             const tbody = document.getElementById('admin-riders-tbody');
             if (!tbody) return;
+
+            renderAdminRidersAgeAuditPanel();
 
             const { filtered, rawQuery, hasFilter } = getFilteredAdminRiders();
 
@@ -16031,6 +16456,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 ).join('');
                 const extraCatOption = !matchedCat && r.category
                     ? `<option value="${escapeHtml(r.category)}" selected>${escapeHtml(r.category)}</option>`
+                    : '';
+
+                const ageAudit = getRiderAgeCategoryAuditItem(r, 2027);
+                const ageMismatchHint = (ageAudit && ageAudit.status === 'mismatch' && ageAudit.expectedCat)
+                    ? `<div class="mt-1.5 flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-[10px]">
+                            <span class="text-amber-300 font-bold leading-tight"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Dle ročníku ${ageAudit.birthYear} (${ageAudit.age} l.): <strong class="text-white">${escapeHtml(formatAgeCategoryLabel(ageAudit.expectedCat))}</strong></span>
+                            <button type="button" onclick="fixSingleRiderCategoryByBirthYear('${escapeHtml(r.id)}')" class="shrink-0 px-2 py-0.5 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-950 font-black uppercase tracking-wider transition">Opravit</button>
+                       </div>`
                     : '';
 
                 const countryHasMatch = availableCountries.some(c => c.code === r.country);
@@ -16100,10 +16533,11 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             ${extraTeamOption}${teamOptions}
                         </select>
                     </td>
-                    <td class="p-3">
-                        <select onchange="updateRiderField('${escapeHtml(r.id)}', 'category', this.value)" class="bg-slate-800 border border-slate-700 text-amber-300 text-xs rounded-lg p-2 font-bold outline-none focus:border-amber-400">
+                    <td class="p-3 min-w-[205px]">
+                        <select onchange="updateRiderField('${escapeHtml(r.id)}', 'category', this.value)" class="w-full bg-slate-800 border ${ageMismatchHint ? 'border-amber-400' : 'border-slate-700'} text-amber-300 text-xs rounded-lg p-2 font-bold outline-none focus:border-amber-400">
                             ${extraCatOption}${catOptions}
                         </select>
+                        ${ageMismatchHint}
                     </td>
                     <td class="p-3 min-w-[165px]">
                         <select onchange="updateRiderField('${escapeHtml(r.id)}', 'riderType', this.value)" class="w-full bg-slate-800 border border-slate-700 text-emerald-300 text-xs rounded-lg p-2 font-bold outline-none focus:border-emerald-400">
