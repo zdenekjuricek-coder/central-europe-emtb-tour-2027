@@ -2215,11 +2215,11 @@
                     <div id="home-bento-feature-slot" class="lg:col-span-8 flex flex-col"></div>
 
                     <!-- Right (1/3 = 4 cols): Live TOP 5 Standings Widget -->
-                    <div id="home-top5-widget" class="lg:col-span-4 pro-panel p-4 sm:p-5 flex flex-col justify-between gap-4">
+                    <div id="home-top5-widget" onmouseenter="pauseHomeTop5AutoRotate(true)" onmouseleave="pauseHomeTop5AutoRotate(false)" class="lg:col-span-4 pro-panel p-4 sm:p-5 flex flex-col justify-between gap-4">
                         <div class="space-y-3.5">
                             <div class="flex items-center justify-between gap-2">
                                 <div>
-                                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">Live Classification</span>
+                                    <span id="home-top5-eyebrow" class="text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">Live Classification</span>
                                     <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-none mt-0.5" data-i18n="home_top5_title">Průběžné pořadí TOP 5</h3>
                                 </div>
                                 <div class="inline-flex items-center bg-[#090C10] border border-white/10 p-0.5 rounded-lg shrink-0">
@@ -2228,11 +2228,13 @@
                                 </div>
                             </div>
 
+                            <div id="home-top5-s2026-bar" class="hidden space-y-1.5"></div>
+
                             <div id="home-top5-list" class="divide-y divide-white/[0.06]"></div>
                         </div>
 
                         <button type="button" id="home-top5-full-btn" onclick="openHomeTop5FullStandings()" class="w-full py-2.5 px-4 rounded-lg bg-[#090C10] hover:bg-white/[0.06] text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-xs font-extrabold transition flex items-center justify-center gap-2">
-                            <span data-i18n="home_top5_full_link">Kompletní žebříček</span>
+                            <span id="home-top5-full-btn-label" data-i18n="home_top5_full_link">Kompletní žebříček</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </button>
                     </div>
@@ -22716,6 +22718,152 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             }
         }
 
+        let homeTop5Season2026CatIndex = 0;
+        let homeTop5AutoRotateTimer = null;
+        let homeTop5AutoRotatePaused = false;
+        let homeTop5ShowingSeason2026 = false;
+
+        function hasClassicToursCalendarResults() {
+            if (!raceResults || typeof raceResults !== 'object') return false;
+            const classicRaces = (Array.isArray(calendar) ? calendar : []).filter(c => c && !c.isVirtual);
+            return classicRaces.some(c => {
+                const rMap = raceResults[c.id];
+                if (!rMap || typeof rMap !== 'object') return false;
+                return Object.keys(rMap).some(rid => {
+                    const rec = rMap[rid];
+                    if (!rec) return false;
+                    return (parseInt(rec.finish, 10) || 0) > 0
+                        || (parseInt(rec.sprint, 10) || 0) > 0
+                        || (parseInt(rec.kom, 10) || 0) > 0;
+                });
+            });
+        }
+
+        function getHomeTop5Season2026UiText(lang) {
+            const l = String(lang || currentLang || 'cs').toLowerCase();
+            const map = {
+                cs: {
+                    eyebrow: 'Žebříček 2026 • Před startem 2027',
+                    fullBtn: 'Kompletní Žebříček 2026',
+                    womenShort: 'Ženy 18+',
+                    emptyCat: 'V této kategorii zatím nejsou výsledky za rok 2026.'
+                },
+                sk: {
+                    eyebrow: 'Rebríček 2026 • Pred štartom 2027',
+                    fullBtn: 'Kompletný Rebríček 2026',
+                    womenShort: 'Ženy 18+',
+                    emptyCat: 'V tejto kategórii zatiaľ nie sú výsledky za rok 2026.'
+                },
+                pl: {
+                    eyebrow: 'Ranking 2026 • Przed sezonem 2027',
+                    fullBtn: 'Pełny Ranking 2026',
+                    womenShort: 'Kobiety 18+',
+                    emptyCat: 'Brak wyników za 2026 w tej kategorii.'
+                },
+                de: {
+                    eyebrow: 'Rangliste 2026 • Vor Saisonstart 2027',
+                    fullBtn: 'Komplette Rangliste 2026',
+                    womenShort: 'Damen 18+',
+                    emptyCat: 'In dieser Kategorie gibt es noch keine 2026-Ergebnisse.'
+                },
+                en: {
+                    eyebrow: '2026 Ranking • Pre-season 2027',
+                    fullBtn: 'Full 2026 Ranking',
+                    womenShort: 'Women 18+',
+                    emptyCat: 'No 2026 results in this category yet.'
+                }
+            };
+            return map[l] || map.cs;
+        }
+
+        function getHomeTop5Season2026CategorySlides() {
+            const ui = getHomeTop5Season2026UiText(currentLang);
+            const cats = Array.isArray(ageCategories) ? ageCategories : [];
+            const snap = (typeof calculateSeason2026Standings === 'function') ? calculateSeason2026Standings() : { list: [] };
+            const allList = Array.isArray(snap.list) ? snap.list : [];
+            const normName = (c) => {
+                const raw = String((c && c.name) || '').trim();
+                return typeof normalizeImportText === 'function' ? normalizeImportText(raw) : raw.toLowerCase();
+            };
+
+            const findElite = () => cats.find(c => !isWomenCategoryObj(c) && /\belite\b/i.test(normName(c)))
+                || cats.find(c => !isWomenCategoryObj(c) && Number(c.ageFrom) <= 18 && Number(c.ageTo) <= 39);
+            const findMasters = () => cats.find(c => !isWomenCategoryObj(c) && /\bmasters\b/i.test(normName(c)) && !/grand/i.test(normName(c)))
+                || cats.find(c => !isWomenCategoryObj(c) && Number(c.ageFrom) >= 40 && Number(c.ageTo) <= 49);
+            const findGrandmasters = () => cats.find(c => !isWomenCategoryObj(c) && /grand\s*masters|50\+/i.test(normName(c)))
+                || cats.find(c => !isWomenCategoryObj(c) && Number(c.ageFrom) >= 50);
+            const findWomen = () => cats.find(c => isWomenCategoryObj(c));
+
+            const specs = [
+                { key: 'elite', shortLabel: 'Elite', cat: findElite() },
+                { key: 'masters', shortLabel: 'Masters', cat: findMasters() },
+                { key: 'grandmasters', shortLabel: 'Grandmasters', cat: findGrandmasters() },
+                { key: 'women', shortLabel: ui.womenShort, cat: findWomen() }
+            ];
+
+            return {
+                totalListCount: allList.length,
+                slides: specs.map(sp => {
+                    const top5 = sp.cat
+                        ? allList
+                            .filter(item => item && item.rider && riderMatchesCategory(item.rider, sp.cat.id))
+                            .slice(0, 5)
+                            .map(item => ({ rider: item.rider, pts: item.totalPoints || 0, wins: item.wins || 0, starts: item.starts || 0 }))
+                        : [];
+                    return {
+                        key: sp.key,
+                        shortLabel: sp.shortLabel,
+                        fullLabel: sp.cat ? formatAgeCategoryLabel(sp.cat) : sp.shortLabel,
+                        catId: sp.cat ? sp.cat.id : '',
+                        riders: top5
+                    };
+                })
+            };
+        }
+
+        function stopHomeTop5AutoRotateTimer() {
+            if (homeTop5AutoRotateTimer) {
+                clearInterval(homeTop5AutoRotateTimer);
+                homeTop5AutoRotateTimer = null;
+            }
+        }
+
+        function syncHomeTop5AutoRotateTimer(shouldRun) {
+            if (!shouldRun) {
+                stopHomeTop5AutoRotateTimer();
+                return;
+            }
+            if (homeTop5AutoRotateTimer) return;
+            homeTop5AutoRotateTimer = setInterval(() => {
+                if (homeTop5AutoRotatePaused || !homeTop5ShowingSeason2026 || currentHomeTop5Series !== 'tours') return;
+                const { slides } = getHomeTop5Season2026CategorySlides();
+                if (!slides || slides.length <= 1) return;
+                const hasAnyNonEmpty = slides.some(s => s.riders.length > 0);
+                let nextIdx = (homeTop5Season2026CatIndex + 1) % slides.length;
+                if (hasAnyNonEmpty) {
+                    for (let step = 1; step <= slides.length; step++) {
+                        const cand = (homeTop5Season2026CatIndex + step) % slides.length;
+                        if (slides[cand].riders.length > 0) {
+                            nextIdx = cand;
+                            break;
+                        }
+                    }
+                }
+                homeTop5Season2026CatIndex = nextIdx;
+                renderHomeTop5Widget();
+            }, 5500);
+        }
+
+        function pauseHomeTop5AutoRotate(paused) {
+            homeTop5AutoRotatePaused = !!paused;
+        }
+
+        function selectHomeTop5Season2026Category(idx) {
+            homeTop5Season2026CatIndex = Math.max(0, Math.min(3, parseInt(idx, 10) || 0));
+            stopHomeTop5AutoRotateTimer();
+            renderHomeTop5Widget();
+        }
+
         function switchHomeTop5Series(series) {
             currentHomeTop5Series = (series === 'virtual') ? 'virtual' : 'tours';
             const toursBtn = document.getElementById('home-top5-btn-tours');
@@ -22740,17 +22888,43 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         }
 
         function openHomeTop5FullStandings() {
-            navigateProSection(currentHomeTop5Series === 'virtual' ? 'virtual_leaderboards' : 'leaderboards');
+            if (currentHomeTop5Series === 'virtual') {
+                navigateProSection('virtual_leaderboards');
+                return;
+            }
+            const s26Enabled = typeof getNormalizedSeason2026Data === 'function' && !!getNormalizedSeason2026Data().enabled;
+            if (homeTop5ShowingSeason2026 && s26Enabled) {
+                navigateProSection('leaderboard_2026');
+                return;
+            }
+            navigateProSection('leaderboards');
         }
 
         function renderHomeTop5Widget() {
             const listEl = document.getElementById('home-top5-list');
             if (!listEl) return;
 
+            const eyebrowEl = document.getElementById('home-top5-eyebrow');
+            const s26BarEl = document.getElementById('home-top5-s2026-bar');
+            const fullBtnLabelEl = document.getElementById('home-top5-full-btn-label');
+
             const isVirtual = currentHomeTop5Series === 'virtual';
             let activeRiders = [];
+            let emptyText = t('home_top5_empty');
+            homeTop5ShowingSeason2026 = false;
 
             if (isVirtual) {
+                stopHomeTop5AutoRotateTimer();
+                if (eyebrowEl) {
+                    eyebrowEl.textContent = 'Live Classification';
+                    eyebrowEl.className = 'text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]';
+                }
+                if (s26BarEl) {
+                    s26BarEl.classList.add('hidden');
+                    s26BarEl.innerHTML = '';
+                }
+                if (fullBtnLabelEl) fullBtnLabelEl.textContent = t('home_top5_full_link');
+
                 const vResult = (typeof calculateVirtualRiderTotals === 'function')
                     ? calculateVirtualRiderTotals()
                     : { stats: {} };
@@ -22770,22 +22944,82 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     pts: item.totalYellow || 0
                 }));
             } else {
-                const totals = (typeof calculateRiderTotals === 'function') ? calculateRiderTotals() : {};
-                activeRiders = (Array.isArray(riders) ? riders : [])
-                    .filter(r => isRiderEligibleForToursLeaderboard(r))
-                    .map(r => {
-                        const st = totals[r.id] || {};
-                        return { rider: r, pts: st.totalYellow || 0 };
-                    })
-                    .filter(x => x.pts > 0)
-                    .sort((a, b) => b.pts - a.pts || String(a.rider.name || '').localeCompare(String(b.rider.name || ''), 'cs'))
-                    .slice(0, 5);
+                const has2027ToursResults = hasClassicToursCalendarResults();
+                const s26Bundle = !has2027ToursResults ? getHomeTop5Season2026CategorySlides() : { totalListCount: 0, slides: [] };
+                const useSeason2026Fallback = !has2027ToursResults && s26Bundle.totalListCount > 0;
+
+                if (useSeason2026Fallback) {
+                    homeTop5ShowingSeason2026 = true;
+                    const ui = getHomeTop5Season2026UiText(currentLang);
+                    const slides = s26Bundle.slides;
+
+                    // Ensure active slide index is valid; if current slide is empty on initial load, jump to first non-empty slide
+                    if (homeTop5Season2026CatIndex < 0 || homeTop5Season2026CatIndex >= slides.length) {
+                        homeTop5Season2026CatIndex = 0;
+                    }
+                    if (!homeTop5AutoRotateTimer && slides[homeTop5Season2026CatIndex] && slides[homeTop5Season2026CatIndex].riders.length === 0) {
+                        const firstNonEmpty = slides.findIndex(s => s.riders.length > 0);
+                        if (firstNonEmpty >= 0) homeTop5Season2026CatIndex = firstNonEmpty;
+                    }
+
+                    const activeSlide = slides[homeTop5Season2026CatIndex] || slides[0];
+                    activeRiders = activeSlide ? activeSlide.riders : [];
+                    emptyText = ui.emptyCat;
+
+                    if (eyebrowEl) {
+                        eyebrowEl.textContent = ui.eyebrow;
+                        eyebrowEl.className = 'text-[10px] font-extrabold uppercase tracking-widest text-amber-400';
+                    }
+                    if (fullBtnLabelEl) {
+                        const s26Enabled = typeof getNormalizedSeason2026Data === 'function' && !!getNormalizedSeason2026Data().enabled;
+                        fullBtnLabelEl.textContent = s26Enabled ? ui.fullBtn : t('home_top5_full_link');
+                    }
+                    if (s26BarEl) {
+                        s26BarEl.classList.remove('hidden');
+                        s26BarEl.innerHTML = `
+                            <div class="grid grid-cols-4 gap-1 bg-[#090C10] border border-white/10 p-1 rounded-lg">
+                                ${slides.map((sl, i) => {
+                                    const isActive = i === homeTop5Season2026CatIndex;
+                                    const cls = isActive
+                                        ? 'bg-[#FACC15] text-[#090C10] font-black shadow-sm'
+                                        : (sl.riders.length > 0
+                                            ? 'text-[#94A3B8] hover:text-white hover:bg-white/[0.05] font-bold'
+                                            : 'text-[#475569] hover:text-[#94A3B8] font-semibold');
+                                    return `<button type="button" onclick="selectHomeTop5Season2026Category(${i})" title="${escapeHtml(sl.fullLabel)}" class="px-1.5 py-1 rounded-md text-[10px] tracking-tight truncate transition ${cls}">${escapeHtml(sl.shortLabel)}</button>`;
+                                }).join('')}
+                            </div>
+                        `;
+                    }
+                    syncHomeTop5AutoRotateTimer(true);
+                } else {
+                    stopHomeTop5AutoRotateTimer();
+                    if (eyebrowEl) {
+                        eyebrowEl.textContent = 'Live Classification';
+                        eyebrowEl.className = 'text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]';
+                    }
+                    if (s26BarEl) {
+                        s26BarEl.classList.add('hidden');
+                        s26BarEl.innerHTML = '';
+                    }
+                    if (fullBtnLabelEl) fullBtnLabelEl.textContent = t('home_top5_full_link');
+
+                    const totals = (typeof calculateRiderTotals === 'function') ? calculateRiderTotals() : {};
+                    activeRiders = (Array.isArray(riders) ? riders : [])
+                        .filter(r => isRiderEligibleForToursLeaderboard(r))
+                        .map(r => {
+                            const st = totals[r.id] || {};
+                            return { rider: r, pts: st.totalYellow || 0 };
+                        })
+                        .filter(x => x.pts > 0)
+                        .sort((a, b) => b.pts - a.pts || String(a.rider.name || '').localeCompare(String(b.rider.name || ''), 'cs'))
+                        .slice(0, 5);
+                }
             }
 
             const ptsUnit = t('pts_unit');
 
             if (activeRiders.length === 0) {
-                listEl.innerHTML = `<div class="py-8 text-center text-xs text-[#64748B] italic">${escapeHtml(t('home_top5_empty'))}</div>`;
+                listEl.innerHTML = `<div class="py-8 text-center text-xs text-[#64748B] italic">${escapeHtml(emptyText)}</div>`;
                 return;
             }
 
@@ -36230,6 +36464,7 @@ Pravidla:
             renderAdminSeason2026Panel();
             renderPublicLeaderboard2026();
             renderTeamsAndRidersView();
+            if (typeof renderHomeTop5Widget === 'function') renderHomeTop5Widget();
             if (typeof updateActiveProNavUI === 'function') updateActiveProNavUI();
             const rModal = document.getElementById('rider-detail-modal');
             if (rModal && !rModal.classList.contains('hidden') && typeof activeRiderDetailModalId !== 'undefined' && activeRiderDetailModalId && typeof renderRiderProfilePanel === 'function') {
