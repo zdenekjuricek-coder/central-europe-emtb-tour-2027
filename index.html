@@ -12350,7 +12350,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (shardWriteOk) {
                         emtbStorageMeta = { mode: 'sharded', shardCount: shards.length, rev: nextRev };
                         const mainPayload = buildBasePayload([], 'sharded', shards.length);
-                        await setDoc(docRef, mainPayload, { merge: true });
+                        // Use mergeFields on top-level keys (NOT { merge: true }) so nested map deletions (e.g. raceResults, virtualRaceResults, season2026Data.results) are actually removed in Firestore
+                        await setDoc(docRef, mainPayload, { mergeFields: Object.keys(mainPayload) });
                         console.log(`Data successfully saved to Firebase Firestore (${normalizedEmtb.length} eMTB models across ${shards.length} shards).`);
                         setFirebaseStatus('Firebase: Uloženo ✓', 'ok');
                         return { ok: true, storageMode: 'sharded', shardCount: shards.length };
@@ -12369,7 +12370,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         throw new Error(errMsg);
                     }
                     emtbStorageMeta = { mode: 'inline', shardCount: 0, rev: nextRev };
-                    await setDoc(docRef, fallbackPayload, { merge: true });
+                    await setDoc(docRef, fallbackPayload, { mergeFields: Object.keys(fallbackPayload) });
                     console.log("Data saved inline to Firebase Firestore (fallback mode).");
                     setFirebaseStatus('Firebase: Uloženo ✓', 'ok');
                     return { ok: true, storageMode: 'inline', shardCount: 0 };
@@ -12382,7 +12383,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     }
                 }
                 emtbStorageMeta = { mode: 'inline', shardCount: 0, rev: nextRev };
-                await setDoc(docRef, inlineProbe, { merge: true });
+                await setDoc(docRef, inlineProbe, { mergeFields: Object.keys(inlineProbe) });
                 console.log("Data successfully saved to Firebase Firestore.");
                 setFirebaseStatus('Firebase: Uloženo ✓', 'ok');
                 return { ok: true, storageMode: 'inline', shardCount: 0 };
@@ -14937,6 +14938,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const riderObj = riders.find(r => r.id === riderId);
             if (!confirm(`Opravdu chcete smazat zapsaný výsledek jezdce "${riderObj ? riderObj.name : riderId}" z tohoto závodu?`)) return;
 
+            const prevResults = JSON.parse(JSON.stringify(raceResults));
             delete raceResults[raceId][riderId];
             if (Object.keys(raceResults[raceId]).length === 0) {
                 delete raceResults[raceId];
@@ -14945,9 +14947,20 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             renderPublicLeaderboards();
             renderPublicRaceResults();
             renderAdminRidersDbTable();
+            renderTeamsAndRidersView();
             const res = await saveData();
-            if (!res.ok) {
-                showModal("Chyba databáze Firebase", `Smazání výsledku se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+            if (res && res.ok) {
+                if (typeof showProToast === 'function') {
+                    showProToast(`Výsledek jezdce „${riderObj ? riderObj.name : riderId}“ byl smazán z Firebase.`, 'success');
+                }
+            } else {
+                raceResults = prevResults;
+                renderAdminClassicResultsTable();
+                renderPublicLeaderboards();
+                renderPublicRaceResults();
+                renderAdminRidersDbTable();
+                renderTeamsAndRidersView();
+                showModal("Chyba databáze Firebase", `Smazání výsledku se neuložilo (${res?.error?.code || res?.error?.message || 'neznámá chyba'}).`);
             }
         }
 
@@ -14966,16 +14979,24 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const raceObj = calendar.find(c => c.id === raceId);
             if (!confirm(`Opravdu chcete vymazat všech ${existingCount} zapsaných výsledků závodu "${raceObj ? raceObj.name : raceId}"?`)) return;
 
+            const prevResults = JSON.parse(JSON.stringify(raceResults));
             delete raceResults[raceId];
             renderAdminClassicResultsTable();
             renderPublicLeaderboards();
             renderPublicRaceResults();
             renderAdminRidersDbTable();
+            renderTeamsAndRidersView();
             const res = await saveData();
-            if (res.ok) {
-                showModal("Hotovo", "Výsledky vybraného závodu byly vymazány.");
+            if (res && res.ok) {
+                showModal("Hotovo", "Výsledky vybraného závodu byly trvale vymazány z databáze Firebase.");
             } else {
-                showModal("Chyba databáze Firebase", `Vymazání se neuložilo (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+                raceResults = prevResults;
+                renderAdminClassicResultsTable();
+                renderPublicLeaderboards();
+                renderPublicRaceResults();
+                renderAdminRidersDbTable();
+                renderTeamsAndRidersView();
+                showModal("Chyba databáze Firebase", `Vymazání se neuložilo (${res?.error?.code || res?.error?.message || 'neznámá chyba'}).`);
             }
         }
 
