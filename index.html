@@ -12982,6 +12982,11 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             return defaultColorClass || 'text-[#94A3B8]';
         }
 
+        // Global rule for ALL public leaderboards: riders, teams, and brands with 0 points are never displayed to viewers
+        function hasPositiveLeaderboardPoints(pts) {
+            return (Number(pts) || 0) > 0;
+        }
+
         function renderPublicLeaderboards() {
             const catFilterEl = document.getElementById('rider-category-filter');
             const catFilter = catFilterEl ? catFilterEl.value : 'all';
@@ -12995,10 +13000,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 arr = arr.filter(item => riderMatchesCategory(item.rider, catFilter));
             }
 
-            let yellowSortedAll = [...arr].sort((a, b) => b.totalYellow - a.totalYellow);
-            let greenSortedAll = [...arr].sort((a, b) => b.totalGreen - a.totalGreen);
-            let polkaSortedAll = [...arr].sort((a, b) => b.totalPolka - a.totalPolka);
-            let pinkSortedAll = [...arr].sort((a, b) => b.totalPink - a.totalPink);
+            let yellowSortedAll = arr.filter(item => hasPositiveLeaderboardPoints(item.totalYellow)).sort((a, b) => b.totalYellow - a.totalYellow);
+            let greenSortedAll = arr.filter(item => hasPositiveLeaderboardPoints(item.totalGreen)).sort((a, b) => b.totalGreen - a.totalGreen);
+            let polkaSortedAll = arr.filter(item => hasPositiveLeaderboardPoints(item.totalPolka)).sort((a, b) => b.totalPolka - a.totalPolka);
+            let pinkSortedAll = arr.filter(item => hasPositiveLeaderboardPoints(item.totalPink)).sort((a, b) => b.totalPink - a.totalPink);
 
             // Always show overall category jersey leaders in top 4 cards (unaffected by search input)
             const setHeroCard = (prefix, list, ptsKey, isBrandCard) => {
@@ -13006,7 +13011,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const subEl = document.getElementById(`hero-${prefix}-${isBrandCard ? 'brand' : 'team'}`);
                 const ptsEl = document.getElementById(`hero-${prefix}-pts`);
                 if (!nameEl || !subEl || !ptsEl) return;
-                if (list.length > 0) {
+                if (list.length > 0 && hasPositiveLeaderboardPoints(list[0][ptsKey])) {
                     const top = list[0];
                     nameEl.innerHTML = formatHeroRiderStackedHtml(top.rider);
                     if (isBrandCard) {
@@ -13092,6 +13097,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 `;
                 let brandMap = {};
                 arr.forEach(item => {
+                    if (!hasPositiveLeaderboardPoints(item.totalPink)) return;
                     let brand = item.rider.ebike;
                     if (!brandMap[brand]) {
                         brandMap[brand] = { brand: brand, totalPts: 0, ridersOfBrand: [] };
@@ -13100,13 +13106,13 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     brandMap[brand].ridersOfBrand.push(item);
                 });
 
-                let brandArr = Object.values(brandMap).map(bItem => {
+                let brandArr = Object.values(brandMap).filter(bItem => hasPositiveLeaderboardPoints(bItem.totalPts)).map(bItem => {
                     let topRiderName = '--';
                     let manualRiderObj = null;
                     teams.forEach(tm => {
                         if (tm.brand === bItem.brand && tm.featuredRiderId) {
                             let found = riders.find(r => r.id === tm.featuredRiderId && isRiderEligibleForToursLeaderboard(r) && riderMatchesCategory(r, catFilter));
-                            if (found) manualRiderObj = found;
+                            if (found && statsObj[found.id] && hasPositiveLeaderboardPoints(statsObj[found.id].totalPink)) manualRiderObj = found;
                         }
                     });
 
@@ -13167,6 +13173,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     teamStats[tm.name] = { team: tm, riderScores: [], count: 0 };
                 });
                 arr.forEach(item => {
+                    if (!hasPositiveLeaderboardPoints(item.totalYellow)) return;
                     let tName = item.rider.team;
                     if (tName && teamStats[tName]) {
                         teamStats[tName].riderScores.push(item.totalYellow);
@@ -13179,7 +13186,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     let tItem = teamStats[tName];
                     tItem.riderScores.sort((a, b) => b - a);
                     let top3Sum = tItem.riderScores.slice(0, 3).reduce((acc, val) => acc + val, 0);
-                    tArr.push({ team: tItem.team, totalPts: top3Sum, count: tItem.count });
+                    if (hasPositiveLeaderboardPoints(top3Sum)) {
+                        tArr.push({ team: tItem.team, totalPts: top3Sum, count: tItem.count });
+                    }
                 }
 
                 tArr.sort((a, b) => b.totalPts - a.totalPts);
@@ -13431,17 +13440,17 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 arr = arr.filter(item => riderMatchesCategory(item.rider, catFilter));
             }
 
-            const yellowSorted = [...arr].sort(compareVirtualStandings);
-            const greenSorted = [...arr].sort((a, b) => (b.totalGreen - a.totalGreen) || compareVirtualStandings(a, b));
-            const polkaSorted = [...arr].sort((a, b) => (b.totalPolka - a.totalPolka) || compareVirtualStandings(a, b));
-            const pinkSorted = [...arr].sort((a, b) => (b.totalPink - a.totalPink) || compareVirtualStandings(a, b));
+            const yellowSorted = arr.filter(item => hasPositiveLeaderboardPoints(item.totalYellow)).sort(compareVirtualStandings);
+            const greenSorted = arr.filter(item => hasPositiveLeaderboardPoints(item.totalGreen)).sort((a, b) => (b.totalGreen - a.totalGreen) || compareVirtualStandings(a, b));
+            const polkaSorted = arr.filter(item => hasPositiveLeaderboardPoints(item.totalPolka)).sort((a, b) => (b.totalPolka - a.totalPolka) || compareVirtualStandings(a, b));
+            const pinkSorted = arr.filter(item => hasPositiveLeaderboardPoints(item.totalPink)).sort((a, b) => (b.totalPink - a.totalPink) || compareVirtualStandings(a, b));
 
             const setHero = (prefix, list, ptsKey, isBrandCard) => {
                 const nameEl = document.getElementById(`virtual-hero-${prefix}-name`);
                 const subEl = document.getElementById(`virtual-hero-${prefix}-${isBrandCard ? 'brand' : 'team'}`);
                 const ptsEl = document.getElementById(`virtual-hero-${prefix}-pts`);
                 if (!nameEl || !subEl || !ptsEl) return;
-                if (list.length > 0) {
+                if (list.length > 0 && hasPositiveLeaderboardPoints(list[0][ptsKey])) {
                     const top = list[0];
                     nameEl.innerHTML = formatHeroRiderStackedHtml(top.rider);
                     if (isBrandCard) {
@@ -13562,6 +13571,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 `;
                 let brandMap = {};
                 arr.forEach(item => {
+                    if (!hasPositiveLeaderboardPoints(item.totalPink)) return;
                     let brand = item.rider.ebike;
                     if (!brandMap[brand]) {
                         brandMap[brand] = { brand: brand, totalPts: 0, ridersOfBrand: [] };
@@ -13570,7 +13580,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     brandMap[brand].ridersOfBrand.push(item);
                 });
 
-                let brandArr = Object.values(brandMap).map(bItem => {
+                let brandArr = Object.values(brandMap).filter(bItem => hasPositiveLeaderboardPoints(bItem.totalPts)).map(bItem => {
                     bItem.ridersOfBrand.sort((x, y) => (y.totalPink - x.totalPink) || compareVirtualStandings(x, y));
                     let topRiderName = '--';
                     if (bItem.ridersOfBrand.length > 0) {
@@ -13621,6 +13631,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     teamStats[tm.name] = { team: tm, riderScores: [], count: 0 };
                 });
                 arr.forEach(item => {
+                    if (!hasPositiveLeaderboardPoints(item.totalYellow)) return;
                     let tName = item.rider.team;
                     if (tName && teamStats[tName]) {
                         teamStats[tName].riderScores.push(item.totalYellow);
@@ -13633,7 +13644,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     let tItem = teamStats[tName];
                     tItem.riderScores.sort((a, b) => b - a);
                     let top3Sum = tItem.riderScores.slice(0, 3).reduce((acc, val) => acc + val, 0);
-                    tArr.push({ team: tItem.team, totalPts: top3Sum, count: tItem.count });
+                    if (hasPositiveLeaderboardPoints(top3Sum)) {
+                        tArr.push({ team: tItem.team, totalPts: top3Sum, count: tItem.count });
+                    }
                 }
 
                 tArr.sort((a, b) => b.totalPts - a.totalPts);
@@ -22780,7 +22793,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const ui = getHomeTop5Season2026UiText(currentLang);
             const cats = Array.isArray(ageCategories) ? ageCategories : [];
             const snap = (typeof calculateSeason2026Standings === 'function') ? calculateSeason2026Standings() : { list: [] };
-            const allList = Array.isArray(snap.list) ? snap.list : [];
+            const allList = (Array.isArray(snap.list) ? snap.list : []).filter(item => item && hasPositiveLeaderboardPoints(item.totalPoints));
             const normName = (c) => {
                 const raw = String((c && c.name) || '').trim();
                 return typeof normalizeImportText === 'function' ? normalizeImportText(raw) : raw.toLowerCase();
@@ -22934,8 +22947,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     const hasRouvyProfile = !!String(item.rider.rouvyId || '').trim();
                     return item.hasVirtualResult || (hasRouvyProfile && isRiderActiveInLeaderboard(item.rider));
                 });
-                const scoredVirtual = eligibleVirtual.filter(item => (item.totalYellow || 0) > 0);
-                const sortedVirtual = (scoredVirtual.length > 0 ? scoredVirtual : eligibleVirtual)
+                const scoredVirtual = eligibleVirtual.filter(item => hasPositiveLeaderboardPoints(item.totalYellow));
+                const sortedVirtual = scoredVirtual
                     .sort((a, b) => (typeof compareVirtualStandings === 'function')
                         ? compareVirtualStandings(a, b)
                         : ((b.totalYellow || 0) - (a.totalYellow || 0) || String(a.rider.name || '').localeCompare(String(b.rider.name || ''), 'cs')));
@@ -36172,7 +36185,7 @@ Pravidla:
                 `;
             }
 
-            let filteredOverall = snap.list;
+            let filteredOverall = snap.list.filter(item => item && hasPositiveLeaderboardPoints(item.totalPoints));
             if (catFilter !== 'all') {
                 filteredOverall = filteredOverall.filter(item => riderMatchesCategory(item.rider, catFilter));
             }
@@ -36228,10 +36241,12 @@ Pravidla:
                     const rec = rMap[rid] || {};
                     const rank = parseInt(rec.rank, 10) || 0;
                     if (rank <= 0) return null;
+                    const points = calculateSeason2026EntryPoints(rank, rc ? rc.weight : 1.0, snap.scoring);
+                    if (!hasPositiveLeaderboardPoints(points)) return null;
                     return {
                         rider: r,
                         rank,
-                        points: calculateSeason2026EntryPoints(rank, rc ? rc.weight : 1.0, snap.scoring)
+                        points
                     };
                 }).filter(Boolean).sort((a, b) => a.rank - b.rank);
 
