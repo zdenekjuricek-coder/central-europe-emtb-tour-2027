@@ -4042,22 +4042,58 @@
                         </button>
                     </div>
 
-                    <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-800">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-900/90 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-800">
-                                    <th class="p-3 w-12">#</th>
-                                    <th class="p-3">Závod &amp; Lokace</th>
-                                    <th class="p-3">Datum</th>
-                                    <th class="p-3">Čas startu</th>
-                                    <th class="p-3">Trať / Parametry</th>
-                                    <th class="p-3 text-center text-sky-400">Virtuální závod</th>
-                                    <th class="p-3">Web &amp; Video</th>
-                                    <th class="p-3 text-right">Akce</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-calendar-tbody" class="divide-y divide-slate-800 bg-[#0f172a]"></tbody>
-                        </table>
+                    <!-- 1. Klasické závody (Tours) — seřazeno dle data od Stage 1 -->
+                    <div class="mt-6 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-400 flex items-center gap-2">
+                                <i class="fa-solid fa-bolt"></i> Klasické závody (Tours) — číslování Stage 1+ dle data startu
+                            </h4>
+                            <span id="admin-cal-classic-count" class="text-[11px] font-black px-2.5 py-1 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/35 tabular-nums">0 závodů</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-2xl border border-amber-400/25">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-900/90 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-800">
+                                        <th class="p-3 w-28 text-amber-400">Stage</th>
+                                        <th class="p-3">Závod &amp; Lokace</th>
+                                        <th class="p-3">Datum</th>
+                                        <th class="p-3">Čas startu</th>
+                                        <th class="p-3">Trať / Parametry</th>
+                                        <th class="p-3 text-center text-sky-400">Typ závodu</th>
+                                        <th class="p-3">Web &amp; Video</th>
+                                        <th class="p-3 text-right">Akce</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-calendar-classic-tbody" class="divide-y divide-slate-800 bg-[#0f172a]"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 2. Virtuální závody (ROUVY) — seřazeno dle data od Stage 1 -->
+                    <div class="mt-6 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-xs sm:text-sm font-black uppercase tracking-wider text-sky-400 flex items-center gap-2">
+                                <i class="fa-solid fa-vr-cardboard"></i> Virtuální závody (ROUVY) — číslování Stage 1+ dle data startu
+                            </h4>
+                            <span id="admin-cal-virtual-count" class="text-[11px] font-black px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-400/35 tabular-nums">0 závodů</span>
+                        </div>
+                        <div class="overflow-x-auto rounded-2xl border border-sky-400/25">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-900/90 text-slate-400 uppercase text-xs tracking-wider border-b border-slate-800">
+                                        <th class="p-3 w-28 text-sky-400">Stage</th>
+                                        <th class="p-3">Závod &amp; Lokace</th>
+                                        <th class="p-3">Datum</th>
+                                        <th class="p-3">Čas startu</th>
+                                        <th class="p-3">Trať / Parametry</th>
+                                        <th class="p-3 text-center text-sky-400">Typ závodu</th>
+                                        <th class="p-3">Web &amp; Video</th>
+                                        <th class="p-3 text-right">Akce</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-calendar-virtual-tbody" class="divide-y divide-slate-800 bg-[#0f172a]"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
 
@@ -13789,41 +13825,93 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             return { dayStartTs, fullTs };
         }
 
-        function getSortedCalendarForPublic(races, nowRef) {
-            const now = nowRef instanceof Date ? nowRef : new Date();
-            const todayStartTs = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+        function compareCalendarEntriesChronological(a, b) {
+            if (a.fullTs === null && b.fullTs === null) return a.originalIndex - b.originalIndex;
+            if (a.fullTs === null) return 1;
+            if (b.fullTs === null) return -1;
+            if (a.fullTs !== b.fullTs) return a.fullTs - b.fullTs;
+            return a.originalIndex - b.originalIndex;
+        }
 
+        function getCalendarRacesGroupedByStage(races) {
             const decorated = (Array.isArray(races) ? races : []).map((race, originalIndex) => {
                 const parsed = parseCalendarRaceTimestamp(race);
                 return {
                     race,
                     originalIndex,
+                    isVirtual: !!(race && race.isVirtual),
                     dayStartTs: parsed ? parsed.dayStartTs : null,
                     fullTs: parsed ? parsed.fullTs : null
                 };
             });
 
-            const chronological = [...decorated].sort((a, b) => {
-                if (a.fullTs === null && b.fullTs === null) return a.originalIndex - b.originalIndex;
-                if (a.fullTs === null) return 1;
-                if (b.fullTs === null) return -1;
-                if (a.fullTs !== b.fullTs) return a.fullTs - b.fullTs;
-                return a.originalIndex - b.originalIndex;
+            const classicChrono = decorated.filter(x => !x.isVirtual).sort(compareCalendarEntriesChronological);
+            const virtualChrono = decorated.filter(x => x.isVirtual).sort(compareCalendarEntriesChronological);
+            const stageById = {};
+
+            classicChrono.forEach((item, idx) => {
+                item.stageNumber = idx + 1;
+                item.roundNumber = idx + 1;
+                item.seriesType = 'classic';
+                if (item.race && item.race.id) stageById[item.race.id] = item;
             });
-            chronological.forEach((item, i) => {
-                item.roundNumber = i + 1;
+            virtualChrono.forEach((item, idx) => {
+                item.stageNumber = idx + 1;
+                item.roundNumber = idx + 1;
+                item.seriesType = 'virtual';
+                if (item.race && item.race.id) stageById[item.race.id] = item;
             });
+
+            return { classicChrono, virtualChrono, stageById };
+        }
+
+        function getRaceStageNumber(raceOrId) {
+            const id = (raceOrId && typeof raceOrId === 'object') ? raceOrId.id : raceOrId;
+            if (!id) return null;
+            const list = (Array.isArray(calendar) && calendar.length > 0)
+                ? calendar
+                : (Array.isArray(defaultCalendar) ? defaultCalendar : []);
+            const { stageById } = getCalendarRacesGroupedByStage(list);
+            return stageById[id] ? stageById[id].stageNumber : null;
+        }
+
+        function getNextStageBadgeLabel(lang = currentLang) {
+            const l = String(lang || 'cs').toLowerCase();
+            const map = {
+                cs: 'Aktuální / Další Stage',
+                sk: 'Aktuálny / Ďalší Stage',
+                pl: 'Najbliższy Stage',
+                de: 'Nächste Stage',
+                en: 'Next Stage'
+            };
+            return map[l] || map.cs;
+        }
+
+        function getSortedCalendarForPublic(races, nowRef) {
+            const now = nowRef instanceof Date ? nowRef : new Date();
+            const todayStartTs = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+
+            const { classicChrono, virtualChrono } = getCalendarRacesGroupedByStage(races);
+            const chronological = [...classicChrono, ...virtualChrono].sort(compareCalendarEntriesChronological);
+
+            // Identify the very next upcoming Stage independently for Tours (classic) and Virtual (ROUVY)
+            const nextClassic = classicChrono.find(item => item.dayStartTs !== null && item.dayStartTs >= todayStartTs);
+            const nextVirtual = virtualChrono.find(item => item.dayStartTs !== null && item.dayStartTs >= todayStartTs);
+            const nextIds = new Set();
+            if (nextClassic && nextClassic.race) nextIds.add(nextClassic.race.id);
+            if (nextVirtual && nextVirtual.race) nextIds.add(nextVirtual.race.id);
 
             const upcoming = [];
             const past = [];
             const undated = [];
             chronological.forEach(item => {
+                const isNextInSeries = !!(item.race && nextIds.has(item.race.id));
                 if (item.dayStartTs === null) {
-                    undated.push({ ...item, isPast: false });
+                    undated.push({ ...item, isPast: false, isNextInSeries });
                 } else if (item.dayStartTs >= todayStartTs) {
-                    upcoming.push({ ...item, isPast: false });
+                    upcoming.push({ ...item, isPast: false, isNextInSeries });
                 } else {
-                    past.push({ ...item, isPast: true });
+                    past.push({ ...item, isPast: true, isNextInSeries: false });
                 }
             });
 
@@ -13914,20 +14002,25 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 return;
             }
 
-            filteredEntries.forEach(({ race: c, roundNumber, isPast }) => {
+            const nextStageLabel = getNextStageBadgeLabel(currentLang);
+
+            filteredEntries.forEach(({ race: c, stageNumber, roundNumber, isPast, isNextInSeries }) => {
                 const dateText = escapeHtml(formatCalendarDateDisplay(c.date));
                 const startTimeText = c.startTime ? escapeHtml(c.startTime) : escapeHtml(t('cal_tba'));
                 const safeUrl = normalizeRaceWebsiteUrl(c.website);
                 const safeYtUrl = normalizeYouTubeWatchUrl(c.youtubeUrl);
                 const hasYtVideoId = !!extractYouTubeVideoId(c.youtubeUrl);
                 const isVirtual = !!c.isVirtual;
-                const roundPadded = String(roundNumber).padStart(2, '0');
+                const stageNum = stageNumber || roundNumber || 1;
                 const metrics = parseRaceTrackMetrics(c.params);
                 const typeBadge = inferCalendarRaceTypeBadge(c, metrics);
 
                 const row = document.createElement('div');
                 row.setAttribute('data-race-id', c.id);
-                row.className = `pro-card ${isVirtual ? 'calendar-row-virtual border-l-4 border-l-[#38BDF8]' : 'border-l-4 border-l-[#FACC15]'} px-4 sm:px-5 py-4${isPast ? ' opacity-65' : ''}`;
+                const nextHighlightRing = isNextInSeries
+                    ? (isVirtual ? ' ring-1 ring-[#38BDF8]/40 bg-[#38BDF8]/[0.03]' : ' ring-1 ring-[#FACC15]/40 bg-[#FACC15]/[0.03]')
+                    : '';
+                row.className = `pro-card ${isVirtual ? 'calendar-row-virtual border-l-4 border-l-[#38BDF8]' : 'border-l-4 border-l-[#FACC15]'}${nextHighlightRing} px-4 sm:px-5 py-4${isPast ? ' opacity-65' : ''}`;
 
                 const statsHtml = (metrics.km || metrics.elev)
                     ? `
@@ -13938,12 +14031,19 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     `
                     : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#090C10] border border-white/[0.08] text-xs font-bold text-slate-300"><i class="fa-solid fa-route text-[10px] ${isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'}"></i> ${escapeHtml(localizeRaceParamsText(c.params) || '—')}</span>`;
 
+                const nextBadgeHtml = isNextInSeries
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded ${isVirtual ? 'bg-[#38BDF8] text-[#090C10]' : 'bg-[#FACC15] text-[#090C10]'} shrink-0"><i class="fa-solid fa-flag-checkered text-[9px]"></i> ${escapeHtml(nextStageLabel)}</span>`
+                    : '';
+
                 row.innerHTML = `
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-4 items-start lg:items-center">
-                        <!-- Round # + Date & Time -->
-                        <div class="lg:col-span-2 flex items-center justify-between lg:justify-start gap-3">
+                        <!-- Series Stage # + Date & Time -->
+                        <div class="lg:col-span-3 flex items-center justify-between lg:justify-start gap-3">
                             <div class="flex items-center gap-3">
-                                <span class="font-racing text-2xl font-black leading-none tabular-nums ${isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'}">#${roundPadded}</span>
+                                <div class="flex flex-col items-center justify-center min-w-[64px] px-2 py-1.5 rounded-lg bg-[#090C10] border ${isVirtual ? 'border-[#38BDF8]/35' : 'border-[#FACC15]/35'} shrink-0">
+                                    <span class="text-[9px] font-extrabold uppercase tracking-widest leading-none ${isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'}">STAGE</span>
+                                    <span class="font-racing text-xl font-black leading-none mt-0.5 tabular-nums text-white">${stageNum}</span>
+                                </div>
                                 <div class="leading-tight">
                                     <div class="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap">${dateText}</div>
                                     <div class="text-[11px] text-[#64748B] font-semibold mt-0.5 tabular-nums"><i class="fa-regular fa-clock text-[10px] mr-1"></i>${startTimeText}</div>
@@ -13953,9 +14053,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         </div>
 
                         <!-- Race Name, Location & Type Badge -->
-                        <div class="lg:col-span-5 min-w-0 space-y-1">
+                        <div class="lg:col-span-4 min-w-0 space-y-1">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <h4 class="font-racing text-lg sm:text-xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(c.name)}</h4>
+                                ${nextBadgeHtml}
                                 <span class="hidden lg:inline-flex items-center text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded border ${typeBadge.cls} shrink-0">${escapeHtml(typeBadge.label)}</span>
                                 ${isPast ? `<span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-[#64748B] bg-white/[0.04] border border-white/10 px-2 py-0.5 rounded shrink-0">${escapeHtml(t('cal_past_badge'))}</span>` : ''}
                             </div>
@@ -14001,10 +14102,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (!select) return;
             const prevVal = select.value;
             select.innerHTML = '';
-            calendar.forEach(c => {
+            const { classicChrono, virtualChrono } = getCalendarRacesGroupedByStage(calendar);
+            const ordered = [...classicChrono, ...virtualChrono];
+            ordered.forEach(item => {
+                const c = item.race;
                 let opt = document.createElement('option');
                 opt.value = c.id;
-                opt.textContent = (c.isVirtual ? '[VIRTUAL] ' : '') + c.name + ' (' + c.date + ')';
+                const prefix = c.isVirtual ? `[VIRTUAL Stage ${item.stageNumber}] ` : `[TOURS Stage ${item.stageNumber}] `;
+                opt.textContent = prefix + c.name + (c.date ? ' (' + c.date + ')' : '');
                 select.appendChild(opt);
             });
             if (prevVal && calendar.some(c => c.id === prevVal)) {
@@ -14743,24 +14848,26 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         }
 
         function populateAdminSelects() {
+            const { classicChrono, virtualChrono } = getCalendarRacesGroupedByStage(calendar);
+
             const rSelect = document.getElementById('admin-result-race-select');
             if (rSelect) {
                 const prevRace = rSelect.value;
                 rSelect.innerHTML = '';
-                const classicRaces = calendar.filter(c => !c.isVirtual);
-                if (classicRaces.length === 0) {
+                if (classicChrono.length === 0) {
                     let opt = document.createElement('option');
                     opt.value = '';
                     opt.textContent = '-- Žádný klasický závod v kalendáři --';
                     rSelect.appendChild(opt);
                 } else {
-                    classicRaces.forEach(c => {
+                    classicChrono.forEach(item => {
+                        const c = item.race;
                         let opt = document.createElement('option');
                         opt.value = c.id;
-                        opt.textContent = c.name + ' (' + c.date + ')';
+                        opt.textContent = `Stage ${item.stageNumber} — ${c.name} (${c.date || 'bez data'})`;
                         rSelect.appendChild(opt);
                     });
-                    if (prevRace && classicRaces.some(c => c.id === prevRace)) {
+                    if (prevRace && classicChrono.some(item => item.race.id === prevRace)) {
                         rSelect.value = prevRace;
                     }
                 }
@@ -14771,8 +14878,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (vSelect) {
                 const prevVirtual = vSelect.value;
                 vSelect.innerHTML = '';
-                const virtualRaces = getVirtualCalendarRacesChronological();
-                if (virtualRaces.length === 0) {
+                if (virtualChrono.length === 0) {
                     let opt = document.createElement('option');
                     opt.value = '';
                     opt.textContent = '-- Žádný virtuální závod v kalendáři (aktivujte v Správě kalendáře) --';
@@ -14780,13 +14886,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (vNoRacesAlert) vNoRacesAlert.classList.remove('hidden');
                 } else {
                     if (vNoRacesAlert) vNoRacesAlert.classList.add('hidden');
-                    virtualRaces.forEach((c, idx) => {
+                    virtualChrono.forEach(item => {
+                        const c = item.race;
                         let opt = document.createElement('option');
                         opt.value = c.id;
-                        opt.textContent = `#${idx + 1} ${c.name} (${c.date || 'bez data'})`;
+                        opt.textContent = `Stage ${item.stageNumber} — ${c.name} (${c.date || 'bez data'})`;
                         vSelect.appendChild(opt);
                     });
-                    if (prevVirtual && virtualRaces.some(c => c.id === prevVirtual)) {
+                    if (prevVirtual && virtualChrono.some(item => item.race.id === prevVirtual)) {
                         vSelect.value = prevVirtual;
                     }
                 }
@@ -18504,66 +18611,102 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         }
 
         function renderAdminCalendarTable() {
-            const tbody = document.getElementById('admin-calendar-tbody');
-            if (!tbody) return;
-            tbody.innerHTML = '';
+            const classicTbody = document.getElementById('admin-calendar-classic-tbody');
+            const virtualTbody = document.getElementById('admin-calendar-virtual-tbody');
+            const classicCountEl = document.getElementById('admin-cal-classic-count');
+            const virtualCountEl = document.getElementById('admin-cal-virtual-count');
+            if (!classicTbody && !virtualTbody) return;
 
-            if (calendar.length === 0) {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `<td colspan="8" class="p-6 text-center text-slate-500 italic">V kalendáři zatím nejsou žádné závody.</td>`;
-                tbody.appendChild(tr);
-                return;
-            }
+            const { classicChrono, virtualChrono } = getCalendarRacesGroupedByStage(calendar);
+            const now = new Date();
+            const todayStartTs = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
 
-            calendar.forEach((c, idx) => {
-                const safeUrl = normalizeRaceWebsiteUrl(c.website);
-                const safeYtUrl = normalizeYouTubeWatchUrl(c.youtubeUrl);
-                const hasYtVideoId = !!extractYouTubeVideoId(c.youtubeUrl);
-                const isVirtual = !!c.isVirtual;
-                const virtualBtnHtml = isVirtual
-                    ? `<button type="button" onclick="toggleRaceVirtual('${escapeHtml(c.id)}')" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/60 font-black text-xs shadow-sm transition whitespace-nowrap" title="Kliknutím deaktivujete virtuální závod (přepne na žlutý rámeček)">
-                            <i class="fa-solid fa-toggle-on text-sm text-sky-400"></i> Virtuální (Aktivní)
-                       </button>`
-                    : `<button type="button" onclick="toggleRaceVirtual('${escapeHtml(c.id)}')" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 hover:border-sky-400/50 font-bold text-xs transition whitespace-nowrap" title="Kliknutím aktivujete virtuální závod (modrý rámeček v kalendáři)">
-                            <i class="fa-solid fa-toggle-off text-sm text-slate-500"></i> Klasický — Aktivovat
-                       </button>`;
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-800/50 transition border-b border-slate-800";
-                tr.innerHTML = `
-                    <td class="p-3 font-black ${isVirtual ? 'text-sky-400' : 'text-amber-400'}">${idx + 1}.</td>
-                    <td class="p-3">
-                        <div class="font-bold text-white flex items-center gap-2 flex-wrap">
-                            <span>${escapeHtml(c.name)}</span>
-                            ${isVirtual ? `<span class="text-[10px] font-black uppercase bg-sky-500/20 text-sky-300 border border-sky-400/40 px-1.5 py-0.5 rounded-md">Virtuální</span>` : ''}
+            const nextClassic = classicChrono.find(item => item.dayStartTs !== null && item.dayStartTs >= todayStartTs);
+            const nextVirtual = virtualChrono.find(item => item.dayStartTs !== null && item.dayStartTs >= todayStartTs);
+
+            const formatRaceCount = (n) => `${n} ${n === 1 ? 'závod' : (n >= 2 && n <= 4 ? 'závody' : 'závodů')}`;
+            if (classicCountEl) classicCountEl.textContent = formatRaceCount(classicChrono.length);
+            if (virtualCountEl) virtualCountEl.textContent = formatRaceCount(virtualChrono.length);
+
+            const renderSeriesTable = (tbody, items, isVirtualSeries, nextItem, emptyMsg) => {
+                if (!tbody) return;
+                tbody.innerHTML = '';
+
+                if (items.length === 0) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td colspan="8" class="p-6 text-center text-slate-500 italic">${escapeHtml(emptyMsg)}</td>`;
+                    tbody.appendChild(tr);
+                    return;
+                }
+
+                items.forEach(item => {
+                    const c = item.race;
+                    const stageNum = item.stageNumber;
+                    const isNext = !!(nextItem && nextItem.race && nextItem.race.id === c.id);
+                    const isPast = item.dayStartTs !== null && item.dayStartTs < todayStartTs;
+                    const safeUrl = normalizeRaceWebsiteUrl(c.website);
+                    const safeYtUrl = normalizeYouTubeWatchUrl(c.youtubeUrl);
+                    const hasYtVideoId = !!extractYouTubeVideoId(c.youtubeUrl);
+                    const isVirtual = !!c.isVirtual;
+
+                    const virtualBtnHtml = isVirtual
+                        ? `<button type="button" onclick="toggleRaceVirtual('${escapeHtml(c.id)}')" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/60 font-black text-xs shadow-sm transition whitespace-nowrap" title="Kliknutím přepnete na klasický závod Tours">
+                                <i class="fa-solid fa-toggle-on text-sm text-sky-400"></i> Virtuální (ROUVY)
+                           </button>`
+                        : `<button type="button" onclick="toggleRaceVirtual('${escapeHtml(c.id)}')" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 hover:border-sky-400/50 font-bold text-xs transition whitespace-nowrap" title="Kliknutím přepnete na virtuální závod ROUVY">
+                                <i class="fa-solid fa-toggle-off text-sm text-slate-500"></i> Klasický — Přepnout
+                           </button>`;
+
+                    const stageBadgeHtml = `
+                        <div class="flex flex-col items-start gap-1">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider whitespace-nowrap ${isVirtualSeries ? 'bg-sky-500/15 text-sky-300 border border-sky-400/40' : 'bg-amber-400/15 text-amber-300 border border-amber-400/40'}">
+                                Stage ${stageNum}
+                            </span>
+                            ${isNext ? `<span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded ${isVirtualSeries ? 'bg-sky-400 text-slate-950' : 'bg-amber-400 text-slate-950'} whitespace-nowrap">Další Stage</span>` : ''}
+                            ${isPast ? `<span class="text-[9px] font-bold uppercase tracking-wider text-slate-500">Odjeto</span>` : ''}
                         </div>
-                        <div class="text-[11px] text-slate-400 font-medium"><i class="fa-solid fa-location-dot ${isVirtual ? 'text-sky-400' : 'text-amber-400'} mr-1"></i>${escapeHtml(c.location)}</div>
-                    </td>
-                    <td class="p-3 text-slate-300 font-semibold whitespace-nowrap">${escapeHtml(c.date || '-')}</td>
-                    <td class="p-3 whitespace-nowrap">
-                        <input type="time" value="${escapeHtml(c.startTime || '')}" onchange="updateRaceStartTime('${escapeHtml(c.id)}', this.value)" class="bg-slate-800 border border-amber-400/40 text-amber-300 text-xs rounded-lg px-2.5 py-1.5 font-black outline-none focus:border-amber-400">
-                    </td>
-                    <td class="p-3 text-slate-300 text-xs font-semibold">${escapeHtml(c.params || '-')}</td>
-                    <td class="p-3 text-center whitespace-nowrap">${virtualBtnHtml}</td>
-                    <td class="p-3 text-xs whitespace-nowrap">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            ${safeUrl
-                                ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 rounded-lg font-bold transition"><i class="fa-solid fa-arrow-up-right-from-square"></i> Web</a>`
-                                : ''}
-                            ${safeYtUrl
-                                ? (hasYtVideoId
-                                    ? `<button type="button" onclick="openRaceVideoModal('${escapeHtml(c.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 rounded-lg font-bold transition"><i class="fa-brands fa-youtube text-red-500"></i> Video</button>`
-                                    : `<a href="${escapeHtml(safeYtUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 rounded-lg font-bold transition"><i class="fa-brands fa-youtube text-red-500"></i> Video</a>`)
-                                : ''}
-                            ${(!safeUrl && !safeYtUrl) ? '<span class="text-slate-500 italic">Neuvedeno</span>' : ''}
-                        </div>
-                    </td>
-                    <td class="p-3 text-right space-x-2 whitespace-nowrap">
-                        <button type="button" onclick="editRace('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-amber-400/20 text-amber-300 rounded-xl hover:bg-amber-400/30 transition font-bold text-xs border border-amber-400/30">Upravit</button>
-                        <button type="button" onclick="deleteRace('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-red-500/20 text-red-400 rounded-xl hover:bg-red-500/30 transition font-bold text-xs border border-red-500/30">Smazat</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
+                    `;
+
+                    const tr = document.createElement('tr');
+                    tr.className = `hover:bg-slate-800/50 transition border-b border-slate-800${isNext ? (isVirtualSeries ? ' bg-sky-500/[0.06]' : ' bg-amber-400/[0.06]') : ''}${isPast ? ' opacity-70' : ''}`;
+                    tr.innerHTML = `
+                        <td class="p-3 whitespace-nowrap">${stageBadgeHtml}</td>
+                        <td class="p-3">
+                            <div class="font-bold text-white flex items-center gap-2 flex-wrap">
+                                <span>${escapeHtml(c.name)}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-400 font-medium"><i class="fa-solid fa-location-dot ${isVirtual ? 'text-sky-400' : 'text-amber-400'} mr-1"></i>${escapeHtml(c.location)}</div>
+                        </td>
+                        <td class="p-3 text-slate-300 font-semibold whitespace-nowrap">${escapeHtml(c.date || '-')}</td>
+                        <td class="p-3 whitespace-nowrap">
+                            <input type="time" value="${escapeHtml(c.startTime || '')}" onchange="updateRaceStartTime('${escapeHtml(c.id)}', this.value)" class="bg-slate-800 border border-amber-400/40 text-amber-300 text-xs rounded-lg px-2.5 py-1.5 font-black outline-none focus:border-amber-400">
+                        </td>
+                        <td class="p-3 text-slate-300 text-xs font-semibold">${escapeHtml(c.params || '-')}</td>
+                        <td class="p-3 text-center whitespace-nowrap">${virtualBtnHtml}</td>
+                        <td class="p-3 text-xs whitespace-nowrap">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${safeUrl
+                                    ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 rounded-lg font-bold transition"><i class="fa-solid fa-arrow-up-right-from-square"></i> Web</a>`
+                                    : ''}
+                                ${safeYtUrl
+                                    ? (hasYtVideoId
+                                        ? `<button type="button" onclick="openRaceVideoModal('${escapeHtml(c.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 rounded-lg font-bold transition"><i class="fa-brands fa-youtube text-red-500"></i> Video</button>`
+                                        : `<a href="${escapeHtml(safeYtUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 rounded-lg font-bold transition"><i class="fa-brands fa-youtube text-red-500"></i> Video</a>`)
+                                    : ''}
+                                ${(!safeUrl && !safeYtUrl) ? '<span class="text-slate-500 italic">Neuvedeno</span>' : ''}
+                            </div>
+                        </td>
+                        <td class="p-3 text-right space-x-2 whitespace-nowrap">
+                            <button type="button" onclick="editRace('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-amber-400/20 text-amber-300 rounded-xl hover:bg-amber-400/30 transition font-bold text-xs border border-amber-400/30">Upravit</button>
+                            <button type="button" onclick="deleteRace('${escapeHtml(c.id)}')" class="px-3 py-1.5 bg-red-500/20 text-red-400 rounded-xl hover:bg-red-500/30 transition font-bold text-xs border border-red-500/30">Smazat</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            };
+
+            renderSeriesTable(classicTbody, classicChrono, false, nextClassic, 'Zatím nejsou v kalendáři žádné klasické závody (Tours).');
+            renderSeriesTable(virtualTbody, virtualChrono, true, nextVirtual, 'Zatím nejsou v kalendáři žádné virtuální závody (ROUVY).');
         }
 
         async function addNewRace() {
@@ -22672,12 +22815,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
             const race = nearest.race;
             const isVirtual = !!race.isVirtual;
+            const stageNum = typeof getRaceStageNumber === 'function' ? getRaceStageNumber(race) : null;
+            const stageSuffix = stageNum ? ` • STAGE ${stageNum}` : (isVirtual ? ' • ROUVY' : ' • MARATHON');
             const accentStripe = isVirtual ? 'border-l-[#38BDF8]' : 'border-l-[#FACC15]';
             cardEl.classList.remove('border-l-[#FACC15]', 'border-l-[#38BDF8]');
             cardEl.classList.add(accentStripe);
 
             if (badgeEl) {
-                badgeEl.textContent = isVirtual ? 'VIRTUAL • ROUVY' : 'TOURS • MARATHON';
+                badgeEl.textContent = isVirtual ? `VIRTUAL${stageSuffix}` : `TOURS${stageSuffix}`;
                 badgeEl.className = isVirtual
                     ? 'text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30'
                     : 'text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30';
@@ -23757,10 +23902,16 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         }
                     }
 
+                    const stageNum = typeof getRaceStageNumber === 'function' ? getRaceStageNumber(r) : null;
+                    const stagePill = stageNum
+                        ? `<span class="px-2 py-0.5 rounded-md ${r.isVirtual ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40' : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'} text-[10px] font-black uppercase tracking-wider">${r.isVirtual ? 'VIRTUAL' : 'TOURS'} STAGE ${stageNum}</span>`
+                        : '';
+
                     const innerHtml = `
                         <span class="inline-flex items-center gap-2">
                             <i class="fa-solid fa-calendar-days text-amber-400"></i>
                             <span class="text-amber-300 font-black">${escapeHtml(t('news_ticker_next_race_prefix'))}</span>
+                            ${stagePill}
                             <span class="text-white font-black">${escapeHtml(dayDate)}${escapeHtml(timePart)}</span>
                             <span class="text-slate-500">•</span>
                             <span class="text-amber-200 font-black">${escapeHtml(r.name || '')}</span>
@@ -33055,13 +33206,14 @@ Pravidla:
 
             const pinsSvg = mapped.map(m => {
                 const isActive = m.race.id === selectedCalendarMapRaceId;
-                const rNum = String(m.roundNumber).padStart(2, '0');
+                const sNum = m.stageNumber || m.roundNumber || 1;
+                const rNum = String(sNum).padStart(2, '0');
                 return `
                     <g onclick="selectCalendarMapRace('${escapeHtml(m.race.id)}', false)" style="cursor:pointer;">
                         ${isActive ? `<circle cx="${m.pt.x}" cy="${m.pt.y}" r="15" fill="rgba(250,204,21,0.18)" stroke="#FACC15" stroke-width="1.2"/>` : ''}
                         <circle cx="${m.pt.x}" cy="${m.pt.y}" r="${isActive ? 9.5 : 7}" fill="${isActive ? '#FACC15' : '#12161F'}" stroke="${isActive ? '#FFFFFF' : '#FACC15'}" stroke-width="${isActive ? 2 : 1.8}"/>
                         <text x="${m.pt.x}" y="${m.pt.y + 3.2}" text-anchor="middle" font-size="${isActive ? 8.5 : 7.5}" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="${isActive ? '#090C10' : '#FACC15'}">${rNum}</text>
-                        <title>#${rNum} ${escapeHtml(m.race.name)} (${escapeHtml(m.race.location || '')})</title>
+                        <title>Stage ${sNum} — ${escapeHtml(m.race.name)} (${escapeHtml(m.race.location || '')})</title>
                     </g>
                 `;
             }).join('');
@@ -33082,12 +33234,12 @@ Pravidla:
             const activeEntry = mapped.find(m => m.race.id === selectedCalendarMapRaceId) || mapped[0];
             const c = activeEntry.race;
             const metrics = parseRaceTrackMetrics(c.params);
-            const roundPadded = String(activeEntry.roundNumber).padStart(2, '0');
+            const activeStageNum = activeEntry.stageNumber || activeEntry.roundNumber || 1;
             detailWrap.innerHTML = `
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#FACC15]/15 border border-[#FACC15]/35 text-[#FACC15] text-[10px] font-extrabold uppercase tracking-wider">
-                            ${escapeHtml(t('cal_map_round_prefix'))} #${roundPadded} • ${escapeHtml(activeEntry.geo.country)}
+                            TOURS • STAGE ${activeStageNum} • ${escapeHtml(activeEntry.geo.country)}
                         </span>
                         <span class="text-xs font-bold text-slate-300 tabular-nums">${escapeHtml(formatCalendarDateDisplay(c.date))} • ${escapeHtml(c.startTime || '09:30')}</span>
                     </div>
