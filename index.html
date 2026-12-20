@@ -12406,7 +12406,42 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const normalizedEmtb = Array.isArray(emtbModels) ? emtbModels : [];
                 const nextRev = Date.now();
 
-                const buildBasePayload = (inlineEmtbList, storageMode, shardCount) => JSON.parse(JSON.stringify({
+                const sanitizeForFirestore = (node) => {
+                    if (node === null || node === undefined) return null;
+                    if (typeof node === 'number') return Number.isFinite(node) ? node : null;
+                    if (typeof node !== 'object') return node;
+                    if (Array.isArray(node)) {
+                        return node.map(item => {
+                            if (Array.isArray(item)) {
+                                // Firestore forbids nested arrays — serialize any stray nested array safely
+                                return item.map(v => (v === null || v === undefined ? '' : String(v))).join(',');
+                            }
+                            return sanitizeForFirestore(item);
+                        });
+                    }
+                    const out = {};
+                    Object.keys(node).forEach(k => {
+                        if (k === '') return; // Firestore rejects empty field names
+                        const v = node[k];
+                        if (v === undefined) return;
+                        if (k === 'routeData' && v && typeof v === 'object' && !Array.isArray(v)) {
+                            const rdClean = { ...v };
+                            if (Array.isArray(rdClean.points)) {
+                                if (!rdClean.pointsCsv && typeof encodeGpxPointsToCsv === 'function') {
+                                    rdClean.pointsCsv = encodeGpxPointsToCsv(rdClean.points);
+                                }
+                                if (!rdClean.pointCount) rdClean.pointCount = rdClean.points.length;
+                                delete rdClean.points;
+                            }
+                            out[k] = sanitizeForFirestore(rdClean);
+                            return;
+                        }
+                        out[k] = sanitizeForFirestore(v);
+                    });
+                    return out;
+                };
+
+                const buildBasePayload = (inlineEmtbList, storageMode, shardCount) => sanitizeForFirestore(JSON.parse(JSON.stringify({
                     teams,
                     riders,
                     calendar,
@@ -12450,7 +12485,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     headerConfig,
                     footerConfig,
                     backgroundConfig
-                }));
+                })));
 
                 const inlineProbe = buildBasePayload(normalizedEmtb, 'inline', 0);
                 const inlineBytes = estimateJsonByteSize(inlineProbe);
@@ -14138,7 +14173,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#090C10] border border-white/[0.08] text-xs font-bold text-slate-300"><i class="fa-solid fa-route text-[10px] ${isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'}"></i> ${escapeHtml(localizeRaceParamsText(c.params) || '—')}</span>`;
 
                 const rd = (c.routeData && typeof c.routeData === 'object') ? c.routeData : null;
-                const hasGpx = !!(rd && Array.isArray(rd.points) && rd.points.length >= 2);
+                const hasGpx = (typeof hasRaceGpxRoute === 'function') ? hasRaceGpxRoute(rd) : !!(rd && ((typeof rd.pointsCsv === 'string' && rd.pointsCsv.includes(';')) || (Array.isArray(rd.points) && rd.points.length >= 2)));
                 const hasKomoot = !!(rd && String(rd.komootUrl || '').trim());
                 const hasStrava = !!(rd && String(rd.stravaUrl || '').trim());
                 const hasMapy = !!(rd && String(rd.mapyUrl || '').trim());
@@ -18795,7 +18830,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     `;
 
                     const rd = (c.routeData && typeof c.routeData === 'object') ? c.routeData : null;
-                    const hasGpx = !!(rd && Array.isArray(rd.points) && rd.points.length >= 2);
+                    const hasGpx = (typeof hasRaceGpxRoute === 'function') ? hasRaceGpxRoute(rd) : !!(rd && ((typeof rd.pointsCsv === 'string' && rd.pointsCsv.includes(';')) || (Array.isArray(rd.points) && rd.points.length >= 2)));
                     const hasKomoot = !!(rd && String(rd.komootUrl || '').trim());
                     const hasStrava = !!(rd && String(rd.stravaUrl || '').trim());
                     const hasMapy = !!(rd && String(rd.mapyUrl || '').trim());
@@ -18860,8 +18895,28 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const hasAny = !!(gpxDraft || komootUrl || stravaUrl || mapyUrl || sprintKm !== null || komKm !== null || !weatherEnabled);
             if (!hasAny) return null;
 
+            const gpxClean = {};
+            if (gpxDraft) {
+                const ptsCsv = (typeof gpxDraft.pointsCsv === 'string' && gpxDraft.pointsCsv.includes(';'))
+                    ? gpxDraft.pointsCsv
+                    : (Array.isArray(gpxDraft.points) && typeof encodeGpxPointsToCsv === 'function' ? encodeGpxPointsToCsv(gpxDraft.points) : '');
+                if (ptsCsv) {
+                    gpxClean.gpxName = String(gpxDraft.gpxName || 'trasa.gpx');
+                    gpxClean.pointsCsv = ptsCsv;
+                    gpxClean.pointCount = Number(gpxDraft.pointCount) || ptsCsv.split(';').length;
+                    gpxClean.distanceKm = Number(gpxDraft.distanceKm) || 0;
+                    gpxClean.elevGainM = Number(gpxDraft.elevGainM) || 0;
+                    gpxClean.elevLossM = Number(gpxDraft.elevLossM) || 0;
+                    gpxClean.minEleM = Number(gpxDraft.minEleM) || 0;
+                    gpxClean.maxEleM = Number(gpxDraft.maxEleM) || 0;
+                    gpxClean.maxGradePct = Number(gpxDraft.maxGradePct) || 0;
+                    if (Number.isFinite(Number(gpxDraft.centerLat))) gpxClean.centerLat = Number(gpxDraft.centerLat);
+                    if (Number.isFinite(Number(gpxDraft.centerLon))) gpxClean.centerLon = Number(gpxDraft.centerLon);
+                }
+            }
+
             return {
-                ...(gpxDraft ? JSON.parse(JSON.stringify(gpxDraft)) : {}),
+                ...gpxClean,
                 komootUrl,
                 stravaUrl,
                 mapyUrl,
@@ -18926,7 +18981,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (res.ok) {
                     showModal("Úspěch", `Závod "${name}" byl upraven a uložen do Firebase databáze!`);
                 } else {
-                    showModal("Chyba databáze Firebase", `Změny závodu se neuložily (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+                    const errDetail = [res.error?.code, res.error?.message].filter(Boolean).join(' — ') || 'neznámá chyba';
+                    showModal("Chyba databáze Firebase", `Změny závodu se neuložily (${errDetail}).`);
                 }
             } else {
                 const newId = 'rc_' + Date.now();
@@ -18945,7 +19001,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (res.ok) {
                     showModal("Úspěch", `Závod "${name}" byl přidán do kalendáře a uložen do Firebase databáze!`);
                 } else {
-                    showModal("Chyba databáze Firebase", `Závod se neuložil do databáze (${res.error?.code || res.error?.message || 'neznámá chyba'}).`);
+                    const errDetail = [res.error?.code, res.error?.message].filter(Boolean).join(' — ') || 'neznámá chyba';
+                    showModal("Chyba databáze Firebase", `Závod se neuložil do databáze (${errDetail}).`);
                 }
             }
         }
@@ -18974,10 +19031,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const weatherEl = document.getElementById('new-race-weather-enabled');
             if (weatherEl) weatherEl.checked = rd ? (rd.weatherEnabled !== false) : true;
             if (typeof setAdminRaceGpxDraft === 'function') {
-                if (rd && Array.isArray(rd.points) && rd.points.length >= 2) {
+                const existingPts = (typeof getRaceGpxPoints === 'function') ? getRaceGpxPoints(rd) : [];
+                if (rd && existingPts.length >= 2) {
                     setAdminRaceGpxDraft({
                         gpxName: rd.gpxName || 'trasa.gpx',
-                        points: JSON.parse(JSON.stringify(rd.points)),
+                        pointsCsv: (typeof rd.pointsCsv === 'string' && rd.pointsCsv.includes(';')) ? rd.pointsCsv : encodeGpxPointsToCsv(existingPts),
+                        pointCount: existingPts.length,
                         distanceKm: rd.distanceKm || 0,
                         elevGainM: rd.elevGainM || 0,
                         elevLossM: rd.elevLossM || 0,
@@ -33332,7 +33391,8 @@ Pravidla:
 
         function buildRaceElevationSvg(race, metrics) {
             const rd = (race && race.routeData && typeof race.routeData === 'object') ? race.routeData : null;
-            const gpxPoints = (rd && Array.isArray(rd.points) && rd.points.length >= 2) ? rd.points : null;
+            const decodedPts = (typeof getRaceGpxPoints === 'function') ? getRaceGpxPoints(rd) : [];
+            const gpxPoints = decodedPts.length >= 2 ? decodedPts : null;
             const strokeColor = race && race.isVirtual ? '#38BDF8' : (gpxPoints ? '#22C55E' : '#FACC15');
             const gradId = `elevFillGrad_${String(race && race.id || 'default').replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
@@ -33861,6 +33921,51 @@ Pravidla:
             return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         }
 
+        function encodeGpxPointsToCsv(points) {
+            if (!Array.isArray(points) || points.length === 0) return '';
+            return points.map(p => {
+                if (Array.isArray(p) && p.length >= 4) {
+                    return `${p[0]},${p[1]},${p[2]},${p[3]}`;
+                }
+                if (p && typeof p === 'object') {
+                    return `${p.lat ?? p.a ?? 0},${p.lon ?? p.o ?? 0},${p.ele ?? p.e ?? 0},${p.distKm ?? p.d ?? 0}`;
+                }
+                return '';
+            }).filter(Boolean).join(';');
+        }
+
+        function getRaceGpxPoints(rd) {
+            if (!rd || typeof rd !== 'object') return [];
+            if (typeof rd.pointsCsv === 'string' && rd.pointsCsv.trim()) {
+                const out = [];
+                const rows = rd.pointsCsv.split(';');
+                for (let i = 0; i < rows.length; i++) {
+                    const parts = rows[i].split(',');
+                    if (parts.length < 4) continue;
+                    const lat = parseFloat(parts[0]);
+                    const lon = parseFloat(parts[1]);
+                    const ele = parseFloat(parts[2]);
+                    const dist = parseFloat(parts[3]);
+                    if (isFinite(lat) && isFinite(lon)) {
+                        out.push([lat, lon, isFinite(ele) ? ele : 0, isFinite(dist) ? dist : 0]);
+                    }
+                }
+                if (out.length >= 2) return out;
+            }
+            if (Array.isArray(rd.points) && rd.points.length >= 2) {
+                return rd.points.map(p => {
+                    if (Array.isArray(p)) return [Number(p[0]) || 0, Number(p[1]) || 0, Number(p[2]) || 0, Number(p[3]) || 0];
+                    if (p && typeof p === 'object') return [Number(p.lat ?? p.a) || 0, Number(p.lon ?? p.o) || 0, Number(p.ele ?? p.e) || 0, Number(p.distKm ?? p.d) || 0];
+                    return null;
+                }).filter(Boolean);
+            }
+            return [];
+        }
+
+        function hasRaceGpxRoute(rd) {
+            return getRaceGpxPoints(rd).length >= 2;
+        }
+
         function parseGpxXmlToRouteDraft(xmlText, filename = 'trasa.gpx') {
             if (!xmlText || typeof xmlText !== 'string') {
                 throw new Error('GPX soubor je prázdný.');
@@ -34003,7 +34108,8 @@ Pravidla:
             const distanceKm = Math.round(cumKm * 10) / 10;
             return {
                 gpxName: String(filename || 'trasa.gpx').trim().slice(0, 80),
-                points,
+                pointsCsv: encodeGpxPointsToCsv(points),
+                pointCount: points.length,
                 distanceKm,
                 elevGainM: Math.round(elevGainM),
                 elevLossM: Math.round(elevLossM),
@@ -34016,7 +34122,16 @@ Pravidla:
         }
 
         function setAdminRaceGpxDraft(draft) {
-            pendingAdminRaceGpxDraft = (draft && Array.isArray(draft.points) && draft.points.length >= 2) ? draft : null;
+            const pts = draft ? getRaceGpxPoints(draft) : [];
+            if (draft && pts.length >= 2) {
+                const cleanDraft = { ...draft };
+                if (!cleanDraft.pointsCsv) cleanDraft.pointsCsv = encodeGpxPointsToCsv(pts);
+                cleanDraft.pointCount = pts.length;
+                delete cleanDraft.points;
+                pendingAdminRaceGpxDraft = cleanDraft;
+            } else {
+                pendingAdminRaceGpxDraft = null;
+            }
             const statusBox = document.getElementById('new-race-gpx-status');
             const summaryEl = document.getElementById('new-race-gpx-summary');
             const previewEl = document.getElementById('new-race-gpx-mini-preview');
@@ -34032,7 +34147,7 @@ Pravidla:
 
             if (statusBox) statusBox.classList.remove('hidden');
             if (summaryEl) {
-                summaryEl.textContent = `${pendingAdminRaceGpxDraft.gpxName || 'trasa.gpx'} • ${pendingAdminRaceGpxDraft.distanceKm} km • +${pendingAdminRaceGpxDraft.elevGainM} m • max ${pendingAdminRaceGpxDraft.maxGradePct}% (${pendingAdminRaceGpxDraft.points.length} bodů)`;
+                summaryEl.textContent = `${pendingAdminRaceGpxDraft.gpxName || 'trasa.gpx'} • ${pendingAdminRaceGpxDraft.distanceKm} km • +${pendingAdminRaceGpxDraft.elevGainM} m • max ${pendingAdminRaceGpxDraft.maxGradePct}% (${pendingAdminRaceGpxDraft.pointCount || pts.length} bodů)`;
             }
             if (previewEl) {
                 previewEl.innerHTML = buildRaceElevationSvg({ id: 'admin_gpx_preview', isVirtual: false, routeData: pendingAdminRaceGpxDraft }, null);
@@ -34120,19 +34235,20 @@ Pravidla:
         }
 
         function buildGpxXmlFromRoute(race) {
-            if (!race || !race.routeData || !Array.isArray(race.routeData.points) || race.routeData.points.length < 2) return null;
-            const rd = race.routeData;
+            const rd = (race && race.routeData && typeof race.routeData === 'object') ? race.routeData : null;
+            const pts = getRaceGpxPoints(rd);
+            if (!race || pts.length < 2) return null;
             const safeTitle = escapeXmlText(`${race.name || 'Race'} — Central Europe e-MTB Tour 2027`);
             const wpts = [];
             if (rd.sprintKm !== null && rd.sprintKm !== undefined) {
-                const sp = interpolateGpxPointAtKm(rd.points, rd.sprintKm);
+                const sp = interpolateGpxPointAtKm(pts, rd.sprintKm);
                 if (sp) wpts.push(`  <wpt lat="${sp[0]}" lon="${sp[1]}"><ele>${sp[2]}</ele><name>SPRINT (${rd.sprintKm} km)</name></wpt>`);
             }
             if (rd.komKm !== null && rd.komKm !== undefined) {
-                const kp = interpolateGpxPointAtKm(rd.points, rd.komKm);
+                const kp = interpolateGpxPointAtKm(pts, rd.komKm);
                 if (kp) wpts.push(`  <wpt lat="${kp[0]}" lon="${kp[1]}"><ele>${kp[2]}</ele><name>KOM (${rd.komKm} km)</name></wpt>`);
             }
-            const trkpts = rd.points.map(p => `      <trkpt lat="${p[0]}" lon="${p[1]}"><ele>${p[2]}</ele></trkpt>`).join('\n');
+            const trkpts = pts.map(p => `      <trkpt lat="${p[0]}" lon="${p[1]}"><ele>${p[2]}</ele></trkpt>`).join('\n');
             return [
                 '<?xml version="1.0" encoding="UTF-8"?>',
                 '<gpx version="1.1" creator="Central Europe e-MTB Tour 2027" xmlns="http://www.topografix.com/GPX/1/1">',
@@ -34196,7 +34312,8 @@ Pravidla:
         }
 
         function buildInteractiveUciElevationProfileHtml(race, rd) {
-            const pts = rd.points;
+            const pts = getRaceGpxPoints(rd);
+            if (pts.length < 2) return '';
             const totalDist = Math.max(0.1, Number(rd.distanceKm) || Number(pts[pts.length - 1][3]) || 1);
             const eles = pts.map(p => Number(p[2]) || 0);
             const minEle = Math.min(...eles);
@@ -34439,10 +34556,9 @@ Pravidla:
 
         function renderRaceGpxLeafletOrSvgMap(race, rd) {
             const container = document.getElementById('route-gpx-map-canvas');
-            if (!container || !rd || !Array.isArray(rd.points) || rd.points.length < 2) return;
+            const pts = getRaceGpxPoints(rd);
+            if (!container || pts.length < 2) return;
             destroyActiveRouteLeafletMap();
-
-            const pts = rd.points;
             const startPt = pts[0];
             const endPt = pts[pts.length - 1];
             const sprintPt = (rd.sprintKm !== null && rd.sprintKm !== undefined) ? interpolateGpxPointAtKm(pts, rd.sprintKm) : null;
@@ -34536,7 +34652,7 @@ Pravidla:
             if (!race || !stageEl || !tabsBar) return;
 
             const rd = (race.routeData && typeof race.routeData === 'object') ? race.routeData : {};
-            const hasGpx = Array.isArray(rd.points) && rd.points.length >= 2;
+            const hasGpx = hasRaceGpxRoute(rd);
             const komootEmbed = buildKomootEmbedUrl(rd.komootUrl);
             const komootRaw = normalizeRaceWebsiteUrl(rd.komootUrl);
             const stravaRaw = normalizeRaceWebsiteUrl(rd.stravaUrl);
@@ -34645,7 +34761,7 @@ Pravidla:
 
             activeRouteModalRaceId = race.id;
             const rd = (race.routeData && typeof race.routeData === 'object') ? race.routeData : {};
-            const hasGpx = Array.isArray(rd.points) && rd.points.length >= 2;
+            const hasGpx = hasRaceGpxRoute(rd);
             const komootEmbed = buildKomootEmbedUrl(rd.komootUrl);
             activeRouteModalTab = hasGpx ? 'gpx' : (komootEmbed ? 'komoot' : (rd.mapyUrl ? 'mapy' : 'overview'));
 
@@ -34759,8 +34875,9 @@ Pravidla:
             if (rd && isFinite(rd.centerLat) && isFinite(rd.centerLon)) {
                 return { lat: rd.centerLat, lon: rd.centerLon, source: 'gpx' };
             }
-            if (rd && Array.isArray(rd.points) && rd.points.length > 0) {
-                return { lat: rd.points[0][0], lon: rd.points[0][1], source: 'gpx' };
+            const gpxPts = getRaceGpxPoints(rd);
+            if (gpxPts.length > 0) {
+                return { lat: gpxPts[0][0], lon: gpxPts[0][1], source: 'gpx' };
             }
             const cleanCity = String(race && race.location || '').split(/[,\(\-\/]/)[0].trim();
             if (cleanCity && cleanCity.length >= 3 && !/rouvy|virtual|online/i.test(cleanCity)) {
