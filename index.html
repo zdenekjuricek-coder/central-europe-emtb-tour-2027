@@ -61,6 +61,8 @@
     <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     
     <!-- Firebase SDKs (Modular) & Auth Binding -->
     <script type="module">
@@ -4033,6 +4035,70 @@
                         </div>
                     </div>
 
+                    <!-- Mapa & Profil trasy (GPX + Komoot / STRAVA / Mapy.cz + Počasí) -->
+                    <div class="bg-[#0f172a] p-5 rounded-2xl border border-emerald-500/30 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h4 class="text-xs sm:text-sm font-black uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                                <i class="fa-solid fa-map-location-dot"></i> Mapa &amp; Profil trasy (GPX / Komoot / STRAVA / Mapy.cz) &amp; Počasí
+                            </h4>
+                            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-bold text-sky-200 cursor-pointer select-none">
+                                <input type="checkbox" id="new-race-weather-enabled" checked class="w-3.5 h-3.5 rounded accent-sky-400 cursor-pointer">
+                                <span><i class="fa-solid fa-cloud-sun text-amber-400 mr-1"></i>Zobrazovat aktuální počasí a předpověď</span>
+                            </label>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                            <!-- GPX Upload & Telemetry Preview -->
+                            <div class="lg:col-span-5 space-y-2.5">
+                                <label for="new-race-gpx-file" class="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border-2 border-dashed border-emerald-500/40 hover:border-amber-400/70 bg-slate-900/70 hover:bg-slate-900 transition cursor-pointer text-center">
+                                    <i class="fa-solid fa-route text-xl text-emerald-400"></i>
+                                    <span class="text-xs font-black text-white">Nahrát GPX soubor trasy (.gpx)</span>
+                                    <span class="text-[11px] text-slate-400">Vykreslí UCI profil s % sklonu, interaktivní mapu a tlačítko Stažení GPX (~5 KB ve Firebase)</span>
+                                    <input type="file" id="new-race-gpx-file" accept=".gpx,application/gpx+xml,text/xml" onchange="handleAdminRaceGpxUpload(event)" class="hidden">
+                                </label>
+                                <div id="new-race-gpx-status" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/35 p-3 text-xs space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span id="new-race-gpx-summary" class="font-bold text-emerald-300"></span>
+                                        <button type="button" onclick="clearAdminRaceGpxDraft()" class="px-2 py-1 rounded-lg bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white text-[10px] font-black transition">Odebrat GPX</button>
+                                    </div>
+                                    <div id="new-race-gpx-mini-preview"></div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label for="new-race-sprint-km" class="block text-[10px] uppercase font-black text-emerald-400 mb-1"><i class="fa-solid fa-bolt mr-1"></i>Sprint prémie (km)</label>
+                                        <input type="number" id="new-race-sprint-km" step="0.1" min="0" max="300" placeholder="např. 14.5" class="w-full bg-slate-800 border border-slate-700 text-emerald-200 rounded-xl px-3 py-2 text-xs font-bold focus:border-emerald-400 outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="new-race-kom-km" class="block text-[10px] uppercase font-black text-red-400 mb-1"><i class="fa-solid fa-mountain mr-1"></i>KOM vrchol (km)</label>
+                                        <input type="number" id="new-race-kom-km" step="0.1" min="0" max="300" placeholder="např. 31.2" class="w-full bg-slate-800 border border-slate-700 text-red-200 rounded-xl px-3 py-2 text-xs font-bold focus:border-red-400 outline-none">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Komoot / STRAVA / Mapy.cz External Links & Embeds -->
+                            <div class="lg:col-span-7 space-y-3">
+                                <div>
+                                    <label for="new-race-komoot-url" class="block text-[11px] uppercase font-black text-lime-400 mb-1">
+                                        <i class="fa-solid fa-compass mr-1"></i> Komoot odkaz na trasu <span class="text-slate-500 font-semibold normal-case">(zobrazí interaktivní Komoot mapu + profil přímo v okně)</span>
+                                    </label>
+                                    <input type="url" id="new-race-komoot-url" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-xs font-bold focus:border-lime-400 outline-none" placeholder="https://www.komoot.com/tour/123456789 nebo embed odkaz">
+                                </div>
+                                <div>
+                                    <label for="new-race-strava-url" class="block text-[11px] uppercase font-black text-orange-400 mb-1">
+                                        <i class="fa-brands fa-strava mr-1"></i> STRAVA odkaz <span class="text-slate-500 font-semibold normal-case">(trasa / segment KOM / aktivita — zobrazí přímé tlačítko STRAVA)</span>
+                                    </label>
+                                    <input type="url" id="new-race-strava-url" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-xs font-bold focus:border-orange-400 outline-none" placeholder="https://www.strava.com/routes/... nebo https://www.strava.com/segments/...">
+                                </div>
+                                <div>
+                                    <label for="new-race-mapy-url" class="block text-[11px] uppercase font-black text-emerald-300 mb-1">
+                                        <i class="fa-solid fa-map mr-1"></i> Mapy.cz odkaz <span class="text-slate-500 font-semibold normal-case">(sdílená trasa z Mapy.cz — zobrazí mapu / přímé tlačítko)</span>
+                                    </label>
+                                    <input type="url" id="new-race-mapy-url" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-xs font-bold focus:border-emerald-400 outline-none" placeholder="https://mapy.cz/s/...">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="flex flex-wrap items-center gap-3">
                         <button onclick="addNewRace()" id="btn-save-race" class="w-full sm:w-auto px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition">
                             Přidat závod do kalendáře
@@ -7332,6 +7398,41 @@
             <div class="relative w-full rounded-xl sm:rounded-2xl overflow-hidden bg-black shadow-xl" style="padding-bottom: 56.25%; height: 0;">
                 <iframe id="race-video-modal-iframe" src="" class="absolute top-0 left-0 w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
+        </div>
+    </div>
+
+    <!-- Race Route Detail Modal: GPX Map + UCI Elevation Profile + Komoot / STRAVA / Mapy.cz + Live Weather -->
+    <div id="race-route-detail-modal" onclick="if(event.target===this) closeRaceRouteModal()" class="fixed inset-0 bg-[#090C10]/88 backdrop-blur-md z-50 flex items-center justify-center hidden p-2.5 sm:p-4">
+        <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-5xl w-full max-h-[93vh] overflow-y-auto shadow-2xl border border-white/15 space-y-4">
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+                <div class="min-w-0 space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span id="route-modal-stage-badge" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/35">TOURS • STAGE 1</span>
+                        <span id="route-modal-date-badge" class="text-xs font-bold text-[#94A3B8] tabular-nums"></span>
+                    </div>
+                    <h3 id="route-modal-title" class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">Detail trati</h3>
+                    <p id="route-modal-location" class="text-xs text-[#94A3B8] font-medium flex items-center gap-1.5"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                    <div id="route-modal-actions-top" class="flex items-center gap-1.5 flex-wrap"></div>
+                    <button type="button" onclick="closeRaceRouteModal()" class="px-3.5 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-200 border border-white/15 rounded-xl text-xs font-black transition whitespace-nowrap">
+                        <i class="fa-solid fa-xmark mr-1"></i> <span data-i18n="btn_close">Zavřít</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Telemetry Stats Bar -->
+            <div id="route-modal-telemetry-bar" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+
+            <!-- Source Tabs & External Links (GPX / Komoot / STRAVA / Mapy.cz) -->
+            <div id="route-modal-tabs-bar" class="flex flex-wrap items-center justify-between gap-2"></div>
+
+            <!-- Main Interactive View: GPX Map + UCI Profile OR Komoot/Mapy Embed -->
+            <div id="route-modal-main-stage" class="space-y-3"></div>
+
+            <!-- Live Weather & Forecast in Race Location -->
+            <div id="route-modal-weather-wrap" class="hidden rounded-xl bg-[#090C10] border border-white/[0.08] p-4 space-y-3"></div>
         </div>
     </div>
 
@@ -10853,6 +10954,10 @@
             if (mkModal && !mkModal.classList.contains('hidden') && typeof openMediaKitModal === 'function') {
                 openMediaKitModal({ ...(activeMediaKitContext || {}), skipHashUpdate: true });
             }
+            const routeModalEl = document.getElementById('race-route-detail-modal');
+            if (routeModalEl && !routeModalEl.classList.contains('hidden') && typeof activeRouteModalRaceId !== 'undefined' && activeRouteModalRaceId && typeof openRaceRouteModal === 'function') {
+                openRaceRouteModal(activeRouteModalRaceId);
+            }
             const rModal = document.getElementById('rider-detail-modal');
             if (rModal && !rModal.classList.contains('hidden') && typeof activeRiderDetailModalId !== 'undefined' && activeRiderDetailModalId && typeof openRiderDetailModal === 'function') {
                 openRiderDetailModal(activeRiderDetailModalId, { initialTab: activeRiderDetailModalTab, skipHashUpdate: true });
@@ -10885,6 +10990,7 @@
                 closeMobileNavDrawer();
                 closeLeaderboardsNavDropdown();
                 closeMainMenuDropdown();
+                if (typeof closeRaceRouteModal === 'function') closeRaceRouteModal();
             }
         });
 
@@ -14031,6 +14137,21 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     `
                     : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#090C10] border border-white/[0.08] text-xs font-bold text-slate-300"><i class="fa-solid fa-route text-[10px] ${isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'}"></i> ${escapeHtml(localizeRaceParamsText(c.params) || '—')}</span>`;
 
+                const rd = (c.routeData && typeof c.routeData === 'object') ? c.routeData : null;
+                const hasGpx = !!(rd && Array.isArray(rd.points) && rd.points.length >= 2);
+                const hasKomoot = !!(rd && String(rd.komootUrl || '').trim());
+                const hasStrava = !!(rd && String(rd.stravaUrl || '').trim());
+                const hasMapy = !!(rd && String(rd.mapyUrl || '').trim());
+                const hasCustomRoute = hasGpx || hasKomoot || hasStrava || hasMapy;
+                const routeUiLabels = { cs: 'Mapa & Profil', sk: 'Mapa & Profil', pl: 'Mapa i Profil', de: 'Karte & Profil', en: 'Map & Profile' };
+                const routeBtnText = routeUiLabels[String(currentLang || 'cs').toLowerCase()] || routeUiLabels.cs;
+                const routeMiniBadges = [
+                    hasGpx ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 text-[9px] font-black uppercase">GPX</span>' : '',
+                    hasKomoot ? '<span class="px-1.5 py-0.5 rounded bg-lime-500/15 text-lime-300 border border-lime-500/35 text-[9px] font-black uppercase">Komoot</span>' : '',
+                    hasStrava ? '<span class="px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-300 border border-orange-500/35 text-[9px] font-black uppercase">STRAVA</span>' : '',
+                    hasMapy ? '<span class="px-1.5 py-0.5 rounded bg-emerald-400/15 text-emerald-200 border border-emerald-400/35 text-[9px] font-black uppercase">Mapy.cz</span>' : ''
+                ].filter(Boolean).join('');
+
                 const nextBadgeHtml = isNextInSeries
                     ? `<span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded ${isVirtual ? 'bg-[#38BDF8] text-[#090C10]' : 'bg-[#FACC15] text-[#090C10]'} shrink-0"><i class="fa-solid fa-flag-checkered text-[9px]"></i> ${escapeHtml(nextStageLabel)}</span>`
                     : '';
@@ -14060,19 +14181,25 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                 <span class="hidden lg:inline-flex items-center text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded border ${typeBadge.cls} shrink-0">${escapeHtml(typeBadge.label)}</span>
                                 ${isPast ? `<span class="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-[#64748B] bg-white/[0.04] border border-white/10 px-2 py-0.5 rounded shrink-0">${escapeHtml(t('cal_past_badge'))}</span>` : ''}
                             </div>
-                            <p class="text-xs text-[#94A3B8] font-medium flex items-center gap-1.5">
-                                <i class="fa-solid fa-location-dot text-[10px] ${isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'} shrink-0"></i>
-                                <span class="truncate">${escapeHtml(c.location || '-')}</span>
-                            </p>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <p class="text-xs text-[#94A3B8] font-medium flex items-center gap-1.5 min-w-0">
+                                    <i class="fa-solid fa-location-dot text-[10px] ${isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'} shrink-0"></i>
+                                    <span class="truncate">${escapeHtml(c.location || '-')}</span>
+                                </p>
+                                ${routeMiniBadges ? `<div class="inline-flex items-center gap-1">${routeMiniBadges}</div>` : ''}
+                            </div>
                         </div>
 
                         <!-- Track Telemetry Stats -->
-                        <div class="lg:col-span-3 flex items-center">
+                        <div class="lg:col-span-2 flex items-center">
                             ${statsHtml}
                         </div>
 
-                        <!-- Subtle Outline Actions (Web, Video, .ics & Share) -->
-                        <div class="lg:col-span-2 flex items-center justify-start lg:justify-end gap-1.5 flex-wrap pt-2 lg:pt-0 border-t lg:border-t-0 border-white/[0.06]">
+                        <!-- Actions (Mapa & Profil, Web, Video, .ics & Share) -->
+                        <div class="lg:col-span-3 flex items-center justify-start lg:justify-end gap-1.5 flex-wrap pt-2 lg:pt-0 border-t lg:border-t-0 border-white/[0.06]">
+                            <button type="button" onclick="openRaceRouteModal('${escapeHtml(c.id)}')" class="px-2.5 py-1.5 ${hasCustomRoute ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/45' : 'bg-white/[0.04] hover:bg-white/[0.1] text-slate-200 border-white/15 hover:border-[#FACC15]/50'} border rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                                <i class="fa-solid fa-map-location-dot text-[11px] ${hasCustomRoute ? 'text-emerald-400' : (isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]')}"></i> ${escapeHtml(routeBtnText)}
+                            </button>
                             ${safeUrl ? `
                             <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/15 hover:border-white/30 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-[#94A3B8]"></i> ${escapeHtml(t('cal_btn_web'))}
@@ -18667,6 +18794,13 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         </div>
                     `;
 
+                    const rd = (c.routeData && typeof c.routeData === 'object') ? c.routeData : null;
+                    const hasGpx = !!(rd && Array.isArray(rd.points) && rd.points.length >= 2);
+                    const hasKomoot = !!(rd && String(rd.komootUrl || '').trim());
+                    const hasStrava = !!(rd && String(rd.stravaUrl || '').trim());
+                    const hasMapy = !!(rd && String(rd.mapyUrl || '').trim());
+                    const hasRoute = hasGpx || hasKomoot || hasStrava || hasMapy;
+
                     const tr = document.createElement('tr');
                     tr.className = `hover:bg-slate-800/50 transition border-b border-slate-800${isNext ? (isVirtualSeries ? ' bg-sky-500/[0.06]' : ' bg-amber-400/[0.06]') : ''}${isPast ? ' opacity-70' : ''}`;
                     tr.innerHTML = `
@@ -18685,6 +18819,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         <td class="p-3 text-center whitespace-nowrap">${virtualBtnHtml}</td>
                         <td class="p-3 text-xs whitespace-nowrap">
                             <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" onclick="openRaceRouteModal('${escapeHtml(c.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 ${hasRoute ? 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border-emerald-500/40' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'} border rounded-lg font-bold transition" title="Náhled mapy, profilu a počasí">
+                                    <i class="fa-solid fa-map-location-dot"></i> ${hasGpx ? 'GPX' : (hasKomoot ? 'Komoot' : (hasStrava ? 'Strava' : (hasMapy ? 'Mapy' : 'Mapa')))}
+                                </button>
                                 ${safeUrl
                                     ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 rounded-lg font-bold transition"><i class="fa-solid fa-arrow-up-right-from-square"></i> Web</a>`
                                     : ''}
@@ -18693,7 +18830,6 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                         ? `<button type="button" onclick="openRaceVideoModal('${escapeHtml(c.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 rounded-lg font-bold transition"><i class="fa-brands fa-youtube text-red-500"></i> Video</button>`
                                         : `<a href="${escapeHtml(safeYtUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 rounded-lg font-bold transition"><i class="fa-brands fa-youtube text-red-500"></i> Video</a>`)
                                     : ''}
-                                ${(!safeUrl && !safeYtUrl) ? '<span class="text-slate-500 italic">Neuvedeno</span>' : ''}
                             </div>
                         </td>
                         <td class="p-3 text-right space-x-2 whitespace-nowrap">
@@ -18707,6 +18843,32 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
             renderSeriesTable(classicTbody, classicChrono, false, nextClassic, 'Zatím nejsou v kalendáři žádné klasické závody (Tours).');
             renderSeriesTable(virtualTbody, virtualChrono, true, nextVirtual, 'Zatím nejsou v kalendáři žádné virtuální závody (ROUVY).');
+        }
+
+        function collectAdminRaceRouteDataFromForm() {
+            const komootUrl = normalizeRaceWebsiteUrl(document.getElementById('new-race-komoot-url')?.value || '');
+            const stravaUrl = normalizeRaceWebsiteUrl(document.getElementById('new-race-strava-url')?.value || '');
+            const mapyUrl = normalizeRaceWebsiteUrl(document.getElementById('new-race-mapy-url')?.value || '');
+            const sprintRaw = document.getElementById('new-race-sprint-km')?.value || '';
+            const komRaw = document.getElementById('new-race-kom-km')?.value || '';
+            const sprintKm = sprintRaw !== '' && !isNaN(parseFloat(sprintRaw)) ? Math.round(parseFloat(sprintRaw) * 10) / 10 : null;
+            const komKm = komRaw !== '' && !isNaN(parseFloat(komRaw)) ? Math.round(parseFloat(komRaw) * 10) / 10 : null;
+            const weatherEl = document.getElementById('new-race-weather-enabled');
+            const weatherEnabled = weatherEl ? !!weatherEl.checked : true;
+            const gpxDraft = (typeof pendingAdminRaceGpxDraft !== 'undefined' && pendingAdminRaceGpxDraft) ? pendingAdminRaceGpxDraft : null;
+
+            const hasAny = !!(gpxDraft || komootUrl || stravaUrl || mapyUrl || sprintKm !== null || komKm !== null || !weatherEnabled);
+            if (!hasAny) return null;
+
+            return {
+                ...(gpxDraft ? JSON.parse(JSON.stringify(gpxDraft)) : {}),
+                komootUrl,
+                stravaUrl,
+                mapyUrl,
+                sprintKm,
+                komKm,
+                weatherEnabled
+            };
         }
 
         async function addNewRace() {
@@ -18729,6 +18891,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const website = normalizeRaceWebsiteUrl(websiteEl ? websiteEl.value : '');
             const youtubeUrl = normalizeYouTubeWatchUrl(youtubeEl ? youtubeEl.value : '');
             const isVirtual = !!(isVirtualEl && isVirtualEl.value === 'true');
+            const routeData = collectAdminRaceRouteDataFromForm();
 
             if (!name || !location) {
                 showModal("Chyba", "Zadejte název a lokaci závodu!");
@@ -18746,6 +18909,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     existing.website = website;
                     existing.youtubeUrl = youtubeUrl;
                     existing.isVirtual = isVirtual;
+                    if (routeData) existing.routeData = routeData;
+                    else delete existing.routeData;
                 }
                 cancelEditRace();
                 populateAdminSelects();
@@ -18765,7 +18930,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 }
             } else {
                 const newId = 'rc_' + Date.now();
-                calendar.push({ id: newId, name, location, date, startTime, params, website, youtubeUrl, isVirtual });
+                const newRaceObj = { id: newId, name, location, date, startTime, params, website, youtubeUrl, isVirtual };
+                if (routeData) newRaceObj.routeData = routeData;
+                calendar.push(newRaceObj);
                 cancelEditRace();
                 populateAdminSelects();
                 populatePublicRaceResultsSelect();
@@ -18797,6 +18964,34 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             document.getElementById('new-race-youtube').value = race.youtubeUrl || '';
             setFormRaceVirtualUI(!!race.isVirtual);
 
+            const rd = (race.routeData && typeof race.routeData === 'object') ? race.routeData : null;
+            const setVal = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val; };
+            setVal('new-race-komoot-url', rd && rd.komootUrl ? rd.komootUrl : '');
+            setVal('new-race-strava-url', rd && rd.stravaUrl ? rd.stravaUrl : '');
+            setVal('new-race-mapy-url', rd && rd.mapyUrl ? rd.mapyUrl : '');
+            setVal('new-race-sprint-km', (rd && rd.sprintKm !== null && rd.sprintKm !== undefined) ? rd.sprintKm : '');
+            setVal('new-race-kom-km', (rd && rd.komKm !== null && rd.komKm !== undefined) ? rd.komKm : '');
+            const weatherEl = document.getElementById('new-race-weather-enabled');
+            if (weatherEl) weatherEl.checked = rd ? (rd.weatherEnabled !== false) : true;
+            if (typeof setAdminRaceGpxDraft === 'function') {
+                if (rd && Array.isArray(rd.points) && rd.points.length >= 2) {
+                    setAdminRaceGpxDraft({
+                        gpxName: rd.gpxName || 'trasa.gpx',
+                        points: JSON.parse(JSON.stringify(rd.points)),
+                        distanceKm: rd.distanceKm || 0,
+                        elevGainM: rd.elevGainM || 0,
+                        elevLossM: rd.elevLossM || 0,
+                        minEleM: rd.minEleM || 0,
+                        maxEleM: rd.maxEleM || 0,
+                        maxGradePct: rd.maxGradePct || 0,
+                        centerLat: rd.centerLat,
+                        centerLon: rd.centerLon
+                    });
+                } else {
+                    setAdminRaceGpxDraft(null);
+                }
+            }
+
             document.getElementById('btn-save-race').textContent = 'Uložit změny závodu';
             document.getElementById('btn-cancel-edit-race').classList.remove('hidden');
             document.getElementById('race-edit-badge').classList.remove('hidden');
@@ -18814,6 +19009,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             document.getElementById('new-race-website').value = '';
             document.getElementById('new-race-youtube').value = '';
             setFormRaceVirtualUI(false);
+
+            ['new-race-komoot-url', 'new-race-strava-url', 'new-race-mapy-url', 'new-race-sprint-km', 'new-race-kom-km'].forEach(elId => {
+                const el = document.getElementById(elId);
+                if (el) el.value = '';
+            });
+            const weatherEl = document.getElementById('new-race-weather-enabled');
+            if (weatherEl) weatherEl.checked = true;
+            if (typeof setAdminRaceGpxDraft === 'function') setAdminRaceGpxDraft(null);
 
             document.getElementById('btn-save-race').textContent = 'Přidat závod do kalendáře';
             document.getElementById('btn-cancel-edit-race').classList.add('hidden');
@@ -22859,9 +23062,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             }
 
             if (detailBtn) {
-                const safeWeb = typeof normalizeRaceWebsiteUrl === 'function' ? normalizeRaceWebsiteUrl(race.website) : '';
-                if (safeWeb) {
-                    detailBtn.setAttribute('onclick', `window.open('${escapeHtml(safeWeb)}', '_blank', 'noopener,noreferrer')`);
+                if (race && race.id) {
+                    detailBtn.setAttribute('onclick', `openRaceRouteModal('${escapeHtml(race.id)}')`);
                 } else {
                     detailBtn.setAttribute('onclick', `navigateProSection('calendar')`);
                 }
@@ -33129,18 +33331,71 @@ Pravidla:
         }
 
         function buildRaceElevationSvg(race, metrics) {
+            const rd = (race && race.routeData && typeof race.routeData === 'object') ? race.routeData : null;
+            const gpxPoints = (rd && Array.isArray(rd.points) && rd.points.length >= 2) ? rd.points : null;
+            const strokeColor = race && race.isVirtual ? '#38BDF8' : (gpxPoints ? '#22C55E' : '#FACC15');
+            const gradId = `elevFillGrad_${String(race && race.id || 'default').replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
+            if (gpxPoints) {
+                const totalDist = Number(rd.distanceKm) || Number(gpxPoints[gpxPoints.length - 1][3]) || 1;
+                const eles = gpxPoints.map(p => Number(p[2]) || 0);
+                const minE = Math.min(...eles);
+                const maxE = Math.max(...eles);
+                const spanE = Math.max(10, maxE - minE);
+                const stride = Math.max(1, Math.floor(gpxPoints.length / 64));
+                const pts = [];
+                for (let i = 0; i < gpxPoints.length; i += stride) {
+                    const p = gpxPoints[i];
+                    const x = Math.round(((Number(p[3]) || 0) / totalDist) * 280 * 10) / 10;
+                    const normH = ((Number(p[2]) || 0) - minE) / spanE;
+                    const y = Math.round((62 - normH * 50) * 10) / 10;
+                    pts.push(`${x},${y}`);
+                }
+                const lastP = gpxPoints[gpxPoints.length - 1];
+                const lastY = Math.round((62 - (((Number(lastP[2]) || 0) - minE) / spanE) * 50) * 10) / 10;
+                if (!pts.length || !pts[pts.length - 1].startsWith('280,')) pts.push(`280,${lastY}`);
+
+                const polyLine = pts.join(' ');
+                const areaPath = `M 0,68 L ${pts.join(' L ')} L 280,68 Z`;
+                const elevGain = Math.round(Number(rd.elevGainM) || 0);
+                const distDisp = (Math.round(totalDist * 10) / 10).toLocaleString(currentLang === 'en' ? 'en-US' : 'cs-CZ');
+                return `
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between text-[10px] font-bold text-[#64748B] uppercase tracking-wider gap-2">
+                            <span class="inline-flex items-center gap-1.5">
+                                <span>${escapeHtml(t('cal_map_elev_title'))}</span>
+                                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] font-black">GPX</span>
+                            </span>
+                            <span class="tabular-nums text-emerald-300">${distDisp} km • +${elevGain.toLocaleString(currentLang === 'en' ? 'en-US' : 'cs-CZ')} m</span>
+                        </div>
+                        <svg viewBox="0 0 280 70" class="w-full h-16 rounded-lg bg-[#090C10] border border-emerald-500/25">
+                            <defs>
+                                <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.38"/>
+                                    <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.02"/>
+                                </linearGradient>
+                            </defs>
+                            <line x1="0" y1="22" x2="280" y2="22" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+                            <line x1="0" y1="45" x2="280" y2="45" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+                            <path d="${areaPath}" fill="url(#${gradId})"/>
+                            <polyline points="${polyLine}" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                `;
+            }
+
             const kmNum = parseInt(String(metrics && metrics.km || '52').replace(/[^\d]/g, ''), 10) || 52;
             const elevNum = parseInt(String(metrics && metrics.elev || '1400').replace(/[^\d]/g, ''), 10) || 1400;
             const seed = String(race && race.id || 'rc1').split('').reduce((s, ch) => s + ch.charCodeAt(0), 0);
             const pts = [];
             const steps = 16;
             for (let i = 0; i <= steps; i++) {
-                const t = i / steps;
-                const x = Math.round(t * 280);
+                const tVal = i / steps;
+                const x = Math.round(tVal * 280);
                 // Natural multi-climb marathon profile deterministic per race
-                const wave1 = Math.sin(t * Math.PI * (2 + (seed % 2))) * 0.42;
-                const wave2 = Math.sin(t * Math.PI * (4.5 + (seed % 3)) + seed) * 0.22;
-                const env = Math.sin(t * Math.PI);
+                const wave1 = Math.sin(tVal * Math.PI * (2 + (seed % 2))) * 0.42;
+                const wave2 = Math.sin(tVal * Math.PI * (4.5 + (seed % 3)) + seed) * 0.22;
+                const env = Math.sin(tVal * Math.PI);
                 const intensity = Math.min(1, elevNum / 1850);
                 const normH = Math.max(0.08, Math.min(0.95, 0.14 + env * (0.42 + intensity * 0.36) + (wave1 + wave2) * env * 0.45));
                 const y = Math.round(64 - normH * 54);
@@ -33148,7 +33403,6 @@ Pravidla:
             }
             const polyLine = pts.join(' ');
             const areaPath = `M 0,68 L ${pts.join(' L ')} L 280,68 Z`;
-            const strokeColor = race && race.isVirtual ? '#38BDF8' : '#FACC15';
             return `
                 <div class="space-y-1">
                     <div class="flex items-center justify-between text-[10px] font-bold text-[#64748B] uppercase tracking-wider">
@@ -33157,14 +33411,14 @@ Pravidla:
                     </div>
                     <svg viewBox="0 0 280 70" class="w-full h-16 rounded-lg bg-[#090C10] border border-white/[0.06]">
                         <defs>
-                            <linearGradient id="elevFillGrad" x1="0" y1="0" x2="0" y2="1">
+                            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.35"/>
                                 <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.02"/>
                             </linearGradient>
                         </defs>
                         <line x1="0" y1="22" x2="280" y2="22" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
                         <line x1="0" y1="45" x2="280" y2="45" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
-                        <path d="${areaPath}" fill="url(#elevFillGrad)"/>
+                        <path d="${areaPath}" fill="url(#${gradId})"/>
                         <polyline points="${polyLine}" fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
                     </svg>
                 </div>
@@ -33235,6 +33489,8 @@ Pravidla:
             const c = activeEntry.race;
             const metrics = parseRaceTrackMetrics(c.params);
             const activeStageNum = activeEntry.stageNumber || activeEntry.roundNumber || 1;
+            const routeBtnLabels = { cs: 'Mapa & Profil', sk: 'Mapa & Profil', pl: 'Mapa i Profil', de: 'Karte & Profil', en: 'Map & Profile' };
+            const routeBtnLabel = routeBtnLabels[String(currentLang || 'cs').toLowerCase()] || routeBtnLabels.cs;
             detailWrap.innerHTML = `
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
@@ -33253,7 +33509,10 @@ Pravidla:
                     ${buildRaceElevationSvg(c, metrics)}
                 </div>
                 <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/[0.07]">
-                    <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(c.id)}')" class="flex-1 px-3 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                    <button type="button" onclick="openRaceRouteModal('${escapeHtml(c.id)}')" class="flex-1 px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/45 font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-map-location-dot"></i> ${escapeHtml(routeBtnLabel)}
+                    </button>
+                    <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(c.id)}')" class="px-3 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                         <i class="fa-regular fa-calendar-plus"></i> ${escapeHtml(t('cal_ics_add_btn'))}
                     </button>
                     <button type="button" onclick="highlightCalendarRaceRow('${escapeHtml(c.id)}')" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-slate-200 border border-white/15 font-bold text-xs transition inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -33268,6 +33527,1419 @@ Pravidla:
             const allSorted = getSortedCalendarForPublic(calendar);
             renderCalendarCentralEuropeMap(allSorted);
             if (scrollToRow) highlightCalendarRaceRow(raceId);
+        }
+
+        // --- 4B) Race Route Detail: GPX Parser, UCI Slope-Colored Elevation Profile, Interactive Map (Leaflet + SVG Fallback), Komoot/STRAVA/Mapy.cz & Live Open-Meteo Weather ---
+        let pendingAdminRaceGpxDraft = null;
+        let activeRouteModalRaceId = null;
+        let activeRouteModalTab = 'gpx';
+        let activeRouteLeafletMap = null;
+        let activeRouteLeafletTileLayer = null;
+        let activeRouteLeafletTileMode = 'topo';
+        let activeRouteLeafletHoverMarker = null;
+        let activeRouteModalGpxPoints = [];
+        let activeRouteModalSvgBounds = null;
+        const raceRouteGeoCache = {};
+        const raceRouteWeatherCache = {};
+
+        const ROUTE_MODAL_I18N = {
+            cs: {
+                tab_gpx: 'GPX Mapa & UCI Profil',
+                tab_komoot: 'Komoot Mapa',
+                tab_mapy: 'Mapy.cz',
+                tab_overview: 'Přehled trati',
+                download_gpx: 'Stáhnout GPX',
+                open_web: 'Web závodu',
+                add_ics: 'Do kalendáře (.ics)',
+                open_komoot: 'Otevřít v Komoot',
+                open_strava: 'Otevřít na STRAVA',
+                open_mapy: 'Otevřít v Mapy.cz',
+                stat_dist: 'Délka trasy',
+                stat_elev: 'Nastoupané metry',
+                stat_grade: 'Max. sklon / Terén',
+                stat_battery: 'e-MTB Strategie (bez extenderu)',
+                battery_hint_high: 'Náročné — šetřete v ECO/TOUR, BOOST až na KOM',
+                battery_hint_med: 'Vyvážené — TOUR/eMTB režim po většinu tratě',
+                battery_hint_low: 'Rychlá trať — prostor pro agresivní eMTB/TURBO tempo',
+                map_topo: 'Topo mapa',
+                map_dark: 'Tmavá mapa',
+                start: 'START',
+                finish: 'CÍL',
+                sprint: 'SPRINT',
+                kom: 'KOM',
+                uci_profile_title: 'UCI Interaktivní výškový profil trati',
+                hover_hint: 'Přejeďte myší / prstem po profilu pro synchronizaci s mapou',
+                remaining: 'do cíle',
+                slope_descent: 'Sjezd',
+                slope_flat: '< 3 %',
+                slope_tempo: '3–7 %',
+                slope_steep: '7–11 %',
+                slope_wall: '11 %+',
+                no_gpx_title: 'GPX trasa zatím nebyla nahrána',
+                no_gpx_desc: 'Pořadatel nebo administrátor může v administraci (Správa kalendáře) nahrát soubor .gpx nebo připojit Komoot / STRAVA / Mapy.cz odkaz. Níže vidíte orientační profil a aktuální počasí v lokalitě.',
+                mapy_card_desc: 'Trasa je sdílena přes portál Mapy.cz včetně turistického značení a plánovače převýšení.',
+                weather_title: 'Aktuální počasí & předpověď v lokalitě závodu',
+                weather_loading: 'Načítám aktuální počasí a předpověď (Open-Meteo)…',
+                weather_error: 'Počasí se nepodařilo načíst (zkontrolujte připojení k internetu).',
+                weather_now: 'Právě teď',
+                weather_feels: 'Pocitově',
+                weather_wind: 'Vítr',
+                weather_rain: 'Srážky',
+                weather_hum: 'Vlhkost',
+                weather_race_day: 'DEN STARTU',
+                weather_5day: 'Předpověď na další dny',
+                weather_far_note: 'Závod je více než 16 dní daleko — zobrazujeme aktuální počasí v lokalitě a 5denní výhled. Přesná předpověď na den startu se odemkne 16 dní před závodem.',
+                trail_dry: 'Suché a rychlé traily — ideální pro nižší tlak a rychlý vzorek',
+                trail_wet: 'Mokré kořeny a možné bláto — doporučeny pláště s vyšším vzorkem',
+                trail_wind: 'Silnější vítr v otevřených pasážích a na hřebenech',
+                trail_cold: 'Chladnější podmínky — myslete na pokles kapacity baterie (~8–12 %)',
+                wmo: {
+                    0: 'Jasno', 1: 'Skoro jasno', 2: 'Polojasno', 3: 'Zataženo',
+                    45: 'Mlha', 48: 'Namrzající mlha',
+                    51: 'Slabé mrholení', 53: 'Mrholení', 55: 'Silné mrholení',
+                    61: 'Slabý déšť', 63: 'Déšť', 65: 'Silný déšť',
+                    71: 'Slabé sněžení', 73: 'Sněžení', 75: 'Silné sněžení',
+                    80: 'Přeháňky', 81: 'Časté přeháňky', 82: 'Silné přeháňky',
+                    95: 'Bouřka', 96: 'Bouřka s kroupami', 99: 'Silná bouřka'
+                }
+            },
+            sk: {
+                tab_gpx: 'GPX Mapa & UCI Profil',
+                tab_komoot: 'Komoot Mapa',
+                tab_mapy: 'Mapy.cz',
+                tab_overview: 'Prehľad trate',
+                download_gpx: 'Stiahnuť GPX',
+                open_web: 'Web pretekov',
+                add_ics: 'Do kalendára (.ics)',
+                open_komoot: 'Otvoriť v Komoot',
+                open_strava: 'Otvoriť na STRAVA',
+                open_mapy: 'Otvoriť v Mapy.cz',
+                stat_dist: 'Dĺžka trate',
+                stat_elev: 'Nastúpané metre',
+                stat_grade: 'Max. sklon / Terén',
+                stat_battery: 'e-MTB Stratégia (bez extenderu)',
+                battery_hint_high: 'Náročné — šetrite v ECO/TOUR, BOOST až na KOM',
+                battery_hint_med: 'Vyvážené — režim TOUR/eMTB na väčšine trate',
+                battery_hint_low: 'Rýchla trať — priestor pre agresívne eMTB/TURBO tempo',
+                map_topo: 'Topo mapa',
+                map_dark: 'Tmavá mapa',
+                start: 'ŠTART',
+                finish: 'CIEĽ',
+                sprint: 'ŠPRINT',
+                kom: 'KOM',
+                uci_profile_title: 'UCI Interaktívny výškový profil trate',
+                hover_hint: 'Prejdite myšou / prstom po profile pre synchronizáciu s mapou',
+                remaining: 'do cieľa',
+                slope_descent: 'Zjazd',
+                slope_flat: '< 3 %',
+                slope_tempo: '3–7 %',
+                slope_steep: '7–11 %',
+                slope_wall: '11 %+',
+                no_gpx_title: 'GPX trasa zatiaľ nebola nahraná',
+                no_gpx_desc: 'Administrátor môže v Správe kalendára nahrať súbor .gpx alebo pripojiť odkaz na Komoot / STRAVA / Mapy.cz.',
+                mapy_card_desc: 'Trasa je zdieľaná cez Mapy.cz vrátane turistického značenia a prevýšenia.',
+                weather_title: 'Aktuálne počasie & predpoveď v lokalite pretekov',
+                weather_loading: 'Načítavam aktuálne počasie a predpoveď (Open-Meteo)…',
+                weather_error: 'Počasie sa nepodarilo načítať.',
+                weather_now: 'Práve teraz',
+                weather_feels: 'Pocitovo',
+                weather_wind: 'Vietor',
+                weather_rain: 'Zrážky',
+                weather_hum: 'Vlhkosť',
+                weather_race_day: 'DEŇ ŠTARTU',
+                weather_5day: 'Predpoveď na ďalšie dni',
+                weather_far_note: 'Preteky sú o viac ako 16 dní — zobrazujeme aktuálne počasie v lokalite a 5-dňový výhľad.',
+                trail_dry: 'Suché a rýchle traily — ideálne pre rýchly vzor plášťov',
+                trail_wet: 'Mokré korene a blato — odporúčame plášte s hrubším dezénom',
+                trail_wind: 'Silnejší vietor na hrebeňoch a otvorených úsekoch',
+                trail_cold: 'Chladnejšie podmienky — počítajte s nižšou kapacitou batérie (~8–12 %)',
+                wmo: {
+                    0: 'Jasno', 1: 'Skoro jasno', 2: 'Polojasno', 3: 'Zamračené',
+                    45: 'Hmla', 48: 'Namŕzajúca hmla',
+                    51: 'Slabé mrholenie', 53: 'Mrholenie', 55: 'Silné mrholenie',
+                    61: 'Slabý dážď', 63: 'Dážď', 65: 'Silný dážď',
+                    71: 'Slabé sneženie', 73: 'Sneženie', 75: 'Silné sneženie',
+                    80: 'Prehánky', 81: 'Časté prehánky', 82: 'Silné prehánky',
+                    95: 'Búrka', 96: 'Búrka s krúpami', 99: 'Silná búrka'
+                }
+            },
+            pl: {
+                tab_gpx: 'Mapa GPX i Profil UCI',
+                tab_komoot: 'Mapa Komoot',
+                tab_mapy: 'Mapy.cz',
+                tab_overview: 'Przegląd trasy',
+                download_gpx: 'Pobierz GPX',
+                open_web: 'Strona wyścigu',
+                add_ics: 'Do kalendarza (.ics)',
+                open_komoot: 'Otwórz w Komoot',
+                open_strava: 'Otwórz na STRAVA',
+                open_mapy: 'Otwórz w Mapy.cz',
+                stat_dist: 'Dystans trasy',
+                stat_elev: 'Przewyższenie',
+                stat_grade: 'Maks. nachylenie',
+                stat_battery: 'Strategia baterii e-MTB',
+                battery_hint_high: 'Wymagająca — oszczędzaj w ECO/TOUR, BOOST na KOM',
+                battery_hint_med: 'Zbalansowana — tryb TOUR/eMTB przez większość trasy',
+                battery_hint_low: 'Szybka trasa — zapas na agresywne tempo eMTB/TURBO',
+                map_topo: 'Mapa Topo',
+                map_dark: 'Ciemna mapa',
+                start: 'START',
+                finish: 'META',
+                sprint: 'SPRINT',
+                kom: 'KOM',
+                uci_profile_title: 'Interaktywny profil wysokościowy UCI',
+                hover_hint: 'Najedź kursorem / palcem na profil, aby śledzić punkt na mapie',
+                remaining: 'do mety',
+                slope_descent: 'Zjazd',
+                slope_flat: '< 3%',
+                slope_tempo: '3–7%',
+                slope_steep: '7–11%',
+                slope_wall: '11%+',
+                no_gpx_title: 'Plik GPX nie został jeszcze dodany',
+                no_gpx_desc: 'Administrator może wgrać plik .gpx lub dodać link Komoot / STRAVA / Mapy.cz w panelu Kalendarza.',
+                mapy_card_desc: 'Trasa udostępniona w serwisie Mapy.cz wraz ze szlakami i profilem wysokości.',
+                weather_title: 'Aktualna pogoda i prognoza w lokalizacji wyścigu',
+                weather_loading: 'Ładowanie pogody i prognozy (Open-Meteo)…',
+                weather_error: 'Nie udało się pobrać danych pogodowych.',
+                weather_now: 'Teraz',
+                weather_feels: 'Odczuwalna',
+                weather_wind: 'Wiatr',
+                weather_rain: 'Opady',
+                weather_hum: 'Wilgotność',
+                weather_race_day: 'DZIEŃ STARTU',
+                weather_5day: 'Prognoza na kolejne dni',
+                weather_far_note: 'Wyścig za ponad 16 dni — pokazujemy aktualną pogodę i prognozę 5-dniową.',
+                trail_dry: 'Suche i szybkie trasy — idealne na szybką oponę',
+                trail_wet: 'Mokre korzenie i błoto — zalecane opony z agresywnym bieżnikiem',
+                trail_wind: 'Silniejszy wiatr na grzbietach i otwartych odcinkach',
+                trail_cold: 'Chłodniejsze warunki — niższa wydajność baterii (~8–12%)',
+                wmo: {
+                    0: 'Bezchmurnie', 1: 'Przeważnie słonecznie', 2: 'Częściowe zachmurzenie', 3: 'Pochmurno',
+                    45: 'Mgła', 48: 'Mgła osadzająca szadź',
+                    51: 'Lekka mżawka', 53: 'Mżawka', 55: 'Gęsta mżawka',
+                    61: 'Słaby deszcz', 63: 'Deszcz', 65: 'Silny deszcz',
+                    71: 'Słaby śnieg', 73: 'Śnieg', 75: 'Intensywny śnieg',
+                    80: 'Przelotne opady', 81: 'Umiarkowane opady', 82: 'Ulewa',
+                    95: 'Burza', 96: 'Burza z gradem', 99: 'Silna burza'
+                }
+            },
+            de: {
+                tab_gpx: 'GPX Karte & UCI Profil',
+                tab_komoot: 'Komoot Karte',
+                tab_mapy: 'Mapy.cz',
+                tab_overview: 'Streckenübersicht',
+                download_gpx: 'GPX herunterladen',
+                open_web: 'Renn-Website',
+                add_ics: 'Kalender (.ics)',
+                open_komoot: 'In Komoot öffnen',
+                open_strava: 'Auf STRAVA öffnen',
+                open_mapy: 'In Mapy.cz öffnen',
+                stat_dist: 'Streckenlänge',
+                stat_elev: 'Höhenmeter',
+                stat_grade: 'Max. Steigung',
+                stat_battery: 'e-MTB Akku-Strategie (ohne Extender)',
+                battery_hint_high: 'Anspruchsvoll — ECO/TOUR sparen, BOOST am KOM',
+                battery_hint_med: 'Ausgewogen — TOUR/eMTB-Modus für den Großteil',
+                battery_hint_low: 'Schnelle Strecke — Spielraum für eMTB/TURBO Tempo',
+                map_topo: 'Topo-Karte',
+                map_dark: 'Dunkle Karte',
+                start: 'START',
+                finish: 'ZIEL',
+                sprint: 'SPRINT',
+                kom: 'KOM',
+                uci_profile_title: 'Interaktives UCI-Höhenprofil',
+                hover_hint: 'Über das Profil fahren, um die Position auf der Karte zu verfolgen',
+                remaining: 'bis Ziel',
+                slope_descent: 'Abfahrt',
+                slope_flat: '< 3 %',
+                slope_tempo: '3–7 %',
+                slope_steep: '7–11 %',
+                slope_wall: '11 %+',
+                no_gpx_title: 'Noch keine GPX-Strecke hochgeladen',
+                no_gpx_desc: 'Der Veranstalter kann im Admin-Kalender eine .gpx-Datei oder Komoot / STRAVA / Mapy.cz Links hinterlegen.',
+                mapy_card_desc: 'Die Strecke wird über Mapy.cz inklusive Wander- und Trailkarte geteilt.',
+                weather_title: 'Aktuelles Wetter & Vorhersage am Rennort',
+                weather_loading: 'Lade aktuelles Wetter & Vorhersage (Open-Meteo)…',
+                weather_error: 'Wetterdaten konnten nicht geladen werden.',
+                weather_now: 'Aktuell',
+                weather_feels: 'Gefühlt',
+                weather_wind: 'Wind',
+                weather_rain: 'Niederschlag',
+                weather_hum: 'Luftfeuchte',
+                weather_race_day: 'RENNTAG',
+                weather_5day: '5-Tage-Vorhersage',
+                weather_far_note: 'Das Rennen ist mehr als 16 Tage entfernt — aktuelles Wetter am Ort und 5-Tage-Trend werden angezeigt.',
+                trail_dry: 'Trockene, schnelle Trails — ideal für schnelle Reifen',
+                trail_wet: 'Nasse Wurzeln & Matsch — griffigeres Reifenprofil empfohlen',
+                trail_wind: 'Stärkerer Wind auf Kämmen und offenen Passagen',
+                trail_cold: 'Kühlere Temperaturen — geringere Akkukapazität (~8–12 %) einplanen',
+                wmo: {
+                    0: 'Klar', 1: 'Überwiegend klar', 2: 'Teilweise bewölkt', 3: 'Bedeckt',
+                    45: 'Nebel', 48: 'Gefrierender Nebel',
+                    51: 'Leichter Nieselregen', 53: 'Nieselregen', 55: 'Starker Nieselregen',
+                    61: 'Leichter Regen', 63: 'Regen', 65: 'Starker Regen',
+                    71: 'Leichter Schneefall', 73: 'Schneefall', 75: 'Starker Schneefall',
+                    80: 'Regenschauer', 81: 'Mäßige Schauer', 82: 'Starke Schauer',
+                    95: 'Gewitter', 96: 'Gewitter mit Hagel', 99: 'Starkes Gewitter'
+                }
+            },
+            en: {
+                tab_gpx: 'GPX Map & UCI Profile',
+                tab_komoot: 'Komoot Map',
+                tab_mapy: 'Mapy.cz',
+                tab_overview: 'Course Overview',
+                download_gpx: 'Download GPX',
+                open_web: 'Race Website',
+                add_ics: 'Add to Calendar (.ics)',
+                open_komoot: 'Open in Komoot',
+                open_strava: 'Open on STRAVA',
+                open_mapy: 'Open in Mapy.cz',
+                stat_dist: 'Course Distance',
+                stat_elev: 'Elevation Gain',
+                stat_grade: 'Max Grade / Terrain',
+                stat_battery: 'e-MTB Battery Strategy (No Extender)',
+                battery_hint_high: 'Demanding — conserve in ECO/TOUR, save BOOST for KOM',
+                battery_hint_med: 'Balanced — TOUR/eMTB mode across most of the marathon',
+                battery_hint_low: 'Fast course — room for aggressive eMTB/TURBO pacing',
+                map_topo: 'Topo Map',
+                map_dark: 'Dark Map',
+                start: 'START',
+                finish: 'FINISH',
+                sprint: 'SPRINT',
+                kom: 'KOM',
+                uci_profile_title: 'UCI Interactive Elevation Profile',
+                hover_hint: 'Hover or scrub along the profile to track position on the map',
+                remaining: 'to finish',
+                slope_descent: 'Descent',
+                slope_flat: '< 3%',
+                slope_tempo: '3–7%',
+                slope_steep: '7–11%',
+                slope_wall: '11%+',
+                no_gpx_title: 'GPX track not uploaded yet',
+                no_gpx_desc: 'The organizer can upload a .gpx file or attach Komoot / STRAVA / Mapy.cz links in Admin Calendar. Below is an estimated profile and live weather at the venue.',
+                mapy_card_desc: 'Course shared via Mapy.cz with trail markings and elevation planner.',
+                weather_title: 'Live Weather & Forecast at Race Location',
+                weather_loading: 'Loading live weather & forecast (Open-Meteo)…',
+                weather_error: 'Unable to load weather right now (check internet connection).',
+                weather_now: 'Right now',
+                weather_feels: 'Feels like',
+                weather_wind: 'Wind',
+                weather_rain: 'Precip.',
+                weather_hum: 'Humidity',
+                weather_race_day: 'RACE DAY',
+                weather_5day: '5-Day Forecast',
+                weather_far_note: 'Race is more than 16 days away — showing live venue weather & 5-day outlook. Exact race-day forecast unlocks 16 days before start.',
+                trail_dry: 'Dry & fast trails — ideal for fast-rolling tires',
+                trail_wet: 'Wet roots & potential mud — grippier tread recommended',
+                trail_wind: 'Gusty wind on exposed ridges and open flats',
+                trail_cold: 'Cool conditions — expect ~8–12% lower battery efficiency',
+                wmo: {
+                    0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
+                    45: 'Fog', 48: 'Rime fog',
+                    51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle',
+                    61: 'Light rain', 63: 'Rain', 65: 'Heavy rain',
+                    71: 'Light snow', 73: 'Snow', 75: 'Heavy snow',
+                    80: 'Rain showers', 81: 'Moderate showers', 82: 'Heavy showers',
+                    95: 'Thunderstorm', 96: 'Thunderstorm w/ hail', 99: 'Severe thunderstorm'
+                }
+            }
+        };
+
+        function getRouteUiText(key) {
+            const lang = String(currentLang || 'cs').toLowerCase();
+            const pack = ROUTE_MODAL_I18N[lang] || ROUTE_MODAL_I18N.cs;
+            return (pack && pack[key] !== undefined) ? pack[key] : (ROUTE_MODAL_I18N.cs[key] || key);
+        }
+
+        function haversineDistanceKm(lat1, lon1, lat2, lon2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+                + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180)
+                * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
+        function parseGpxXmlToRouteDraft(xmlText, filename = 'trasa.gpx') {
+            if (!xmlText || typeof xmlText !== 'string') {
+                throw new Error('GPX soubor je prázdný.');
+            }
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(xmlText, 'application/xml');
+            if (doc.querySelector('parsererror')) {
+                throw new Error('Soubor nemá platnou XML/GPX strukturu.');
+            }
+
+            let rawNodes = Array.from(doc.getElementsByTagName('trkpt'));
+            if (rawNodes.length < 2) rawNodes = Array.from(doc.getElementsByTagName('rtept'));
+            if (rawNodes.length < 2) rawNodes = Array.from(doc.getElementsByTagName('wpt'));
+            if (rawNodes.length < 2) {
+                throw new Error('GPX soubor neobsahuje dostatek bodů trasy (<trkpt>/<rtept>).');
+            }
+
+            const rawPts = [];
+            let cumKm = 0;
+            for (let i = 0; i < rawNodes.length; i++) {
+                const node = rawNodes[i];
+                const lat = parseFloat(node.getAttribute('lat'));
+                const lon = parseFloat(node.getAttribute('lon'));
+                if (!isFinite(lat) || !isFinite(lon)) continue;
+                const eleNode = node.getElementsByTagName('ele')[0];
+                const eleVal = eleNode ? parseFloat(eleNode.textContent) : NaN;
+                if (rawPts.length > 0) {
+                    const prev = rawPts[rawPts.length - 1];
+                    const segKm = haversineDistanceKm(prev.lat, prev.lon, lat, lon);
+                    if (segKm < 0.0005 && i < rawNodes.length - 1) continue;
+                    cumKm += segKm;
+                }
+                rawPts.push({ lat, lon, ele: isFinite(eleVal) ? eleVal : null, distKm: cumKm });
+            }
+
+            if (rawPts.length < 2) {
+                throw new Error('Nepodařilo se načíst souřadnice z GPX souboru.');
+            }
+
+            // Fill missing elevations cleanly (interpolate / fallback 0)
+            let lastKnownEle = rawPts.find(p => p.ele !== null)?.ele;
+            if (lastKnownEle === undefined) lastKnownEle = 0;
+            for (let i = 0; i < rawPts.length; i++) {
+                if (rawPts[i].ele === null) rawPts[i].ele = lastKnownEle;
+                else lastKnownEle = rawPts[i].ele;
+            }
+
+            // 3-point elevation smoothing to eliminate GPS barometer/altitude noise
+            const smoothedEle = rawPts.map((p, idx) => {
+                const prev = rawPts[Math.max(0, idx - 1)].ele;
+                const next = rawPts[Math.min(rawPts.length - 1, idx + 1)].ele;
+                return (prev + p.ele * 2 + next) / 4;
+            });
+
+            // Hysteresis elevation gain / loss (2.5 m threshold matching Strava/Komoot)
+            let elevGainM = 0;
+            let elevLossM = 0;
+            let refEle = smoothedEle[0];
+            let minEleM = smoothedEle[0];
+            let maxEleM = smoothedEle[0];
+            for (let i = 1; i < smoothedEle.length; i++) {
+                const e = smoothedEle[i];
+                if (e < minEleM) minEleM = e;
+                if (e > maxEleM) maxEleM = e;
+                const diff = e - refEle;
+                if (diff >= 2.5) {
+                    elevGainM += diff;
+                    refEle = e;
+                } else if (diff <= -2.5) {
+                    elevLossM += Math.abs(diff);
+                    refEle = e;
+                }
+            }
+
+            // Max grade over >= 120m sliding distance window (prevents 1-point GPS spikes)
+            let maxGradePct = 0;
+            let winStart = 0;
+            for (let i = 1; i < rawPts.length; i++) {
+                while (winStart < i - 1 && (rawPts[i].distKm - rawPts[winStart + 1].distKm) >= 0.12) {
+                    winStart++;
+                }
+                const dM = (rawPts[i].distKm - rawPts[winStart].distKm) * 1000;
+                if (dM >= 80) {
+                    const grade = ((smoothedEle[i] - smoothedEle[winStart]) / dM) * 100;
+                    if (isFinite(grade) && grade > maxGradePct && grade <= 45) {
+                        maxGradePct = grade;
+                    }
+                }
+            }
+
+            // Peak-preserving downsampling to max 220 points (~5 KB in Firebase)
+            const MAX_POINTS = 220;
+            let selectedIndices = [];
+            if (rawPts.length <= MAX_POINTS) {
+                selectedIndices = rawPts.map((_, i) => i);
+            } else {
+                const bucketSize = (rawPts.length - 2) / (MAX_POINTS - 2);
+                selectedIndices.push(0);
+                let minIdx = 0, maxIdx = 0;
+                for (let i = 1; i < smoothedEle.length; i++) {
+                    if (smoothedEle[i] < smoothedEle[minIdx]) minIdx = i;
+                    if (smoothedEle[i] > smoothedEle[maxIdx]) maxIdx = i;
+                }
+                for (let b = 0; b < MAX_POINTS - 2; b++) {
+                    const start = Math.floor(1 + b * bucketSize);
+                    const end = Math.min(rawPts.length - 2, Math.floor(1 + (b + 1) * bucketSize));
+                    if (start > end) continue;
+                    let pick = Math.floor((start + end) / 2);
+                    // Preserve global min/max or largest elevation excursion inside bucket
+                    if (minIdx >= start && minIdx <= end) pick = minIdx;
+                    else if (maxIdx >= start && maxIdx <= end) pick = maxIdx;
+                    else {
+                        let bestDev = -1;
+                        const edgeAvg = (smoothedEle[start] + smoothedEle[end]) / 2;
+                        for (let k = start; k <= end; k++) {
+                            const dev = Math.abs(smoothedEle[k] - edgeAvg);
+                            if (dev > bestDev) { bestDev = dev; pick = k; }
+                        }
+                    }
+                    if (selectedIndices[selectedIndices.length - 1] !== pick) selectedIndices.push(pick);
+                }
+                selectedIndices.push(rawPts.length - 1);
+            }
+
+            const points = selectedIndices.map(i => [
+                Math.round(rawPts[i].lat * 100000) / 100000,
+                Math.round(rawPts[i].lon * 100000) / 100000,
+                Math.round(smoothedEle[i]),
+                Math.round(rawPts[i].distKm * 100) / 100
+            ]);
+
+            let minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
+            points.forEach(p => {
+                if (p[0] < minLat) minLat = p[0];
+                if (p[0] > maxLat) maxLat = p[0];
+                if (p[1] < minLon) minLon = p[1];
+                if (p[1] > maxLon) maxLon = p[1];
+            });
+
+            const distanceKm = Math.round(cumKm * 10) / 10;
+            return {
+                gpxName: String(filename || 'trasa.gpx').trim().slice(0, 80),
+                points,
+                distanceKm,
+                elevGainM: Math.round(elevGainM),
+                elevLossM: Math.round(elevLossM),
+                minEleM: Math.round(minEleM),
+                maxEleM: Math.round(maxEleM),
+                maxGradePct: Math.round(maxGradePct * 10) / 10,
+                centerLat: Math.round(((minLat + maxLat) / 2) * 100000) / 100000,
+                centerLon: Math.round(((minLon + maxLon) / 2) * 100000) / 100000
+            };
+        }
+
+        function setAdminRaceGpxDraft(draft) {
+            pendingAdminRaceGpxDraft = (draft && Array.isArray(draft.points) && draft.points.length >= 2) ? draft : null;
+            const statusBox = document.getElementById('new-race-gpx-status');
+            const summaryEl = document.getElementById('new-race-gpx-summary');
+            const previewEl = document.getElementById('new-race-gpx-mini-preview');
+            const fileEl = document.getElementById('new-race-gpx-file');
+
+            if (!pendingAdminRaceGpxDraft) {
+                if (statusBox) statusBox.classList.add('hidden');
+                if (summaryEl) summaryEl.textContent = '';
+                if (previewEl) previewEl.innerHTML = '';
+                if (fileEl) fileEl.value = '';
+                return;
+            }
+
+            if (statusBox) statusBox.classList.remove('hidden');
+            if (summaryEl) {
+                summaryEl.textContent = `${pendingAdminRaceGpxDraft.gpxName || 'trasa.gpx'} • ${pendingAdminRaceGpxDraft.distanceKm} km • +${pendingAdminRaceGpxDraft.elevGainM} m • max ${pendingAdminRaceGpxDraft.maxGradePct}% (${pendingAdminRaceGpxDraft.points.length} bodů)`;
+            }
+            if (previewEl) {
+                previewEl.innerHTML = buildRaceElevationSvg({ id: 'admin_gpx_preview', isVirtual: false, routeData: pendingAdminRaceGpxDraft }, null);
+            }
+        }
+
+        function clearAdminRaceGpxDraft() {
+            setAdminRaceGpxDraft(null);
+        }
+
+        function handleAdminRaceGpxUpload(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const draft = parseGpxXmlToRouteDraft(String(reader.result || ''), file.name);
+                    setAdminRaceGpxDraft(draft);
+                    const paramsEl = document.getElementById('new-race-params');
+                    if (paramsEl && !paramsEl.value.trim()) {
+                        paramsEl.value = `${draft.distanceKm} km • +${draft.elevGainM} m`;
+                    }
+                } catch (err) {
+                    setAdminRaceGpxDraft(null);
+                    showModal('Chyba GPX souboru', err && err.message ? err.message : 'GPX soubor se nepodařilo zpracovat.');
+                }
+            };
+            reader.onerror = () => {
+                showModal('Chyba čtení GPX', 'Nepodařilo se načíst zvolený soubor z disku.');
+            };
+            reader.readAsText(file);
+        }
+
+        function buildKomootEmbedUrl(rawUrl) {
+            const clean = normalizeRaceWebsiteUrl(rawUrl);
+            if (!clean) return null;
+            try {
+                const u = new URL(clean);
+                if (!/(^|\.)komoot\.[a-z]{2,3}$/i.test(u.hostname)) return null;
+                const m = u.pathname.match(/\/tour\/(\d+)/i);
+                if (!m) return null;
+                const tourId = m[1];
+                const token = u.searchParams.get('share_token');
+                return `https://www.komoot.com/tour/${tourId}/embed?profile=1${token ? '&share_token=' + encodeURIComponent(token) : ''}`;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function buildMapyEmbedUrl(rawUrl) {
+            const clean = normalizeRaceWebsiteUrl(rawUrl);
+            if (!clean) return null;
+            try {
+                const u = new URL(clean);
+                if (!/(^|\.)mapy\.(cz|com)$/i.test(u.hostname)) return null;
+                if (/frame|embed/i.test(u.pathname + u.search)) return u.toString();
+                return null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function escapeXmlText(val) {
+            return String(val || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+        }
+
+        function interpolateGpxPointAtKm(points, targetKm) {
+            if (!Array.isArray(points) || points.length < 2 || targetKm === null || targetKm === undefined || isNaN(targetKm)) return null;
+            const km = Math.max(0, Number(targetKm));
+            for (let i = 1; i < points.length; i++) {
+                const p0 = points[i - 1];
+                const p1 = points[i];
+                if (km <= p1[3] || i === points.length - 1) {
+                    const span = Math.max(0.0001, p1[3] - p0[3]);
+                    const ratio = Math.max(0, Math.min(1, (km - p0[3]) / span));
+                    return [
+                        Math.round((p0[0] + (p1[0] - p0[0]) * ratio) * 100000) / 100000,
+                        Math.round((p0[1] + (p1[1] - p0[1]) * ratio) * 100000) / 100000,
+                        Math.round(p0[2] + (p1[2] - p0[2]) * ratio),
+                        Math.round(km * 100) / 100
+                    ];
+                }
+            }
+            return points[points.length - 1];
+        }
+
+        function buildGpxXmlFromRoute(race) {
+            if (!race || !race.routeData || !Array.isArray(race.routeData.points) || race.routeData.points.length < 2) return null;
+            const rd = race.routeData;
+            const safeTitle = escapeXmlText(`${race.name || 'Race'} — Central Europe e-MTB Tour 2027`);
+            const wpts = [];
+            if (rd.sprintKm !== null && rd.sprintKm !== undefined) {
+                const sp = interpolateGpxPointAtKm(rd.points, rd.sprintKm);
+                if (sp) wpts.push(`  <wpt lat="${sp[0]}" lon="${sp[1]}"><ele>${sp[2]}</ele><name>SPRINT (${rd.sprintKm} km)</name></wpt>`);
+            }
+            if (rd.komKm !== null && rd.komKm !== undefined) {
+                const kp = interpolateGpxPointAtKm(rd.points, rd.komKm);
+                if (kp) wpts.push(`  <wpt lat="${kp[0]}" lon="${kp[1]}"><ele>${kp[2]}</ele><name>KOM (${rd.komKm} km)</name></wpt>`);
+            }
+            const trkpts = rd.points.map(p => `      <trkpt lat="${p[0]}" lon="${p[1]}"><ele>${p[2]}</ele></trkpt>`).join('\n');
+            return [
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                '<gpx version="1.1" creator="Central Europe e-MTB Tour 2027" xmlns="http://www.topografix.com/GPX/1/1">',
+                `  <metadata><name>${safeTitle}</name></metadata>`,
+                ...wpts,
+                '  <trk>',
+                `    <name>${safeTitle}</name>`,
+                '    <trkseg>',
+                trkpts,
+                '    </trkseg>',
+                '  </trk>',
+                '</gpx>'
+            ].join('\n');
+        }
+
+        function downloadRaceGpx(raceId) {
+            const race = (Array.isArray(calendar) ? calendar : []).find(c => c.id === raceId);
+            const xml = buildGpxXmlFromRoute(race);
+            if (!xml) return;
+            const slug = String(race.name || 'trasa').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'trasa';
+            const blob = new Blob([xml], { type: 'application/gpx+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ce-emtb-2027-${slug}.gpx`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function destroyActiveRouteLeafletMap() {
+            if (activeRouteLeafletMap) {
+                try { activeRouteLeafletMap.remove(); } catch (e) {}
+                activeRouteLeafletMap = null;
+            }
+            activeRouteLeafletTileLayer = null;
+            activeRouteLeafletHoverMarker = null;
+        }
+
+        function closeRaceRouteModal() {
+            const modal = document.getElementById('race-route-detail-modal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            destroyActiveRouteLeafletMap();
+            const stage = document.getElementById('route-modal-main-stage');
+            if (stage) {
+                stage.querySelectorAll('iframe').forEach(ifr => { ifr.src = ''; });
+            }
+            modal.classList.add('hidden');
+            activeRouteModalRaceId = null;
+            activeRouteModalGpxPoints = [];
+            activeRouteModalSvgBounds = null;
+        }
+
+        function getRaceSlopeColor(gradePct) {
+            if (gradePct <= -4) return '#38BDF8';
+            if (gradePct < 3) return '#22C55E';
+            if (gradePct < 7) return '#FACC15';
+            if (gradePct < 11) return '#F97316';
+            return '#EF4444';
+        }
+
+        function buildInteractiveUciElevationProfileHtml(race, rd) {
+            const pts = rd.points;
+            const totalDist = Math.max(0.1, Number(rd.distanceKm) || Number(pts[pts.length - 1][3]) || 1);
+            const eles = pts.map(p => Number(p[2]) || 0);
+            const minEle = Math.min(...eles);
+            const maxEle = Math.max(...eles);
+            const padEle = Math.max(15, Math.round((maxEle - minEle) * 0.1));
+            const plotMin = Math.max(0, minEle - padEle);
+            const plotMax = maxEle + padEle;
+            const plotSpan = Math.max(20, plotMax - plotMin);
+
+            const W = 860, H = 210;
+            const padL = 46, padR = 16, padT = 20, padB = 26;
+            const innerW = W - padL - padR;
+            const innerH = H - padT - padB;
+            const toX = km => Math.round((padL + (km / totalDist) * innerW) * 10) / 10;
+            const toY = ele => Math.round((padT + (1 - (ele - plotMin) / plotSpan) * innerH) * 10) / 10;
+
+            // Compute smoothed per-point grade %
+            const coords = pts.map((p, idx) => {
+                const prev = pts[Math.max(0, idx - 1)];
+                const next = pts[Math.min(pts.length - 1, idx + 1)];
+                const dM = Math.max(10, (next[3] - prev[3]) * 1000);
+                const grade = Math.max(-35, Math.min(35, ((next[2] - prev[2]) / dM) * 100));
+                return {
+                    lat: p[0], lon: p[1], ele: p[2], distKm: p[3],
+                    grade: Math.round(grade * 10) / 10,
+                    x: toX(p[3]), y: toY(p[2])
+                };
+            });
+            activeRouteModalGpxPoints = coords;
+
+            // Slope-colored vertical polygons + top stroke segments
+            const baseY = padT + innerH;
+            const segAreas = [];
+            const segLines = [];
+            for (let i = 0; i < coords.length - 1; i++) {
+                const a = coords[i];
+                const b = coords[i + 1];
+                const dM = Math.max(10, (b.distKm - a.distKm) * 1000);
+                const segGrade = ((b.ele - a.ele) / dM) * 100;
+                const col = getRaceSlopeColor(segGrade);
+                segAreas.push(`<polygon points="${a.x},${baseY} ${a.x},${a.y} ${b.x},${b.y} ${b.x},${baseY}" fill="${col}" fill-opacity="0.28"/>`);
+                segLines.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`);
+            }
+
+            // Y-axis elevation grid lines (4 steps)
+            const yGrid = [];
+            for (let g = 0; g <= 3; g++) {
+                const frac = g / 3;
+                const eleVal = Math.round(plotMin + frac * plotSpan);
+                const y = Math.round((padT + (1 - frac) * innerH) * 10) / 10;
+                yGrid.push(`
+                    <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4"/>
+                    <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="10" fill="#64748B" font-family="Inter, sans-serif">${eleVal} m</text>
+                `);
+            }
+
+            // X-axis distance ticks (5 steps)
+            const xTicks = [];
+            for (let g = 0; g <= 5; g++) {
+                const kmVal = Math.round(((totalDist * g) / 5) * 10) / 10;
+                const x = toX(kmVal);
+                xTicks.push(`
+                    <line x1="${x}" y1="${baseY}" x2="${x}" y2="${baseY + 4}" stroke="rgba(255,255,255,0.18)"/>
+                    <text x="${x}" y="${H - 6}" text-anchor="${g === 0 ? 'start' : (g === 5 ? 'end' : 'middle')}" font-size="10" fill="#94A3B8" font-family="Inter, sans-serif">${kmVal} km</text>
+                `);
+            }
+
+            // Optional Sprint & KOM vertical pins
+            const specialPins = [];
+            const addPin = (kmVal, color, label) => {
+                if (kmVal === null || kmVal === undefined || isNaN(kmVal) || kmVal < 0 || kmVal > totalDist) return;
+                const ip = interpolateGpxPointAtKm(pts, kmVal);
+                if (!ip) return;
+                const px = toX(ip[3]);
+                const py = toY(ip[2]);
+                const labelX = Math.max(padL + 38, Math.min(W - padR - 38, px));
+                specialPins.push(`
+                    <line x1="${px}" y1="${padT}" x2="${px}" y2="${baseY}" stroke="${color}" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <circle cx="${px}" cy="${py}" r="4.5" fill="${color}" stroke="#090C10" stroke-width="1.5"/>
+                    <rect x="${labelX - 36}" y="3" width="72" height="15" rx="4" fill="${color}"/>
+                    <text x="${labelX}" y="13.5" text-anchor="middle" font-size="9" font-weight="800" fill="#090C10" font-family="Inter, sans-serif">${escapeHtml(label)} ${kmVal} km</text>
+                `);
+            };
+            addPin(rd.sprintKm, '#22C55E', getRouteUiText('sprint'));
+            addPin(rd.komKm, '#EF4444', getRouteUiText('kom'));
+
+            return `
+                <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3.5 space-y-2.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-[#FACC15]"></span>
+                            <h4 class="font-racing text-base sm:text-lg font-black uppercase tracking-wide text-white">${escapeHtml(getRouteUiText('uci_profile_title'))}</h4>
+                        </div>
+                        <div id="route-uci-hover-readout" class="text-[11px] font-bold text-[#94A3B8] tabular-nums flex items-center gap-2 flex-wrap">
+                            <span><i class="fa-solid fa-hand-pointer text-[#FACC15] mr-1"></i>${escapeHtml(getRouteUiText('hover_hint'))}</span>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full overflow-hidden rounded-lg bg-[#0d1118] border border-white/[0.06]">
+                        <svg id="route-uci-profile-svg" viewBox="0 0 ${W} ${H}" class="w-full h-[185px] sm:h-[220px] select-none touch-none cursor-crosshair"
+                             onmousemove="handleRaceProfilePointerMove(event)"
+                             ontouchmove="handleRaceProfilePointerMove(event)"
+                             onmouseleave="handleRaceProfilePointerLeave()">
+                            ${yGrid.join('')}
+                            ${segAreas.join('')}
+                            ${segLines.join('')}
+                            <line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="rgba(255,255,255,0.16)"/>
+                            ${xTicks.join('')}
+                            ${specialPins.join('')}
+                            <line id="route-uci-hover-line" x1="${padL}" y1="${padT}" x2="${padL}" y2="${baseY}" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="2 2" style="display:none;"/>
+                            <circle id="route-uci-hover-dot" cx="${padL}" cy="${baseY}" r="5.5" fill="#FACC15" stroke="#090C10" stroke-width="2" style="display:none;"/>
+                        </svg>
+                    </div>
+
+                    <!-- Slope Legend -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold text-[#94A3B8] pt-0.5">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#38BDF8]"></span>${escapeHtml(getRouteUiText('slope_descent'))}</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#22C55E]"></span>${escapeHtml(getRouteUiText('slope_flat'))}</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#FACC15]"></span>${escapeHtml(getRouteUiText('slope_tempo'))}</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#F97316]"></span>${escapeHtml(getRouteUiText('slope_steep'))}</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#EF4444]"></span>${escapeHtml(getRouteUiText('slope_wall'))}</span>
+                        </div>
+                        <span class="tabular-nums text-slate-400">Min ${rd.minEleM || Math.round(minEle)} m • Max ${rd.maxEleM || Math.round(maxEle)} m n. m.</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleRaceProfilePointerMove(event) {
+            if (!activeRouteModalGpxPoints || activeRouteModalGpxPoints.length < 2) return;
+            const svg = document.getElementById('route-uci-profile-svg');
+            if (!svg) return;
+            const rect = svg.getBoundingClientRect();
+            const clientX = (event.touches && event.touches[0]) ? event.touches[0].clientX : event.clientX;
+            const svgX = ((clientX - rect.left) / Math.max(1, rect.width)) * 860;
+            const padL = 46, padR = 16, innerW = 860 - padL - padR;
+            const frac = Math.max(0, Math.min(1, (svgX - padL) / innerW));
+            const totalDist = activeRouteModalGpxPoints[activeRouteModalGpxPoints.length - 1].distKm || 1;
+            const targetKm = frac * totalDist;
+
+            // Find closest point by distance
+            let bestIdx = 0;
+            let bestDiff = Infinity;
+            for (let i = 0; i < activeRouteModalGpxPoints.length; i++) {
+                const d = Math.abs(activeRouteModalGpxPoints[i].distKm - targetKm);
+                if (d < bestDiff) { bestDiff = d; bestIdx = i; }
+            }
+            const pt = activeRouteModalGpxPoints[bestIdx];
+
+            const line = document.getElementById('route-uci-hover-line');
+            const dot = document.getElementById('route-uci-hover-dot');
+            const readout = document.getElementById('route-uci-hover-readout');
+            const col = getRaceSlopeColor(pt.grade);
+            if (line) {
+                line.setAttribute('x1', pt.x);
+                line.setAttribute('x2', pt.x);
+                line.style.display = '';
+            }
+            if (dot) {
+                dot.setAttribute('cx', pt.x);
+                dot.setAttribute('cy', pt.y);
+                dot.setAttribute('fill', col);
+                dot.style.display = '';
+            }
+            if (readout) {
+                const remKm = Math.max(0, Math.round((totalDist - pt.distKm) * 10) / 10);
+                const sign = pt.grade > 0 ? '+' : '';
+                readout.innerHTML = `
+                    <span class="px-2 py-0.5 rounded bg-white/[0.06] text-white">${pt.distKm.toFixed(1)} km</span>
+                    <span class="px-2 py-0.5 rounded bg-white/[0.06] text-slate-200">${pt.ele} m n. m.</span>
+                    <span class="px-2 py-0.5 rounded font-black" style="background:${col}22; color:${col}; border:1px solid ${col}55;">${sign}${pt.grade.toFixed(1)} %</span>
+                    <span class="text-[#64748B]">${remKm.toFixed(1)} km ${escapeHtml(getRouteUiText('remaining'))}</span>
+                `;
+            }
+            updateRaceMapHoverCursor(bestIdx);
+        }
+
+        function handleRaceProfilePointerLeave() {
+            const line = document.getElementById('route-uci-hover-line');
+            const dot = document.getElementById('route-uci-hover-dot');
+            const readout = document.getElementById('route-uci-hover-readout');
+            if (line) line.style.display = 'none';
+            if (dot) dot.style.display = 'none';
+            if (readout) {
+                readout.innerHTML = `<span><i class="fa-solid fa-hand-pointer text-[#FACC15] mr-1"></i>${escapeHtml(getRouteUiText('hover_hint'))}</span>`;
+            }
+            updateRaceMapHoverCursor(-1);
+        }
+
+        function updateRaceMapHoverCursor(ptIdx) {
+            const pt = (ptIdx >= 0 && activeRouteModalGpxPoints && activeRouteModalGpxPoints[ptIdx]) ? activeRouteModalGpxPoints[ptIdx] : null;
+            if (activeRouteLeafletMap && activeRouteLeafletHoverMarker) {
+                if (pt) {
+                    activeRouteLeafletHoverMarker.setLatLng([pt.lat, pt.lon]);
+                    activeRouteLeafletHoverMarker.setStyle({ opacity: 1, fillOpacity: 0.95 });
+                } else {
+                    activeRouteLeafletHoverMarker.setStyle({ opacity: 0, fillOpacity: 0 });
+                }
+            }
+            const svgDot = document.getElementById('route-svg-map-hover-dot');
+            if (svgDot && activeRouteModalSvgBounds) {
+                if (pt) {
+                    const b = activeRouteModalSvgBounds;
+                    const x = b.pad + ((pt.lon - b.minLon) / b.spanLon) * b.innerW;
+                    const y = b.pad + ((b.maxLat - pt.lat) / b.spanLat) * b.innerH;
+                    svgDot.setAttribute('cx', Math.round(x * 10) / 10);
+                    svgDot.setAttribute('cy', Math.round(y * 10) / 10);
+                    svgDot.style.display = '';
+                } else {
+                    svgDot.style.display = 'none';
+                }
+            }
+        }
+
+        function switchRaceLeafletTileLayer(mode) {
+            activeRouteLeafletTileMode = mode === 'dark' ? 'dark' : 'topo';
+            if (!activeRouteLeafletMap || typeof window.L === 'undefined') return;
+            if (activeRouteLeafletTileLayer) {
+                try { activeRouteLeafletMap.removeLayer(activeRouteLeafletTileLayer); } catch (e) {}
+            }
+            const url = activeRouteLeafletTileMode === 'dark'
+                ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+                : 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png';
+            const attr = activeRouteLeafletTileMode === 'dark'
+                ? '&copy; OpenStreetMap &copy; CARTO'
+                : '&copy; OpenStreetMap, SRTM | &copy; OpenTopoMap';
+            activeRouteLeafletTileLayer = window.L.tileLayer(url, { maxZoom: 17, attribution: attr }).addTo(activeRouteLeafletMap);
+            const btnTopo = document.getElementById('btn-route-tile-topo');
+            const btnDark = document.getElementById('btn-route-tile-dark');
+            if (btnTopo && btnDark) {
+                btnTopo.className = activeRouteLeafletTileMode === 'topo'
+                    ? 'px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-[#FACC15] text-[#090C10]'
+                    : 'px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-[#090C10]/85 text-slate-300 border border-white/15 hover:text-white';
+                btnDark.className = activeRouteLeafletTileMode === 'dark'
+                    ? 'px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-[#FACC15] text-[#090C10]'
+                    : 'px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-[#090C10]/85 text-slate-300 border border-white/15 hover:text-white';
+            }
+        }
+
+        function renderRaceGpxLeafletOrSvgMap(race, rd) {
+            const container = document.getElementById('route-gpx-map-canvas');
+            if (!container || !rd || !Array.isArray(rd.points) || rd.points.length < 2) return;
+            destroyActiveRouteLeafletMap();
+
+            const pts = rd.points;
+            const startPt = pts[0];
+            const endPt = pts[pts.length - 1];
+            const sprintPt = (rd.sprintKm !== null && rd.sprintKm !== undefined) ? interpolateGpxPointAtKm(pts, rd.sprintKm) : null;
+            const komPt = (rd.komKm !== null && rd.komKm !== undefined) ? interpolateGpxPointAtKm(pts, rd.komKm) : null;
+            const lineColor = race && race.isVirtual ? '#38BDF8' : '#FACC15';
+
+            if (typeof window.L !== 'undefined' && typeof window.L.map === 'function') {
+                container.innerHTML = '';
+                const map = window.L.map(container, { scrollWheelZoom: false, zoomControl: true });
+                activeRouteLeafletMap = map;
+                switchRaceLeafletTileLayer(activeRouteLeafletTileMode);
+
+                const latLngs = pts.map(p => [p[0], p[1]]);
+                window.L.polyline(latLngs, { color: '#090C10', weight: 6, opacity: 0.75 }).addTo(map);
+                const trackLine = window.L.polyline(latLngs, { color: lineColor, weight: 3.5, opacity: 0.98 }).addTo(map);
+
+                const makePin = (label, bg, fg) => window.L.divIcon({
+                    className: '',
+                    html: `<div style="background:${bg};color:${fg};font-weight:900;font-size:10px;padding:2px 6px;border-radius:6px;border:1.5px solid #090C10;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.55);transform:translate(-50%,-50%);">${escapeHtml(label)}</div>`,
+                    iconSize: [0, 0]
+                });
+
+                window.L.marker([startPt[0], startPt[1]], { icon: makePin(getRouteUiText('start'), '#22C55E', '#090C10') }).addTo(map);
+                window.L.marker([endPt[0], endPt[1]], { icon: makePin(getRouteUiText('finish'), '#FACC15', '#090C10') }).addTo(map);
+                if (sprintPt) window.L.marker([sprintPt[0], sprintPt[1]], { icon: makePin(`⚡ ${getRouteUiText('sprint')}`, '#16A34A', '#FFFFFF') }).addTo(map);
+                if (komPt) window.L.marker([komPt[0], komPt[1]], { icon: makePin(`⛰ ${getRouteUiText('kom')}`, '#EF4444', '#FFFFFF') }).addTo(map);
+
+                activeRouteLeafletHoverMarker = window.L.circleMarker([startPt[0], startPt[1]], {
+                    radius: 7, color: '#090C10', weight: 2, fillColor: '#FFFFFF', fillOpacity: 0, opacity: 0
+                }).addTo(map);
+
+                map.fitBounds(trackLine.getBounds(), { padding: [26, 26] });
+                setTimeout(() => { try { map.invalidateSize(); map.fitBounds(trackLine.getBounds(), { padding: [26, 26] }); } catch (e) {} }, 120);
+                return;
+            }
+
+            // Offline / CDN-blocked fallback: Crisp Interactive Topographic SVG Route Map
+            let minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
+            pts.forEach(p => {
+                if (p[0] < minLat) minLat = p[0];
+                if (p[0] > maxLat) maxLat = p[0];
+                if (p[1] < minLon) minLon = p[1];
+                if (p[1] > maxLon) maxLon = p[1];
+            });
+            const W = 800, H = 300, pad = 34;
+            const innerW = W - pad * 2, innerH = H - pad * 2;
+            const spanLon = Math.max(0.002, maxLon - minLon);
+            const spanLat = Math.max(0.002, maxLat - minLat);
+            activeRouteModalSvgBounds = { minLat, maxLat, minLon, maxLon, spanLon, spanLat, pad, innerW, innerH };
+
+            const proj = p => ({
+                x: Math.round((pad + ((p[1] - minLon) / spanLon) * innerW) * 10) / 10,
+                y: Math.round((pad + ((maxLat - p[0]) / spanLat) * innerH) * 10) / 10
+            });
+            const polyStr = pts.map(p => { const pr = proj(p); return `${pr.x},${pr.y}`; }).join(' ');
+            const pStart = proj(startPt);
+            const pEnd = proj(endPt);
+            const pSprint = sprintPt ? proj(sprintPt) : null;
+            const pKom = komPt ? proj(komPt) : null;
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${W} ${H}" class="w-full h-full bg-[#090C10]">
+                    <defs>
+                        <pattern id="gpxFallbackGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="${W}" height="${H}" fill="url(#gpxFallbackGrid)"/>
+                    <polyline points="${polyStr}" fill="none" stroke="#000000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+                    <polyline points="${polyStr}" fill="none" stroke="${lineColor}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+                    <circle cx="${pStart.x}" cy="${pStart.y}" r="6" fill="#22C55E" stroke="#090C10" stroke-width="2"/>
+                    <text x="${pStart.x + 9}" y="${pStart.y + 4}" font-size="11" font-weight="800" fill="#22C55E">${escapeHtml(getRouteUiText('start'))}</text>
+                    <circle cx="${pEnd.x}" cy="${pEnd.y}" r="6" fill="#FACC15" stroke="#090C10" stroke-width="2"/>
+                    <text x="${pEnd.x + 9}" y="${pEnd.y - 4}" font-size="11" font-weight="800" fill="#FACC15">${escapeHtml(getRouteUiText('finish'))}</text>
+                    ${pSprint ? `<circle cx="${pSprint.x}" cy="${pSprint.y}" r="5.5" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.5"/><text x="${pSprint.x + 8}" y="${pSprint.y + 3}" font-size="10" font-weight="800" fill="#4ADE80">${escapeHtml(getRouteUiText('sprint'))}</text>` : ''}
+                    ${pKom ? `<circle cx="${pKom.x}" cy="${pKom.y}" r="5.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.5"/><text x="${pKom.x + 8}" y="${pKom.y + 3}" font-size="10" font-weight="800" fill="#F87171">${escapeHtml(getRouteUiText('kom'))}</text>` : ''}
+                    <circle id="route-svg-map-hover-dot" cx="${pStart.x}" cy="${pStart.y}" r="7" fill="#FFFFFF" stroke="#090C10" stroke-width="2.5" style="display:none;"/>
+                </svg>
+            `;
+        }
+
+        function switchRaceRouteModalTab(tabKey) {
+            activeRouteModalTab = tabKey;
+            renderRaceRouteModalMainStage();
+        }
+
+        function renderRaceRouteModalMainStage() {
+            const race = (Array.isArray(calendar) ? calendar : []).find(c => c.id === activeRouteModalRaceId);
+            const stageEl = document.getElementById('route-modal-main-stage');
+            const tabsBar = document.getElementById('route-modal-tabs-bar');
+            if (!race || !stageEl || !tabsBar) return;
+
+            const rd = (race.routeData && typeof race.routeData === 'object') ? race.routeData : {};
+            const hasGpx = Array.isArray(rd.points) && rd.points.length >= 2;
+            const komootEmbed = buildKomootEmbedUrl(rd.komootUrl);
+            const komootRaw = normalizeRaceWebsiteUrl(rd.komootUrl);
+            const stravaRaw = normalizeRaceWebsiteUrl(rd.stravaUrl);
+            const mapyRaw = normalizeRaceWebsiteUrl(rd.mapyUrl);
+            const mapyEmbed = buildMapyEmbedUrl(rd.mapyUrl);
+
+            const tabs = [];
+            if (hasGpx) tabs.push({ key: 'gpx', icon: 'fa-route', label: getRouteUiText('tab_gpx') });
+            if (komootEmbed) tabs.push({ key: 'komoot', icon: 'fa-compass', label: getRouteUiText('tab_komoot') });
+            if (mapyRaw) tabs.push({ key: 'mapy', icon: 'fa-map', label: getRouteUiText('tab_mapy') });
+            if (!tabs.length) tabs.push({ key: 'overview', icon: 'fa-mountain-sun', label: getRouteUiText('tab_overview') });
+
+            if (!tabs.some(tb => tb.key === activeRouteModalTab)) {
+                activeRouteModalTab = tabs[0].key;
+            }
+
+            const tabButtonsHtml = tabs.map(tb => {
+                const isActive = tb.key === activeRouteModalTab;
+                return `<button type="button" onclick="switchRaceRouteModalTab('${tb.key}')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 ${isActive ? 'bg-[#FACC15] text-[#090C10] shadow-md' : 'bg-[#090C10] text-slate-300 border border-white/10 hover:border-white/25 hover:text-white'}"><i class="fa-solid ${tb.icon}"></i> ${escapeHtml(tb.label)}</button>`;
+            }).join('');
+
+            const externalLinksHtml = [
+                komootRaw ? `<a href="${escapeHtml(komootRaw)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-lime-500/15 hover:bg-lime-500/25 text-lime-300 border border-lime-500/35 text-xs font-extrabold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-compass"></i> ${escapeHtml(getRouteUiText('open_komoot'))}</a>` : '',
+                stravaRaw ? `<a href="${escapeHtml(stravaRaw)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/35 text-xs font-extrabold transition inline-flex items-center gap-1.5"><i class="fa-brands fa-strava"></i> ${escapeHtml(getRouteUiText('open_strava'))}</a>` : '',
+                mapyRaw ? `<a href="${escapeHtml(mapyRaw)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-extrabold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-map"></i> ${escapeHtml(getRouteUiText('open_mapy'))}</a>` : ''
+            ].filter(Boolean).join('');
+
+            tabsBar.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2">${tabButtonsHtml}</div>
+                ${externalLinksHtml ? `<div class="flex flex-wrap items-center gap-1.5">${externalLinksHtml}</div>` : ''}
+            `;
+
+            destroyActiveRouteLeafletMap();
+
+            if (activeRouteModalTab === 'gpx' && hasGpx) {
+                stageEl.innerHTML = `
+                    <div class="relative rounded-xl overflow-hidden border border-white/[0.1] bg-[#090C10]">
+                        <div class="absolute top-2.5 right-2.5 z-[400] flex items-center gap-1.5">
+                            <button type="button" id="btn-route-tile-topo" onclick="switchRaceLeafletTileLayer('topo')" class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase ${activeRouteLeafletTileMode === 'topo' ? 'bg-[#FACC15] text-[#090C10]' : 'bg-[#090C10]/85 text-slate-300 border border-white/15'}">${escapeHtml(getRouteUiText('map_topo'))}</button>
+                            <button type="button" id="btn-route-tile-dark" onclick="switchRaceLeafletTileLayer('dark')" class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase ${activeRouteLeafletTileMode === 'dark' ? 'bg-[#FACC15] text-[#090C10]' : 'bg-[#090C10]/85 text-slate-300 border border-white/15'}">${escapeHtml(getRouteUiText('map_dark'))}</button>
+                        </div>
+                        <div id="route-gpx-map-canvas" class="w-full h-[270px] sm:h-[340px]"></div>
+                    </div>
+                    ${buildInteractiveUciElevationProfileHtml(race, rd)}
+                `;
+                renderRaceGpxLeafletOrSvgMap(race, rd);
+                return;
+            }
+
+            if (activeRouteModalTab === 'komoot' && komootEmbed) {
+                stageEl.innerHTML = `
+                    <div class="rounded-xl overflow-hidden border border-lime-500/30 bg-[#090C10]">
+                        <iframe src="${escapeHtml(komootEmbed)}" class="w-full h-[460px] sm:h-[540px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Komoot Route Embed"></iframe>
+                    </div>
+                `;
+                return;
+            }
+
+            if (activeRouteModalTab === 'mapy' && mapyRaw) {
+                if (mapyEmbed) {
+                    stageEl.innerHTML = `
+                        <div class="rounded-xl overflow-hidden border border-emerald-500/30 bg-[#090C10]">
+                            <iframe src="${escapeHtml(mapyEmbed)}" class="w-full h-[440px] sm:h-[520px] border-0" loading="lazy" title="Mapy.cz Route Embed"></iframe>
+                        </div>
+                    `;
+                } else {
+                    stageEl.innerHTML = `
+                        <div class="rounded-xl bg-[#090C10] border border-emerald-500/30 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="inline-flex items-center gap-2 text-emerald-400 font-black text-xs uppercase tracking-wider">
+                                    <i class="fa-solid fa-map"></i> Mapy.cz
+                                </div>
+                                <h4 class="font-racing text-2xl font-black text-white uppercase">${escapeHtml(race.name)}</h4>
+                                <p class="text-xs text-[#94A3B8] max-w-xl">${escapeHtml(getRouteUiText('mapy_card_desc'))}</p>
+                            </div>
+                            <a href="${escapeHtml(mapyRaw)}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shrink-0">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> ${escapeHtml(getRouteUiText('open_mapy'))}
+                            </a>
+                        </div>
+                    `;
+                }
+                return;
+            }
+
+            // Fallback overview when no GPX / Komoot embed is uploaded yet
+            const metrics = parseRaceTrackMetrics(race.params);
+            stageEl.innerHTML = `
+                <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <h4 class="text-sm font-black text-white flex items-center gap-2">
+                                <i class="fa-solid fa-route text-[#FACC15]"></i> ${escapeHtml(getRouteUiText('no_gpx_title'))}
+                            </h4>
+                            <p class="text-xs text-[#94A3B8] max-w-2xl leading-relaxed">${escapeHtml(getRouteUiText('no_gpx_desc'))}</p>
+                        </div>
+                    </div>
+                    ${buildRaceElevationSvg(race, metrics)}
+                </div>
+            `;
+        }
+
+        function openRaceRouteModal(raceId) {
+            const race = (Array.isArray(calendar) ? calendar : []).find(c => c.id === raceId);
+            const modal = document.getElementById('race-route-detail-modal');
+            if (!race || !modal) return;
+
+            activeRouteModalRaceId = race.id;
+            const rd = (race.routeData && typeof race.routeData === 'object') ? race.routeData : {};
+            const hasGpx = Array.isArray(rd.points) && rd.points.length >= 2;
+            const komootEmbed = buildKomootEmbedUrl(rd.komootUrl);
+            activeRouteModalTab = hasGpx ? 'gpx' : (komootEmbed ? 'komoot' : (rd.mapyUrl ? 'mapy' : 'overview'));
+
+            const allSorted = getSortedCalendarForPublic(calendar);
+            const entry = allSorted.find(x => x.race && x.race.id === race.id);
+            const stageNum = entry ? (entry.stageNumber || entry.roundNumber || 1) : 1;
+            const isVirtual = !!race.isVirtual;
+
+            const stageBadge = document.getElementById('route-modal-stage-badge');
+            if (stageBadge) {
+                stageBadge.textContent = `${isVirtual ? 'ROUVY VIRTUAL' : 'TOURS'} • STAGE ${stageNum}`;
+                stageBadge.className = `inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded border ${isVirtual ? 'bg-[#38BDF8]/15 text-[#38BDF8] border-[#38BDF8]/35' : 'bg-[#FACC15]/15 text-[#FACC15] border-[#FACC15]/35'}`;
+            }
+            const dateBadge = document.getElementById('route-modal-date-badge');
+            if (dateBadge) {
+                dateBadge.textContent = `${formatCalendarDateDisplay(race.date)} • ${race.startTime || '09:30'}`;
+            }
+            const titleEl = document.getElementById('route-modal-title');
+            if (titleEl) titleEl.textContent = race.name || 'Detail trati';
+
+            const locEl = document.getElementById('route-modal-location');
+            if (locEl) {
+                locEl.innerHTML = `<i class="fa-solid fa-location-dot ${isVirtual ? 'text-[#38BDF8]' : 'text-[#FACC15]'}"></i> <span>${escapeHtml(race.location || '—')}</span>`;
+            }
+
+            // Top quick actions
+            const actionsTop = document.getElementById('route-modal-actions-top');
+            if (actionsTop) {
+                const safeWeb = normalizeRaceWebsiteUrl(race.website);
+                actionsTop.innerHTML = `
+                    ${hasGpx ? `<button type="button" onclick="downloadRaceGpx('${escapeHtml(race.id)}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap shadow-md"><i class="fa-solid fa-download"></i> ${escapeHtml(getRouteUiText('download_gpx'))}</button>` : ''}
+                    <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(race.id)}')" class="px-3 py-2 rounded-xl bg-[#FACC15]/15 hover:bg-[#FACC15]/25 text-[#FACC15] border border-[#FACC15]/35 text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-regular fa-calendar-plus"></i> ${escapeHtml(getRouteUiText('add_ics'))}</button>
+                    ${safeWeb ? `<a href="${escapeHtml(safeWeb)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/15 text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-globe text-[#FACC15]"></i> ${escapeHtml(getRouteUiText('open_web'))}</a>` : ''}
+                `;
+            }
+
+            // Telemetry KPI Bar + e-MTB Battery Strategy (No Extender rule)
+            const metrics = parseRaceTrackMetrics(race.params);
+            const kmNum = hasGpx ? Number(rd.distanceKm) : (parseFloat(String(metrics.km || '50').replace(/[^\d.,]/g, '').replace(',', '.')) || 50);
+            const elevNum = hasGpx ? Number(rd.elevGainM) : (parseInt(String(metrics.elev || '1250').replace(/[^\d]/g, ''), 10) || 1250);
+            const estWh = Math.round(kmNum * 6.5 + elevNum * 0.36);
+            const batteryHint = estWh >= 720
+                ? getRouteUiText('battery_hint_high')
+                : (estWh >= 540 ? getRouteUiText('battery_hint_med') : getRouteUiText('battery_hint_low'));
+            const batteryColor = estWh >= 720 ? 'text-red-400' : (estWh >= 540 ? 'text-[#FACC15]' : 'text-emerald-400');
+
+            const locale = currentLang === 'en' ? 'en-US' : 'cs-CZ';
+            const telemetryBar = document.getElementById('route-modal-telemetry-bar');
+            if (telemetryBar) {
+                telemetryBar.innerHTML = `
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B]">${escapeHtml(getRouteUiText('stat_dist'))}</div>
+                        <div class="font-racing text-2xl font-black text-white tabular-nums mt-0.5">${(Math.round(kmNum * 10) / 10).toLocaleString(locale)} km</div>
+                        <div class="text-[10px] text-[#94A3B8] mt-0.5">${hasGpx ? 'GPX přesná metrika' : escapeHtml(race.params || '—')}</div>
+                    </div>
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B]">${escapeHtml(getRouteUiText('stat_elev'))}</div>
+                        <div class="font-racing text-2xl font-black text-[#FACC15] tabular-nums mt-0.5">+${Math.round(elevNum).toLocaleString(locale)} m</div>
+                        <div class="text-[10px] text-[#94A3B8] mt-0.5">${hasGpx ? `${rd.minEleM || 0}–${rd.maxEleM || 0} m n. m.` : 'Odhad převýšení'}</div>
+                    </div>
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B]">${escapeHtml(getRouteUiText('stat_grade'))}</div>
+                        <div class="font-racing text-2xl font-black text-orange-400 tabular-nums mt-0.5">${hasGpx && rd.maxGradePct ? `${rd.maxGradePct} %` : (isVirtual ? 'ROUVY' : 'MTB Marathon')}</div>
+                        <div class="text-[10px] text-[#94A3B8] mt-0.5">${rd.sprintKm ? `⚡ ${rd.sprintKm} km` : ''}${rd.sprintKm && rd.komKm ? ' • ' : ''}${rd.komKm ? `⛰ ${rd.komKm} km` : (!rd.sprintKm && !rd.komKm ? (hasGpx ? `Klesání -${rd.elevLossM || 0} m` : 'Pro Racing Series') : '')}</div>
+                    </div>
+                    <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B]">${escapeHtml(getRouteUiText('stat_battery'))}</div>
+                        <div class="font-racing text-2xl font-black ${batteryColor} tabular-nums mt-0.5">~${estWh} Wh</div>
+                        <div class="text-[10px] text-[#94A3B8] mt-0.5 leading-snug">${escapeHtml(batteryHint)}</div>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            const scrollCard = modal.firstElementChild;
+            if (scrollCard) scrollCard.scrollTop = 0;
+
+            renderRaceRouteModalMainStage();
+
+            // Weather section
+            const weatherWrap = document.getElementById('route-modal-weather-wrap');
+            if (weatherWrap) {
+                if (rd.weatherEnabled === false) {
+                    weatherWrap.classList.add('hidden');
+                    weatherWrap.innerHTML = '';
+                } else {
+                    weatherWrap.classList.remove('hidden');
+                    loadRaceRouteWeather(race);
+                }
+            }
+        }
+
+        function getWmoWeatherMeta(code) {
+            const c = Number(code);
+            const lang = String(currentLang || 'cs').toLowerCase();
+            const wmoMap = (ROUTE_MODAL_I18N[lang] && ROUTE_MODAL_I18N[lang].wmo) || ROUTE_MODAL_I18N.cs.wmo;
+            const label = wmoMap[c] || wmoMap[Math.floor(c / 10) * 10] || wmoMap[2];
+            let icon = 'fa-cloud-sun text-amber-300';
+            if (c === 0 || c === 1) icon = 'fa-sun text-[#FACC15]';
+            else if (c === 2) icon = 'fa-cloud-sun text-amber-300';
+            else if (c === 3) icon = 'fa-cloud text-slate-300';
+            else if (c === 45 || c === 48) icon = 'fa-smog text-slate-400';
+            else if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) icon = 'fa-cloud-rain text-[#38BDF8]';
+            else if (c >= 71 && c <= 77) icon = 'fa-snowflake text-sky-200';
+            else if (c >= 95) icon = 'fa-cloud-bolt text-amber-400';
+            return { icon, label };
+        }
+
+        async function resolveRaceWeatherCoords(race) {
+            const rd = (race && race.routeData && typeof race.routeData === 'object') ? race.routeData : null;
+            if (rd && isFinite(rd.centerLat) && isFinite(rd.centerLon)) {
+                return { lat: rd.centerLat, lon: rd.centerLon, source: 'gpx' };
+            }
+            if (rd && Array.isArray(rd.points) && rd.points.length > 0) {
+                return { lat: rd.points[0][0], lon: rd.points[0][1], source: 'gpx' };
+            }
+            const cleanCity = String(race && race.location || '').split(/[,\(\-\/]/)[0].trim();
+            if (cleanCity && cleanCity.length >= 3 && !/rouvy|virtual|online/i.test(cleanCity)) {
+                const cacheKey = cleanCity.toLowerCase();
+                if (raceRouteGeoCache[cacheKey]) return raceRouteGeoCache[cacheKey];
+                try {
+                    const resp = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cleanCity)}&count=1&language=cs&format=json`);
+                    if (resp.ok) {
+                        const json = await resp.json();
+                        if (json && Array.isArray(json.results) && json.results[0]) {
+                            const hit = { lat: json.results[0].latitude, lon: json.results[0].longitude, source: 'geo' };
+                            raceRouteGeoCache[cacheKey] = hit;
+                            return hit;
+                        }
+                    }
+                } catch (e) {}
+            }
+            const fallback = getCentralEuropeRaceCoords(race);
+            return { lat: fallback.lat, lon: fallback.lon, source: 'region' };
+        }
+
+        async function loadRaceRouteWeather(race) {
+            const wrap = document.getElementById('route-modal-weather-wrap');
+            if (!wrap || !race) return;
+            const requestRaceId = race.id;
+            const langKey = String(currentLang || 'cs').toLowerCase();
+            const cacheKey = `${race.id}_${langKey}`;
+
+            const cached = raceRouteWeatherCache[cacheKey];
+            if (cached && (Date.now() - cached.ts) < 15 * 60 * 1000) {
+                renderRaceRouteWeatherBox(race, cached.data, cached.coords);
+                return;
+            }
+
+            wrap.innerHTML = `
+                <div class="flex items-center gap-2.5 text-xs text-[#94A3B8]">
+                    <i class="fa-solid fa-spinner fa-spin text-[#38BDF8]"></i>
+                    <span>${escapeHtml(getRouteUiText('weather_loading'))}</span>
+                </div>
+            `;
+
+            try {
+                const coords = await resolveRaceWeatherCoords(race);
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(coords.lat)}&longitude=${encodeURIComponent(coords.lon)}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto&forecast_days=16`;
+                const resp = await fetch(url);
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                const data = await resp.json();
+                raceRouteWeatherCache[cacheKey] = { ts: Date.now(), data, coords };
+                if (activeRouteModalRaceId === requestRaceId) {
+                    renderRaceRouteWeatherBox(race, data, coords);
+                }
+            } catch (err) {
+                if (activeRouteModalRaceId === requestRaceId) {
+                    wrap.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 text-xs text-[#94A3B8]">
+                            <span><i class="fa-solid fa-cloud-exclamation text-amber-400 mr-1.5"></i>${escapeHtml(getRouteUiText('weather_error'))}</span>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function renderRaceRouteWeatherBox(race, data, coords) {
+            const wrap = document.getElementById('route-modal-weather-wrap');
+            if (!wrap || !data || !data.current) return;
+
+            const cur = data.current;
+            const curMeta = getWmoWeatherMeta(cur.weather_code);
+            const curTemp = Math.round(Number(cur.temperature_2m) || 0);
+            const curFeels = Math.round(Number(cur.apparent_temperature) || curTemp);
+            const curWind = Math.round(Number(cur.wind_speed_10m) || 0);
+            const curRain = Math.round((Number(cur.precipitation) || 0) * 10) / 10;
+            const curHum = Math.round(Number(cur.relative_humidity_2m) || 0);
+
+            // Trail condition insight
+            let trailHint = getRouteUiText('trail_dry');
+            let trailCls = 'text-emerald-300 bg-emerald-500/10 border-emerald-500/25';
+            if (curRain >= 0.5 || [53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(Number(cur.weather_code))) {
+                trailHint = getRouteUiText('trail_wet');
+                trailCls = 'text-sky-300 bg-sky-500/10 border-sky-500/25';
+            } else if (curWind >= 28) {
+                trailHint = getRouteUiText('trail_wind');
+                trailCls = 'text-amber-300 bg-amber-500/10 border-amber-500/25';
+            } else if (curTemp <= 7) {
+                trailHint = getRouteUiText('trail_cold');
+                trailCls = 'text-sky-200 bg-sky-500/10 border-sky-500/25';
+            }
+
+            const daily = data.daily || {};
+            const dates = Array.isArray(daily.time) ? daily.time : [];
+            const raceDateStr = String(race.date || '').trim();
+            const raceDayIdx = raceDateStr ? dates.indexOf(raceDateStr) : -1;
+
+            const localeMap = { cs: 'cs-CZ', sk: 'sk-SK', pl: 'pl-PL', de: 'de-DE', en: 'en-US' };
+            const locCode = localeMap[String(currentLang || 'cs').toLowerCase()] || 'cs-CZ';
+            const formatShortDay = iso => {
+                const d = new Date(iso + 'T12:00:00');
+                if (isNaN(d.getTime())) return iso;
+                const wd = d.toLocaleDateString(locCode, { weekday: 'short' });
+                return `${wd} ${d.getDate()}.${d.getMonth() + 1}.`;
+            };
+
+            const buildDayCard = (idx, isRaceDay) => {
+                const dMeta = getWmoWeatherMeta(daily.weather_code ? daily.weather_code[idx] : 2);
+                const tMax = Math.round(Number(daily.temperature_2m_max && daily.temperature_2m_max[idx]) || 0);
+                const tMin = Math.round(Number(daily.temperature_2m_min && daily.temperature_2m_min[idx]) || 0);
+                const rain = Math.round((Number(daily.precipitation_sum && daily.precipitation_sum[idx]) || 0) * 10) / 10;
+                const wind = Math.round(Number(daily.wind_speed_10m_max && daily.wind_speed_10m_max[idx]) || 0);
+                return `
+                    <div class="rounded-lg p-2.5 border ${isRaceDay ? 'bg-[#FACC15]/12 border-[#FACC15]/50 shadow-md' : 'bg-[#12161F] border-white/[0.06]'} flex flex-col justify-between gap-1.5 min-w-[110px]">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-black uppercase ${isRaceDay ? 'text-[#FACC15]' : 'text-slate-300'}">${escapeHtml(formatShortDay(dates[idx]))}</span>
+                            ${isRaceDay ? `<span class="px-1.5 py-0.5 rounded bg-[#FACC15] text-[#090C10] text-[8px] font-black uppercase">${escapeHtml(getRouteUiText('weather_race_day'))}</span>` : ''}
+                        </div>
+                        <div class="flex items-center justify-between gap-2 my-0.5">
+                            <i class="fa-solid ${dMeta.icon} text-lg"></i>
+                            <div class="text-right tabular-nums leading-tight">
+                                <div class="text-sm font-black text-white">${tMax}°C</div>
+                                <div class="text-[10px] font-bold text-[#64748B]">${tMin}°C</div>
+                            </div>
+                        </div>
+                        <div class="text-[10px] text-[#94A3B8] truncate">${escapeHtml(dMeta.label)}</div>
+                        <div class="flex items-center justify-between text-[10px] text-[#64748B] tabular-nums pt-1 border-t border-white/[0.05]">
+                            <span><i class="fa-solid fa-droplet text-[#38BDF8] mr-0.5"></i>${rain} mm</span>
+                            <span><i class="fa-solid fa-wind text-slate-400 mr-0.5"></i>${wind} km/h</span>
+                        </div>
+                    </div>
+                `;
+            };
+
+            const forecastIndices = [];
+            if (raceDayIdx >= 0) {
+                const startIdx = Math.max(0, Math.min(dates.length - 5, raceDayIdx - 2));
+                for (let i = startIdx; i < Math.min(dates.length, startIdx + 5); i++) forecastIndices.push(i);
+            } else {
+                for (let i = 0; i < Math.min(5, dates.length); i++) forecastIndices.push(i);
+            }
+
+            wrap.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h4 class="font-racing text-base sm:text-lg font-black uppercase tracking-wide text-white flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-sun text-[#38BDF8]"></i> ${escapeHtml(getRouteUiText('weather_title'))}
+                    </h4>
+                    <span class="text-[10px] font-bold text-[#64748B] tabular-nums">
+                        ${escapeHtml(race.location || '')} (${coords.lat.toFixed(2)}°N, ${coords.lon.toFixed(2)}°E) • Open-Meteo
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+                    <!-- Current Live Weather -->
+                    <div class="lg:col-span-4 rounded-xl bg-[#12161F] border border-white/[0.08] p-3.5 flex flex-col justify-between gap-2.5">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <div class="text-[10px] font-black uppercase tracking-wider text-[#38BDF8]">${escapeHtml(getRouteUiText('weather_now'))}</div>
+                                <div class="font-racing text-3xl font-black text-white tabular-nums leading-none mt-1">${curTemp}°C</div>
+                                <div class="text-xs font-bold text-slate-300 mt-1">${escapeHtml(curMeta.label)}</div>
+                            </div>
+                            <i class="fa-solid ${curMeta.icon} text-4xl"></i>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5 text-[11px] text-[#94A3B8] tabular-nums pt-2 border-t border-white/[0.06]">
+                            <span>${escapeHtml(getRouteUiText('weather_feels'))}: <strong class="text-white">${curFeels}°C</strong></span>
+                            <span>${escapeHtml(getRouteUiText('weather_wind'))}: <strong class="text-white">${curWind} km/h</strong></span>
+                            <span>${escapeHtml(getRouteUiText('weather_rain'))}: <strong class="text-white">${curRain} mm</strong></span>
+                            <span>${escapeHtml(getRouteUiText('weather_hum'))}: <strong class="text-white">${curHum} %</strong></span>
+                        </div>
+                        <div class="px-2.5 py-1.5 rounded-lg border text-[10px] font-bold leading-snug ${trailCls}">
+                            <i class="fa-solid fa-bicycle mr-1"></i>${escapeHtml(trailHint)}
+                        </div>
+                    </div>
+
+                    <!-- 5-Day / Race-Day Forecast Strip -->
+                    <div class="lg:col-span-8 flex flex-col justify-between gap-2">
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                            ${forecastIndices.map(idx => buildDayCard(idx, idx === raceDayIdx)).join('')}
+                        </div>
+                        ${raceDayIdx < 0 ? `<p class="text-[11px] text-[#64748B] leading-snug"><i class="fa-regular fa-clock text-[#FACC15] mr-1"></i>${escapeHtml(getRouteUiText('weather_far_note'))}</p>` : ''}
+                    </div>
+                </div>
+            `;
         }
 
         // --- 5) Rider Profile & Head-to-Head (H2H) Comparison Modal ---
