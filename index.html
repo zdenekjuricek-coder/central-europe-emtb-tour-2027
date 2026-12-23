@@ -1227,6 +1227,9 @@
                 <!-- Interactive e-MTB Marathon Range Calculator Host (e-MTB Speciály) -->
                 <div id="emtb-range-calc-host-emtb"></div>
 
+                <!-- Motor Duel 2027 & Tire Pressure / SAG Marathon Setup Calculator Host -->
+                <div id="emtb-motors-setup-host"></div>
+
                 <!-- Filters & Technical Selectors Bar -->
                 <div class="pro-panel p-4 sm:p-5 space-y-3.5">
                     <!-- Row 1: Category Pills (Horizontal scroll on mobile) + Stock/Tuned Segmented Switch -->
@@ -1522,6 +1525,7 @@
                             <button onclick="switchLeaderboardTab('polka')" id="lb-tab-polka" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#090C10] text-[#94A3B8] hover:text-white border border-white/10 transition flex items-center gap-1.5 whitespace-nowrap shrink-0"><i class="fa-solid fa-mountain text-[11px] text-[#EF4444]"></i> <span data-i18n="lb_polka">Král hor</span></button>
                             <button onclick="switchLeaderboardTab('pink')" id="lb-tab-pink" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#090C10] text-[#94A3B8] hover:text-white border border-white/10 transition flex items-center gap-1.5 whitespace-nowrap shrink-0"><i class="fa-solid fa-industry text-[11px] text-[#EC4899]"></i> <span data-i18n="lb_pink">Tovární</span></button>
                             <button onclick="switchLeaderboardTab('teams')" id="lb-tab-teams" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#090C10] text-[#94A3B8] hover:text-white border border-white/10 transition flex items-center gap-1.5 whitespace-nowrap shrink-0"><i class="fa-solid fa-shield-halved text-[11px] text-[#FACC15]"></i> <span data-i18n="lb_teams">Týmy</span></button>
+                            <button onclick="switchLeaderboardTab('business')" id="lb-tab-business" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#090C10] text-[#94A3B8] hover:text-emerald-300 border border-white/10 transition flex items-center gap-1.5 whitespace-nowrap shrink-0"><i class="fa-solid fa-building text-[11px] text-emerald-400"></i> <span id="lb-tab-business-label">Firemní pohár</span></button>
                         </div>
                     </div>
 
@@ -1685,6 +1689,9 @@
                         </table>
                     </div>
                 </div>
+
+                <!-- ROUVY Rookie Academy & Winter Finisher 2027 Challenge Host -->
+                <div id="rouvy-academy-host"></div>
             </div>
 
             <!-- SUBVIEW: ŽEBŘÍČEK 2026 (HISTORICKÉ ÚSPĚCHY E-BIKERŮ) -->
@@ -2032,6 +2039,9 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- Business e-MTB Cup 2027 Host (Corporate Teams & B2B Registration) -->
+                    <div id="business-cup-teams-host"></div>
 
                     <!-- Section 1: Týmy seriálu -->
                     <div id="public-teams-section-wrap" class="space-y-3 pt-1">
@@ -4004,6 +4014,96 @@
                                     <div id="admin-sm-assigned-bikes-list" class="text-[11px] text-slate-400 pt-1"></div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN: Growth & B2B Modules (Souboj motorů & SAG, ROUVY Akademie & Finisher, Firemní pohár 2027) -->
+                <div id="admin-growth-modules-section" class="bg-slate-900/90 border border-emerald-500/35 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 mt-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                                <i class="fa-solid fa-rocket"></i> Růstové &amp; B2B moduly webu 2027
+                            </span>
+                            <h4 class="text-lg sm:text-xl font-black text-white mt-1.5">Souboj motorů &amp; SAG • ROUVY Akademie &amp; Finisher • Firemní pohár 2027</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">Každý modul lze kdykoli jedním klikem zapnout nebo vypnout pro diváky a ihned uložit do Firebase.</p>
+                        </div>
+                        <button type="button" onclick="saveAdminGrowthModulesConfig()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shrink-0 shadow">
+                            <i class="fa-solid fa-floppy-disk"></i> Uložit nastavení modulů
+                        </button>
+                    </div>
+
+                    <!-- 3 Module Toggles -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <label class="flex items-start justify-between gap-3 bg-[#0f172a] border border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-amber-400/40 transition">
+                            <div>
+                                <div class="text-xs font-black text-amber-300 flex items-center gap-1.5"><i class="fa-solid fa-gauge-high"></i> Souboj motorů &amp; Tlak/SAG</div>
+                                <div class="text-[11px] text-slate-400 mt-1">1 vs. 1 srovnávač motorů + 15s kalkulačka tlaku plášťů a SAG v sekci e-MTB Speciály.</div>
+                            </div>
+                            <input type="checkbox" id="admin-gm-motor-setup-enabled" checked onchange="saveAdminGrowthModulesConfig()" class="w-5 h-5 accent-amber-400 shrink-0 mt-0.5 cursor-pointer">
+                        </label>
+                        <label class="flex items-start justify-between gap-3 bg-[#0f172a] border border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-sky-400/40 transition">
+                            <div>
+                                <div class="text-xs font-black text-sky-300 flex items-center gap-1.5"><i class="fa-solid fa-vr-cardboard"></i> ROUVY Akademie &amp; Finisher</div>
+                                <div class="text-[11px] text-slate-400 mt-1">3minutový průvodce pro nováčky na ROUVY, odznak FINISHER 2027 a 9:16 diplom.</div>
+                            </div>
+                            <input type="checkbox" id="admin-gm-rouvy-academy-enabled" checked onchange="saveAdminGrowthModulesConfig()" class="w-5 h-5 accent-sky-400 shrink-0 mt-0.5 cursor-pointer">
+                        </label>
+                        <label class="flex items-start justify-between gap-3 bg-[#0f172a] border border-slate-800 rounded-2xl p-4 cursor-pointer hover:border-emerald-400/40 transition">
+                            <div>
+                                <div class="text-xs font-black text-emerald-300 flex items-center gap-1.5"><i class="fa-solid fa-building"></i> Firemní pohár 2027 (B2B)</div>
+                                <div class="text-[11px] text-slate-400 mt-1">Podžebříček firemních týmů (Tours + ROUVY) v Žebříčcích i v Týmech + B2B přihláška.</div>
+                            </div>
+                            <input type="checkbox" id="admin-gm-business-cup-enabled" checked onchange="saveAdminGrowthModulesConfig()" class="w-5 h-5 accent-emerald-400 shrink-0 mt-0.5 cursor-pointer">
+                        </label>
+                    </div>
+
+                    <!-- ROUVY Academy & Business Cup Parameters -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                        <div class="lg:col-span-5 rounded-2xl bg-[#0f172a] border border-slate-800 p-4 space-y-3">
+                            <h5 class="text-xs font-black uppercase tracking-wider text-sky-300 flex items-center gap-2">
+                                <i class="fa-solid fa-sliders"></i> Parametry ROUVY Akademie &amp; Business Cupu
+                            </h5>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Odkaz pro tlačítko „Zkušební jízda ROUVY“ (volitelné)</label>
+                                <input type="url" id="admin-gm-rouvy-trial-url" placeholder="Prázdné = otevře Registraci (Virtuální jezdec)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-medium focus:border-sky-400 outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Min. etap pro FINISHER 2027</label>
+                                    <input type="number" min="1" max="15" id="admin-gm-finisher-min" value="3" class="w-full bg-slate-800 border border-slate-700 text-amber-300 rounded-xl p-2 text-xs font-black focus:border-amber-400 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Kontaktní e-mail pro firmy</label>
+                                    <input type="email" id="admin-gm-business-email" value="info@ceemtbtour.eu" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-emerald-400 outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-1">Cena / balíček pro Firemní tým (zobrazeno firmám)</label>
+                                <input type="text" id="admin-gm-business-fee" value="9 900 Kč / 390 € / sezóna (2–4 jezdci na fakturu)" class="w-full bg-slate-800 border border-slate-700 text-emerald-300 rounded-xl p-2 text-xs font-bold focus:border-emerald-400 outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Business Cup Corporate Teams CRUD -->
+                        <div class="lg:col-span-7 rounded-2xl bg-[#0f172a] border border-slate-800 p-4 space-y-3">
+                            <h5 class="text-xs font-black uppercase tracking-wider text-emerald-300 flex items-center gap-2">
+                                <i class="fa-solid fa-building-user"></i> Správa firemních týmů (Business e-MTB Cup 2027)
+                            </h5>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <input type="text" id="admin-bc-company-name" placeholder="Název firmy (např. AutoTech Bohemia s.r.o.)" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-bold focus:border-emerald-400 outline-none">
+                                <input type="text" id="admin-bc-industry" placeholder="Obor (např. IT / Stavebnictví / Autosalony)" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2 text-xs font-semibold focus:border-emerald-400 outline-none">
+                                <input type="text" id="admin-bc-team-match" placeholder="Párovat název týmu v databázi (volitelné)" class="w-full bg-slate-800 border border-slate-700 text-amber-200 rounded-xl p-2 text-xs font-semibold focus:border-emerald-400 outline-none">
+                                <input type="url" id="admin-bc-website" placeholder="Web firmy https://... (volitelné)" class="w-full bg-slate-800 border border-slate-700 text-sky-200 rounded-xl p-2 text-xs font-medium focus:border-emerald-400 outline-none">
+                                <input type="text" id="admin-bc-logo-url" placeholder="URL loga firmy (PNG/SVG) nebo nechat prázdné" class="w-full bg-slate-800 border border-slate-700 text-slate-200 rounded-xl p-2 text-xs font-medium focus:border-emerald-400 outline-none">
+                                <div class="flex items-center gap-2">
+                                    <input type="text" id="admin-bc-riders-text" placeholder="Jména kolegů (2–4, odděleno čárkou)" class="flex-1 bg-slate-800 border border-slate-700 text-white rounded-xl p-2 text-xs font-medium focus:border-emerald-400 outline-none">
+                                    <input type="number" id="admin-bc-bonus-pts" value="0" min="0" max="9999" title="Bonusové / manuální body" placeholder="Body" class="w-20 bg-slate-800 border border-slate-700 text-amber-300 rounded-xl p-2 text-xs font-black text-center outline-none">
+                                </div>
+                            </div>
+                            <button type="button" onclick="addAdminBusinessCupTeam()" class="w-full py-2 px-4 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-black rounded-xl text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus"></i> Přidat firemní tým do Business Cupu 2027
+                            </button>
+                            <div id="admin-bc-teams-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
                         </div>
                     </div>
                 </div>
@@ -7693,6 +7793,79 @@
         </div>
     </div>
 
+    <!-- Business e-MTB Cup 2027 Corporate Team Registration Modal -->
+    <div id="business-cup-register-modal" onclick="if(event.target===this) closeBusinessCupModal()" class="fixed inset-0 bg-[#090C10]/90 backdrop-blur-md z-[60] flex items-center justify-center hidden p-2.5 sm:p-4">
+        <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-emerald-500/35 space-y-4">
+            <div class="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+                <div class="min-w-0">
+                    <span id="bc-modal-eyebrow" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                        <i class="fa-solid fa-building"></i> BUSINESS E-MTB CUP 2027 • HR &amp; TEAMBUILDING
+                    </span>
+                    <h3 id="bc-modal-title" class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white mt-1 leading-tight">Přihláška firemního týmu (2–4 kolegové)</h3>
+                    <p id="bc-modal-sub" class="text-xs text-[#94A3B8] mt-0.5">Sčítají se body z letních maratonů Tours i zimní ROUVY série. Logo firmy v žebříčku, propagace značky a faktura přímo na firmu.</p>
+                </div>
+                <button type="button" onclick="closeBusinessCupModal()" class="px-3 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-lg text-xs font-black transition shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="text-xs text-emerald-200 font-semibold">
+                    <i class="fa-solid fa-file-invoice text-emerald-400 mr-1.5"></i>
+                    <span id="bc-modal-fee-badge">9 900 Kč / 390 € / sezóna (2–4 jezdci na fakturu)</span>
+                </div>
+                <span id="bc-modal-benefits-pill" class="text-[10px] font-extrabold uppercase tracking-wider text-[#090C10] bg-emerald-400 px-2.5 py-1 rounded-md whitespace-nowrap">Logo firmy + Faktura HR</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label id="bc-lbl-company" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8] mb-1">Název firmy *</label>
+                    <input type="text" id="bc-form-company" placeholder="např. AutoTech Bohemia s.r.o." class="pro-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+                </div>
+                <div>
+                    <label id="bc-lbl-ico" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8] mb-1">IČO / DIČ (pro fakturu)</label>
+                    <input type="text" id="bc-form-ico" placeholder="např. 12345678" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                </div>
+                <div>
+                    <label id="bc-lbl-industry" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8] mb-1">Obor podnikání</label>
+                    <input type="text" id="bc-form-industry" placeholder="IT / Stavebnictví / Energetika / Auto..." class="pro-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                </div>
+                <div>
+                    <label id="bc-lbl-contact" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8] mb-1">Kontaktní osoba &amp; e-mail *</label>
+                    <input type="text" id="bc-form-contact" placeholder="Jana Nováková, hr@firma.cz" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+                </div>
+                <div>
+                    <label id="bc-lbl-series" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8] mb-1">Účast firmy v sérii</label>
+                    <select id="bc-form-series" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+                        <option value="Tours + ROUVY Virtual">Tours + ROUVY Virtual (kombinovaně)</option>
+                        <option value="Tours (Reálné maratony)">Tours (Reálné e-MTB maratony)</option>
+                        <option value="ROUVY Virtual (Zimní liga)">ROUVY Virtual (Zimní trenažérová liga)</option>
+                    </select>
+                </div>
+                <div>
+                    <label id="bc-lbl-web" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8] mb-1">Web firmy (pro odkaz v žebříčku)</label>
+                    <input type="url" id="bc-form-web" placeholder="https://www.firma.cz" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+            </div>
+
+            <div>
+                <label id="bc-lbl-riders" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8] mb-1">Jména jezdců / kolegů v týmu (2–4 osoby)</label>
+                <textarea id="bc-form-riders" rows="2" placeholder="1. Jan Novák (Orbea Rise), 2. Petr Svoboda (Cube), 3. Eva Dvořáková (ROUVY)..." class="pro-input w-full rounded-xl px-3 py-2 text-xs font-medium"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="sendBusinessCupEmail()" class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span id="bc-btn-send">Odeslat poptávku e-mailem</span>
+                </button>
+                <button type="button" onclick="copyBusinessCupInquiry()" class="px-4 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/15 font-bold text-xs transition inline-flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-copy text-emerald-400"></i>
+                    <span id="bc-btn-copy">Zkopírovat text přihlášky</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- e-MTB Side-by-Side Comparison Floating Bar -->
     <div id="emtb-compare-floating-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-2xl bg-[#12161F]/95 backdrop-blur-md border border-[#38BDF8]/45 rounded-2xl shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -11188,6 +11361,14 @@
             if (cmpModal && !cmpModal.classList.contains('hidden') && typeof openEmtbCompareModal === 'function') {
                 openEmtbCompareModal({ skipHashUpdate: true });
             }
+            if (typeof renderAllGrowthModulesUI === 'function') {
+                renderAllGrowthModulesUI();
+            }
+            const vscModal = document.getElementById('viral-story-card-modal');
+            if (vscModal && !vscModal.classList.contains('hidden') && typeof applyViralStoryModalTranslations === 'function') {
+                applyViralStoryModalTranslations();
+                if (typeof renderViralStoryCanvas === 'function') renderViralStoryCanvas();
+            }
         }
 
         window.addEventListener('click', function(e) {
@@ -11215,6 +11396,8 @@
                 if (typeof closeRaceRouteModal === 'function') closeRaceRouteModal();
                 if (typeof closeEmtbQuizModal === 'function') closeEmtbQuizModal();
                 if (typeof closeEmtbCompareModal === 'function') closeEmtbCompareModal();
+                if (typeof closeViralStoryCardModal === 'function') closeViralStoryCardModal();
+                if (typeof closeBusinessCupModal === 'function') closeBusinessCupModal();
             }
         });
 
@@ -11567,6 +11750,18 @@
             presenterPartnerUrl: ''
         };
         let sponsorMonetizationConfig = JSON.parse(JSON.stringify(defaultSponsorMonetizationConfig));
+
+        const defaultGrowthModulesConfig = {
+            motorDuelAndSetupEnabled: true,
+            rouvyAcademyEnabled: true,
+            rouvyTrialRideUrl: '',
+            finisherMinStages: 3,
+            businessCupEnabled: true,
+            businessCupEmail: 'info@ceemtbtour.eu',
+            businessCupEntryFeeText: '9 900 Kč / 390 € / sezóna (2–4 jezdci na fakturu)',
+            businessTeams: []
+        };
+        let growthModulesConfig = JSON.parse(JSON.stringify(defaultGrowthModulesConfig));
         const defaultNewsBentoSliderConfig = {
             enabled: true,
             includeBrandMotorBattle: true,
@@ -12274,6 +12469,13 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                 : {}
                         };
                     }
+                    if (data.growthModulesConfig && typeof data.growthModulesConfig === 'object') {
+                        growthModulesConfig = {
+                            ...JSON.parse(JSON.stringify(defaultGrowthModulesConfig)),
+                            ...data.growthModulesConfig,
+                            businessTeams: Array.isArray(data.growthModulesConfig.businessTeams) ? data.growthModulesConfig.businessTeams : []
+                        };
+                    }
                     if (data.newsBentoSliderConfig && typeof data.newsBentoSliderConfig === 'object') {
                         newsBentoSliderConfig = {
                             ...JSON.parse(JSON.stringify(defaultNewsBentoSliderConfig)),
@@ -12358,6 +12560,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
                 if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
                 if (typeof renderAllSponsorMonetizationUI === 'function') renderAllSponsorMonetizationUI();
+                if (typeof renderAdminGrowthModulesPanel === 'function') renderAdminGrowthModulesPanel();
+                if (typeof renderAllGrowthModulesUI === 'function') renderAllGrowthModulesUI();
                 if (typeof updateActiveProNavUI === 'function') updateActiveProNavUI();
                 if (typeof updateAdminFirebaseUsageMeter === 'function') updateAdminFirebaseUsageMeter();
                 if (typeof resolvePendingPortalDeepLink === 'function') resolvePendingPortalDeepLink();
@@ -12689,6 +12893,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     homeHeroConfig,
                     heroLiveStreamConfig,
                     sponsorMonetizationConfig,
+                    growthModulesConfig,
                     newsBentoSliderConfig,
                     aiNewsConfig,
                     aiNewsDrafts,
@@ -13085,16 +13290,18 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 green: 'bg-[#22C55E] text-[#090C10]',
                 polka: 'bg-[#EF4444] text-white',
                 pink: 'bg-[#EC4899] text-white',
-                teams: 'bg-[#FACC15] text-[#090C10]'
+                teams: 'bg-[#FACC15] text-[#090C10]',
+                business: 'bg-emerald-500 text-[#090C10]'
             };
             const inactiveIcons = {
                 yellow: 'text-[#FACC15]',
                 green: 'text-[#22C55E]',
                 polka: 'text-[#EF4444]',
                 pink: 'text-[#EC4899]',
-                teams: 'text-[#FACC15]'
+                teams: 'text-[#FACC15]',
+                business: 'text-emerald-400'
             };
-            ['yellow', 'green', 'polka', 'pink', 'teams'].forEach(tKey => {
+            ['yellow', 'green', 'polka', 'pink', 'teams', 'business'].forEach(tKey => {
                 const btn = document.getElementById(`lb-tab-${tKey}`);
                 if (!btn) return;
                 const isActive = tKey === tab;
@@ -13103,7 +13310,13 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     : `px-3.5 py-2 rounded-lg text-xs font-bold bg-[#090C10] text-[#94A3B8] hover:text-white border border-white/10 transition flex items-center gap-1.5 whitespace-nowrap shrink-0`;
                 const ic = btn.querySelector('i');
                 if (ic) {
-                    ic.className = `fa-solid ${ic.classList.contains('fa-trophy') ? 'fa-trophy' : ic.classList.contains('fa-bolt') ? 'fa-bolt' : ic.classList.contains('fa-mountain') ? 'fa-mountain' : ic.classList.contains('fa-industry') ? 'fa-industry' : 'fa-shield-halved'} text-[11px] ${isActive ? '' : inactiveIcons[tKey]}`;
+                    const faName = ic.classList.contains('fa-trophy') ? 'fa-trophy'
+                        : ic.classList.contains('fa-bolt') ? 'fa-bolt'
+                        : ic.classList.contains('fa-mountain') ? 'fa-mountain'
+                        : ic.classList.contains('fa-industry') ? 'fa-industry'
+                        : ic.classList.contains('fa-building') ? 'fa-building'
+                        : 'fa-shield-halved';
+                    ic.className = `fa-solid ${faName} text-[11px] ${isActive ? '' : inactiveIcons[tKey]}`;
                 }
             });
             renderPublicLeaderboards();
@@ -13616,6 +13829,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     `;
                     tbody.appendChild(tr);
                 });
+            } else if (currentLeaderboardTab === 'business') {
+                if (typeof renderBusinessCupLeaderboardTable === 'function') {
+                    renderBusinessCupLeaderboardTable(headerRow, tbody, searchQuery, ptsUnit);
+                }
             }
 
             if (tbody.children.length === 0) {
@@ -15161,6 +15378,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                         </div>
                                     </div>
                                     ${season2026CardBadgeHtml}
+                                    ${(typeof buildRiderFinisherBadgeHtml === 'function') ? buildRiderFinisherBadgeHtml(r.id) : ''}
                                 </div>
 
                                 <!-- Right: Compact 5-Skill Telemetry Bars -->
@@ -29578,6 +29796,16 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 }
                 return true;
             }
+            if (/^#\/?emtb\/(motors|setup)\/?$/i.test(hashPathPart)) {
+                const sub = hashPathPart.toLowerCase().includes('setup') ? 'setup' : 'motors';
+                navigateToEmtbOverview({ skipHash: true, skipScroll: true });
+                if (typeof switchMotorSetupTab === 'function') switchMotorSetupTab(sub);
+                setTimeout(() => {
+                    const el = document.getElementById('emtb-motors-setup-host');
+                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 120);
+                return true;
+            }
             const pathMatch = String(window.location.pathname || '').match(/\/emtb(?:\/([^/?#]+))?\/?$/i);
             const hashMatch = hashPathPart.match(/^#\/?emtb(?:\/([^/?#]+))?\/?$/i);
             const match = hashMatch || pathMatch;
@@ -33568,6 +33796,17 @@ Pravidla:
                         else if (subKind === 'rider' && subId) openViralStoryCardModal({ riderId: subId });
                         else openViralStoryCardModal({});
                     }
+                } else if (head === 'rouvy-academy' || head === 'rouvy') {
+                    currentPublicSubTab = 'virtual_leaderboards';
+                    switchMainTab('public');
+                    setTimeout(() => {
+                        const el = document.getElementById('rouvy-academy-host');
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 120);
+                } else if (head === 'business-cup' || head === 'business') {
+                    currentPublicSubTab = 'leaderboards';
+                    switchMainTab('public');
+                    if (typeof switchLeaderboardTab === 'function') switchLeaderboardTab('business');
                 }
             } finally {
                 suppressHashSync = false;
@@ -37252,6 +37491,8 @@ Pravidla:
                         <div class="text-[11px] text-[#64748B] truncate mt-0.5"><i class="fa-solid fa-bolt text-[#FACC15] mr-1"></i>${escapeHtml(st.rider.motor || t('rider_not_specified'))}</div>
                     </div>
                 </div>
+
+                ${(typeof buildRiderFinisherDetailBoxHtml === 'function') ? buildRiderFinisherDetailBoxHtml(st) : ''}
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                     <div class="lg:col-span-7 rounded-xl bg-[#090C10]/60 border border-white/[0.07] p-3.5 space-y-2">
@@ -42686,6 +42927,8 @@ Pravidla:
                 if (typeof renderPublicHeroLiveStream === 'function') renderPublicHeroLiveStream();
                 if (typeof renderAdminSponsorMonetizationPanel === 'function') renderAdminSponsorMonetizationPanel();
                 if (typeof renderAllSponsorMonetizationUI === 'function') renderAllSponsorMonetizationUI();
+                if (typeof renderAdminGrowthModulesPanel === 'function') renderAdminGrowthModulesPanel();
+                if (typeof renderAllGrowthModulesUI === 'function') renderAllGrowthModulesUI();
                 renderAdminSeoDomainPanel();
                 renderAdminPdfRegistrationPanel();
                 renderAdminEmtbList();
@@ -43884,6 +44127,1406 @@ Pravidla:
             // Fallback on desktop: download PNG + copy caption
             downloadViralStoryPng();
             copyViralStoryCaption();
+        }
+
+        // ============================================================
+        // GROWTH & B2B MODULES 2027 (5 LANGUAGES: CZ / SK / PL / DE / EN)
+        //   1) Motor Duel 2027 + 15-sec Tire Pressure & SAG Calculator (#emtb-motors-setup-host)
+        //   2) ROUVY Rookie Academy + FINISHER 2027 Badge & 9:16 PNG Diploma (#rouvy-academy-host)
+        //   3) Business e-MTB Cup 2027 Corporate Leaderboard & B2B Registration (#business-cup-teams-host & #lb-tab-business)
+        // ============================================================
+        const GROWTH_I18N = {
+            cs: {
+                msEyebrow: 'CELOROČNÍ TECHNICKÉ NÁSTROJE 2027 • PRO RACING LAB',
+                msTitle: 'Souboj motorů 2027 & Kalkulačka tlaku plášťů / SAG',
+                msSub: 'Porovnejte top pohony 1 vs. 1 a během 15 sekund si nastavte ideální tlak plášťů i SAG odpružení na maraton.',
+                tabMotors: 'Souboj motorů 2027 (1 vs. 1)',
+                tabSetup: 'Tlak plášťů & SAG na maraton',
+                motorA: 'Motor A',
+                motorB: 'Motor B',
+                specMetric: 'Parametr',
+                mTorque: 'Krouticí moment (max)',
+                mPower: 'Špičkový výkon',
+                mWeight: 'Hmotnost motoru',
+                mRatio: 'Poměr síla / váha',
+                mOver25: 'Jízda nad 25 km/h (odpor)',
+                mEfficiency: 'Efektivita & dojezd',
+                mAssist: 'Max. podpora',
+                mCat: 'Kategorie pohonu',
+                btnShowBikes: 'Kola s tímto motorem v katalogu →',
+                btnShareMotors: 'Sdílet srovnání motorů',
+                btnAllMotorsToggle: 'Zobrazit přehled všech 10 motorů 2027',
+                sRiderKg: 'Váha jezdce s výbavou (kg)',
+                sBikeKg: 'Váha e-biku (kg)',
+                sTireW: 'Šířka plášťů',
+                sTubeless: 'Systém plášťů',
+                sTubelessOpt1: 'Bezdušové (Tubeless)',
+                sTubelessOpt2: 'Tubeless + vložka (Insert)',
+                sTubelessOpt3: 'Klasická duše',
+                sTerrain: 'Povrch & počasí závodu',
+                sTerDry: 'Sucho / rychlá šotolina',
+                sTerMix: 'Mix / klasický maraton',
+                sTerWet: 'Mokro / kořeny / bláto',
+                sTerRock: 'Kameny / Alpy / rozbité sjezdy',
+                sStyle: 'Styl jízdy',
+                sStyleRace: 'Závodní maraton (tužší, rychlý)',
+                sStyleTrail: 'Trail & komfort (vyšší trakce)',
+                sTravelF: 'Zdvih vidlice (mm)',
+                sTravelR: 'Zdvih tlumiče (mm)',
+                resFrontTire: 'Přední plášť',
+                resRearTire: 'Zadní plášť',
+                resForkSag: 'SAG vidlice',
+                resShockSag: 'SAG zadního tlumiče',
+                resTipTitle: 'Závodní doporučení pro tento setup:',
+                btnCopySetup: 'Zkopírovat setup do poznámek',
+                toastSetupCopied: 'Závodní setup (tlaky & SAG) zkopírován do schránky!',
+                // ROUVY Academy & Finisher 2027
+                raEyebrow: 'ROUVY AKADEMIE PRO NOVÁČKY • ZIMNÍ VÝZVA 2027',
+                raTitle: 'Jak zajet svůj první závod na ROUVY za 3 minuty',
+                raSub: 'Žádný strach z profíků! Zapojte se do Hobby/Open ligy, odjeďte alespoň {min} etapy a získejte digitální odznak FINISHER 2027 + diplom na IG Stories.',
+                raSteps: [
+                    ['1. Výbava & trenažér', 'Stačí chytrý trenažér (Wahoo, Tacx, Elite, Zwift Hub) a aplikace ROUVY na mobilu, tabletu či PC.'],
+                    ['2. Férová kalibrace', 'Před startem proveďte krátký spindown a nastavte reálnou hmotnost – zaručí fér srovnání s ostatními.'],
+                    ['3. Start 10 min předem', 'V ROUVY vyhledejte etapu „Central Europe e-MTB Tour 2027“, zahřejte nohy a odstartujte z domova.'],
+                    ['4. Odznak FINISHER 2027', 'Zapište se na webu. Dokončete alespoň {min} etapy (bez ohledu na pořadí) a získejte odznak + 9:16 diplom!']
+                ],
+                raBtnTrial: 'Přihlásit se na zkušební jízdu ROUVY',
+                raBtnDiploma: 'Stáhnout diplom FINISHER 2027 (9:16)',
+                raFinisherHall: 'Síň odznaku FINISHER 2027 ({min}+ etapy)',
+                raFinisherEmpty: 'Sezóna 2027 startuje – buďte mezi prvními držiteli odznaku FINISHER 2027!',
+                finisherUnlocked: 'ODZNAK FINISHER 2027 ZÍSKÁN!',
+                finisherProgress: 'Cesta k odznaku FINISHER 2027: {done} / {min} etap',
+                finisherStageUnit: 'etap',
+                // Business Cup 2027
+                bcTabLabel: 'Firemní pohár',
+                bcEyebrow: 'BUSINESS E-MTB CUP 2027 • FIREMNÍ TÝMY & HR',
+                bcTitle: 'Firemní pohár 2027 (2–4 kolegové z firmy)',
+                bcSub: 'Sčítají se body z letních maratonů Tours i zimní série ROUVY. Ideální firemní teambuilding s logem vaší společnosti v oficiálním žebříčku a fakturací na firmu.',
+                bcBtnRegister: 'Přihlásit firemní tým (na fakturu)',
+                bcBtnLeaderboard: 'Zobrazit žebříček Firemního poháru →',
+                bcEmptyTitle: 'Volné pozice pro Firemní týmy 2027',
+                bcEmptyDesc: 'Zapojte 2–4 kolegy na e-bicích nebo na trenažéru ROUVY. Získáte logo firmy v žebříčku, mediální dosah napříč 5 zeměmi a fakturu na HR/marketing.',
+                bcThCompany: 'Pořadí / Firma',
+                bcThIndustry: 'Obor & Kolegové',
+                bcThBreakdown: 'Tours + ROUVY',
+                bcThTotal: 'Celkem bodů',
+                bcModalTitle: 'Přihláška firemního týmu (2–4 kolegové)',
+                bcModalSub: 'Sčítají se body z letních maratonů Tours i zimní ROUVY série. Logo firmy v žebříčku, propagace značky a faktura přímo na firmu.',
+                bcBtnSend: 'Odeslat poptávku e-mailem',
+                bcBtnCopy: 'Zkopírovat text přihlášky',
+                bcToastCopied: 'Text přihlášky do Firemního poháru 2027 zkopírován!',
+                bcToastNeedFields: 'Vyplňte prosím alespoň název firmy a kontakt.',
+                diplomaToast: 'HD diplom FINISHER 2027 (1080×1920) byl stažen!'
+            },
+            sk: {
+                msEyebrow: 'CELOROČNÉ TECHNICKÉ NÁSTROJE 2027 • PRO RACING LAB',
+                msTitle: 'Súboj motorov 2027 & Kalkulačka tlaku plášťov / SAG',
+                msSub: 'Porovnajte top pohony 1 vs. 1 a za 15 sekúnd si nastavte ideálny tlak plášťov aj SAG odpruženia na maratón.',
+                tabMotors: 'Súboj motorov 2027 (1 vs. 1)',
+                tabSetup: 'Tlak plášťov & SAG na maratón',
+                motorA: 'Motor A',
+                motorB: 'Motor B',
+                specMetric: 'Parameter',
+                mTorque: 'Krútiaci moment (max)',
+                mPower: 'Špičkový výkon',
+                mWeight: 'Hmotnosť motora',
+                mRatio: 'Pomer sila / váha',
+                mOver25: 'Jazda nad 25 km/h (odpor)',
+                mEfficiency: 'Efektivita & dojazd',
+                mAssist: 'Max. podpora',
+                mCat: 'Kategória pohonu',
+                btnShowBikes: 'Bicykle s týmto motorom v katalógu →',
+                btnShareMotors: 'Zdieľať porovnanie motorov',
+                btnAllMotorsToggle: 'Zobraziť prehľad všetkých 10 motorov 2027',
+                sRiderKg: 'Váha jazdca s výbavou (kg)',
+                sBikeKg: 'Váha e-biku (kg)',
+                sTireW: 'Šírka plášťov',
+                sTubeless: 'Systém plášťov',
+                sTubelessOpt1: 'Bezdušové (Tubeless)',
+                sTubelessOpt2: 'Tubeless + vložka (Insert)',
+                sTubelessOpt3: 'Klasická duša',
+                sTerrain: 'Povrch & počasie pretekov',
+                sTerDry: 'Sucho / rýchla šotolina',
+                sTerMix: 'Mix / klasický maratón',
+                sTerWet: 'Mokro / korene / blato',
+                sTerRock: 'Kamene / Alpy / rozbité zjazdy',
+                sStyle: 'Štýl jazdy',
+                sStyleRace: 'Pretekársky maratón (tuhší)',
+                sStyleTrail: 'Trail & komfort (vyššia trakcia)',
+                sTravelF: 'Zdvih vidlice (mm)',
+                sTravelR: 'Zdvih tlmiča (mm)',
+                resFrontTire: 'Predný plášť',
+                resRearTire: 'Zadný plášť',
+                resForkSag: 'SAG vidlice',
+                resShockSag: 'SAG zadného tlmiča',
+                resTipTitle: 'Pretekárske odporúčanie pre tento setup:',
+                btnCopySetup: 'Skopírovať setup do poznámok',
+                toastSetupCopied: 'Pretekársky setup (tlaky & SAG) skopírovaný!',
+                raEyebrow: 'ROUVY AKADÉMIA PRE NOVÁČIKOV • ZIMNÁ VÝZVA 2027',
+                raTitle: 'Ako zajazdiť svoje prvé preteky na ROUVY za 3 minúty',
+                raSub: 'Žiadny strach z profíkov! Zapojte sa do Hobby/Open ligy, odjazdite aspoň {min} etapy a získajte digitálny odznak FINISHER 2027 + diplom na IG Stories.',
+                raSteps: [
+                    ['1. Výbava & trenažér', 'Stačí smart trenažér (Wahoo, Tacx, Elite, Zwift Hub) a aplikácia ROUVY na mobile, tablete či PC.'],
+                    ['2. Férová kalibrácia', 'Pred štartom spravte krátky spindown a nastavte reálnu hmotnosť – zaručí fér porovnanie.'],
+                    ['3. Štart 10 min vopred', 'V ROUVY vyhľadajte etapu „Central Europe e-MTB Tour 2027“, rozjazdite sa a odštartujte z domu.'],
+                    ['4. Odznak FINISHER 2027', 'Zapíšte sa na webe. Dokončite aspoň {min} etapy (bez ohľadu na poradie) a získajte odznak + 9:16 diplom!']
+                ],
+                raBtnTrial: 'Prihlásiť sa na skúšobnú jazdu ROUVY',
+                raBtnDiploma: 'Stiahnuť diplom FINISHER 2027 (9:16)',
+                raFinisherHall: 'Sieň odznaku FINISHER 2027 ({min}+ etapy)',
+                raFinisherEmpty: 'Sezóna 2027 štartuje – buďte medzi prvými držiteľmi odznaku FINISHER 2027!',
+                finisherUnlocked: 'ODZNAK FINISHER 2027 ZÍSKANÝ!',
+                finisherProgress: 'Cesta k odznaku FINISHER 2027: {done} / {min} etáp',
+                finisherStageUnit: 'etáp',
+                bcTabLabel: 'Firemný pohár',
+                bcEyebrow: 'BUSINESS E-MTB CUP 2027 • FIREMNÉ TÍMY & HR',
+                bcTitle: 'Firemný pohár 2027 (2–4 kolegovia z firmy)',
+                bcSub: 'Sčítavajú sa body z letných maratónov Tours aj zimnej série ROUVY. Ideálny firemný teambuilding s logom spoločnosti v rebríčku a faktúrou na firmu.',
+                bcBtnRegister: 'Prihlásiť firemný tím (na faktúru)',
+                bcBtnLeaderboard: 'Zobraziť rebríček Firemného pohára →',
+                bcEmptyTitle: 'Voľné pozície pre Firemné tímy 2027',
+                bcEmptyDesc: 'Zapojte 2–4 kolegov na e-bikoch alebo na trenažéri ROUVY. Získate logo firmy v rebríčku a faktúru na HR/marketing.',
+                bcThCompany: 'Poradie / Firma',
+                bcThIndustry: 'Odbor & Kolegovia',
+                bcThBreakdown: 'Tours + ROUVY',
+                bcThTotal: 'Celkom bodov',
+                bcModalTitle: 'Prihláška firemného tímu (2–4 kolegovia)',
+                bcModalSub: 'Sčítavajú sa body z Tours aj ROUVY. Logo firmy v rebríčku, propagácia značky a faktúra priamo na firmu.',
+                bcBtnSend: 'Odoslať dopyt e-mailom',
+                bcBtnCopy: 'Skopírovať text prihlášky',
+                bcToastCopied: 'Text prihlášky do Firemného pohára 2027 skopírovaný!',
+                bcToastNeedFields: 'Vyplňte prosím aspoň názov firmy a kontakt.',
+                diplomaToast: 'HD diplom FINISHER 2027 (1080×1920) bol stiahnutý!'
+            },
+            pl: {
+                msEyebrow: 'CAŁOROCZNE NARZĘDZIA TECHNICZNE 2027 • PRO RACING LAB',
+                msTitle: 'Pojedynek silników 2027 & Kalkulator ciśnienia opon / SAG',
+                msSub: 'Porównaj topowe napędy 1 vs. 1 i w 15 sekund dobierz idealne ciśnienie opon oraz SAG zawieszenia na maraton.',
+                tabMotors: 'Pojedynek silników 2027 (1 vs. 1)',
+                tabSetup: 'Ciśnienie opon & SAG na maraton',
+                motorA: 'Silnik A',
+                motorB: 'Silnik B',
+                specMetric: 'Parametr',
+                mTorque: 'Moment obrotowy (max)',
+                mPower: 'Moc szczytowa',
+                mWeight: 'Waga silnika',
+                mRatio: 'Stosunek moc / waga',
+                mOver25: 'Jazda pow. 25 km/h (opór)',
+                mEfficiency: 'Efektywność i zasięg',
+                mAssist: 'Maks. wspomaganie',
+                mCat: 'Kategoria napędu',
+                btnShowBikes: 'Rowery z tym silnikiem w katalogu →',
+                btnShareMotors: 'Udostępnij porównanie silników',
+                btnAllMotorsToggle: 'Pokaż zestawienie wszystkich 10 silników 2027',
+                sRiderKg: 'Waga kolarza ze sprzętem (kg)',
+                sBikeKg: 'Waga e-bike (kg)',
+                sTireW: 'Szerokość opon',
+                sTubeless: 'System opon',
+                sTubelessOpt1: 'Bezdętkowe (Tubeless)',
+                sTubelessOpt2: 'Tubeless + wkładka (Insert)',
+                sTubelessOpt3: 'Klasyczna dętka',
+                sTerrain: 'Nawierzchnia i pogoda',
+                sTerDry: 'Sucho / szybki szuter',
+                sTerMix: 'Mieszany / klasyczny maraton',
+                sTerWet: 'Mokro / korzenie / błoto',
+                sTerRock: 'Kamienie / Alpy / trudne zjazdy',
+                sStyle: 'Styl jazdy',
+                sStyleRace: 'Wyścigowy maraton (sztywniej)',
+                sStyleTrail: 'Trail i komfort (więcej przyczepności)',
+                sTravelF: 'Skok amortyzatora P (mm)',
+                sTravelR: 'Skok dampera T (mm)',
+                resFrontTire: 'Opona przednia',
+                resRearTire: 'Opona tylna',
+                resForkSag: 'SAG widelca',
+                resShockSag: 'SAG dampera',
+                resTipTitle: 'Rekomendacja wyścigowa dla tego setupu:',
+                btnCopySetup: 'Kopiuj setup do notatek',
+                toastSetupCopied: 'Wyścigowy setup (ciśnienia i SAG) skopiowany!',
+                raEyebrow: 'AKADEMIA ROUVY DLA DEBIUTANTÓW • WYZWANIE ZIMOWE 2027',
+                raTitle: 'Jak pojechać swój pierwszy wyścig na ROUVY w 3 minuty',
+                raSub: 'Nie bój się zawodowców! Dołącz do ligi Hobby/Open, ukończ minimum {min} etapy i zdobądź odznakę FINISHER 2027 + dyplom na IG Stories.',
+                raSteps: [
+                    ['1. Sprzęt i trenażer', 'Wystarczy trenażer smart (Wahoo, Tacx, Elite, Zwift Hub) i aplikacja ROUVY na telefonie, tablecie lub PC.'],
+                    ['2. Uczciwa kalibracja', 'Wykonaj szybki spindown przed startem i wpisz prawdziwą wagę – gwarancja fair play.'],
+                    ['3. Start 10 min wcześniej', 'W ROUVY znajdź etap „Central Europe e-MTB Tour 2027”, rozgrzej nogi i wystartuj z domu.'],
+                    ['4. Odznaka FINISHER 2027', 'Zarejestruj się na stronie. Ukończ min. {min} etapy (niezależnie od miejsca) i odbierz odznakę + dyplom 9:16!']
+                ],
+                raBtnTrial: 'Zapisz się na jazdę próbną ROUVY',
+                raBtnDiploma: 'Pobierz dyplom FINISHER 2027 (9:16)',
+                raFinisherHall: 'Aleja odznaki FINISHER 2027 ({min}+ etapy)',
+                raFinisherEmpty: 'Sezon 2027 startuje – bądź jednym z pierwszych posiadaczy odznaki FINISHER 2027!',
+                finisherUnlocked: 'ODZNAKA FINISHER 2027 ZDOBYTA!',
+                finisherProgress: 'Droga do odznaki FINISHER 2027: {done} / {min} etapów',
+                finisherStageUnit: 'etapów',
+                bcTabLabel: 'Puchar Firm',
+                bcEyebrow: 'BUSINESS E-MTB CUP 2027 • ZESPOŁY FIRMOWE & HR',
+                bcTitle: 'Puchar Firm 2027 (2–4 pracowników z firmy)',
+                bcSub: 'Sumują się punkty z letnich maratonów Tours i zimowej ligi ROUVY. Idealny team-building z logo firmy w rankingu i fakturą VAT.',
+                bcBtnRegister: 'Zgłoś zespół firmowy (faktura)',
+                bcBtnLeaderboard: 'Zobacz ranking Pucharu Firm →',
+                bcEmptyTitle: 'Wolne miejsca dla Zespołów Firmowych 2027',
+                bcEmptyDesc: 'Zgłoś 2–4 pracowników na e-bike lub trenażerze ROUVY. Logo firmy w rankingu i faktura dla działu HR/marketingu.',
+                bcThCompany: 'Miejsce / Firma',
+                bcThIndustry: 'Branża i Zawodnicy',
+                bcThBreakdown: 'Tours + ROUVY',
+                bcThTotal: 'Suma pkt',
+                bcModalTitle: 'Zgłoszenie zespołu firmowego (2–4 osoby)',
+                bcModalSub: 'Punkty z Tours i ROUVY sumują się. Logo firmy w rankingu, promocja marki i faktura na firmę.',
+                bcBtnSend: 'Wyślij zgłoszenie e-mailem',
+                bcBtnCopy: 'Kopiuj treść zgłoszenia',
+                bcToastCopied: 'Treść zgłoszenia do Pucharu Firm 2027 skopiowana!',
+                bcToastNeedFields: 'Wpisz przynajmniej nazwę firmy oraz kontakt.',
+                diplomaToast: 'Dyplom HD FINISHER 2027 (1080×1920) został pobrany!'
+            },
+            de: {
+                msEyebrow: 'GANZJÄHRIGE TECH-TOOLS 2027 • PRO RACING LAB',
+                msTitle: 'Motoren-Duell 2027 & Reifendruck- / SAG-Rechner',
+                msSub: 'Vergleiche die Top-Antriebe 1 vs. 1 und berechne in 15 Sekunden den optimalen Reifendruck & Fahrwerks-SAG für deinen Marathon.',
+                tabMotors: 'Motoren-Duell 2027 (1 vs. 1)',
+                tabSetup: 'Reifendruck & SAG Rechner',
+                motorA: 'Motor A',
+                motorB: 'Motor B',
+                specMetric: 'Merkmal',
+                mTorque: 'Drehmoment (max)',
+                mPower: 'Spitzenleistung',
+                mWeight: 'Motorgewicht',
+                mRatio: 'Drehmoment / kg',
+                mOver25: 'Fahren über 25 km/h',
+                mEfficiency: 'Effizienz & Reichweite',
+                mAssist: 'Max. Unterstützung',
+                mCat: 'Antriebsklasse',
+                btnShowBikes: 'e-Bikes mit diesem Motor im Katalog →',
+                btnShareMotors: 'Motoren-Vergleich teilen',
+                btnAllMotorsToggle: 'Übersicht aller 10 Motoren 2027 anzeigen',
+                sRiderKg: 'Fahrergewicht inkl. Ausrüstung (kg)',
+                sBikeKg: 'e-Bike Gewicht (kg)',
+                sTireW: 'Reifenbreite',
+                sTubeless: 'Reifensystem',
+                sTubelessOpt1: 'Tubeless (Schlauchlos)',
+                sTubelessOpt2: 'Tubeless + Insert',
+                sTubelessOpt3: 'Klassischer Schlauch',
+                sTerrain: 'Untergrund & Wetter',
+                sTerDry: 'Trocken / schneller Schotter',
+                sTerMix: 'Mix / klassischer Marathon',
+                sTerWet: 'Nass / Wurzeln / Schlamm',
+                sTerRock: 'Felsig / Alpen / Enduro-Trails',
+                sStyle: 'Fahrstil',
+                sStyleRace: 'Race-Marathon (straff, schnell)',
+                sStyleTrail: 'Trail & Komfort (mehr Grip)',
+                sTravelF: 'Federweg Gabel (mm)',
+                sTravelR: 'Federweg Dämpfer (mm)',
+                resFrontTire: 'Vorderreifen',
+                resRearTire: 'Hinterreifen',
+                resForkSag: 'Gabel-SAG',
+                resShockSag: 'Dämpfer-SAG',
+                resTipTitle: 'Race-Empfehlung für dieses Setup:',
+                btnCopySetup: 'Setup in Notizen kopieren',
+                toastSetupCopied: 'Race-Setup (Reifendruck & SAG) kopiert!',
+                raEyebrow: 'ROUVY EINSTEIGER-AKADEMIE • WINTER-CHALLENGE 2027',
+                raTitle: 'Dein erstes ROUVY-Rennen in 3 Minuten',
+                raSub: 'Keine Angst vor den Profis! Starte in der Hobby/Open-Liga, beende mindestens {min} Etappen und hol dir das FINISHER 2027 Badge + IG Story Diplom.',
+                raSteps: [
+                    ['1. Smart-Trainer & App', 'Du brauchst nur einen Smart-Trainer (Wahoo, Tacx, Elite, Zwift Hub) und die ROUVY-App.'],
+                    ['2. Faire Kalibrierung', 'Kurzer Spindown vor dem Start und realistisches Gewicht garantieren faire Ergebnisse.'],
+                    ['3. 10 Min vor Start einloggen', 'In ROUVY „Central Europe e-MTB Tour 2027“ suchen, einrollen und bequem von zu Hause starten.'],
+                    ['4. FINISHER 2027 Badge', 'Auf der Website anmelden. Mind. {min} Etappen finishen (egal welcher Platz) = Badge + 9:16 Diplom!']
+                ],
+                raBtnTrial: 'Für ROUVY-Probefahrt anmelden',
+                raBtnDiploma: 'FINISHER 2027 Diplom laden (9:16)',
+                raFinisherHall: 'FINISHER 2027 Hall of Fame ({min}+ Etappen)',
+                raFinisherEmpty: 'Saison 2027 startet – gehöre zu den Ersten mit dem FINISHER 2027 Badge!',
+                finisherUnlocked: 'FINISHER 2027 BADGE FREIGESCHALTET!',
+                finisherProgress: 'Weg zum FINISHER 2027 Badge: {done} / {min} Etappen',
+                finisherStageUnit: 'Etappen',
+                bcTabLabel: 'Firmen-Cup',
+                bcEyebrow: 'BUSINESS E-MTB CUP 2027 • FIRMENTEAMS & HR',
+                bcTitle: 'Firmen-Cup 2027 (2–4 Kollegen pro Firma)',
+                bcSub: 'Punkte aus Sommer-Marathons (Tours) und Winter-ROUVY werden addiert. Perfektes Teambuilding mit Firmenlogo im Ranking & Rechnung an die Firma.',
+                bcBtnRegister: 'Firmenteam anmelden (auf Rechnung)',
+                bcBtnLeaderboard: 'Firmen-Cup Ranking ansehen →',
+                bcEmptyTitle: 'Freie Startplätze für Firmenteams 2027',
+                bcEmptyDesc: '2–4 Kollegen auf e-MTBs oder ROUVY anmelden. Firmenlogo im Ranking, Reichweite in 5 Ländern & Rechnung für HR/Marketing.',
+                bcThCompany: 'Rang / Firma',
+                bcThIndustry: 'Branche & Team',
+                bcThBreakdown: 'Tours + ROUVY',
+                bcThTotal: 'Gesamtpunkte',
+                bcModalTitle: 'Firmenteam-Anmeldung (2–4 Kollegen)',
+                bcModalSub: 'Tours & ROUVY Punkte zählen gemeinsam. Firmenlogo im Ranking und bequeme Firmenrechnung.',
+                bcBtnSend: 'Anfrage per E-Mail senden',
+                bcBtnCopy: 'Anmeldetext kopieren',
+                bcToastCopied: 'Anmeldetext für den Firmen-Cup 2027 kopiert!',
+                bcToastNeedFields: 'Bitte mindestens Firmenname und Kontakt angeben.',
+                diplomaToast: 'HD-Diplom FINISHER 2027 (1080×1920) heruntergeladen!'
+            },
+            en: {
+                msEyebrow: 'YEAR-ROUND TECH LAB 2027 • PRO RACING TOOLS',
+                msTitle: 'Motor Duel 2027 & Marathon Tire Pressure / SAG Calculator',
+                msSub: 'Compare top e-MTB drive units 1 vs. 1 and dial in your exact tire pressure & suspension SAG in 15 seconds.',
+                tabMotors: 'Motor Duel 2027 (1 vs. 1)',
+                tabSetup: 'Tire Pressure & SAG Setup',
+                motorA: 'Motor A',
+                motorB: 'Motor B',
+                specMetric: 'Metric',
+                mTorque: 'Max Torque',
+                mPower: 'Peak Power',
+                mWeight: 'Motor Weight',
+                mRatio: 'Torque / Weight',
+                mOver25: 'Pedaling Over 25 km/h',
+                mEfficiency: 'Marathon Efficiency',
+                mAssist: 'Max Support',
+                mCat: 'Drive Class',
+                btnShowBikes: 'Bikes with this motor in catalog →',
+                btnShareMotors: 'Share Motor Duel',
+                btnAllMotorsToggle: 'Show full table of all 10 motors (2027)',
+                sRiderKg: 'Rider Weight w/ Gear (kg)',
+                sBikeKg: 'e-Bike Weight (kg)',
+                sTireW: 'Tire Width',
+                sTubeless: 'Tire Setup',
+                sTubelessOpt1: 'Tubeless',
+                sTubelessOpt2: 'Tubeless + Tire Insert',
+                sTubelessOpt3: 'Inner Tube',
+                sTerrain: 'Course Surface & Weather',
+                sTerDry: 'Dry / Fast Gravel',
+                sTerMix: 'Mixed / Classic Marathon',
+                sTerWet: 'Wet / Roots / Mud',
+                sTerRock: 'Rocky / Alpine / Rough Descents',
+                sStyle: 'Riding Style',
+                sStyleRace: 'Race Marathon (Firmer, Faster)',
+                sStyleTrail: 'Trail & Comfort (Max Grip)',
+                sTravelF: 'Fork Travel (mm)',
+                sTravelR: 'Rear Shock Travel (mm)',
+                resFrontTire: 'Front Tire',
+                resRearTire: 'Rear Tire',
+                resForkSag: 'Fork SAG',
+                resShockSag: 'Rear Shock SAG',
+                resTipTitle: 'Race Recommendation for this Setup:',
+                btnCopySetup: 'Copy Setup to Notes',
+                toastSetupCopied: 'Race setup (tire pressure & SAG) copied!',
+                raEyebrow: 'ROUVY ROOKIE ACADEMY • WINTER FINISHER 2027',
+                raTitle: 'How to Ride Your First ROUVY Race in 3 Minutes',
+                raSub: 'No fear of the pros! Join our Open/Hobby league, finish at least {min} stages (any place) and earn the digital FINISHER 2027 badge + 9:16 IG Story diploma.',
+                raSteps: [
+                    ['1. Smart Trainer & App', 'All you need is a smart trainer (Wahoo, Tacx, Elite, Zwift Hub) and the ROUVY app.'],
+                    ['2. Fair Calibration', 'Run a quick spindown and set accurate rider weight for fair results across the field.'],
+                    ['3. Join 10 Min Early', 'Search “Central Europe e-MTB Tour 2027” in ROUVY, warm up and race from home.'],
+                    ['4. FINISHER 2027 Badge', 'Register on our portal. Finish {min}+ stages (any rank) to unlock your badge & 9:16 diploma!']
+                ],
+                raBtnTrial: 'Join a ROUVY Trial Ride',
+                raBtnDiploma: 'Download FINISHER 2027 Diploma (9:16)',
+                raFinisherHall: 'FINISHER 2027 Hall of Fame ({min}+ stages)',
+                raFinisherEmpty: '2027 season is launching – be among the first to unlock the FINISHER 2027 badge!',
+                finisherUnlocked: 'FINISHER 2027 BADGE UNLOCKED!',
+                finisherProgress: 'Road to FINISHER 2027 Badge: {done} / {min} stages',
+                finisherStageUnit: 'stages',
+                bcTabLabel: 'Business Cup',
+                bcEyebrow: 'BUSINESS E-MTB CUP 2027 • CORPORATE TEAMS & HR',
+                bcTitle: 'Business e-MTB Cup 2027 (2–4 Colleagues)',
+                bcSub: 'Combined points from summer Tours marathons and winter ROUVY stages. High-impact team building with your company logo in standings & direct corporate invoicing.',
+                bcBtnRegister: 'Register Corporate Team (Invoice)',
+                bcBtnLeaderboard: 'Open Business Cup Standings →',
+                bcEmptyTitle: 'Open Slots for 2027 Corporate Teams',
+                bcEmptyDesc: 'Enter 2–4 colleagues on e-bikes or ROUVY. Company logo in rankings, 5-country exposure and easy HR/marketing invoicing.',
+                bcThCompany: 'Rank / Company',
+                bcThIndustry: 'Industry & Colleagues',
+                bcThBreakdown: 'Tours + ROUVY',
+                bcThTotal: 'Total Pts',
+                bcModalTitle: 'Corporate Team Registration (2–4 Riders)',
+                bcModalSub: 'Combined Tours & ROUVY points, company logo in standings, and direct B2B invoice.',
+                bcBtnSend: 'Send Inquiry by Email',
+                bcBtnCopy: 'Copy Registration Text',
+                bcToastCopied: 'Business Cup 2027 inquiry copied to clipboard!',
+                bcToastNeedFields: 'Please enter at least your company name and contact.',
+                diplomaToast: 'HD FINISHER 2027 Diploma (1080×1920) downloaded!'
+            }
+        };
+
+        const MOTOR_DUEL_CATALOG_2027 = [
+            { id: 'dji_m2s', name: 'DJI Avinox M2S', brandMatch: 'DJI', cat: 'Full-Power Race', nm: 150, nmStd: 130, watts: 1500, kg: 2.52, assistPct: 1000, over25: 9.6, eff: 9.2 },
+            { id: 'dji_m1', name: 'DJI Avinox M1', brandMatch: 'DJI', cat: 'Full-Power Race', nm: 120, nmStd: 105, watts: 1000, kg: 2.52, assistPct: 800, over25: 9.5, eff: 9.3 },
+            { id: 'bosch_cx5', name: 'Bosch CX Gen 5 (BDU384Y)', brandMatch: 'Bosch', cat: 'Full-Power Race', nm: 100, nmStd: 85, watts: 750, kg: 2.80, assistPct: 400, over25: 9.2, eff: 9.5 },
+            { id: 'shimano_ep801', name: 'Shimano EP801 / RS Gen2', brandMatch: 'Shimano', cat: 'Full-Power / Light', nm: 85, nmStd: 85, watts: 600, kg: 2.70, assistPct: 400, over25: 9.4, eff: 9.1 },
+            { id: 'spec_31', name: 'Specialized S-Works 3.1', brandMatch: 'Specialized', cat: 'Full-Power Race', nm: 111, nmStd: 101, watts: 720, kg: 2.90, assistPct: 410, over25: 9.0, eff: 9.1 },
+            { id: 'brose_smag', name: 'Brose Drive S Mag / Peak', brandMatch: 'Brose', cat: 'Full-Power', nm: 95, nmStd: 90, watts: 600, kg: 2.90, assistPct: 410, over25: 8.7, eff: 8.8 },
+            { id: 'panasonic_gx', name: 'Panasonic GX Ultimate Pro', brandMatch: 'Panasonic', cat: 'Full-Power', nm: 95, nmStd: 95, watts: 600, kg: 2.95, assistPct: 300, over25: 8.5, eff: 8.7 },
+            { id: 'bosch_sx', name: 'Bosch Performance Line SX', brandMatch: 'Bosch', cat: 'Light e-MTB', nm: 60, nmStd: 55, watts: 600, kg: 2.00, assistPct: 340, over25: 9.7, eff: 9.6 },
+            { id: 'tq_hpr50', name: 'TQ-HPR50 / HPR60', brandMatch: 'TQ', cat: 'Light e-MTB', nm: 60, nmStd: 50, watts: 350, kg: 1.85, assistPct: 200, over25: 9.9, eff: 9.7 },
+            { id: 'fazua_60', name: 'Fazua Ride 60', brandMatch: 'Fazua', cat: 'Light e-MTB', nm: 60, nmStd: 60, watts: 450, kg: 1.96, assistPct: 300, over25: 9.6, eff: 9.4 }
+        ];
+
+        let growthUiState = {
+            motorSetupTab: 'motors', // 'motors' | 'setup'
+            motorA: 'dji_m2s',
+            motorB: 'bosch_cx5',
+            showAllMotorsTable: false,
+            setup: {
+                riderKg: 82,
+                bikeKg: 21,
+                tireWidth: 2.4,
+                tubeless: 'tubeless',
+                terrain: 'mix',
+                style: 'race',
+                travelF: 150,
+                travelR: 140
+            }
+        };
+
+        function getGrowthLangObj() {
+            const code = String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase().trim();
+            return GROWTH_I18N[code] || GROWTH_I18N.cs;
+        }
+
+        function getNormalizedGrowthModulesConfig() {
+            const base = (typeof defaultGrowthModulesConfig !== 'undefined') ? defaultGrowthModulesConfig : {
+                motorDuelAndSetupEnabled: true,
+                rouvyAcademyEnabled: true,
+                rouvyTrialRideUrl: '',
+                finisherMinStages: 3,
+                businessCupEnabled: true,
+                businessCupEmail: 'info@ceemtbtour.eu',
+                businessCupEntryFeeText: '9 900 Kč / 390 € / sezóna (2–4 jezdci na fakturu)',
+                businessTeams: []
+            };
+            const src = (typeof growthModulesConfig === 'object' && growthModulesConfig) ? growthModulesConfig : {};
+            return {
+                ...base,
+                ...src,
+                finisherMinStages: Math.max(1, Math.min(15, parseInt(src.finisherMinStages ?? base.finisherMinStages, 10) || 3)),
+                businessTeams: Array.isArray(src.businessTeams) ? src.businessTeams : []
+            };
+        }
+
+        // --- MODULE 2: MOTOR DUEL 2027 + TIRE PRESSURE & SAG CALCULATOR ---
+        function switchMotorSetupTab(tab) {
+            growthUiState.motorSetupTab = (tab === 'setup') ? 'setup' : 'motors';
+            renderMotorDuelAndSetupWidget();
+        }
+
+        function updateMotorDuelSelection() {
+            const a = document.getElementById('gm-motor-a-select')?.value;
+            const b = document.getElementById('gm-motor-b-select')?.value;
+            if (a) growthUiState.motorA = a;
+            if (b) growthUiState.motorB = b;
+            renderMotorDuelAndSetupWidget();
+        }
+
+        function toggleAllMotorsTable() {
+            growthUiState.showAllMotorsTable = !growthUiState.showAllMotorsTable;
+            renderMotorDuelAndSetupWidget();
+        }
+
+        function jumpToCatalogBikesByMotor(brandKeyword) {
+            const kw = String(brandKeyword || '').trim().toLowerCase();
+            if (!kw) return;
+            if (typeof navigateToEmtbOverview === 'function') navigateToEmtbOverview({ skipScroll: true });
+            const motorSel = document.getElementById('emtb-motor-filter');
+            if (motorSel) {
+                const matchOpt = Array.from(motorSel.options).find(o => String(o.value || '').toLowerCase().includes(kw) || String(o.textContent || '').toLowerCase().includes(kw));
+                if (matchOpt) {
+                    motorSel.value = matchOpt.value;
+                    if (typeof renderPublicEmtbOverview === 'function') renderPublicEmtbOverview();
+                } else {
+                    const searchInput = document.getElementById('emtb-search-input');
+                    if (searchInput) {
+                        searchInput.value = brandKeyword;
+                        if (typeof renderPublicEmtbOverview === 'function') renderPublicEmtbOverview();
+                    }
+                }
+            }
+            const grid = document.getElementById('emtb-cards-grid');
+            if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function computeMarathonTireAndSag(s) {
+            const totalKg = Math.max(60, Math.min(160, (Number(s.riderKg) || 82) + (Number(s.bikeKg) || 21)));
+            // Base pressure model for 2.4" tubeless e-MTB at 103 kg system weight (~1.55 F / 1.75 R bar)
+            const weightFactor = (totalKg - 103) * 0.011;
+            const widthAdj = (2.4 - (Number(s.tireWidth) || 2.4)) * 0.65;
+            const sysAdj = s.tubeless === 'insert' ? -0.14 : (s.tubeless === 'tube' ? 0.28 : 0);
+            const terAdj = s.terrain === 'dry' ? 0.08 : (s.terrain === 'wet' ? -0.12 : (s.terrain === 'rock' ? 0.06 : 0));
+            const styleAdj = s.style === 'race' ? 0.08 : -0.06;
+
+            let frontBar = 1.52 + weightFactor + widthAdj + sysAdj + terAdj + styleAdj;
+            let rearBar = 1.74 + weightFactor * 1.15 + widthAdj + sysAdj + terAdj + styleAdj;
+            frontBar = Math.max(1.05, Math.min(2.70, Math.round(frontBar * 20) / 20));
+            rearBar = Math.max(1.20, Math.min(2.95, Math.round(rearBar * 20) / 20));
+
+            const frontPsi = Math.round(frontBar * 14.5038);
+            const rearPsi = Math.round(rearBar * 14.5038);
+
+            const baseForkSagPct = s.style === 'race' ? 20 : 23;
+            const baseShockSagPct = s.style === 'race' ? 25 : 29;
+            const rockBump = s.terrain === 'rock' ? 2 : (s.terrain === 'dry' ? -1 : 0);
+            const forkSagPct = Math.max(17, Math.min(27, baseForkSagPct + rockBump));
+            const shockSagPct = Math.max(22, Math.min(33, baseShockSagPct + rockBump));
+
+            const travelF = Math.max(100, Math.min(180, Number(s.travelF) || 150));
+            const travelR = Math.max(90, Math.min(170, Number(s.travelR) || 140));
+            const forkSagMm = Math.round(travelF * (forkSagPct / 100));
+            const shockSagMm = Math.round(travelR * (shockSagPct / 100));
+
+            return { frontBar, rearBar, frontPsi, rearPsi, forkSagPct, shockSagPct, forkSagMm, shockSagMm, travelF, travelR };
+        }
+
+        function updateMarathonSetupFromInputs() {
+            const getNum = (id, fb) => { const v = Number(document.getElementById(id)?.value); return isNaN(v) ? fb : v; };
+            const getStr = (id, fb) => String(document.getElementById(id)?.value || fb);
+            growthUiState.setup = {
+                riderKg: getNum('gm-setup-rider-kg', 82),
+                bikeKg: getNum('gm-setup-bike-kg', 21),
+                tireWidth: getNum('gm-setup-tire-w', 2.4),
+                tubeless: getStr('gm-setup-tubeless', 'tubeless'),
+                terrain: getStr('gm-setup-terrain', 'mix'),
+                style: getStr('gm-setup-style', 'race'),
+                travelF: getNum('gm-setup-travel-f', 150),
+                travelR: getNum('gm-setup-travel-r', 140)
+            };
+            const r = computeMarathonTireAndSag(growthUiState.setup);
+            const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            setTxt('gm-setup-rider-kg-val', `${growthUiState.setup.riderKg} kg`);
+            setTxt('gm-setup-bike-kg-val', `${growthUiState.setup.bikeKg} kg`);
+            setTxt('gm-res-front-bar', `${r.frontBar.toFixed(2)} bar`);
+            setTxt('gm-res-front-psi', `${r.frontPsi} PSI`);
+            setTxt('gm-res-rear-bar', `${r.rearBar.toFixed(2)} bar`);
+            setTxt('gm-res-rear-psi', `${r.rearPsi} PSI`);
+            setTxt('gm-res-fork-sag', `${r.forkSagPct} %`);
+            setTxt('gm-res-fork-mm', `${r.forkSagMm} mm / ${r.travelF} mm`);
+            setTxt('gm-res-shock-sag', `${r.shockSagPct} %`);
+            setTxt('gm-res-shock-mm', `${r.shockSagMm} mm / ${r.travelR} mm`);
+        }
+
+        function copyMarathonSetupText() {
+            const L = getGrowthLangObj();
+            const s = growthUiState.setup;
+            const r = computeMarathonTireAndSag(s);
+            const txt = `⚡ Central Europe e-MTB Tour 2027 – Marathon Setup (${s.riderKg} kg + ${s.bikeKg} kg e-bike, ${s.tireWidth}")\n` +
+                `• ${L.resFrontTire}: ${r.frontBar.toFixed(2)} bar (${r.frontPsi} PSI)\n` +
+                `• ${L.resRearTire}: ${r.rearBar.toFixed(2)} bar (${r.rearPsi} PSI)\n` +
+                `• ${L.resForkSag}: ${r.forkSagPct}% (${r.forkSagMm} mm)\n` +
+                `• ${L.resShockSag}: ${r.shockSagPct}% (${r.shockSagMm} mm)\n` +
+                `👉 https://ceemtbtour.eu/#/emtb/setup`;
+            if (typeof copyTextToClipboard === 'function') copyTextToClipboard(txt, L.toastSetupCopied);
+        }
+
+        function renderMotorDuelAndSetupWidget() {
+            const host = document.getElementById('emtb-motors-setup-host');
+            if (!host) return;
+            const cfg = getNormalizedGrowthModulesConfig();
+            if (!cfg.motorDuelAndSetupEnabled) {
+                host.innerHTML = '';
+                return;
+            }
+            const L = getGrowthLangObj();
+            const isSetup = growthUiState.motorSetupTab === 'setup';
+            const mA = MOTOR_DUEL_CATALOG_2027.find(m => m.id === growthUiState.motorA) || MOTOR_DUEL_CATALOG_2027[0];
+            const mB = MOTOR_DUEL_CATALOG_2027.find(m => m.id === growthUiState.motorB) || MOTOR_DUEL_CATALOG_2027[2];
+            const ratioA = (mA.nm / mA.kg).toFixed(1);
+            const ratioB = (mB.nm / mB.kg).toFixed(1);
+
+            const cmpRow = (label, vA, vB, numA, numB, lowerWins = false) => {
+                const winA = lowerWins ? numA < numB : numA > numB;
+                const winB = lowerWins ? numB < numA : numB > numA;
+                return `
+                    <tr class="hover:bg-white/[0.02]">
+                        <td class="px-3.5 py-2.5 text-xs font-semibold text-[#94A3B8]">${escapeHtml(label)}</td>
+                        <td class="px-3.5 py-2.5 text-xs sm:text-sm font-black tabular-nums ${winA ? 'text-[#22C55E]' : 'text-white'}">${escapeHtml(vA)}${winA ? ' <i class="fa-solid fa-check text-[10px] ml-1"></i>' : ''}</td>
+                        <td class="px-3.5 py-2.5 text-xs sm:text-sm font-black tabular-nums ${winB ? 'text-[#22C55E]' : 'text-white'}">${escapeHtml(vB)}${winB ? ' <i class="fa-solid fa-check text-[10px] ml-1"></i>' : ''}</td>
+                    </tr>`;
+            };
+
+            const s = growthUiState.setup;
+            const res = computeMarathonTireAndSag(s);
+
+            host.innerHTML = `
+                <section class="pro-panel border-t-2 border-t-[#38BDF8] p-4 sm:p-6 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+                        <div class="space-y-1">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/30 px-2.5 py-0.5 rounded-full">
+                                <i class="fa-solid fa-microchip"></i> ${escapeHtml(L.msEyebrow)}
+                            </span>
+                            <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(L.msTitle)}</h3>
+                            <p class="text-xs text-[#94A3B8]">${escapeHtml(L.msSub)}</p>
+                        </div>
+                        <div class="inline-flex bg-[#090C10] border border-white/10 p-1 rounded-xl shrink-0 self-start">
+                            <button type="button" id="gm-tab-motors-btn" onclick="switchMotorSetupTab('motors')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap ${!isSetup ? 'bg-[#FACC15] text-[#090C10]' : 'text-[#94A3B8] hover:text-white'}">
+                                <i class="fa-solid fa-bolt"></i> ${escapeHtml(L.tabMotors)}
+                            </button>
+                            <button type="button" id="gm-tab-setup-btn" onclick="switchMotorSetupTab('setup')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap ${isSetup ? 'bg-[#38BDF8] text-[#090C10]' : 'text-[#94A3B8] hover:text-white'}">
+                                <i class="fa-solid fa-gauge-high"></i> ${escapeHtml(L.tabSetup)}
+                            </button>
+                        </div>
+                    </div>
+
+                    ${!isSetup ? `
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="bg-[#090C10] border border-[#FACC15]/30 rounded-xl p-3 space-y-2">
+                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-[#FACC15]">${escapeHtml(L.motorA)}</label>
+                                <select id="gm-motor-a-select" onchange="updateMotorDuelSelection()" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-black">
+                                    ${MOTOR_DUEL_CATALOG_2027.map(m => `<option value="${m.id}" ${m.id === mA.id ? 'selected' : ''}>${escapeHtml(m.name)} (${m.nm} Nm • ${m.kg} kg)</option>`).join('')}
+                                </select>
+                                <button type="button" onclick="jumpToCatalogBikesByMotor('${escapeHtml(mA.brandMatch)}')" class="w-full py-1.5 px-3 rounded-lg bg-[#FACC15]/10 hover:bg-[#FACC15]/20 text-[#FACC15] border border-[#FACC15]/30 text-[11px] font-extrabold transition">
+                                    ${escapeHtml(L.btnShowBikes)} (${escapeHtml(mA.brandMatch)})
+                                </button>
+                            </div>
+                            <div class="bg-[#090C10] border border-[#38BDF8]/30 rounded-xl p-3 space-y-2">
+                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8]">${escapeHtml(L.motorB)}</label>
+                                <select id="gm-motor-b-select" onchange="updateMotorDuelSelection()" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-black">
+                                    ${MOTOR_DUEL_CATALOG_2027.map(m => `<option value="${m.id}" ${m.id === mB.id ? 'selected' : ''}>${escapeHtml(m.name)} (${m.nm} Nm • ${m.kg} kg)</option>`).join('')}
+                                </select>
+                                <button type="button" onclick="jumpToCatalogBikesByMotor('${escapeHtml(mB.brandMatch)}')" class="w-full py-1.5 px-3 rounded-lg bg-[#38BDF8]/10 hover:bg-[#38BDF8]/20 text-[#38BDF8] border border-[#38BDF8]/30 text-[11px] font-extrabold transition">
+                                    ${escapeHtml(L.btnShowBikes)} (${escapeHtml(mB.brandMatch)})
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#090C10]">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#0D1118] text-[11px] uppercase font-extrabold tracking-wider text-[#64748B] border-b border-white/[0.08]">
+                                        <th class="px-3.5 py-2.5">${escapeHtml(L.specMetric)}</th>
+                                        <th class="px-3.5 py-2.5 text-[#FACC15]">${escapeHtml(mA.name)}</th>
+                                        <th class="px-3.5 py-2.5 text-[#38BDF8]">${escapeHtml(mB.name)}</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-white/[0.06]">
+                                    ${cmpRow(L.mTorque, `${mA.nm} Nm`, `${mB.nm} Nm`, mA.nm, mB.nm)}
+                                    ${cmpRow(L.mPower, `${mA.watts} W`, `${mB.watts} W`, mA.watts, mB.watts)}
+                                    ${cmpRow(L.mWeight, `${mA.kg.toFixed(2)} kg`, `${mB.kg.toFixed(2)} kg`, mA.kg, mB.kg, true)}
+                                    ${cmpRow(L.mRatio, `${ratioA} Nm/kg`, `${ratioB} Nm/kg`, Number(ratioA), Number(ratioB))}
+                                    ${cmpRow(L.mOver25, `${mA.over25.toFixed(1)} / 10`, `${mB.over25.toFixed(1)} / 10`, mA.over25, mB.over25)}
+                                    ${cmpRow(L.mEfficiency, `${mA.eff.toFixed(1)} / 10`, `${mB.eff.toFixed(1)} / 10`, mA.eff, mB.eff)}
+                                    ${cmpRow(L.mAssist, `${mA.assistPct} %`, `${mB.assistPct} %`, mA.assistPct, mB.assistPct)}
+                                    <tr><td class="px-3.5 py-2.5 text-xs font-semibold text-[#94A3B8]">${escapeHtml(L.mCat)}</td><td class="px-3.5 py-2.5 text-xs font-bold text-slate-200">${escapeHtml(mA.cat)}</td><td class="px-3.5 py-2.5 text-xs font-bold text-slate-200">${escapeHtml(mB.cat)}</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="toggleAllMotorsTable()" class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-slate-200 border border-white/10 text-xs font-bold transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid ${growthUiState.showAllMotorsTable ? 'fa-chevron-up' : 'fa-table-list'} text-[#FACC15]"></i> ${escapeHtml(L.btnAllMotorsToggle)}
+                            </button>
+                            <button type="button" onclick="sharePortalUrl('#/emtb/motors', '${escapeHtml(mA.name)} vs. ${escapeHtml(mB.name)}')" class="px-3 py-1.5 rounded-lg bg-[#38BDF8]/10 hover:bg-[#38BDF8]/20 text-[#38BDF8] border border-[#38BDF8]/30 text-xs font-bold transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-share-nodes"></i> ${escapeHtml(L.btnShareMotors)}
+                            </button>
+                        </div>
+
+                        ${growthUiState.showAllMotorsTable ? `
+                        <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#090C10]">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-[#0D1118] text-[10px] uppercase font-extrabold tracking-wider text-[#64748B] border-b border-white/[0.08]">
+                                        <th class="px-3 py-2">Motor</th><th class="px-3 py-2">Nm</th><th class="px-3 py-2">W</th><th class="px-3 py-2">kg</th><th class="px-3 py-2">&gt;25 km/h</th><th class="px-3 py-2">Katalog</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-white/[0.06]">
+                                    ${MOTOR_DUEL_CATALOG_2027.map(m => `
+                                        <tr class="hover:bg-white/[0.03]">
+                                            <td class="px-3 py-2 font-bold text-white whitespace-nowrap">${escapeHtml(m.name)}</td>
+                                            <td class="px-3 py-2 font-black text-[#FACC15] tabular-nums">${m.nm} Nm</td>
+                                            <td class="px-3 py-2 text-slate-300 tabular-nums">${m.watts} W</td>
+                                            <td class="px-3 py-2 text-slate-300 tabular-nums">${m.kg.toFixed(2)} kg</td>
+                                            <td class="px-3 py-2 text-emerald-400 font-bold tabular-nums">${m.over25.toFixed(1)}/10</td>
+                                            <td class="px-3 py-2"><button type="button" onclick="jumpToCatalogBikesByMotor('${escapeHtml(m.brandMatch)}')" class="text-[#38BDF8] hover:underline font-bold whitespace-nowrap">${escapeHtml(m.brandMatch)} →</button></td>
+                                        </tr>`).join('')}
+                                </tbody>
+                            </table>
+                        </div>` : ''}
+                    </div>
+                    ` : `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#090C10]/70 border border-white/[0.08] rounded-xl p-4">
+                            <div>
+                                <div class="flex justify-between text-[11px] font-bold text-[#94A3B8] mb-1"><span>${escapeHtml(L.sRiderKg)}</span><span id="gm-setup-rider-kg-val" class="text-[#FACC15] font-black">${s.riderKg} kg</span></div>
+                                <input type="range" id="gm-setup-rider-kg" min="50" max="125" value="${s.riderKg}" oninput="updateMarathonSetupFromInputs()" class="w-full accent-[#FACC15]">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] font-bold text-[#94A3B8] mb-1"><span>${escapeHtml(L.sBikeKg)}</span><span id="gm-setup-bike-kg-val" class="text-[#38BDF8] font-black">${s.bikeKg} kg</span></div>
+                                <input type="range" id="gm-setup-bike-kg" min="16" max="26" step="0.5" value="${s.bikeKg}" oninput="updateMarathonSetupFromInputs()" class="w-full accent-[#38BDF8]">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1">${escapeHtml(L.sTireW)}</label>
+                                <select id="gm-setup-tire-w" onchange="updateMarathonSetupFromInputs()" class="pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
+                                    ${[2.25, 2.35, 2.4, 2.5, 2.6].map(w => `<option value="${w}" ${Number(s.tireWidth) === w ? 'selected' : ''}>29" × ${w.toFixed(2)}"</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1">${escapeHtml(L.sTubeless)}</label>
+                                <select id="gm-setup-tubeless" onchange="updateMarathonSetupFromInputs()" class="pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
+                                    <option value="tubeless" ${s.tubeless === 'tubeless' ? 'selected' : ''}>${escapeHtml(L.sTubelessOpt1)}</option>
+                                    <option value="insert" ${s.tubeless === 'insert' ? 'selected' : ''}>${escapeHtml(L.sTubelessOpt2)}</option>
+                                    <option value="tube" ${s.tubeless === 'tube' ? 'selected' : ''}>${escapeHtml(L.sTubelessOpt3)}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1">${escapeHtml(L.sTerrain)}</label>
+                                <select id="gm-setup-terrain" onchange="updateMarathonSetupFromInputs()" class="pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
+                                    <option value="dry" ${s.terrain === 'dry' ? 'selected' : ''}>${escapeHtml(L.sTerDry)}</option>
+                                    <option value="mix" ${s.terrain === 'mix' ? 'selected' : ''}>${escapeHtml(L.sTerMix)}</option>
+                                    <option value="wet" ${s.terrain === 'wet' ? 'selected' : ''}>${escapeHtml(L.sTerWet)}</option>
+                                    <option value="rock" ${s.terrain === 'rock' ? 'selected' : ''}>${escapeHtml(L.sTerRock)}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1">${escapeHtml(L.sStyle)}</label>
+                                <select id="gm-setup-style" onchange="updateMarathonSetupFromInputs()" class="pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
+                                    <option value="race" ${s.style === 'race' ? 'selected' : ''}>${escapeHtml(L.sStyleRace)}</option>
+                                    <option value="trail" ${s.style === 'trail' ? 'selected' : ''}>${escapeHtml(L.sStyleTrail)}</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1">${escapeHtml(L.sTravelF)}</label>
+                                <select id="gm-setup-travel-f" onchange="updateMarathonSetupFromInputs()" class="pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
+                                    ${[120, 130, 140, 150, 160, 170].map(mm => `<option value="${mm}" ${Number(s.travelF) === mm ? 'selected' : ''}>${mm} mm</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1">${escapeHtml(L.sTravelR)}</label>
+                                <select id="gm-setup-travel-r" onchange="updateMarathonSetupFromInputs()" class="pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
+                                    ${[100, 120, 130, 140, 150, 160].map(mm => `<option value="${mm}" ${Number(s.travelR) === mm ? 'selected' : ''}>${mm} mm</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 space-y-3">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div class="rounded-xl bg-[#090C10] border border-[#FACC15]/35 p-3.5 text-center">
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.resFrontTire)}</div>
+                                    <div id="gm-res-front-bar" class="font-racing text-3xl font-black text-[#FACC15] tabular-nums mt-1">${res.frontBar.toFixed(2)} bar</div>
+                                    <div id="gm-res-front-psi" class="text-[11px] font-bold text-slate-400 tabular-nums">${res.frontPsi} PSI</div>
+                                </div>
+                                <div class="rounded-xl bg-[#090C10] border border-[#FACC15]/35 p-3.5 text-center">
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.resRearTire)}</div>
+                                    <div id="gm-res-rear-bar" class="font-racing text-3xl font-black text-[#FACC15] tabular-nums mt-1">${res.rearBar.toFixed(2)} bar</div>
+                                    <div id="gm-res-rear-psi" class="text-[11px] font-bold text-slate-400 tabular-nums">${res.rearPsi} PSI</div>
+                                </div>
+                                <div class="rounded-xl bg-[#090C10] border border-[#38BDF8]/35 p-3.5 text-center">
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.resForkSag)}</div>
+                                    <div id="gm-res-fork-sag" class="font-racing text-3xl font-black text-[#38BDF8] tabular-nums mt-1">${res.forkSagPct} %</div>
+                                    <div id="gm-res-fork-mm" class="text-[11px] font-bold text-slate-400 tabular-nums">${res.forkSagMm} mm / ${res.travelF} mm</div>
+                                </div>
+                                <div class="rounded-xl bg-[#090C10] border border-[#38BDF8]/35 p-3.5 text-center">
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.resShockSag)}</div>
+                                    <div id="gm-res-shock-sag" class="font-racing text-3xl font-black text-[#38BDF8] tabular-nums mt-1">${res.shockSagPct} %</div>
+                                    <div id="gm-res-shock-mm" class="text-[11px] font-bold text-slate-400 tabular-nums">${res.shockSagMm} mm / ${res.travelR} mm</div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyMarathonSetupText()" class="w-full py-2.5 px-4 rounded-xl bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shadow">
+                                <i class="fa-regular fa-copy"></i> ${escapeHtml(L.btnCopySetup)}
+                            </button>
+                        </div>
+                    </div>`}
+                </section>
+            `;
+        }
+
+        // --- MODULE 4: ROUVY ROOKIE ACADEMY & FINISHER 2027 BADGE + 9:16 DIPLOMA ---
+        function getRiderCompletedStagesCount(riderId) {
+            if (!riderId) return 0;
+            if (typeof collectRiderDetailedStats === 'function') {
+                const st = collectRiderDetailedStats(riderId);
+                if (st) return Number(st.racesCount || 0);
+            }
+            return 0;
+        }
+
+        function buildRiderFinisherBadgeHtml(riderId) {
+            const cfg = getNormalizedGrowthModulesConfig();
+            if (!cfg.rouvyAcademyEnabled) return '';
+            const count = getRiderCompletedStagesCount(riderId);
+            if (count < cfg.finisherMinStages) return '';
+            return `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500/20 to-sky-500/20 border border-amber-400/45 text-amber-300 text-[10px] font-black uppercase tracking-wider mt-1">
+                    <i class="fa-solid fa-award text-amber-400"></i>
+                    <span>FINISHER 2027 • ${count}×</span>
+                </div>`;
+        }
+
+        function buildRiderFinisherDetailBoxHtml(st) {
+            const cfg = getNormalizedGrowthModulesConfig();
+            if (!cfg.rouvyAcademyEnabled || !st || !st.rider) return '';
+            const L = getGrowthLangObj();
+            const minReq = cfg.finisherMinStages;
+            const done = Number(st.racesCount || 0);
+            const pct = Math.min(100, Math.round((done / minReq) * 100));
+            const unlocked = done >= minReq;
+            return `
+                <div class="rounded-xl p-3.5 border ${unlocked ? 'bg-gradient-to-r from-[#FACC15]/15 via-[#12161F] to-[#38BDF8]/15 border-[#FACC15]/45' : 'bg-[#090C10]/70 border-white/[0.08]'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1.5 flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider ${unlocked ? 'bg-[#FACC15] text-[#090C10]' : 'bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/35'}">
+                                <i class="fa-solid fa-award"></i> ${escapeHtml(unlocked ? L.finisherUnlocked : 'FINISHER 2027 CHALLENGE')}
+                            </span>
+                            <span class="text-xs font-bold text-slate-200">${escapeHtml(L.finisherProgress.replace('{done}', String(done)).replace('{min}', String(minReq)))}</span>
+                        </div>
+                        <div class="h-2 bg-[#090C10] rounded-full overflow-hidden border border-white/10">
+                            <div class="h-full rounded-full ${unlocked ? 'bg-gradient-to-r from-[#FACC15] to-[#22C55E]' : 'bg-gradient-to-r from-[#38BDF8] to-[#FACC15]'}" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="downloadFinisherDiplomaPng('${escapeHtml(st.rider.id)}')" class="px-3.5 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-black text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 shadow">
+                        <i class="fa-solid fa-certificate"></i> ${escapeHtml(L.raBtnDiploma)}
+                    </button>
+                </div>`;
+        }
+
+        function triggerRouvyTrialSignup() {
+            const cfg = getNormalizedGrowthModulesConfig();
+            const safeUrl = (typeof normalizeRaceWebsiteUrl === 'function') ? normalizeRaceWebsiteUrl(cfg.rouvyTrialRideUrl) : '';
+            if (safeUrl) {
+                window.open(safeUrl, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            if (typeof switchMainTab === 'function') switchMainTab('registration');
+            setTimeout(() => {
+                const virtRadio = document.querySelector('#view-registration input[value="virtual"], #reg-type-virtual');
+                if (virtRadio) virtRadio.click();
+                const regEl = document.getElementById('view-registration');
+                if (regEl) regEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+
+        function downloadFinisherDiplomaPng(riderId) {
+            const L = getGrowthLangObj();
+            const cfg = getNormalizedGrowthModulesConfig();
+            const r = (Array.isArray(riders) ? riders : []).find(x => x.id === riderId) || null;
+            const st = (r && typeof collectRiderDetailedStats === 'function') ? collectRiderDetailedStats(r.id) : null;
+            const riderName = (r && r.name) ? r.name : 'CENTRAL EUROPE RIDER';
+            const teamName = (r && r.team) ? r.team : 'ROUVY & TOURS OPEN LEAGUE';
+            const stagesDone = Math.max(cfg.finisherMinStages, Number((st && st.racesCount) || cfg.finisherMinStages));
+            const totalPts = Number((st && (st.toursPts + st.virtualPts)) || 0);
+
+            const canvas = document.createElement('canvas');
+            const W = 1080, H = 1920;
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const drawR = (x, y, w, h, rad, fill, stroke, lw = 2) => {
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, rad);
+                if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+            };
+
+            // Deep luxury carbon + gold/cyan dual glow
+            const bg = ctx.createLinearGradient(0, 0, W, H);
+            bg.addColorStop(0, '#0B1120');
+            bg.addColorStop(0.5, '#090C10');
+            bg.addColorStop(1, '#0F172A');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            const g1 = ctx.createRadialGradient(W * 0.5, H * 0.25, 40, W * 0.5, H * 0.25, 620);
+            g1.addColorStop(0, 'rgba(250,204,21,0.22)');
+            g1.addColorStop(1, 'rgba(9,12,16,0)');
+            ctx.fillStyle = g1;
+            ctx.fillRect(0, 0, W, H);
+
+            const g2 = ctx.createRadialGradient(W * 0.5, H * 0.78, 30, W * 0.5, H * 0.78, 560);
+            g2.addColorStop(0, 'rgba(56,189,248,0.18)');
+            g2.addColorStop(1, 'rgba(9,12,16,0)');
+            ctx.fillStyle = g2;
+            ctx.fillRect(0, 0, W, H);
+
+            // Ceremonial Double Frame
+            drawR(44, 44, W - 88, H - 88, 36, null, '#FACC15', 4);
+            drawR(64, 64, W - 128, H - 128, 28, null, 'rgba(56,189,248,0.35)', 2);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FACC15';
+            ctx.font = '900 32px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText('⚡ CENTRAL EUROPE E-MTB TOUR 2027 • ROUVY VIRTUAL', W / 2, 165);
+
+            // Medal Emblem
+            ctx.beginPath();
+            ctx.arc(W / 2, 390, 138, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(250,204,21,0.12)';
+            ctx.fill();
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = '#FACC15';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(W / 2, 390, 114, 0, Math.PI * 2);
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#38BDF8';
+            ctx.stroke();
+
+            ctx.fillStyle = '#FACC15';
+            ctx.font = '900 72px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText('2027', W / 2, 390);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 30px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText('OFFICIAL FINISHER', W / 2, 438);
+
+            ctx.fillStyle = '#38BDF8';
+            ctx.font = '900 34px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText('OFFICIAL SERIES CERTIFICATE', W / 2, 620);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 92px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText('FINISHER 2027', W / 2, 720);
+
+            // Rider Name Box
+            drawR(110, 790, W - 220, 270, 28, '#12161F', 'rgba(250,204,21,0.45)', 3);
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '800 24px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText('AWARDED TO', W / 2, 850);
+
+            let nSize = 76;
+            ctx.font = `900 ${nSize}px "Barlow Condensed", Inter, sans-serif`;
+            while (ctx.measureText(riderName.toUpperCase()).width > W - 280 && nSize > 38) {
+                nSize -= 4;
+                ctx.font = `900 ${nSize}px "Barlow Condensed", Inter, sans-serif`;
+            }
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(riderName.toUpperCase(), W / 2, 945);
+
+            ctx.fillStyle = '#FACC15';
+            ctx.font = '800 30px Inter, sans-serif';
+            ctx.fillText(teamName.slice(0, 44), W / 2, 1012);
+
+            // Stats Row
+            drawR(110, 1110, (W - 250) / 2, 190, 24, '#12161F', 'rgba(56,189,248,0.35)', 2);
+            drawR(110 + (W - 250) / 2 + 30, 1110, (W - 250) / 2, 190, 24, '#12161F', 'rgba(250,204,21,0.35)', 2);
+
+            const leftCx = 110 + (W - 250) / 4;
+            const rightCx = 110 + (W - 250) * 0.75 + 30;
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '800 24px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText('COMPLETED STAGES', leftCx, 1168);
+            ctx.fillStyle = '#38BDF8';
+            ctx.font = '900 84px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText(`${stagesDone}×`, leftCx, 1260);
+
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '800 24px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText('SEASON POINTS', rightCx, 1168);
+            ctx.fillStyle = '#FACC15';
+            ctx.font = '900 84px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText(`${totalPts > 0 ? totalPts : 'OPEN'}`, rightCx, 1260);
+
+            // Official Partner Strip if enabled
+            if (typeof detectViralPartnerInfo === 'function') {
+                const partner = detectViralPartnerInfo();
+                if (partner && partner.name) {
+                    drawR(110, 1380, W - 220, 110, 20, 'rgba(250,204,21,0.08)', 'rgba(250,204,21,0.35)', 2);
+                    ctx.fillStyle = '#94A3B8';
+                    ctx.font = '800 22px "Barlow Condensed", Inter, sans-serif';
+                    ctx.fillText('OFFICIAL SERIES PARTNER', W / 2, 1425);
+                    ctx.fillStyle = '#FACC15';
+                    ctx.font = '900 38px "Barlow Condensed", Inter, sans-serif';
+                    ctx.fillText(partner.name.toUpperCase().slice(0, 34), W / 2, 1470);
+                }
+            }
+
+            // Footer CTA
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 62px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText('CEEMTBTOUR.EU', W / 2, 1715);
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '700 24px Inter, sans-serif';
+            ctx.fillText('#CEEMTB2027 • #FINISHER2027 • #ROUVY', W / 2, 1765);
+
+            try {
+                const a = document.createElement('a');
+                a.href = canvas.toDataURL('image/png');
+                const safeSlug = riderName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                a.download = `ceemtb-finisher-2027-${safeSlug || 'rider'}-9x16.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                if (typeof showProToast === 'function') showProToast(L.diplomaToast, 'success');
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function renderRouvyAcademySection() {
+            const host = document.getElementById('rouvy-academy-host');
+            if (!host) return;
+            const cfg = getNormalizedGrowthModulesConfig();
+            if (!cfg.rouvyAcademyEnabled) {
+                host.innerHTML = '';
+                return;
+            }
+            const L = getGrowthLangObj();
+            const minReq = cfg.finisherMinStages;
+
+            const finishers = (Array.isArray(riders) ? riders : [])
+                .map(r => ({ rider: r, stages: getRiderCompletedStagesCount(r.id) }))
+                .filter(x => x.stages >= minReq)
+                .sort((a, b) => b.stages - a.stages)
+                .slice(0, 12);
+
+            const stepIcons = ['fa-bicycle', 'fa-scale-balanced', 'fa-flag-checkered', 'fa-award'];
+
+            host.innerHTML = `
+                <section class="pro-panel border-t-2 border-t-[#38BDF8] p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+                        <div class="space-y-1">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/30 px-2.5 py-0.5 rounded-full">
+                                <i class="fa-solid fa-vr-cardboard"></i> ${escapeHtml(L.raEyebrow)}
+                            </span>
+                            <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(L.raTitle)}</h3>
+                            <p class="text-xs sm:text-sm text-[#94A3B8] max-w-3xl">${escapeHtml(L.raSub.replace('{min}', String(minReq)))}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="triggerRouvyTrialSignup()" class="px-4 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-play"></i> ${escapeHtml(L.raBtnTrial)}
+                            </button>
+                            <button type="button" onclick="downloadFinisherDiplomaPng('')" class="px-4 py-2.5 rounded-xl bg-[#FACC15]/15 hover:bg-[#FACC15]/25 text-[#FACC15] border border-[#FACC15]/40 font-extrabold text-xs uppercase tracking-wider transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-certificate"></i> ${escapeHtml(L.raBtnDiploma)}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        ${L.raSteps.map((st, idx) => `
+                            <div class="rounded-xl bg-[#090C10] border border-white/[0.08] hover:border-[#38BDF8]/40 p-4 space-y-2 transition">
+                                <div class="w-9 h-9 rounded-lg ${idx === 3 ? 'bg-[#FACC15]/15 text-[#FACC15] border-[#FACC15]/35' : 'bg-[#38BDF8]/15 text-[#38BDF8] border-[#38BDF8]/35'} border flex items-center justify-center">
+                                    <i class="fa-solid ${stepIcons[idx] || 'fa-bolt'} text-sm"></i>
+                                </div>
+                                <h4 class="font-racing text-lg font-black uppercase tracking-wide text-white">${escapeHtml(st[0])}</h4>
+                                <p class="text-xs text-[#94A3B8] leading-relaxed">${escapeHtml(st[1].replace('{min}', String(minReq)))}</p>
+                            </div>`).join('')}
+                    </div>
+
+                    <div class="rounded-xl bg-[#090C10]/80 border border-[#FACC15]/25 p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="text-xs font-black uppercase tracking-wider text-[#FACC15] flex items-center gap-1.5">
+                                <i class="fa-solid fa-award"></i> ${escapeHtml(L.raFinisherHall.replace('{min}', String(minReq)))}
+                            </div>
+                            <span class="text-[11px] font-bold text-[#94A3B8] tabular-nums">${finishers.length} FINISHER 2027</span>
+                        </div>
+                        ${finishers.length ? `
+                        <div class="flex flex-wrap gap-2">
+                            ${finishers.map(f => `
+                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(f.rider.id)}')" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#12161F] hover:bg-white/[0.06] border border-[#FACC15]/30 text-xs font-bold text-white transition">
+                                    ${getFlagIcon(f.rider.country)}
+                                    <span>${escapeHtml(f.rider.name)}</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-[#FACC15]/20 text-[#FACC15] text-[10px] font-black tabular-nums">${f.stages}×</span>
+                                </button>`).join('')}
+                        </div>` : `
+                        <p class="text-xs text-[#94A3B8]">${escapeHtml(L.raFinisherEmpty)}</p>`}
+                    </div>
+                </section>
+            `;
+        }
+
+        // --- MODULE 5: BUSINESS E-MTB CUP 2027 (CORPORATE TEAMS LEADERBOARD + B2B MODAL + ADMIN) ---
+        function computeBusinessCupStandings() {
+            const cfg = getNormalizedGrowthModulesConfig();
+            const toursTotals = (typeof calculateRiderTotals === 'function') ? calculateRiderTotals() : {};
+            const virtRes = (typeof calculateVirtualRiderTotals === 'function') ? calculateVirtualRiderTotals() : { stats: {} };
+            const virtTotals = (virtRes && virtRes.stats) ? virtRes.stats : {};
+
+            return (cfg.businessTeams || [])
+                .filter(bt => bt && bt.active !== false && bt.companyName)
+                .map(bt => {
+                    const matchKey = String(bt.teamNameMatch || bt.companyName || '').trim().toLowerCase();
+                    const matchedRiders = (Array.isArray(riders) ? riders : []).filter(r => {
+                        const rt = String(r.team || '').trim().toLowerCase();
+                        return rt && matchKey && (rt === matchKey || rt.includes(matchKey));
+                    });
+                    const riderScores = matchedRiders.map(r => {
+                        const tPts = Number((toursTotals[r.id] || {}).totalYellow || 0);
+                        const vPts = Number((virtTotals[r.id] || {}).totalYellow || 0);
+                        return { name: r.name, toursPts: tPts, virtualPts: vPts, sum: tPts + vPts };
+                    }).sort((a, b) => b.sum - a.sum).slice(0, 4);
+
+                    const toursSum = riderScores.reduce((acc, x) => acc + x.toursPts, 0);
+                    const virtualSum = riderScores.reduce((acc, x) => acc + x.virtualPts, 0);
+                    const bonus = Number(bt.manualBonusPts || 0);
+                    const totalPts = toursSum + virtualSum + bonus;
+                    const displayRiders = riderScores.length
+                        ? riderScores.map(x => x.name).join(', ')
+                        : String(bt.ridersText || '');
+
+                    return {
+                        ...bt,
+                        toursSum,
+                        virtualSum,
+                        bonus,
+                        totalPts,
+                        riderCount: riderScores.length || (bt.ridersText ? String(bt.ridersText).split(',').filter(Boolean).length : 0),
+                        displayRiders
+                    };
+                })
+                .sort((a, b) => b.totalPts - a.totalPts || String(a.companyName).localeCompare(String(b.companyName), 'cs'));
+        }
+
+        function renderBusinessCupLeaderboardTable(headerRow, tbody, searchQuery, ptsUnit) {
+            if (!headerRow || !tbody) return;
+            const L = getGrowthLangObj();
+            const rows = computeBusinessCupStandings();
+            headerRow.innerHTML = `
+                <th class="px-4 py-3 sticky-col-left min-w-[210px]">${escapeHtml(L.bcThCompany)}</th>
+                <th class="px-4 py-3">${escapeHtml(L.bcThIndustry)}</th>
+                <th class="px-4 py-3 text-center">${escapeHtml(L.bcThBreakdown)}</th>
+                <th class="px-4 py-3 text-right">${escapeHtml(L.bcThTotal)}</th>
+            `;
+            tbody.innerHTML = '';
+            const filtered = rows.filter(r => !searchQuery || normalizeImportText(`${r.companyName} ${r.industry || ''} ${r.displayRiders || ''}`).includes(searchQuery));
+            if (filtered.length === 0) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td colspan="4" class="px-5 py-8 text-center">
+                        <div class="max-w-lg mx-auto space-y-2.5">
+                            <div class="text-sm font-black text-emerald-300 uppercase tracking-wider"><i class="fa-solid fa-building mr-1.5"></i>${escapeHtml(L.bcEmptyTitle)}</div>
+                            <p class="text-xs text-[#94A3B8]">${escapeHtml(L.bcEmptyDesc)}</p>
+                            <button type="button" onclick="openBusinessCupModal()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> ${escapeHtml(L.bcBtnRegister)}
+                            </button>
+                        </div>
+                    </td>`;
+                tbody.appendChild(tr);
+                return;
+            }
+            filtered.forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = `${getPodiumRowClass(idx)} hover:bg-white/[0.03] transition`;
+                const rankColor = getPodiumRankColor(idx, 'text-[#64748B]');
+                const safeWeb = typeof normalizeRaceWebsiteUrl === 'function' ? normalizeRaceWebsiteUrl(item.website) : '';
+                const safeLogo = typeof normalizeLogoUrl === 'function' ? normalizeLogoUrl(item.logoUrl) : '';
+                tr.innerHTML = `
+                    <td class="px-4 py-3.5 sticky-col-left">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-racing text-lg font-black w-7 text-right shrink-0 tabular-nums ${rankColor}">${idx + 1}.</span>
+                            ${safeLogo ? `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(item.companyName)}" class="w-8 h-8 rounded-lg object-contain bg-white/10 p-1 shrink-0 border border-white/10">` : `<span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-building text-xs"></i></span>`}
+                            ${safeWeb ? `<a href="${escapeHtml(safeWeb)}" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-emerald-300 transition whitespace-nowrap">${escapeHtml(item.companyName)} <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-60 ml-1"></i></a>` : `<span class="font-bold text-white whitespace-nowrap">${escapeHtml(item.companyName)}</span>`}
+                        </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                        <div class="text-xs font-bold text-emerald-300">${escapeHtml(item.industry || 'Corporate Team')}</div>
+                        ${item.displayRiders ? `<div class="text-[11px] text-[#94A3B8] truncate max-w-xs">${escapeHtml(item.displayRiders)}</div>` : ''}
+                    </td>
+                    <td class="px-4 py-3.5 text-center whitespace-nowrap">
+                        <span class="text-[11px] font-bold text-[#FACC15] bg-[#FACC15]/10 px-2 py-0.5 rounded">${item.toursSum}</span>
+                        <span class="text-[#64748B] mx-1">+</span>
+                        <span class="text-[11px] font-bold text-[#38BDF8] bg-[#38BDF8]/10 px-2 py-0.5 rounded">${item.virtualSum}</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right font-racing font-black text-emerald-400 text-lg tabular-nums whitespace-nowrap">${item.totalPts} <span class="text-xs font-sans font-bold opacity-75">${ptsUnit}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderBusinessCupTeamsBanner() {
+            const host = document.getElementById('business-cup-teams-host');
+            const tabBtn = document.getElementById('lb-tab-business');
+            const tabLbl = document.getElementById('lb-tab-business-label');
+            const cfg = getNormalizedGrowthModulesConfig();
+            const L = getGrowthLangObj();
+
+            if (tabLbl) tabLbl.textContent = L.bcTabLabel;
+            if (tabBtn) tabBtn.classList.toggle('hidden', !cfg.businessCupEnabled);
+            if (!host) return;
+            if (!cfg.businessCupEnabled) {
+                host.innerHTML = '';
+                return;
+            }
+            const topCompanies = computeBusinessCupStandings().slice(0, 3);
+            host.innerHTML = `
+                <div class="rounded-2xl bg-gradient-to-r from-emerald-500/10 via-[#090C10] to-[#38BDF8]/10 border border-emerald-500/35 p-4 sm:p-5 space-y-3.5">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-2.5 py-0.5 rounded-full">
+                                <i class="fa-solid fa-building"></i> ${escapeHtml(L.bcEyebrow)}
+                            </span>
+                            <h3 class="font-racing text-2xl font-black uppercase tracking-wide text-white">${escapeHtml(L.bcTitle)}</h3>
+                            <p class="text-xs text-[#94A3B8] max-w-2xl">${escapeHtml(L.bcSub)}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="openBusinessCupModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-1.5 shadow-lg">
+                                <i class="fa-solid fa-file-invoice"></i> ${escapeHtml(L.bcBtnRegister)}
+                            </button>
+                            <button type="button" onclick="switchPublicSubTab('leaderboards'); switchLeaderboardTab('business');" class="px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-emerald-300 border border-emerald-500/35 font-extrabold text-xs transition inline-flex items-center gap-1.5">
+                                ${escapeHtml(L.bcBtnLeaderboard)}
+                            </button>
+                        </div>
+                    </div>
+                    ${topCompanies.length ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                        ${topCompanies.map((c, idx) => `
+                            <div class="rounded-xl bg-[#12161F] border border-white/[0.08] border-l-4 ${idx === 0 ? 'border-l-[#FACC15]' : (idx === 1 ? 'border-l-slate-300' : 'border-l-amber-600')} px-3.5 py-2.5 flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <div class="text-xs font-black text-white truncate">${idx + 1}. ${escapeHtml(c.companyName)}</div>
+                                    <div class="text-[10px] text-emerald-300 font-semibold truncate">${escapeHtml(c.industry || 'Corporate Team')} • ${c.riderCount || 2}×</div>
+                                </div>
+                                <div class="font-racing text-xl font-black text-emerald-400 tabular-nums shrink-0">${c.totalPts}</div>
+                            </div>`).join('')}
+                    </div>` : ''}
+                </div>
+            `;
+        }
+
+        function openBusinessCupModal() {
+            const modal = document.getElementById('business-cup-register-modal');
+            if (!modal) return;
+            const cfg = getNormalizedGrowthModulesConfig();
+            const L = getGrowthLangObj();
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setTxt('bc-modal-title', L.bcModalTitle);
+            setTxt('bc-modal-sub', L.bcModalSub);
+            setTxt('bc-modal-fee-badge', cfg.businessCupEntryFeeText || defaultGrowthModulesConfig.businessCupEntryFeeText);
+            setTxt('bc-btn-send', L.bcBtnSend);
+            setTxt('bc-btn-copy', L.bcBtnCopy);
+            modal.classList.remove('hidden');
+        }
+
+        function closeBusinessCupModal() {
+            const modal = document.getElementById('business-cup-register-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function buildBusinessCupInquiryText() {
+            const comp = (document.getElementById('bc-form-company')?.value || '').trim();
+            const ico = (document.getElementById('bc-form-ico')?.value || '').trim();
+            const ind = (document.getElementById('bc-form-industry')?.value || '').trim();
+            const contact = (document.getElementById('bc-form-contact')?.value || '').trim();
+            const series = (document.getElementById('bc-form-series')?.value || 'Tours + ROUVY Virtual').trim();
+            const web = (document.getElementById('bc-form-web')?.value || '').trim();
+            const ridersTxt = (document.getElementById('bc-form-riders')?.value || '').trim();
+            return [
+                'PŘIHLÁŠKA FIREMNÍHO TÝMU – BUSINESS E-MTB CUP 2027',
+                '===================================================',
+                `Firma: ${comp || '—'}`,
+                `IČO / DIČ: ${ico || '—'}`,
+                `Obor: ${ind || '—'}`,
+                `Kontakt: ${contact || '—'}`,
+                `Účast v sérii: ${series}`,
+                `Web firmy: ${web || '—'}`,
+                `Kolegové v týmu (2–4): ${ridersTxt || '—'}`,
+                '',
+                'Prosíme o zaslání zálohové faktury a pokynů k zaslání loga firmy.'
+            ].join('\n');
+        }
+
+        function sendBusinessCupEmail() {
+            const L = getGrowthLangObj();
+            const comp = (document.getElementById('bc-form-company')?.value || '').trim();
+            const contact = (document.getElementById('bc-form-contact')?.value || '').trim();
+            if (!comp || !contact) {
+                if (typeof showProToast === 'function') showProToast(L.bcToastNeedFields, 'error');
+                return;
+            }
+            const cfg = getNormalizedGrowthModulesConfig();
+            const to = cfg.businessCupEmail || 'info@ceemtbtour.eu';
+            const subj = encodeURIComponent(`Business e-MTB Cup 2027 – Přihláška firmy: ${comp}`);
+            const body = encodeURIComponent(buildBusinessCupInquiryText());
+            window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
+        }
+
+        function copyBusinessCupInquiry() {
+            const L = getGrowthLangObj();
+            const txt = buildBusinessCupInquiryText();
+            if (typeof copyTextToClipboard === 'function') copyTextToClipboard(txt, L.bcToastCopied);
+        }
+
+        // --- ADMIN PANEL CONTROLS FOR GROWTH & B2B MODULES ---
+        function renderAdminGrowthModulesPanel() {
+            const cfg = getNormalizedGrowthModulesConfig();
+            const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
+            setChk('admin-gm-motor-setup-enabled', cfg.motorDuelAndSetupEnabled);
+            setChk('admin-gm-rouvy-academy-enabled', cfg.rouvyAcademyEnabled);
+            setChk('admin-gm-business-cup-enabled', cfg.businessCupEnabled);
+            setVal('admin-gm-rouvy-trial-url', cfg.rouvyTrialRideUrl || '');
+            setVal('admin-gm-finisher-min', cfg.finisherMinStages);
+            setVal('admin-gm-business-email', cfg.businessCupEmail || 'info@ceemtbtour.eu');
+            setVal('admin-gm-business-fee', cfg.businessCupEntryFeeText || defaultGrowthModulesConfig.businessCupEntryFeeText);
+
+            const listEl = document.getElementById('admin-bc-teams-list');
+            if (listEl) {
+                const items = cfg.businessTeams || [];
+                if (!items.length) {
+                    listEl.innerHTML = '<div class="text-[11px] text-slate-500 italic py-2">Zatím nejsou přidané žádné firemní týmy. Přidejte první firmu výše.</div>';
+                } else {
+                    listEl.innerHTML = items.map(bt => `
+                        <div class="flex items-center justify-between gap-2 bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-white truncate">${escapeHtml(bt.companyName)} <span class="text-emerald-400 font-bold">(${escapeHtml(bt.industry || 'Firma')})</span></div>
+                                <div class="text-[10px] text-slate-400 truncate">Párování: ${escapeHtml(bt.teamNameMatch || bt.companyName)} • Bonus: ${Number(bt.manualBonusPts || 0)} b.</div>
+                            </div>
+                            <button type="button" onclick="deleteAdminBusinessCupTeam('${escapeHtml(bt.id)}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/30 text-red-300 text-[10px] font-black transition shrink-0">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>`).join('');
+                }
+            }
+        }
+
+        async function saveAdminGrowthModulesConfig() {
+            const cfg = getNormalizedGrowthModulesConfig();
+            const getChk = (id, fb) => { const el = document.getElementById(id); return el ? !!el.checked : fb; };
+            const getVal = (id, fb) => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : fb; };
+            growthModulesConfig = {
+                ...cfg,
+                motorDuelAndSetupEnabled: getChk('admin-gm-motor-setup-enabled', true),
+                rouvyAcademyEnabled: getChk('admin-gm-rouvy-academy-enabled', true),
+                businessCupEnabled: getChk('admin-gm-business-cup-enabled', true),
+                rouvyTrialRideUrl: getVal('admin-gm-rouvy-trial-url', ''),
+                finisherMinStages: Math.max(1, Math.min(15, parseInt(getVal('admin-gm-finisher-min', '3'), 10) || 3)),
+                businessCupEmail: getVal('admin-gm-business-email', 'info@ceemtbtour.eu') || 'info@ceemtbtour.eu',
+                businessCupEntryFeeText: getVal('admin-gm-business-fee', defaultGrowthModulesConfig.businessCupEntryFeeText) || defaultGrowthModulesConfig.businessCupEntryFeeText
+            };
+            renderAllGrowthModulesUI();
+            if (typeof saveData === 'function') await saveData();
+            if (typeof showProToast === 'function') showProToast('Nastavení růstových & B2B modulů bylo uloženo.', 'success');
+        }
+
+        async function addAdminBusinessCupTeam() {
+            const name = (document.getElementById('admin-bc-company-name')?.value || '').trim();
+            if (!name) {
+                if (typeof showProToast === 'function') showProToast('Zadejte prosím název firmy.', 'error');
+                return;
+            }
+            const cfg = getNormalizedGrowthModulesConfig();
+            const newTeam = {
+                id: 'bc_' + Date.now(),
+                companyName: name,
+                industry: (document.getElementById('admin-bc-industry')?.value || '').trim() || 'Corporate',
+                teamNameMatch: (document.getElementById('admin-bc-team-match')?.value || '').trim() || name,
+                website: (document.getElementById('admin-bc-website')?.value || '').trim(),
+                logoUrl: (document.getElementById('admin-bc-logo-url')?.value || '').trim(),
+                ridersText: (document.getElementById('admin-bc-riders-text')?.value || '').trim(),
+                manualBonusPts: Math.max(0, parseInt(document.getElementById('admin-bc-bonus-pts')?.value || '0', 10) || 0),
+                active: true
+            };
+            growthModulesConfig = {
+                ...cfg,
+                businessTeams: [...(cfg.businessTeams || []), newTeam]
+            };
+            ['admin-bc-company-name', 'admin-bc-industry', 'admin-bc-team-match', 'admin-bc-website', 'admin-bc-logo-url', 'admin-bc-riders-text'].forEach(id => {
+                const el = document.getElementById(id); if (el) el.value = '';
+            });
+            const bEl = document.getElementById('admin-bc-bonus-pts'); if (bEl) bEl.value = '0';
+            renderAdminGrowthModulesPanel();
+            renderAllGrowthModulesUI();
+            if (typeof saveData === 'function') await saveData();
+            if (typeof showProToast === 'function') showProToast(`Firemní tým „${name}“ přidán do Business Cupu 2027.`, 'success');
+        }
+
+        async function deleteAdminBusinessCupTeam(teamId) {
+            const cfg = getNormalizedGrowthModulesConfig();
+            growthModulesConfig = {
+                ...cfg,
+                businessTeams: (cfg.businessTeams || []).filter(t => t.id !== teamId)
+            };
+            renderAdminGrowthModulesPanel();
+            renderAllGrowthModulesUI();
+            if (typeof saveData === 'function') await saveData();
+            if (typeof showProToast === 'function') showProToast('Firemní tým byl odstraněn.', 'info');
+        }
+
+        function renderAllGrowthModulesUI() {
+            renderMotorDuelAndSetupWidget();
+            renderRouvyAcademySection();
+            renderBusinessCupTeamsBanner();
+            if (typeof currentLeaderboardTab !== 'undefined' && currentLeaderboardTab === 'business' && typeof renderPublicLeaderboards === 'function') {
+                renderPublicLeaderboards();
+            }
         }
 
         window.addEventListener('resize', () => {
