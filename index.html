@@ -1199,6 +1199,10 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                         <span id="emtb-overview-stats-pill" class="px-3.5 py-2 rounded-lg bg-[#090C10] border border-white/10 text-xs font-bold text-slate-200 inline-flex items-center gap-2"></span>
+                        <button type="button" onclick="openEmtbQuizModal()" class="px-3.5 py-2 bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border border-[#38BDF8]/45 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span id="btn-open-emtb-quiz-label">Průvodce výběrem (30 s)</span>
+                        </button>
                         <button type="button" onclick="scrollToEmtbRangeCalculator('emtb')" class="px-3.5 py-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5">
                             <i class="fa-solid fa-battery-three-quarters"></i>
                             <span id="btn-jump-range-calc-emtb-label">Kalkulačka dojezdu</span>
@@ -1210,6 +1214,9 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- 30s e-MTB Advisor Quiz & Shareable 1 vs. 1 Head-to-Head Duel Bar -->
+                <div id="emtb-advisor-duel-bar"></div>
 
                 <!-- Interactive e-MTB Marathon Range Calculator Host (e-MTB Speciály) -->
                 <div id="emtb-range-calc-host-emtb"></div>
@@ -7533,9 +7540,12 @@
                 <div id="emtb-floating-bar-names" class="text-[11px] text-[#94A3B8] truncate"></div>
             </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
             <button type="button" onclick="openEmtbCompareModal()" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow">
                 <i class="fa-solid fa-columns"></i> <span data-i18n="emtb_cmp_btn_open">Porovnat vedle sebe</span>
+            </button>
+            <button type="button" id="emtb-floating-bar-share-btn" onclick="copyCurrentEmtbCompareShareUrl(this)" class="px-3 py-2 rounded-lg bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border border-[#38BDF8]/40 font-extrabold text-xs transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                <i class="fa-solid fa-link"></i> <span id="emtb-floating-bar-share-label">Sdílet odkaz</span>
             </button>
             <button type="button" onclick="clearEmtbComparison()" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-slate-300 border border-white/15 font-bold text-xs transition whitespace-nowrap" data-i18n="emtb_cmp_btn_clear">
                 Vymazat
@@ -7543,22 +7553,47 @@
         </div>
     </div>
 
-    <!-- e-MTB Side-by-Side Comparison Modal (2–3 bikes) -->
+    <!-- e-MTB Side-by-Side Comparison Modal (2–3 bikes, 1 vs. 1 Shareable URL) -->
     <div id="emtb-compare-modal" onclick="if(event.target===this) closeEmtbCompareModal()" class="fixed inset-0 bg-[#090C10]/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-2.5 sm:p-4">
         <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-white/15 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
-                <div>
-                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">Side-by-Side Tech Spec</span>
-                    <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight" data-i18n="emtb_cmp_modal_title">Srovnání e-MTB speciálů vedle sebe</h3>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">1 vs. 1 Head-to-Head • Shareable Tech Spec</span>
+                    <h3 id="emtb-compare-modal-heading" class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight truncate" data-i18n="emtb_cmp_modal_title">Srovnání e-MTB speciálů vedle sebe</h3>
                 </div>
-                <div class="flex items-center gap-2">
-                    <span id="emtb-compare-mode-pill" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/35"></span>
+                <div class="flex items-center gap-2 flex-wrap shrink-0">
+                    <div id="emtb-compare-mode-switch" class="inline-flex items-center gap-1 p-1 rounded-lg bg-[#090C10] border border-white/10">
+                        <button type="button" id="emtb-cmp-btn-stock" onclick="switchEmtbCompareModalSpecMode('stock')" class="px-2.5 py-1 rounded text-[11px] font-extrabold transition">Sériový</button>
+                        <button type="button" id="emtb-cmp-btn-tuned" onclick="switchEmtbCompareModalSpecMode('tuned')" class="px-2.5 py-1 rounded text-[11px] font-extrabold transition">Závodní tuning</button>
+                    </div>
+                    <span id="emtb-compare-mode-pill" class="hidden"></span>
+                    <button type="button" id="emtb-compare-share-btn" onclick="copyCurrentEmtbCompareShareUrl(this)" class="px-3 py-2 bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border border-[#38BDF8]/45 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-link"></i> <span id="emtb-compare-share-label">Zkopírovat odkaz</span>
+                    </button>
                     <button type="button" onclick="closeEmtbCompareModal()" class="px-3 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-lg text-xs font-black transition">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
             </div>
             <div id="emtb-compare-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- 30-Second e-MTB 2027 Advisor Quiz Modal -->
+    <div id="emtb-quiz-modal" onclick="if(event.target===this) closeEmtbQuizModal()" class="fixed inset-0 bg-[#090C10]/88 backdrop-blur-md z-50 flex items-center justify-center hidden p-2.5 sm:p-4">
+        <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-4xl w-full max-h-[93vh] overflow-y-auto shadow-2xl border border-[#38BDF8]/35 space-y-4">
+            <div class="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+                <div class="space-y-1 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="emtb-quiz-modal-badge">30sekundový průvodce • Bez extenderu</span>
+                    </span>
+                    <h3 id="emtb-quiz-modal-title" class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">Který e-bike 2027 je pro mě?</h3>
+                </div>
+                <button type="button" onclick="closeEmtbQuizModal()" class="px-3 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-lg text-xs font-black transition shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="emtb-quiz-modal-body"></div>
         </div>
     </div>
 
@@ -10974,13 +11009,20 @@
             if (typeof renderEmtbRangeCalculator === 'function') {
                 renderEmtbRangeCalculator();
             }
+            if (typeof renderEmtbAdvisorDuelBar === 'function') {
+                renderEmtbAdvisorDuelBar();
+            }
+            const quizModalEl = document.getElementById('emtb-quiz-modal');
+            if (quizModalEl && !quizModalEl.classList.contains('hidden') && typeof renderEmtbQuizModalContent === 'function') {
+                renderEmtbQuizModalContent();
+            }
             const rModal = document.getElementById('rider-detail-modal');
             if (rModal && !rModal.classList.contains('hidden') && typeof activeRiderDetailModalId !== 'undefined' && activeRiderDetailModalId && typeof openRiderDetailModal === 'function') {
                 openRiderDetailModal(activeRiderDetailModalId, { initialTab: activeRiderDetailModalTab, skipHashUpdate: true });
             }
             const cmpModal = document.getElementById('emtb-compare-modal');
             if (cmpModal && !cmpModal.classList.contains('hidden') && typeof openEmtbCompareModal === 'function') {
-                openEmtbCompareModal();
+                openEmtbCompareModal({ skipHashUpdate: true });
             }
         }
 
@@ -11007,6 +11049,8 @@
                 closeLeaderboardsNavDropdown();
                 closeMainMenuDropdown();
                 if (typeof closeRaceRouteModal === 'function') closeRaceRouteModal();
+                if (typeof closeEmtbQuizModal === 'function') closeEmtbQuizModal();
+                if (typeof closeEmtbCompareModal === 'function') closeEmtbCompareModal();
             }
         });
 
@@ -29305,8 +29349,38 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
         function applyEmtbHashRoute() {
             if (typeof window === 'undefined' || !window.location) return false;
             const rawHash = String(window.location.hash || '').trim();
+            const [hashPathPart, hashQueryPart] = rawHash.split('?');
+            const cmpMatch = hashPathPart.match(/^#\/?emtb\/compare\/(.+?)\/?$/i);
+            if (cmpMatch) {
+                const slugs = cmpMatch[1].split('/').map(s => {
+                    try { return decodeURIComponent(s).trim(); } catch (e) { return s.trim(); }
+                }).filter(Boolean).slice(0, 3);
+                const qParams = new URLSearchParams(hashQueryPart || '');
+                const modeParam = qParams.get('mode') === 'tuned' ? 'tuned' : (qParams.get('mode') === 'stock' ? 'stock' : null);
+                navigateToEmtbOverview({ skipHash: true, skipScroll: true });
+                if (slugs.length >= 2) {
+                    if (typeof openEmtbCompareBySlugs === 'function') {
+                        const opened = openEmtbCompareBySlugs(slugs, { mode: modeParam, skipHashUpdate: true });
+                        if (!opened) {
+                            pendingPortalDeepLink = { type: 'emtb_compare', slugs, mode: modeParam };
+                        } else {
+                            pendingPortalDeepLink = null;
+                        }
+                    } else {
+                        pendingPortalDeepLink = { type: 'emtb_compare', slugs, mode: modeParam };
+                    }
+                }
+                return true;
+            }
+            if (/^#\/?emtb\/quiz\/?$/i.test(hashPathPart)) {
+                navigateToEmtbOverview({ skipHash: true, skipScroll: true });
+                if (typeof openEmtbQuizModal === 'function') {
+                    openEmtbQuizModal({ skipHashUpdate: true });
+                }
+                return true;
+            }
             const pathMatch = String(window.location.pathname || '').match(/\/emtb(?:\/([^/?#]+))?\/?$/i);
-            const hashMatch = rawHash.match(/^#\/?emtb(?:\/([^/?#]+))?\/?$/i);
+            const hashMatch = hashPathPart.match(/^#\/?emtb(?:\/([^/?#]+))?\/?$/i);
             const match = hashMatch || pathMatch;
             if (!match) return false;
             const slug = match[1] ? decodeURIComponent(match[1]) : null;
@@ -29514,6 +29588,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
         }
 
         function renderPublicEmtbOverview() {
+            if (typeof renderEmtbAdvisorDuelBar === 'function') renderEmtbAdvisorDuelBar();
             if (typeof mountEmtbRangeCalculator === 'function') mountEmtbRangeCalculator('emtb');
             const grid = document.getElementById('emtb-cards-grid');
             const statsPill = document.getElementById('emtb-overview-stats-pill');
@@ -33278,6 +33353,10 @@ Pravidla:
                 }
             } else if (type === 'calendar') {
                 if (highlightCalendarRaceRow(id)) {
+                    pendingPortalDeepLink = null;
+                }
+            } else if (type === 'emtb_compare' && Array.isArray(pendingPortalDeepLink.slugs)) {
+                if (typeof openEmtbCompareBySlugs === 'function' && openEmtbCompareBySlugs(pendingPortalDeepLink.slugs, { mode: pendingPortalDeepLink.mode, skipHashUpdate: true })) {
                     pendingPortalDeepLink = null;
                 }
             }
@@ -37083,10 +37162,435 @@ Pravidla:
             bar.classList.remove('hidden');
         }
 
-        function openEmtbCompareModal() {
+        // --- 6B) 30-Second e-MTB Advisor Quiz (5 Questions) & Shareable 1 vs. 1 Head-to-Head Duel ---
+        const EMTB_ADVISOR_I18N = {
+            cs: {
+                header_btn: 'Průvodce výběrem (30 s)',
+                bar_quiz_badge: '5 rychlých otázek • 30 sekund',
+                bar_quiz_title: 'Který e-bike 2027 je přesně pro tebe?',
+                bar_quiz_sub: 'Rozpočet, terén, váha vs. dojezd a motor → TOP 3 modely včetně srovnání Sériový vs. Závodní tuning.',
+                bar_quiz_cta: 'Spustit 30s Průvodce',
+                bar_duel_badge: 'Přímý duel 1 vs. 1 • Sdílitelný odkaz',
+                bar_duel_title: 'Porovnej 2 e-biky & pošli odkaz do diskuze',
+                bar_duel_btn: 'Porovnat 1 vs. 1',
+                bar_duel_copy: 'Zkopírovat odkaz',
+                bar_duel_presets: 'Oblíbené duely:',
+                share_copy_btn: 'Zkopírovat odkaz na srovnání',
+                share_copied: 'Odkaz zkopírován ✓',
+                share_toast: 'Sdílitelný odkaz na srovnání zkopírován do schránky!',
+                share_same_err: 'Vyberte prosím 2 různé modely e-biků pro duel 1 vs. 1.',
+                mode_stock: 'Sériový',
+                mode_tuned: 'Závodní tuning',
+                h2h_verdict_title: 'Verdikt 1 vs. 1 duelu',
+                h2h_winner_overall: 'Celkový vítěz',
+                h2h_lighter: 'Lehčí o',
+                h2h_more_torque: 'Silnější motor',
+                h2h_more_battery: 'Větší baterie',
+                h2h_cheaper: 'Výhodnější cena',
+                h2h_tie: 'Vyrovnané',
+                quiz_badge: '30sekundový průvodce • Hodnocení bez extenderu',
+                quiz_title: 'Který e-bike 2027 je pro mě?',
+                quiz_step_of: 'Otázka',
+                quiz_back: 'Zpět',
+                quiz_restart: 'Znovu vyplnit kvíz',
+                quiz_res_title: 'Tvoje TOP 3 doporučené e-biky 2027',
+                quiz_res_sub: 'Vyhodnoceno podle tvých odpovědí bez extenderu, včetně přímého porovnání Sériový vs. Závodní tuning.',
+                quiz_match: 'SHODA',
+                quiz_compare_top2: 'Porovnat #1 vs. #2 (1 vs. 1)',
+                quiz_copy_res: 'Zkopírovat výsledek kvízu',
+                quiz_copied_res: 'Výsledek zkopírován ✓',
+                quiz_btn_detail: 'Detail & Recenze',
+                quiz_btn_range: 'Spočítat dojezd',
+                quiz_tuning_box_title: 'Sériový vs. Závodní tuning',
+                quiz_no_tuning_note: 'U tohoto modelu je k dispozici základní sériová konfigurace.',
+                quiz_saved_kg: 'odlehčení',
+                q1_title: '1. Jaký je tvůj orientační rozpočet na e-bike?',
+                q1_o1: 'Do 140 000 Kč (~5 600 €)', q1_o1_s: 'Nejlepší poměr cena / výkon',
+                q1_o2: '140 000 – 190 000 Kč (~5 600–7 600 €)', q1_o2_s: 'Zlatý střed pro e-MTB maratony',
+                q1_o3: '190 000 – 250 000 Kč (~7 600–10 000 €)', q1_o3_s: 'Lehký karbon & špičkové osazení',
+                q1_o4: 'Bez limitu (250 000+ Kč)', q1_o4_s: 'Chci absolutní závodní top speciál',
+                q2_title: '2. Jaký terén a styl jezdíš nejčastěji?',
+                q2_o1: 'Rychlé maratony & XC (50–70 km)', q2_o1_s: 'Rychlost nad 25 km/h, efektivita, váha',
+                q2_o2: 'Horské traily & technické výjezdy', q2_o2_s: 'Stoupavost, obratnost, zdvih 140–160 mm',
+                q2_o3: 'Enduro & náročné sjezdy', q2_o3_s: 'Vyšší zdvih 160+ mm, jistota v rozbitém terénu',
+                q2_o4: 'Celodenní vyjížďky & hřebeny', q2_o4_s: 'Maximální dojezd a komfort v sedle',
+                q3_title: '3. Co je pro tebe důležitější: váha kola nebo dojezd (bez extenderu)?',
+                q3_o1: 'Co nejnižší váha & hravost (Light e-MTB)', q3_o1_s: 'Ideálně 16–20 kg, přirozený pocit z jízdy',
+                q3_o2: 'Zlatý střed (lehký Full-Power ~20–22 kg)', q3_o2_s: 'Plný výkon a zároveň nízká hmotnost',
+                q3_o3: 'Maximální baterie & dojezd (750–800+ Wh)', q3_o3_s: 'Bez obav i na nejdelší maratony',
+                q4_title: '4. Jaký motor / pohon preferuješ?',
+                q4_o1: 'Hyper-Power (DJI Avinox 105–150 Nm)', q4_o1_s: 'Extrémní zrychlení a nejnižší váha motoru',
+                q4_o2: 'Bosch CX / CX Race / Gen 5', q4_o2_s: 'Osvědčená závodní klasika & servisní síť',
+                q4_o3: 'Shimano EP801 / Specialized / Brose / Yamaha', q4_o3_s: 'Plynulý projev a spolehlivý full-power',
+                q4_o4: 'Light pohon (TQ / Bosch SX / Fazua)', q4_o4_s: 'Tichý, úsporný a lehký pro sportovní jízdu',
+                q4_o5: 'Nezáleží na značce — chci nejlepší celek', q4_o5_s: 'Vyhodnoť podle čistých parametrů',
+                q5_title: '5. Zajímá tě sériové kolo z obchodu, nebo Závodní tuning?',
+                q5_o1: 'Sériové kolo přímo z obchodu', q5_o1_s: 'Nechci nic předělávat, chci jezdit hned',
+                q5_o2: 'Chci vidět Závodní tuning (odlehčení & upgrade)', q5_o2_s: 'Upřednostni závodní potenciál a úsporu váhy',
+                q5_o3: 'Srovnat obojí (Sériový vs. Závodní tuning)', q5_o3_s: 'Ukaž mi přesný rozdíl u každého doporučení',
+                r_budget: 'V tvém rozpočtu',
+                r_battery: 'Silná baterie bez extenderu',
+                r_light: 'Nízká váha rámu',
+                r_motor: 'Odpovídá zvolenému motoru',
+                r_climb: 'Špičková stoupavost',
+                r_tuning: 'Velký potenciál Závodního tuningu'
+            },
+            sk: {
+                header_btn: 'Sprievodca výberom (30 s)',
+                bar_quiz_badge: '5 rýchlych otázok • 30 sekúnd',
+                bar_quiz_title: 'Ktorý e-bike 2027 je presne pre teba?',
+                bar_quiz_sub: 'Rozpočet, terén, hmotnosť vs. dojazd a motor → TOP 3 modely vrátane porovnania Sériový vs. Pretekársky tuning.',
+                bar_quiz_cta: 'Spustiť 30s Sprievodcu',
+                bar_duel_badge: 'Priamy duel 1 vs. 1 • Zdieľateľný odkaz',
+                bar_duel_title: 'Porovnaj 2 e-biky & pošli odkaz do diskusie',
+                bar_duel_btn: 'Porovnať 1 vs. 1',
+                bar_duel_copy: 'Skopírovať odkaz',
+                bar_duel_presets: 'Obľúbené duely:',
+                share_copy_btn: 'Skopírovať odkaz na porovnanie',
+                share_copied: 'Odkaz skopírovaný ✓',
+                share_toast: 'Zdieľateľný odkaz na porovnanie skopírovaný do schránky!',
+                share_same_err: 'Vyberte prosím 2 rôzne modely e-bikov.',
+                mode_stock: 'Sériový',
+                mode_tuned: 'Pretekársky tuning',
+                h2h_verdict_title: 'Verdikt 1 vs. 1 duelu',
+                h2h_winner_overall: 'Celkový víťaz',
+                h2h_lighter: 'Ľahší o',
+                h2h_more_torque: 'Silnejší motor',
+                h2h_more_battery: 'Väčšia batéria',
+                h2h_cheaper: 'Výhodnejšia cena',
+                h2h_tie: 'Vyrovnané',
+                quiz_badge: '30-sekundový sprievodca • Bez extenderu',
+                quiz_title: 'Ktorý e-bike 2027 je pre mňa?',
+                quiz_step_of: 'Otázka',
+                quiz_back: 'Späť',
+                quiz_restart: 'Znovu vyplniť kvíz',
+                quiz_res_title: 'Tvoje TOP 3 odporúčané e-biky 2027',
+                quiz_res_sub: 'Vyhodnotené podľa tvojich odpovedí bez extenderu, vrátane porovnania Sériový vs. Pretekársky tuning.',
+                quiz_match: 'ZHODA',
+                quiz_compare_top2: 'Porovnať #1 vs. #2 (1 vs. 1)',
+                quiz_copy_res: 'Skopírovať výsledok kvízu',
+                quiz_copied_res: 'Výsledok skopírovaný ✓',
+                quiz_btn_detail: 'Detail & Recenzia',
+                quiz_btn_range: 'Vypočítať dojazd',
+                quiz_tuning_box_title: 'Sériový vs. Pretekársky tuning',
+                quiz_no_tuning_note: 'Pri tomto modeli je k dispozícii sériová konfigurácia.',
+                quiz_saved_kg: 'odľahčenie',
+                q1_title: '1. Aký je tvoj orientačný rozpočet na e-bike?',
+                q1_o1: 'Do 140 000 Kč (~5 600 €)', q1_o1_s: 'Najlepší pomer cena / výkon',
+                q1_o2: '140 000 – 190 000 Kč (~5 600–7 600 €)', q1_o2_s: 'Zlatý stred pre maratóny',
+                q1_o3: '190 000 – 250 000 Kč (~7 600–10 000 €)', q1_o3_s: 'Ľahký karbón & top výbava',
+                q1_o4: 'Bez limitu (250 000+ Kč)', q1_o4_s: 'Absolútny pretekársky top špeciál',
+                q2_title: '2. Aký terén a štýl jazdíš najčastejšie?',
+                q2_o1: 'Rýchle maratóny & XC (50–70 km)', q2_o1_s: 'Rýchlosť nad 25 km/h, efektivita, váha',
+                q2_o2: 'Horské traily & technické výjazdy', q2_o2_s: 'Stúpavosť, obratnosť, zdvih 140–160 mm',
+                q2_o3: 'Enduro & náročné zjazdy', q2_o3_s: 'Vyšší zdvih 160+ mm, stabilita',
+                q2_o4: 'Celodenné výjazdy & hrebene', q2_o4_s: 'Maximálny dojazd a komfort',
+                q3_title: '3. Čo je pre teba dôležitejšie: váha kola alebo dojazd?',
+                q3_o1: 'Čo najnižšia váha (Light e-MTB)', q3_o1_s: 'Ideálne 16–20 kg, prirodzený pocit',
+                q3_o2: 'Zlatý stred (ľahký Full-Power ~20–22 kg)', q3_o2_s: 'Plný výkon pri nízkej hmotnosti',
+                q3_o3: 'Maximálna batéria & dojazd (750–800+ Wh)', q3_o3_s: 'Bez obáv aj na najdlhšie maratóny',
+                q4_title: '4. Aký motor / pohon preferuješ?',
+                q4_o1: 'Hyper-Power (DJI Avinox 105–150 Nm)', q4_o1_s: 'Extrémny výkon a nízka váha motora',
+                q4_o2: 'Bosch CX / CX Race / Gen 5', q4_o2_s: 'Osvedčená pretekárska klasika',
+                q4_o3: 'Shimano EP801 / Specialized / Brose / Yamaha', q4_o3_s: 'Plynulý prejav a spoľahlivosť',
+                q4_o4: 'Light pohon (TQ / Bosch SX / Fazua)', q4_o4_s: 'Tichý, úsporný a ľahký',
+                q4_o5: 'Nezáleží na značke — chci najlepší celok', q4_o5_s: 'Vyhodnoť podľa čistých parametrov',
+                q5_title: '5. Zaujíma ťa sériové kolo alebo Pretekársky tuning?',
+                q5_o1: 'Sériové kolo priamo z obchodu', q5_o1_s: 'Chcem jazdiť hneď bez úprav',
+                q5_o2: 'Chcem vidieť Pretekársky tuning', q5_o2_s: 'Uprednostni potenciál odľahčenia',
+                q5_o3: 'Porovnať oboje (Sériový vs. Tuning)', q5_o3_s: 'Ukáž presný rozdiel u každého modelu',
+                r_budget: 'V tvojom rozpočte', r_battery: 'Silná batéria bez extenderu', r_light: 'Nízka hmotnosť',
+                r_motor: 'Zodpovedá motoru', r_climb: 'Špičková stúpavosť', r_tuning: 'Skvelý potenciál tuningu'
+            },
+            pl: {
+                header_btn: 'Doradca wyboru (30 s)',
+                bar_quiz_badge: '5 szybkich pytań • 30 sekund',
+                bar_quiz_title: 'Który e-bike 2027 jest stworzony dla Ciebie?',
+                bar_quiz_sub: 'Budżet, teren, waga vs. zasięg i silnik → TOP 3 modele z porównaniem Seryjny vs. Tuning wyścigowy.',
+                bar_quiz_cta: 'Uruchom 30s Quiz',
+                bar_duel_badge: 'Pojedynek 1 vs. 1 • Link do udostępnienia',
+                bar_duel_title: 'Porównaj 2 e-bike i wyślij link w dyskusji',
+                bar_duel_btn: 'Porównaj 1 vs. 1',
+                bar_duel_copy: 'Kopiuj link',
+                bar_duel_presets: 'Popularne pojedynki:',
+                share_copy_btn: 'Kopiuj link do porównania',
+                share_copied: 'Link skopiowany ✓',
+                share_toast: 'Link do porównania skopiowany do schowka!',
+                share_same_err: 'Wybierz 2 różne modele e-bike.',
+                mode_stock: 'Seryjny',
+                mode_tuned: 'Tuning wyścigowy',
+                h2h_verdict_title: 'Werdykt pojedynku 1 vs. 1',
+                h2h_winner_overall: 'Zwycięzca ogólny',
+                h2h_lighter: 'Lżejszy o',
+                h2h_more_torque: 'Mocniejszy silnik',
+                h2h_more_battery: 'Większa bateria',
+                h2h_cheaper: 'Lepsza cena',
+                h2h_tie: 'Remis',
+                quiz_badge: '30-sekundowy doradca • Bez extendera',
+                quiz_title: 'Który e-bike 2027 jest dla mnie?',
+                quiz_step_of: 'Pytanie',
+                quiz_back: 'Wstecz',
+                quiz_restart: 'Wypełnij quiz ponownie',
+                quiz_res_title: 'Twoje TOP 3 polecane e-bike 2027',
+                quiz_res_sub: 'Ocenione bez extendera z porównaniem wersji Seryjnej i Tuningu wyścigowego.',
+                quiz_match: 'DOPASOWANIE',
+                quiz_compare_top2: 'Porównaj #1 vs. #2 (1 vs. 1)',
+                quiz_copy_res: 'Kopiuj wynik quizu',
+                quiz_copied_res: 'Wynik skopiowany ✓',
+                quiz_btn_detail: 'Szczegóły i Recenzja',
+                quiz_btn_range: 'Oblicz zasięg',
+                quiz_tuning_box_title: 'Seryjny vs. Tuning wyścigowy',
+                quiz_no_tuning_note: 'Dla tego modelu dostępna jest konfiguracja seryjna.',
+                quiz_saved_kg: 'odchudzenie',
+                q1_title: '1. Jaki jest Twój orientacyjny budżet?',
+                q1_o1: 'Do 140 000 Kč (~5 600 €)', q1_o1_s: 'Najlepszy stosunek ceny do jakości',
+                q1_o2: '140 000 – 190 000 Kč (~5 600–7 600 €)', q1_o2_s: 'Złoty środek na maratony',
+                q1_o3: '190 000 – 250 000 Kč (~7 600–10 000 €)', q1_o3_s: 'Lekki karbon i topowy osprzęt',
+                q1_o4: 'Bez limitu (250 000+ Kč)', q1_o4_s: 'Absolutny top wyścigowy',
+                q2_title: '2. W jakim terenie jeździsz najczęściej?',
+                q2_o1: 'Szybkie maratony i XC (50–70 km)', q2_o1_s: 'Prędkość powyżej 25 km/h, efektywność',
+                q2_o2: 'Górskie szlaki i podjazdy', q2_o2_s: 'Wspinaczka, zwrotność, skok 140–160 mm',
+                q2_o3: 'Enduro i trudne zjazdy', q2_o3_s: 'Skok 160+ mm, stabilność',
+                q2_o4: 'Całodniowe wycieczki górskie', q2_o4_s: 'Maksymalny zasięg i komfort',
+                q3_title: '3. Co jest ważniejsze: niska waga czy zasięg?',
+                q3_o1: 'Najniższa waga (Light e-MTB)', q3_o1_s: '16–20 kg, naturalne prowadzenie',
+                q3_o2: 'Złoty środek (lekki Full-Power ~20–22 kg)', q3_o2_s: 'Pełna moc i niska masa',
+                q3_o3: 'Maksymalna bateria (750–800+ Wh)', q3_o3_s: 'Pewność na najdłuższych trasach',
+                q4_title: '4. Jaki silnik preferujesz?',
+                q4_o1: 'Hyper-Power (DJI Avinox 105–150 Nm)', q4_o1_s: 'Ekstremalna moc i lekka jednostka',
+                q4_o2: 'Bosch CX / CX Race / Gen 5', q4_o2_s: 'Sprawdzony klasyk i serwis',
+                q4_o3: 'Shimano EP801 / Specialized / Brose / Yamaha', q4_o3_s: 'Płynna praca full-power',
+                q4_o4: 'Light (TQ / Bosch SX / Fazua)', q4_o4_s: 'Cichy i oszczędny napęd',
+                q4_o5: 'Bez znaczenia — wybierz najlepszy', q4_o5_s: 'Czysta ocena parametrów',
+                q5_title: '5. Wersja seryjna czy Tuning wyścigowy?',
+                q5_o1: 'Rower seryjny prosto ze sklepu', q5_o1_s: 'Gotowy do jazdy bez zmian',
+                q5_o2: 'Tuning wyścigowy (odchudzenie i upgrade)', q5_o2_s: 'Priorytet potencjału wyścigowego',
+                q5_o3: 'Porównaj oba (Seryjny vs. Tuning)', q5_o3_s: 'Pokaż różnicę przy każdym modelu',
+                r_budget: 'W budżecie', r_battery: 'Mocna bateria bez extendera', r_light: 'Niska waga',
+                r_motor: 'Zgodny silnik', r_climb: 'Świetne podjazdy', r_tuning: 'Duży potencjał tuningu'
+            },
+            de: {
+                header_btn: 'Kaufberater (30 s)',
+                bar_quiz_badge: '5 kurze Fragen • 30 Sekunden',
+                bar_quiz_title: 'Welches e-MTB 2027 passt perfekt zu dir?',
+                bar_quiz_sub: 'Budget, Terrain, Gewicht vs. Reichweite & Motor → TOP 3 Modelle inkl. Serie vs. Race-Tuning.',
+                bar_quiz_cta: '30s Berater starten',
+                bar_duel_badge: '1 vs. 1 Duell • Teilbarer Link',
+                bar_duel_title: '2 e-Bikes vergleichen & Link direkt teilen',
+                bar_duel_btn: '1 vs. 1 vergleichen',
+                bar_duel_copy: 'Link kopieren',
+                bar_duel_presets: 'Beliebte Duelle:',
+                share_copy_btn: 'Vergleichslink kopieren',
+                share_copied: 'Link kopiert ✓',
+                share_toast: 'Teilbarer Vergleichslink in die Zwischenablage kopiert!',
+                share_same_err: 'Bitte 2 unterschiedliche e-Bikes wählen.',
+                mode_stock: 'Serie',
+                mode_tuned: 'Race-Tuning',
+                h2h_verdict_title: '1 vs. 1 Duell-Fazit',
+                h2h_winner_overall: 'Gesamtsieger',
+                h2h_lighter: 'Leichter um',
+                h2h_more_torque: 'Mehr Drehmoment',
+                h2h_more_battery: 'Größerer Akku',
+                h2h_cheaper: 'Günstigerer Preis',
+                h2h_tie: 'Gleichstand',
+                quiz_badge: '30-Sekunden-Berater • Ohne Extender',
+                quiz_title: 'Welches e-MTB 2027 passt zu mir?',
+                quiz_step_of: 'Frage',
+                quiz_back: 'Zurück',
+                quiz_restart: 'Quiz neu starten',
+                quiz_res_title: 'Deine TOP 3 empfohlenen e-Bikes 2027',
+                quiz_res_sub: 'Bewertet ohne Extender inkl. direktem Vergleich Serie vs. Race-Tuning.',
+                quiz_match: 'MATCH',
+                quiz_compare_top2: '#1 vs. #2 vergleichen (1 vs. 1)',
+                quiz_copy_res: 'Ergebnis kopieren',
+                quiz_copied_res: 'Ergebnis kopiert ✓',
+                quiz_btn_detail: 'Detail & Test',
+                quiz_btn_range: 'Reichweite testen',
+                quiz_tuning_box_title: 'Serie vs. Race-Tuning',
+                quiz_no_tuning_note: 'Für dieses Modell ist die Serienkonfiguration hinterlegt.',
+                quiz_saved_kg: 'Gewichtsersparnis',
+                q1_title: '1. Wie hoch ist dein ungefähres Budget?',
+                q1_o1: 'Bis 5 600 € (~140 000 Kč)', q1_o1_s: 'Bestes Preis-Leistungs-Verhältnis',
+                q1_o2: '5 600 – 7 600 € (~140–190 tis. Kč)', q1_o2_s: 'Goldene Mitte für Marathons',
+                q1_o3: '7 600 – 10 000 € (~190–250 tis. Kč)', q1_o3_s: 'Leichtes Carbon & Top-Ausstattung',
+                q1_o4: 'Kein Limit (10 000+ €)', q1_o4_s: 'Absolutes Renn-Topmodell',
+                q2_title: '2. Welches Terrain fährst du am häufigsten?',
+                q2_o1: 'Schnelle Marathons & XC (50–70 km)', q2_o1_s: 'Tempo über 25 km/h, Effizienz',
+                q2_o2: 'Alpen-Trails & technische Anstiege', q2_o2_s: 'Kletterstärke, 140–160 mm Federweg',
+                q2_o3: 'Enduro & harte Abfahrten', q2_o3_s: '160+ mm Federweg, volle Stabilität',
+                q2_o4: 'Lange Tagestouren & Schotter', q2_o4_s: 'Maximale Reichweite & Komfort',
+                q3_title: '3. Was zählt mehr: geringes Gewicht oder Reichweite?',
+                q3_o1: 'Minimales Gewicht (Light e-MTB)', q3_o1_s: '16–20 kg, sehr verspieltes Handling',
+                q3_o2: 'Ausgewogen (leichtes Full-Power ~20–22 kg)', q3_o2_s: 'Volle Power bei geringem Gewicht',
+                q3_o3: 'Maximaler Akku (750–800+ Wh)', q3_o3_s: 'Sorglos auch auf extremen Marathons',
+                q4_title: '4. Welchen Antrieb bevorzugst du?',
+                q4_o1: 'Hyper-Power (DJI Avinox 105–150 Nm)', q4_o1_s: 'Extreme Power & leichtes System',
+                q4_o2: 'Bosch CX / CX Race / Gen 5', q4_o2_s: 'Bewährter Klassiker & Servicenetz',
+                q4_o3: 'Shimano EP801 / Specialized / Brose / Yamaha', q4_o3_s: 'Geschmeidiger Full-Power-Antrieb',
+                q4_o4: 'Light-Antrieb (TQ / Bosch SX / Fazua)', q4_o4_s: 'Leise, effizient & sportlich',
+                q4_o5: 'Marke egal — das beste Gesamtpaket', q4_o5_s: 'Rein nach technischen Fakten',
+                q5_title: '5. Serienrad oder Race-Tuning-Vergleich?',
+                q5_o1: 'Serienrad direkt ab Werk', q5_o1_s: 'Sofort startklar ohne Umbau',
+                q5_o2: 'Race-Tuning Fokus (Gewichts-Upgrade)', q5_o2_s: 'Fokus auf maximales Tuning-Potenzial',
+                q5_o3: 'Beides vergleichen (Serie vs. Tuning)', q5_o3_s: 'Direkter Unterschied bei allen TOP 3',
+                r_budget: 'Im Budget', r_battery: 'Starker Akku ohne Extender', r_light: 'Geringes Gewicht',
+                r_motor: 'Passender Motor', r_climb: 'Top-Kletterwertung', r_tuning: 'Hohes Tuning-Potenzial'
+            },
+            en: {
+                header_btn: 'Bike Finder (30 s)',
+                bar_quiz_badge: '5 Quick Questions • 30 Seconds',
+                bar_quiz_title: 'Which 2027 e-MTB is built for you?',
+                bar_quiz_sub: 'Budget, terrain, weight vs. range & motor → TOP 3 models with Stock vs. Race Tuning comparison.',
+                bar_quiz_cta: 'Start 30s Bike Finder',
+                bar_duel_badge: '1 vs. 1 Head-to-Head • Shareable Link',
+                bar_duel_title: 'Compare 2 e-Bikes & share link in forums',
+                bar_duel_btn: 'Compare 1 vs. 1',
+                bar_duel_copy: 'Copy link',
+                bar_duel_presets: 'Popular duels:',
+                share_copy_btn: 'Copy link to comparison',
+                share_copied: 'Link copied ✓',
+                share_toast: 'Shareable comparison link copied to clipboard!',
+                share_same_err: 'Please select 2 different e-bike models for a 1 vs. 1 duel.',
+                mode_stock: 'Stock',
+                mode_tuned: 'Race Tuning',
+                h2h_verdict_title: '1 vs. 1 Head-to-Head Verdict',
+                h2h_winner_overall: 'Overall Winner',
+                h2h_lighter: 'Lighter by',
+                h2h_more_torque: 'Stronger Motor',
+                h2h_more_battery: 'Larger Battery',
+                h2h_cheaper: 'Better Price',
+                h2h_tie: 'Tie',
+                quiz_badge: '30-Second Advisor • No Extender',
+                quiz_title: 'Which 2027 e-MTB fits me best?',
+                quiz_step_of: 'Question',
+                quiz_back: 'Back',
+                quiz_restart: 'Retake quiz',
+                quiz_res_title: 'Your TOP 3 Recommended 2027 e-MTBs',
+                quiz_res_sub: 'Matched without range extenders, including direct Stock vs. Race Tuning comparison.',
+                quiz_match: 'MATCH',
+                quiz_compare_top2: 'Compare #1 vs. #2 (1 vs. 1)',
+                quiz_copy_res: 'Copy quiz result',
+                quiz_copied_res: 'Result copied ✓',
+                quiz_btn_detail: 'Detail & Review',
+                quiz_btn_range: 'Test Range',
+                quiz_tuning_box_title: 'Stock vs. Race Tuning',
+                quiz_no_tuning_note: 'Standard factory configuration listed for this model.',
+                quiz_saved_kg: 'weight saved',
+                q1_title: '1. What is your target budget?',
+                q1_o1: 'Up to €5,600 (~140k CZK)', q1_o1_s: 'Best value for money',
+                q1_o2: '€5,600 – €7,600 (~140–190k CZK)', q1_o2_s: 'Sweet spot for e-MTB marathons',
+                q1_o3: '€7,600 – €10,000 (~190–250k CZK)', q1_o3_s: 'Light carbon & high-end build',
+                q1_o4: 'No limit (€10,000+)', q1_o4_s: 'Ultimate race flagship',
+                q2_title: '2. What terrain & riding style do you ride most?',
+                q2_o1: 'Fast Marathons & XC (50–70 km)', q2_o1_s: 'Over-25 km/h speed, efficiency, weight',
+                q2_o2: 'Mountain Trails & Tech Climbs', q2_o2_s: 'Climbing traction, 140–160 mm travel',
+                q2_o3: 'Enduro & Steep Descents', q2_o3_s: '160+ mm travel, downhill confidence',
+                q2_o4: 'All-Day Epic Tours & Gravel', q2_o4_s: 'Maximum battery range & comfort',
+                q3_title: '3. What matters more: low weight or max range (no extender)?',
+                q3_o1: 'Lowest weight & agility (Light e-MTB)', q3_o1_s: '16–20 kg, natural bike feel',
+                q3_o2: 'Balanced Light Full-Power (~20–22 kg)', q3_o2_s: 'Full torque with marathon weight',
+                q3_o3: 'Max battery & range (750–800+ Wh)', q3_o3_s: 'Worry-free long marathons',
+                q4_title: '4. Which motor system do you prefer?',
+                q4_o1: 'Hyper-Power (DJI Avinox 105–150 Nm)', q4_o1_s: 'Extreme punch & low motor weight',
+                q4_o2: 'Bosch CX / CX Race / Gen 5', q4_o2_s: 'Proven race reliability & service',
+                q4_o3: 'Shimano EP801 / Specialized / Brose / Yamaha', q4_o3_s: 'Smooth full-power delivery',
+                q4_o4: 'Light Drive (TQ / Bosch SX / Fazua)', q4_o4_s: 'Quiet, efficient, sporty assist',
+                q4_o5: 'Brand-agnostic — pick the best overall', q4_o5_s: 'Pure specs & performance match',
+                q5_title: '5. Stock factory setup or Race Tuning potential?',
+                q5_o1: 'Stock bike straight from the shop', q5_o1_s: 'Ready to ride out of the box',
+                q5_o2: 'Race Tuning focus (weight & race upgrades)', q5_o2_s: 'Highlight best race-tuning potential',
+                q5_o3: 'Compare both (Stock vs. Race Tuning)', q5_o3_s: 'Show exact weight & rating delta',
+                r_budget: 'Within budget', r_battery: 'Big battery (no extender)', r_light: 'Low weight',
+                r_motor: 'Matches motor choice', r_climb: 'Top climbing score', r_tuning: 'Strong race-tuning gain'
+            }
+        };
+
+        function getEmtbAdvisorText(key) {
+            const lang = String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase();
+            const pack = EMTB_ADVISOR_I18N[lang] || EMTB_ADVISOR_I18N.cs;
+            return (pack && pack[key] !== undefined) ? pack[key] : (EMTB_ADVISOR_I18N.cs[key] || key);
+        }
+
+        function buildEmtbCompareShareUrl(bikes, mode = 'stock') {
+            const slugs = (Array.isArray(bikes) ? bikes : []).map(b => encodeURIComponent(b.slug || b.id)).filter(Boolean).slice(0, 3);
+            if (slugs.length < 2) return '';
+            const base = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
+                ? `${window.location.origin}${window.location.pathname}`
+                : 'https://ceemtbtour.eu/';
+            const suffix = mode === 'tuned' ? '?mode=tuned' : '';
+            return `${base}#/emtb/compare/${slugs.join('/')}${suffix}`;
+        }
+
+        function copyTextToClipboardSafe(txt) {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                return navigator.clipboard.writeText(txt).catch(() => {});
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = txt;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+            return Promise.resolve();
+        }
+
+        function copyCurrentEmtbCompareShareUrl(btnEl = null) {
+            const all = (typeof getNormalizedEmtbModels === 'function') ? getNormalizedEmtbModels() : [];
+            const selected = (Array.isArray(selectedEmtbCompareIds) ? selectedEmtbCompareIds : [])
+                .map(id => all.find(m => m.id === id))
+                .filter(Boolean)
+                .slice(0, 3);
+            if (selected.length < 2) {
+                showProToast(getEmtbAdvisorText('share_same_err'), 'info');
+                return '';
+            }
+            const mode = (typeof currentEmtbSpecMode !== 'undefined' && currentEmtbSpecMode === 'tuned') ? 'tuned' : 'stock';
+            const url = buildEmtbCompareShareUrl(selected, mode);
+            copyTextToClipboardSafe(url);
+            if (typeof showProToast === 'function') showProToast(getEmtbAdvisorText('share_toast'), 'success');
+            if (btnEl) {
+                const prevHtml = btnEl.innerHTML;
+                btnEl.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> ${escapeHtml(getEmtbAdvisorText('share_copied'))}`;
+                setTimeout(() => { if (btnEl) btnEl.innerHTML = prevHtml; }, 2200);
+            }
+            return url;
+        }
+
+        function openEmtbCompareBySlugs(slugs, options = {}) {
+            const all = (typeof getNormalizedEmtbModels === 'function') ? getNormalizedEmtbModels() : [];
+            const resolved = (Array.isArray(slugs) ? slugs : []).map(s => {
+                const low = String(s || '').trim().toLowerCase();
+                return all.find(m => String(m.slug || '').toLowerCase() === low || String(m.id || '').toLowerCase() === low);
+            }).filter(Boolean).slice(0, 3);
+            if (resolved.length < 2) return false;
+            if (options.mode === 'tuned' || options.mode === 'stock') {
+                currentEmtbSpecMode = options.mode;
+                if (typeof syncEmtbSpecModeButtonsUI === 'function') syncEmtbSpecModeButtonsUI();
+            }
+            selectedEmtbCompareIds = resolved.map(b => b.id);
+            if (typeof updateEmtbCompareFloatingBar === 'function') updateEmtbCompareFloatingBar();
+            openEmtbCompareModal({ skipHashUpdate: !!options.skipHashUpdate });
+            return true;
+        }
+
+        function switchEmtbCompareModalSpecMode(mode) {
+            currentEmtbSpecMode = mode === 'tuned' ? 'tuned' : 'stock';
+            if (typeof syncEmtbSpecModeButtonsUI === 'function') syncEmtbSpecModeButtonsUI();
+            if (typeof renderPublicEmtbOverview === 'function') renderPublicEmtbOverview();
+            openEmtbCompareModal();
+        }
+
+        function openEmtbCompareModal(options = {}) {
             const modal = document.getElementById('emtb-compare-modal');
             const body = document.getElementById('emtb-compare-modal-body');
-            const modePill = document.getElementById('emtb-compare-mode-pill');
+            const headingEl = document.getElementById('emtb-compare-modal-heading');
+            const shareLblEl = document.getElementById('emtb-compare-share-label');
+            const btnStock = document.getElementById('emtb-cmp-btn-stock');
+            const btnTuned = document.getElementById('emtb-cmp-btn-tuned');
             if (!modal || !body) return;
             const all = (typeof getNormalizedEmtbModels === 'function') ? getNormalizedEmtbModels() : [];
             const selected = (Array.isArray(selectedEmtbCompareIds) ? selectedEmtbCompareIds : [])
@@ -37098,11 +37602,32 @@ Pravidla:
                 return;
             }
             const mode = (typeof currentEmtbSpecMode !== 'undefined' && currentEmtbSpecMode === 'tuned') ? 'tuned' : 'stock';
-            if (modePill) {
-                modePill.textContent = mode === 'tuned' ? t('emtb_cmp_mode_tuned') : t('emtb_cmp_mode_stock');
+            if (btnStock) {
+                btnStock.textContent = getEmtbAdvisorText('mode_stock');
+                btnStock.className = mode === 'stock'
+                    ? 'px-2.5 py-1 rounded text-[11px] font-extrabold bg-white text-[#090C10] transition'
+                    : 'px-2.5 py-1 rounded text-[11px] font-bold text-[#94A3B8] hover:text-white transition';
             }
-            const ptsUnit = t('pts_unit');
+            if (btnTuned) {
+                btnTuned.textContent = getEmtbAdvisorText('mode_tuned');
+                btnTuned.className = mode === 'tuned'
+                    ? 'px-2.5 py-1 rounded text-[11px] font-extrabold bg-[#22C55E] text-[#090C10] transition'
+                    : 'px-2.5 py-1 rounded text-[11px] font-bold text-[#22C55E] hover:bg-[#22C55E]/10 transition';
+            }
 
+            const shortPair = selected.map(b => b.brand).join(' vs. ');
+            if (headingEl) {
+                headingEl.textContent = selected.map(b => `${b.brand} ${b.model}`).join('  vs.  ');
+            }
+            if (shareLblEl) {
+                shareLblEl.textContent = `${getEmtbAdvisorText('share_copy_btn')}: ${shortPair}`;
+            }
+            if (!options.skipHashUpdate && typeof updateEmtbBrowserHash === 'function') {
+                const slugPart = selected.map(b => encodeURIComponent(b.slug || b.id)).join('/');
+                updateEmtbBrowserHash(`#/emtb/compare/${slugPart}${mode === 'tuned' ? '?mode=tuned' : ''}`);
+            }
+
+            const ptsUnit = t('pts_unit');
             const enriched = selected.map(bike => {
                 const dm = getEmtbDisplayMetrics(bike, mode);
                 const topRiders = (typeof getTopTourRidersForEmtb === 'function') ? getTopTourRidersForEmtb(bike, 3) : [];
@@ -37114,8 +37639,53 @@ Pravidla:
             const bestBattery = Math.max(...enriched.map(e => Number(e.bike.batteryWh) || 0));
             const bestOverall = Math.max(...enriched.map(e => Number(e.dm.scoreOverall) || 0));
 
+            // Head-to-Head Summary Verdict Strip for 1 vs. 1 duel
+            let h2hStripHtml = '';
+            if (enriched.length === 2) {
+                const [a, b] = enriched;
+                const wDiff = Math.round(Math.abs((a.dm.weightKg || 0) - (b.dm.weightKg || 0)) * 10) / 10;
+                const wLead = (a.dm.weightKg > 0 && b.dm.weightKg > 0 && wDiff >= 0.1)
+                    ? (a.dm.weightKg < b.dm.weightKg ? `${a.bike.brand} (-${wDiff} kg)` : `${b.bike.brand} (-${wDiff} kg)`)
+                    : getEmtbAdvisorText('h2h_tie');
+                const tDiff = Math.abs((Number(a.bike.motorNm) || 0) - (Number(b.bike.motorNm) || 0));
+                const tLead = tDiff > 0
+                    ? ((a.bike.motorNm || 0) > (b.bike.motorNm || 0) ? `${a.bike.brand} (+${tDiff} Nm)` : `${b.bike.brand} (+${tDiff} Nm)`)
+                    : getEmtbAdvisorText('h2h_tie');
+                const batDiff = Math.abs((Number(a.bike.batteryWh) || 0) - (Number(b.bike.batteryWh) || 0));
+                const batLead = batDiff > 0
+                    ? ((a.bike.batteryWh || 0) > (b.bike.batteryWh || 0) ? `${a.bike.brand} (+${batDiff} Wh)` : `${b.bike.brand} (+${batDiff} Wh)`)
+                    : getEmtbAdvisorText('h2h_tie');
+                const pA = Number(a.bike.priceCzk) || 0;
+                const pB = Number(b.bike.priceCzk) || 0;
+                const pDiff = Math.abs(pA - pB);
+                const pLead = (pA > 0 && pB > 0 && pDiff >= 1000)
+                    ? (pA < pB ? `${a.bike.brand} (-${pDiff.toLocaleString('cs-CZ')} Kč)` : `${b.bike.brand} (-${pDiff.toLocaleString('cs-CZ')} Kč)`)
+                    : getEmtbAdvisorText('h2h_tie');
+                const ovLead = Math.abs(a.dm.scoreOverall - b.dm.scoreOverall) >= 0.05
+                    ? (a.dm.scoreOverall > b.dm.scoreOverall ? `${a.bike.brand} ${a.bike.model} (${a.dm.scoreOverall.toFixed(1)})` : `${b.bike.brand} ${b.bike.model} (${b.dm.scoreOverall.toFixed(1)})`)
+                    : getEmtbAdvisorText('h2h_tie');
+
+                h2hStripHtml = `
+                    <div class="rounded-xl bg-[#090C10] border border-[#FACC15]/30 p-3.5 mb-4 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-[#FACC15] flex items-center gap-1.5">
+                                <i class="fa-solid fa-trophy"></i> ${escapeHtml(getEmtbAdvisorText('h2h_verdict_title'))}
+                            </span>
+                            <span class="text-xs font-extrabold text-white">${escapeHtml(getEmtbAdvisorText('h2h_winner_overall'))}: <span class="text-[#FACC15]">${escapeHtml(ovLead)}</span></span>
+                        </div>
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
+                            <div class="rounded-lg bg-[#12161F] border border-white/[0.06] px-2.5 py-1.5"><span class="text-[#64748B] block text-[9px] uppercase font-bold">${escapeHtml(getEmtbAdvisorText('h2h_lighter'))}</span><strong class="text-emerald-300 tabular-nums">${escapeHtml(wLead)}</strong></div>
+                            <div class="rounded-lg bg-[#12161F] border border-white/[0.06] px-2.5 py-1.5"><span class="text-[#64748B] block text-[9px] uppercase font-bold">${escapeHtml(getEmtbAdvisorText('h2h_more_torque'))}</span><strong class="text-[#FACC15] tabular-nums">${escapeHtml(tLead)}</strong></div>
+                            <div class="rounded-lg bg-[#12161F] border border-white/[0.06] px-2.5 py-1.5"><span class="text-[#64748B] block text-[9px] uppercase font-bold">${escapeHtml(getEmtbAdvisorText('h2h_more_battery'))}</span><strong class="text-[#38BDF8] tabular-nums">${escapeHtml(batLead)}</strong></div>
+                            <div class="rounded-lg bg-[#12161F] border border-white/[0.06] px-2.5 py-1.5"><span class="text-[#64748B] block text-[9px] uppercase font-bold">${escapeHtml(getEmtbAdvisorText('h2h_cheaper'))}</span><strong class="text-slate-200 tabular-nums">${escapeHtml(pLead)}</strong></div>
+                        </div>
+                    </div>
+                `;
+            }
+
             const colsClass = enriched.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3';
             body.innerHTML = `
+                ${h2hStripHtml}
                 <div class="grid ${colsClass} gap-4">
                     ${enriched.map(({ bike, dm, topRiders }) => {
                         const imgUrl = resolveEmtbMainImage(bike);
@@ -37200,7 +37770,564 @@ Pravidla:
 
         function closeEmtbCompareModal() {
             const modal = document.getElementById('emtb-compare-modal');
-            if (modal) modal.classList.add('hidden');
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            if (typeof window !== 'undefined' && /^#\/?emtb\/compare\//i.test(String(window.location.hash || '')) && typeof updateEmtbBrowserHash === 'function') {
+                updateEmtbBrowserHash('#/emtb');
+            }
+        }
+
+        // Quick 1 vs. 1 Duel & 30s Advisor Bar inside e-MTB Speciály
+        let emtbQuickDuelState = { bikeAId: '', bikeBId: '' };
+
+        function renderEmtbAdvisorDuelBar() {
+            const headerLbl = document.getElementById('btn-open-emtb-quiz-label');
+            if (headerLbl) headerLbl.textContent = getEmtbAdvisorText('header_btn');
+            const floatShareLbl = document.getElementById('emtb-floating-bar-share-label');
+            if (floatShareLbl) floatShareLbl.textContent = getEmtbAdvisorText('bar_duel_copy');
+
+            const host = document.getElementById('emtb-advisor-duel-bar');
+            if (!host) return;
+            const published = (typeof getNormalizedEmtbModels === 'function')
+                ? getNormalizedEmtbModels().filter(m => m && m.published)
+                : [];
+            if (published.length < 2) {
+                host.innerHTML = '';
+                return;
+            }
+
+            // Pick sensible default duel pair (e.g. top DJI vs top Bosch, or top 2 by rating)
+            const sortedByScore = [...published].sort((a, b) => (Number(b.scoreOverall) || 0) - (Number(a.scoreOverall) || 0));
+            const topDji = sortedByScore.find(b => /dji|avinox/i.test(b.motorName || ''));
+            const topBosch = sortedByScore.find(b => /bosch/i.test(b.motorName || '') && (!topDji || b.id !== topDji.id));
+            const defA = (topDji || sortedByScore[0]).id;
+            const defB = (topBosch || sortedByScore.find(b => b.id !== defA) || sortedByScore[1]).id;
+
+            if (!emtbQuickDuelState.bikeAId || !published.some(b => b.id === emtbQuickDuelState.bikeAId)) emtbQuickDuelState.bikeAId = defA;
+            if (!emtbQuickDuelState.bikeBId || !published.some(b => b.id === emtbQuickDuelState.bikeBId) || emtbQuickDuelState.bikeBId === emtbQuickDuelState.bikeAId) {
+                emtbQuickDuelState.bikeBId = (defB !== emtbQuickDuelState.bikeAId) ? defB : (sortedByScore.find(b => b.id !== emtbQuickDuelState.bikeAId)?.id || defB);
+            }
+
+            const optionsHtml = (selId) => sortedByScore.map(b =>
+                `<option value="${escapeHtml(b.id)}" ${b.id === selId ? 'selected' : ''}>${escapeHtml(b.brand)} ${escapeHtml(b.model)} (${b.batteryWh || '—'} Wh • ${b.weightKg || '—'} kg)</option>`
+            ).join('');
+
+            // Build up to 2 smart preset duel chips
+            const presets = [];
+            if (topDji && topBosch) {
+                presets.push({ a: topDji, b: topBosch, label: `${topDji.brand} vs. ${topBosch.brand} (DJI vs. Bosch)` });
+            }
+            const topLight = sortedByScore.find(b => b.category === 'light');
+            const topFull = sortedByScore.find(b => b.category === 'full' && (!topLight || b.id !== topLight.id));
+            if (topLight && topFull && (!presets.length || (presets[0].a.id !== topFull.id || presets[0].b.id !== topLight.id))) {
+                presets.push({ a: topFull, b: topLight, label: `${topFull.brand} vs. ${topLight.brand} (Full vs. Light)` });
+            }
+
+            host.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Left: 30-Second e-MTB Advisor Quiz CTA -->
+                    <div class="lg:col-span-5 pro-panel p-4 sm:p-5 border-l-4 border-l-[#38BDF8] flex flex-col justify-between gap-3">
+                        <div class="space-y-1.5">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> ${escapeHtml(getEmtbAdvisorText('bar_quiz_badge'))}
+                            </span>
+                            <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(getEmtbAdvisorText('bar_quiz_title'))}</h3>
+                            <p class="text-xs text-[#94A3B8] leading-relaxed">${escapeHtml(getEmtbAdvisorText('bar_quiz_sub'))}</p>
+                        </div>
+                        <div class="pt-1">
+                            <button type="button" onclick="openEmtbQuizModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090C10] text-xs font-black uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-sparkles"></i> ${escapeHtml(getEmtbAdvisorText('bar_quiz_cta'))}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Quick Shareable 1 vs. 1 Head-to-Head Duel -->
+                    <div class="lg:col-span-7 pro-panel p-4 sm:p-5 border-l-4 border-l-[#FACC15] flex flex-col justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">
+                                <i class="fa-solid fa-swords"></i> ${escapeHtml(getEmtbAdvisorText('bar_duel_badge'))}
+                            </span>
+                            <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(getEmtbAdvisorText('bar_duel_title'))}</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
+                            <select id="emtb-duel-select-a" onchange="emtbQuickDuelState.bikeAId=this.value" aria-label="e-Bike A" class="sm:col-span-5 pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
+                                ${optionsHtml(emtbQuickDuelState.bikeAId)}
+                            </select>
+                            <div class="sm:col-span-1 text-center font-racing text-sm font-black text-[#FACC15]">VS</div>
+                            <select id="emtb-duel-select-b" onchange="emtbQuickDuelState.bikeBId=this.value" aria-label="e-Bike B" class="sm:col-span-5 pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
+                                ${optionsHtml(emtbQuickDuelState.bikeBId)}
+                            </select>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="launchQuickEmtbDuel()" class="px-4 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] text-xs font-black uppercase tracking-wider transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-scale-balanced"></i> ${escapeHtml(getEmtbAdvisorText('bar_duel_btn'))}
+                                </button>
+                                <button type="button" id="emtb-duel-bar-copy-btn" onclick="copyQuickEmtbDuelShareLink(this)" class="px-3.5 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-[#38BDF8] border border-[#38BDF8]/40 text-xs font-extrabold transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-link"></i> ${escapeHtml(getEmtbAdvisorText('bar_duel_copy'))}
+                                </button>
+                            </div>
+                            ${presets.length ? `
+                                <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                                    <span class="text-[#64748B] font-bold uppercase">${escapeHtml(getEmtbAdvisorText('bar_duel_presets'))}</span>
+                                    ${presets.map(pr => `<button type="button" onclick="openEmtbCompareBySlugs(['${escapeHtml(pr.a.slug)}','${escapeHtml(pr.b.slug)}'])" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-[#FACC15]/15 text-slate-300 hover:text-[#FACC15] border border-white/10 font-bold transition">${escapeHtml(pr.label)}</button>`).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function launchQuickEmtbDuel() {
+            const aId = document.getElementById('emtb-duel-select-a')?.value || emtbQuickDuelState.bikeAId;
+            const bId = document.getElementById('emtb-duel-select-b')?.value || emtbQuickDuelState.bikeBId;
+            if (!aId || !bId || aId === bId) {
+                showProToast(getEmtbAdvisorText('share_same_err'), 'info');
+                return;
+            }
+            emtbQuickDuelState.bikeAId = aId;
+            emtbQuickDuelState.bikeBId = bId;
+            selectedEmtbCompareIds = [aId, bId];
+            if (typeof updateEmtbCompareFloatingBar === 'function') updateEmtbCompareFloatingBar();
+            openEmtbCompareModal();
+        }
+
+        function copyQuickEmtbDuelShareLink(btnEl) {
+            const aId = document.getElementById('emtb-duel-select-a')?.value || emtbQuickDuelState.bikeAId;
+            const bId = document.getElementById('emtb-duel-select-b')?.value || emtbQuickDuelState.bikeBId;
+            if (!aId || !bId || aId === bId) {
+                showProToast(getEmtbAdvisorText('share_same_err'), 'info');
+                return '';
+            }
+            const all = (typeof getNormalizedEmtbModels === 'function') ? getNormalizedEmtbModels() : [];
+            const bikeA = all.find(m => m.id === aId);
+            const bikeB = all.find(m => m.id === bId);
+            if (!bikeA || !bikeB) return '';
+            const mode = (typeof currentEmtbSpecMode !== 'undefined' && currentEmtbSpecMode === 'tuned') ? 'tuned' : 'stock';
+            const url = buildEmtbCompareShareUrl([bikeA, bikeB], mode);
+            copyTextToClipboardSafe(url);
+            if (typeof showProToast === 'function') showProToast(getEmtbAdvisorText('share_toast'), 'success');
+            if (btnEl) {
+                const prev = btnEl.innerHTML;
+                btnEl.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> ${escapeHtml(getEmtbAdvisorText('share_copied'))}`;
+                setTimeout(() => { if (btnEl) btnEl.innerHTML = prev; }, 2200);
+            }
+            return url;
+        }
+
+        // 30-Second 5-Question e-MTB Advisor Quiz Engine
+        const emtbQuizState = {
+            step: 0, // 0..4 questions, 5 = results
+            answers: {
+                budget: null,     // 'u140' | '140_190' | '190_250' | 'unlimited'
+                terrain: null,    // 'marathon' | 'trail' | 'enduro' | 'touring'
+                priority: null,   // 'weight' | 'balanced' | 'range'
+                motor: null,      // 'dji' | 'bosch' | 'shimano_other' | 'light' | 'any'
+                tuningPref: null  // 'stock' | 'tuned' | 'both'
+            }
+        };
+
+        function getEmtbQuizQuestions() {
+            return [
+                {
+                    key: 'budget',
+                    icon: 'fa-wallet text-[#FACC15]',
+                    title: getEmtbAdvisorText('q1_title'),
+                    options: [
+                        { val: 'u140', title: getEmtbAdvisorText('q1_o1'), sub: getEmtbAdvisorText('q1_o1_s'), icon: 'fa-tag' },
+                        { val: '140_190', title: getEmtbAdvisorText('q1_o2'), sub: getEmtbAdvisorText('q1_o2_s'), icon: 'fa-star' },
+                        { val: '190_250', title: getEmtbAdvisorText('q1_o3'), sub: getEmtbAdvisorText('q1_o3_s'), icon: 'fa-gem' },
+                        { val: 'unlimited', title: getEmtbAdvisorText('q1_o4'), sub: getEmtbAdvisorText('q1_o4_s'), icon: 'fa-crown' }
+                    ]
+                },
+                {
+                    key: 'terrain',
+                    icon: 'fa-mountain text-emerald-400',
+                    title: getEmtbAdvisorText('q2_title'),
+                    options: [
+                        { val: 'marathon', title: getEmtbAdvisorText('q2_o1'), sub: getEmtbAdvisorText('q2_o1_s'), icon: 'fa-flag-checkered' },
+                        { val: 'trail', title: getEmtbAdvisorText('q2_o2'), sub: getEmtbAdvisorText('q2_o2_s'), icon: 'fa-mountain-sun' },
+                        { val: 'enduro', title: getEmtbAdvisorText('q2_o3'), sub: getEmtbAdvisorText('q2_o3_s'), icon: 'fa-person-biking' },
+                        { val: 'touring', title: getEmtbAdvisorText('q2_o4'), sub: getEmtbAdvisorText('q2_o4_s'), icon: 'fa-compass' }
+                    ]
+                },
+                {
+                    key: 'priority',
+                    icon: 'fa-scale-balanced text-[#38BDF8]',
+                    title: getEmtbAdvisorText('q3_title'),
+                    options: [
+                        { val: 'weight', title: getEmtbAdvisorText('q3_o1'), sub: getEmtbAdvisorText('q3_o1_s'), icon: 'fa-feather-pointed' },
+                        { val: 'balanced', title: getEmtbAdvisorText('q3_o2'), sub: getEmtbAdvisorText('q3_o2_s'), icon: 'fa-bolt' },
+                        { val: 'range', title: getEmtbAdvisorText('q3_o3'), sub: getEmtbAdvisorText('q3_o3_s'), icon: 'fa-battery-full' }
+                    ]
+                },
+                {
+                    key: 'motor',
+                    icon: 'fa-microchip text-orange-400',
+                    title: getEmtbAdvisorText('q4_title'),
+                    options: [
+                        { val: 'dji', title: getEmtbAdvisorText('q4_o1'), sub: getEmtbAdvisorText('q4_o1_s'), icon: 'fa-fire' },
+                        { val: 'bosch', title: getEmtbAdvisorText('q4_o2'), sub: getEmtbAdvisorText('q4_o2_s'), icon: 'fa-gears' },
+                        { val: 'shimano_other', title: getEmtbAdvisorText('q4_o3'), sub: getEmtbAdvisorText('q4_o3_s'), icon: 'fa-cog' },
+                        { val: 'light', title: getEmtbAdvisorText('q4_o4'), sub: getEmtbAdvisorText('q4_o4_s'), icon: 'fa-wind' },
+                        { val: 'any', title: getEmtbAdvisorText('q4_o5'), sub: getEmtbAdvisorText('q4_o5_s'), icon: 'fa-trophy' }
+                    ]
+                },
+                {
+                    key: 'tuningPref',
+                    icon: 'fa-wrench text-[#22C55E]',
+                    title: getEmtbAdvisorText('q5_title'),
+                    options: [
+                        { val: 'stock', title: getEmtbAdvisorText('q5_o1'), sub: getEmtbAdvisorText('q5_o1_s'), icon: 'fa-industry' },
+                        { val: 'tuned', title: getEmtbAdvisorText('q5_o2'), sub: getEmtbAdvisorText('q5_o2_s'), icon: 'fa-wrench' },
+                        { val: 'both', title: getEmtbAdvisorText('q5_o3'), sub: getEmtbAdvisorText('q5_o3_s'), icon: 'fa-code-compare' }
+                    ]
+                }
+            ];
+        }
+
+        function evaluateEmtbQuizMatches(answers) {
+            const models = (typeof getNormalizedEmtbModels === 'function')
+                ? getNormalizedEmtbModels().filter(m => m && m.published)
+                : [];
+            if (!models.length) return [];
+
+            const ans = answers || {};
+            const scored = models.map(bike => {
+                const stock = getEmtbDisplayMetrics(bike, 'stock');
+                const tuned = getEmtbDisplayMetrics(bike, 'tuned');
+                const activeDm = ans.tuningPref === 'tuned' ? tuned : stock;
+                const priceCzk = Number(bike.bestDealPriceCzk) > 0 ? Number(bike.bestDealPriceCzk) : (Number(bike.priceCzk) || (Number(bike.priceEur) ? Number(bike.priceEur) * 25 : 185000));
+                const wh = Number(bike.batteryWh) || 600; // Strictly NO extender!
+                const wKg = Number(activeDm.weightKg) || 21.5;
+                const travel = Number(bike.travelFrontMm) || 150;
+                const motorLow = String(bike.motorName || '').toLowerCase();
+
+                let pts = 0;
+                let maxPts = 0;
+                const reasons = [];
+
+                // 1) Budget (28 pts)
+                maxPts += 28;
+                if (ans.budget === 'u140') {
+                    if (priceCzk <= 145000) { pts += 28; reasons.push(getEmtbAdvisorText('r_budget')); }
+                    else if (priceCzk <= 175000) pts += 15;
+                    else pts += 4;
+                } else if (ans.budget === '140_190') {
+                    if (priceCzk <= 195000) { pts += 28; reasons.push(getEmtbAdvisorText('r_budget')); }
+                    else if (priceCzk <= 225000) pts += 16;
+                    else pts += 6;
+                } else if (ans.budget === '190_250') {
+                    if (priceCzk <= 255000) { pts += 28; reasons.push(getEmtbAdvisorText('r_budget')); }
+                    else pts += 16;
+                } else {
+                    pts += 22 + Math.min(6, (activeDm.scoreOverall || 8) * 0.6);
+                }
+
+                // 2) Terrain & Style (24 pts)
+                maxPts += 24;
+                if (ans.terrain === 'marathon') {
+                    const mScore = ((activeDm.scoreOver25 || 8) + (activeDm.scoreRaceRange || 8) + (activeDm.scoreClimbing || 8)) / 3;
+                    pts += Math.min(24, (mScore / 10) * 24);
+                    if ((activeDm.scoreClimbing || 0) >= 8.8) reasons.push(getEmtbAdvisorText('r_climb'));
+                } else if (ans.terrain === 'trail') {
+                    const tScore = ((activeDm.scoreHandling || 8) + (activeDm.scoreClimbing || 8)) / 2;
+                    pts += Math.min(24, (tScore / 10) * 20 + (travel >= 140 && travel <= 165 ? 4 : 1));
+                    if ((activeDm.scoreClimbing || 0) >= 8.8) reasons.push(getEmtbAdvisorText('r_climb'));
+                } else if (ans.terrain === 'enduro') {
+                    pts += Math.min(24, ((activeDm.scoreHandling || 8) / 10) * 14 + (travel >= 160 ? 10 : (travel >= 150 ? 6 : 2)));
+                } else {
+                    pts += Math.min(24, ((activeDm.scoreRaceRange || 8) / 10) * 16 + (wh >= 750 ? 8 : (wh >= 625 ? 5 : 2)));
+                }
+
+                // 3) Weight vs. Range priority (24 pts)
+                maxPts += 24;
+                if (ans.priority === 'weight') {
+                    if (wKg <= 19.5) { pts += 24; reasons.push(getEmtbAdvisorText('r_light')); }
+                    else if (wKg <= 21.0) { pts += 18; reasons.push(getEmtbAdvisorText('r_light')); }
+                    else if (wKg <= 22.5) pts += 10;
+                    else pts += 4;
+                } else if (ans.priority === 'balanced') {
+                    const wFit = wKg <= 21.8 ? 13 : (wKg <= 23.2 ? 9 : 5);
+                    const bFit = wh >= 750 ? 11 : (wh >= 600 ? 8 : 4);
+                    pts += wFit + bFit;
+                    if (wKg <= 21.5 && wh >= 700) reasons.push(getEmtbAdvisorText('r_light'));
+                } else {
+                    if (wh >= 800) { pts += 24; reasons.push(getEmtbAdvisorText('r_battery')); }
+                    else if (wh >= 720) { pts += 19; reasons.push(getEmtbAdvisorText('r_battery')); }
+                    else if (wh >= 600) pts += 12;
+                    else pts += 4;
+                }
+
+                // 4) Motor preference (16 pts)
+                maxPts += 16;
+                const isDji = /dji|avinox/.test(motorLow);
+                const isBosch = /bosch/.test(motorLow) && !/\bsx\b/.test(motorLow);
+                const isLightM = /\bsx\b|tq|fazua|mahle|sl\s*1\./.test(motorLow) || bike.category === 'light';
+                if (ans.motor === 'dji') {
+                    if (isDji) { pts += 16; reasons.push(getEmtbAdvisorText('r_motor')); }
+                    else if ((Number(bike.motorNm) || 0) >= 100) pts += 9;
+                    else pts += 4;
+                } else if (ans.motor === 'bosch') {
+                    if (isBosch) { pts += 16; reasons.push(getEmtbAdvisorText('r_motor')); }
+                    else pts += 5;
+                } else if (ans.motor === 'shimano_other') {
+                    if (!isDji && !isBosch && !isLightM) { pts += 16; reasons.push(getEmtbAdvisorText('r_motor')); }
+                    else pts += 7;
+                } else if (ans.motor === 'light') {
+                    if (isLightM) { pts += 16; reasons.push(getEmtbAdvisorText('r_motor')); }
+                    else if (wKg <= 20.5) pts += 9;
+                    else pts += 3;
+                } else {
+                    pts += Math.min(16, ((activeDm.scoreOverall || 8) / 10) * 16);
+                }
+
+                // 5) Stock vs Race Tuning preference (8 pts)
+                maxPts += 8;
+                if (ans.tuningPref === 'tuned') {
+                    if (tuned.hasTuning) { pts += 8; reasons.push(getEmtbAdvisorText('r_tuning')); }
+                    else pts += 3;
+                } else if (ans.tuningPref === 'both') {
+                    pts += tuned.hasTuning ? 8 : 5;
+                    if (tuned.hasTuning && tuned.weightSavedKg >= 0.8) reasons.push(getEmtbAdvisorText('r_tuning'));
+                } else {
+                    pts += Math.min(8, ((stock.scoreOverall || 8) / 10) * 8);
+                }
+
+                // Slight tie-breaker by overall rating
+                const rawPct = (pts / Math.max(1, maxPts)) * 96 + ((activeDm.scoreOverall || 8) - 8) * 1.5;
+                const matchPct = Math.max(58, Math.min(99, Math.round(rawPct)));
+                return { bike, stock, tuned, matchPct, reasons: Array.from(new Set(reasons)).slice(0, 3) };
+            });
+
+            scored.sort((a, b) => (b.matchPct - a.matchPct) || ((b.tuned.scoreOverall || 0) - (a.tuned.scoreOverall || 0)));
+            return scored.slice(0, 3);
+        }
+
+        function openEmtbQuizModal(options = {}) {
+            const modal = document.getElementById('emtb-quiz-modal');
+            if (!modal) return;
+            if (options.reset) {
+                emtbQuizState.step = 0;
+                emtbQuizState.answers = { budget: null, terrain: null, priority: null, motor: null, tuningPref: null };
+            }
+            if (!options.skipHashUpdate && typeof updateEmtbBrowserHash === 'function') {
+                updateEmtbBrowserHash('#/emtb/quiz');
+            }
+            modal.classList.remove('hidden');
+            renderEmtbQuizModalContent();
+        }
+
+        function closeEmtbQuizModal() {
+            const modal = document.getElementById('emtb-quiz-modal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            if (typeof window !== 'undefined' && /^#\/?emtb\/quiz\/?$/i.test(String(window.location.hash || '')) && typeof updateEmtbBrowserHash === 'function') {
+                updateEmtbBrowserHash('#/emtb');
+            }
+        }
+
+        function selectEmtbQuizOption(qKey, value) {
+            emtbQuizState.answers[qKey] = value;
+            emtbQuizState.step = Math.min(5, emtbQuizState.step + 1);
+            renderEmtbQuizModalContent();
+        }
+
+        function prevEmtbQuizStep() {
+            emtbQuizState.step = Math.max(0, emtbQuizState.step - 1);
+            renderEmtbQuizModalContent();
+        }
+
+        function restartEmtbQuiz() {
+            emtbQuizState.step = 0;
+            emtbQuizState.answers = { budget: null, terrain: null, priority: null, motor: null, tuningPref: null };
+            renderEmtbQuizModalContent();
+        }
+
+        function copyEmtbQuizResultSummary(btnEl) {
+            const top3 = evaluateEmtbQuizMatches(emtbQuizState.answers);
+            const base = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
+                ? `${window.location.origin}${window.location.pathname}`
+                : 'https://ceemtbtour.eu/';
+            const lines = [
+                `⚡ Central Europe e-MTB Tour 2027 — ${getEmtbAdvisorText('quiz_title')}`,
+                ...top3.map((m, i) => `#${i + 1} ${m.bike.brand} ${m.bike.model} (${m.matchPct}% ${getEmtbAdvisorText('quiz_match')}) — ${m.bike.motorName}, ${m.bike.batteryWh} Wh, ${m.stock.weightKg} kg${m.tuned.weightSavedKg > 0 ? ` → Tuning ${m.tuned.weightKg} kg` : ''}`),
+                top3.length >= 2 ? `⚔️ 1 vs. 1: ${buildEmtbCompareShareUrl([top3[0].bike, top3[1].bike], emtbQuizState.answers.tuningPref === 'tuned' ? 'tuned' : 'stock')}` : `${base}#/emtb/quiz`
+            ];
+            copyTextToClipboardSafe(lines.join('\n'));
+            if (btnEl) {
+                const prev = btnEl.innerHTML;
+                btnEl.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> ${escapeHtml(getEmtbAdvisorText('quiz_copied_res'))}`;
+                setTimeout(() => { if (btnEl) btnEl.innerHTML = prev; }, 2200);
+            }
+        }
+
+        function openRangeCalcFromQuizBike(bikeId) {
+            closeEmtbQuizModal();
+            if (typeof selectEmtbModelInRangeCalc === 'function') {
+                emtbRangeCalcState.collapsed = false;
+                selectEmtbModelInRangeCalc(bikeId);
+            }
+        }
+
+        function renderEmtbQuizModalContent() {
+            const badgeEl = document.getElementById('emtb-quiz-modal-badge');
+            const titleEl = document.getElementById('emtb-quiz-modal-title');
+            const bodyEl = document.getElementById('emtb-quiz-modal-body');
+            if (!bodyEl) return;
+            if (badgeEl) badgeEl.textContent = getEmtbAdvisorText('quiz_badge');
+            if (titleEl) titleEl.textContent = getEmtbAdvisorText('quiz_title');
+
+            const questions = getEmtbQuizQuestions();
+            const step = emtbQuizState.step;
+
+            // Questions 0..4
+            if (step < questions.length) {
+                const q = questions[step];
+                const pct = Math.round(((step + 1) / questions.length) * 100);
+                const selectedVal = emtbQuizState.answers[q.key];
+                bodyEl.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs font-extrabold text-[#94A3B8]">
+                                <span>${escapeHtml(getEmtbAdvisorText('quiz_step_of'))} <strong class="text-white tabular-nums">${step + 1} / ${questions.length}</strong></span>
+                                <span class="text-[#38BDF8] tabular-nums">${pct} %</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-[#090C10] overflow-hidden border border-white/10">
+                                <div class="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#FACC15] transition-all duration-300" style="width:${pct}%"></div>
+                            </div>
+                        </div>
+
+                        <h4 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white flex items-center gap-2.5 pt-1">
+                            <i class="fa-solid ${q.icon}"></i>
+                            <span>${escapeHtml(q.title)}</span>
+                        </h4>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${q.options.map(opt => {
+                                const isSel = selectedVal === opt.val;
+                                return `
+                                    <button type="button" onclick="selectEmtbQuizOption('${q.key}', '${opt.val}')" class="text-left p-4 rounded-xl border transition flex items-start gap-3 ${isSel ? 'bg-[#38BDF8]/15 border-[#38BDF8] shadow-lg' : 'bg-[#090C10] border-white/10 hover:border-[#FACC15]/60 hover:bg-white/[0.03]'}">
+                                        <span class="w-9 h-9 rounded-lg ${isSel ? 'bg-[#38BDF8] text-[#090C10]' : 'bg-[#12161F] text-[#FACC15] border border-white/10'} flex items-center justify-center shrink-0 mt-0.5">
+                                            <i class="fa-solid ${opt.icon}"></i>
+                                        </span>
+                                        <span class="min-w-0 space-y-0.5">
+                                            <span class="block text-sm font-extrabold text-white leading-snug">${escapeHtml(opt.title)}</span>
+                                            <span class="block text-[11px] text-[#94A3B8] leading-snug">${escapeHtml(opt.sub)}</span>
+                                        </span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${step > 0 ? `
+                            <div class="flex items-center justify-between pt-2 border-t border-white/[0.08]">
+                                <button type="button" onclick="prevEmtbQuizStep()" class="px-3.5 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-slate-300 border border-white/15 text-xs font-bold transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-arrow-left"></i> ${escapeHtml(getEmtbAdvisorText('quiz_back'))}
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                return;
+            }
+
+            // Results Screen (TOP 3 + Sériový vs. Závodní tuning + 1v1 Duel)
+            const top3 = evaluateEmtbQuizMatches(emtbQuizState.answers);
+            const prefMode = emtbQuizState.answers.tuningPref === 'tuned' ? 'tuned' : 'stock';
+            const top2CompareAction = top3.length >= 2
+                ? `closeEmtbQuizModal(); openEmtbCompareBySlugs(['${escapeHtml(top3[0].bike.slug)}','${escapeHtml(top3[1].bike.slug)}'], { mode: '${prefMode}' })`
+                : '';
+
+            bodyEl.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-[#090C10] border border-emerald-500/35 p-4">
+                        <div class="space-y-0.5">
+                            <h4 class="font-racing text-2xl font-black uppercase tracking-wide text-white flex items-center gap-2">
+                                <i class="fa-solid fa-trophy text-[#FACC15]"></i> ${escapeHtml(getEmtbAdvisorText('quiz_res_title'))}
+                            </h4>
+                            <p class="text-xs text-[#94A3B8]">${escapeHtml(getEmtbAdvisorText('quiz_res_sub'))}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            ${top2CompareAction ? `<button type="button" onclick="${top2CompareAction}" class="px-3.5 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-scale-balanced"></i> ${escapeHtml(getEmtbAdvisorText('quiz_compare_top2'))}</button>` : ''}
+                            <button type="button" onclick="copyEmtbQuizResultSummary(this)" class="px-3 py-2 rounded-lg bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border border-[#38BDF8]/40 text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-share-nodes"></i> ${escapeHtml(getEmtbAdvisorText('quiz_copy_res'))}</button>
+                            <button type="button" onclick="restartEmtbQuiz()" class="px-3 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] text-slate-300 border border-white/10 text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-rotate-left"></i> ${escapeHtml(getEmtbAdvisorText('quiz_restart'))}</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        ${top3.map((item, idx) => {
+                            const b = item.bike;
+                            const imgUrl = resolveEmtbMainImage(b);
+                            const priceObj = formatEmtbPrice(b.priceCzk, b.priceEur);
+                            const priceStr = (priceObj && typeof priceObj === 'object') ? (priceObj.combined || priceObj.czk || '—') : String(priceObj || '—');
+                            const rankCls = idx === 0 ? 'bg-[#FACC15] text-[#090C10]' : (idx === 1 ? 'bg-slate-200 text-[#090C10]' : 'bg-amber-700 text-white');
+                            const stockW = item.stock.weightKg ? item.stock.weightKg.toFixed(1) + ' kg' : '—';
+                            const tunedW = item.tuned.weightKg ? item.tuned.weightKg.toFixed(1) + ' kg' : stockW;
+                            const deltaScore = Math.round((item.tuned.scoreOverall - item.stock.scoreOverall) * 10) / 10;
+
+                            return `
+                                <div class="rounded-2xl bg-[#090C10] border ${idx === 0 ? 'border-[#FACC15]/55 shadow-lg' : 'border-white/10'} overflow-hidden flex flex-col justify-between">
+                                    <div class="p-3.5 space-y-3">
+                                        <div class="relative aspect-[16/10] rounded-xl bg-[#12161F] border border-white/[0.07] overflow-hidden flex items-center justify-center p-2">
+                                            <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(b.brand)} ${escapeHtml(b.model)}" class="max-h-full max-w-full object-contain">
+                                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-black ${rankCls}">#${idx + 1}</span>
+                                            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-500 text-[#090C10] text-[10px] font-black tabular-nums">${item.matchPct} % ${escapeHtml(getEmtbAdvisorText('quiz_match'))}</span>
+                                        </div>
+                                        <div>
+                                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8]">${escapeHtml(b.brand)}</div>
+                                            <h5 class="font-racing text-xl font-black uppercase text-white leading-tight">${escapeHtml(b.model)}</h5>
+                                            <div class="text-[11px] text-[#94A3B8] font-semibold mt-0.5">${escapeHtml(priceStr)}</div>
+                                            <div class="text-[10px] text-slate-300 font-bold mt-1">${escapeHtml(b.motorName)} • ${b.motorNm || '—'} Nm • ${b.batteryWh || '—'} Wh</div>
+                                        </div>
+
+                                        <!-- Sériový vs. Závodní tuning mini comparison -->
+                                        <div class="rounded-xl bg-[#12161F] border border-white/[0.08] p-2.5 space-y-1.5">
+                                            <div class="text-[9px] font-black uppercase tracking-wider text-[#22C55E] flex items-center gap-1">
+                                                <i class="fa-solid fa-wrench"></i> ${escapeHtml(getEmtbAdvisorText('quiz_tuning_box_title'))}
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                                                <div class="rounded-lg bg-[#090C10] p-2 border border-white/[0.06]">
+                                                    <div class="text-[9px] uppercase font-bold text-[#64748B]">${escapeHtml(getEmtbAdvisorText('mode_stock'))}</div>
+                                                    <div class="font-racing text-base font-black text-white tabular-nums">${escapeHtml(stockW)}</div>
+                                                    <div class="text-[10px] text-[#FACC15] font-extrabold tabular-nums">★ ${item.stock.scoreOverall.toFixed(1)}</div>
+                                                </div>
+                                                <div class="rounded-lg bg-[#22C55E]/[0.07] p-2 border border-[#22C55E]/30">
+                                                    <div class="text-[9px] uppercase font-bold text-[#22C55E]">${escapeHtml(getEmtbAdvisorText('mode_tuned'))}</div>
+                                                    <div class="font-racing text-base font-black text-emerald-300 tabular-nums">${escapeHtml(tunedW)}</div>
+                                                    <div class="text-[10px] text-emerald-300 font-extrabold tabular-nums">★ ${item.tuned.scoreOverall.toFixed(1)}${deltaScore > 0 ? ` (+${deltaScore.toFixed(1)})` : ''}</div>
+                                                </div>
+                                            </div>
+                                            ${item.tuned.weightSavedKg > 0
+                                                ? `<div class="text-[10px] text-emerald-300/90 font-bold tabular-nums">↓ -${item.tuned.weightSavedKg} kg ${escapeHtml(getEmtbAdvisorText('quiz_saved_kg'))}</div>`
+                                                : `<div class="text-[10px] text-[#64748B]">${escapeHtml(getEmtbAdvisorText('quiz_no_tuning_note'))}</div>`}
+                                        </div>
+
+                                        <!-- Match Reason Badges -->
+                                        ${item.reasons.length ? `
+                                            <div class="flex flex-wrap gap-1">
+                                                ${item.reasons.map(r => `<span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10 text-[10px] font-bold text-slate-200"><i class="fa-solid fa-check text-emerald-400 mr-1 text-[9px]"></i>${escapeHtml(r)}</span>`).join('')}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+
+                                    <div class="p-3 bg-[#12161F] border-t border-white/[0.07] flex items-center gap-1.5">
+                                        <button type="button" onclick="closeEmtbQuizModal(); navigateToEmtbDetail('${escapeHtml(b.slug || b.id)}')" class="flex-1 py-2 px-2.5 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition whitespace-nowrap">
+                                            ${escapeHtml(getEmtbAdvisorText('quiz_btn_detail'))}
+                                        </button>
+                                        <button type="button" onclick="openRangeCalcFromQuizBike('${escapeHtml(b.id)}')" class="py-2 px-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 font-extrabold text-xs transition whitespace-nowrap" title="${escapeHtml(getEmtbAdvisorText('quiz_btn_range'))}">
+                                            <i class="fa-solid fa-battery-three-quarters"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
         }
 
         // --- 7) Admin Firebase Capacity Meter, Backup Reminder & Social PNG Card Generator ---
