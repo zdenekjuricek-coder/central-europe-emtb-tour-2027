@@ -1199,6 +1199,10 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                         <span id="emtb-overview-stats-pill" class="px-3.5 py-2 rounded-lg bg-[#090C10] border border-white/10 text-xs font-bold text-slate-200 inline-flex items-center gap-2"></span>
+                        <button type="button" onclick="scrollToEmtbRangeCalculator('emtb')" class="px-3.5 py-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-battery-three-quarters"></i>
+                            <span id="btn-jump-range-calc-emtb-label">Kalkulačka dojezdu</span>
+                        </button>
                         <button type="button" onclick="scrollToEmtbComparison()" class="px-4 py-2 bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] rounded-lg text-xs font-extrabold transition inline-flex items-center gap-2">
                             <i class="fa-solid fa-scale-balanced"></i>
                             <span data-i18n="emtb_btn_jump_compare">Srovnávací přehled</span>
@@ -1206,6 +1210,9 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Interactive e-MTB Marathon Range Calculator Host (e-MTB Speciály) -->
+                <div id="emtb-range-calc-host-emtb"></div>
 
                 <!-- Filters & Technical Selectors Bar -->
                 <div class="pro-panel p-4 sm:p-5 space-y-3.5">
@@ -1914,6 +1921,9 @@
                                     <span>Virtual ROUVY</span> <span id="cal-count-virtual" class="opacity-75 tabular-nums">(0)</span>
                                 </button>
                             </div>
+                            <button type="button" onclick="scrollToEmtbRangeCalculator('calendar')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                                <i class="fa-solid fa-battery-three-quarters"></i> <span id="btn-jump-range-calc-cal-label">Kalkulačka dojezdu</span>
+                            </button>
                             <button type="button" onclick="downloadSeasonCalendarIcs()" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-white/[0.04] hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0" data-i18n-title="cal_ics_season_title" title="Stáhnout všechny závody sezóny 2027 do kalendáře (Apple / Google / Outlook)">
                                 <i class="fa-regular fa-calendar-plus"></i> <span data-i18n="cal_ics_season_btn">Celá sezóna (.ics)</span>
                             </button>
@@ -1934,6 +1944,9 @@
                             <div id="calendar-map-selected-card" class="lg:col-span-5 rounded-xl bg-[#12161F] border border-white/[0.08] p-4 flex flex-col justify-between gap-3"></div>
                         </div>
                     </div>
+
+                    <!-- Interactive e-MTB Marathon Range Calculator Host (Kalendář 2027) -->
+                    <div id="emtb-range-calc-host-calendar"></div>
 
                     <!-- Desktop Column Labels -->
                     <div class="hidden lg:grid lg:grid-cols-12 gap-4 px-5 py-2 text-[10px] uppercase font-extrabold tracking-widest text-[#64748B]">
@@ -10958,6 +10971,9 @@
             if (routeModalEl && !routeModalEl.classList.contains('hidden') && typeof activeRouteModalRaceId !== 'undefined' && activeRouteModalRaceId && typeof openRaceRouteModal === 'function') {
                 openRaceRouteModal(activeRouteModalRaceId);
             }
+            if (typeof renderEmtbRangeCalculator === 'function') {
+                renderEmtbRangeCalculator();
+            }
             const rModal = document.getElementById('rider-detail-modal');
             if (rModal && !rModal.classList.contains('hidden') && typeof activeRiderDetailModalId !== 'undefined' && activeRiderDetailModalId && typeof openRiderDetailModal === 'function') {
                 openRiderDetailModal(activeRiderDetailModalId, { initialTab: activeRiderDetailModalTab, skipHashUpdate: true });
@@ -12828,6 +12844,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const target = document.getElementById('subview-calendar');
                 if (target) target.classList.remove('hidden');
                 renderCalendar();
+                if (typeof mountEmtbRangeCalculator === 'function') mountEmtbRangeCalculator('calendar');
             } else if (sub === 'teams') {
                 const target = document.getElementById('subview-teams');
                 if (target) target.classList.remove('hidden');
@@ -29497,6 +29514,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
         }
 
         function renderPublicEmtbOverview() {
+            if (typeof mountEmtbRangeCalculator === 'function') mountEmtbRangeCalculator('emtb');
             const grid = document.getElementById('emtb-cards-grid');
             const statsPill = document.getElementById('emtb-overview-stats-pill');
             const compareBadge = document.getElementById('emtb-compare-count-badge');
@@ -34791,7 +34809,10 @@ Pravidla:
             const actionsTop = document.getElementById('route-modal-actions-top');
             if (actionsTop) {
                 const safeWeb = normalizeRaceWebsiteUrl(race.website);
+                const calcBtnLabels = { cs: 'Spočítat dojezd', sk: 'Vypočítať dojazd', pl: 'Oblicz zasięg', de: 'Reichweite berechnen', en: 'Range Calculator' };
+                const calcBtnLbl = calcBtnLabels[String(currentLang || 'cs').toLowerCase()] || calcBtnLabels.cs;
                 actionsTop.innerHTML = `
+                    <button type="button" onclick="openRangeCalculatorForRace('${escapeHtml(race.id)}')" class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-battery-three-quarters"></i> ${escapeHtml(calcBtnLbl)}</button>
                     ${hasGpx ? `<button type="button" onclick="downloadRaceGpx('${escapeHtml(race.id)}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap shadow-md"><i class="fa-solid fa-download"></i> ${escapeHtml(getRouteUiText('download_gpx'))}</button>` : ''}
                     <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(race.id)}')" class="px-3 py-2 rounded-xl bg-[#FACC15]/15 hover:bg-[#FACC15]/25 text-[#FACC15] border border-[#FACC15]/35 text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-regular fa-calendar-plus"></i> ${escapeHtml(getRouteUiText('add_ics'))}</button>
                     ${safeWeb ? `<a href="${escapeHtml(safeWeb)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/15 text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-globe text-[#FACC15]"></i> ${escapeHtml(getRouteUiText('open_web'))}</a>` : ''}
@@ -35057,6 +35078,1451 @@ Pravidla:
                     </div>
                 </div>
             `;
+        }
+
+        // --- 4C) Interactive e-MTB Marathon Range Calculator (No Extender) — Embedded in e-MTB Speciály & Kalendář 2027 ---
+        const emtbRangeCalcState = {
+            host: 'emtb',
+            collapsed: false,
+            rideMode: 'race',          // 'race' | 'touring'
+            routeSource: 'stage',      // 'stage' | 'custom' | 'gpx'
+            selectedRaceId: '',
+            customKm: 54,
+            customElevM: 1450,
+            uploadedGpx: null,
+            selectedBikeId: 'custom',
+            riderWeightKg: 80,
+            bikeWeightKg: 21.5,
+            batteryWh: 800,
+            motorKey: 'dji_avinox',
+            tempKey: 'optimal',        // 'optimal' | 'cool' | 'cold' | 'hot'
+            windKey: 'calm',           // 'calm' | 'moderate' | 'strong'
+            surfaceKey: 'dry',         // 'dry' | 'roots' | 'mud' | 'deep_mud'
+            tireKey: 'xc',             // 'xc' | 'trail' | 'enduro'
+            batteryHealthPct: 100,     // 100 | 92 | 85
+            riderFitnessKey: 'medium', // 'strong' | 'medium' | 'relaxed'
+            liveWeatherMeta: null,
+            liveWeatherLoading: false
+        };
+
+        const EMTB_RANGE_MOTOR_PROFILES = {
+            dji_avinox: { label: 'DJI Avinox (105 Nm)', eta: 0.78, raceSurge: 1.04, speedBonus: 1.04, light: false },
+            bosch_cx: { label: 'Bosch CX Gen 5 / CX Race (85–100 Nm)', eta: 0.77, raceSurge: 1.03, speedBonus: 1.02, light: false },
+            shimano_ep801: { label: 'Shimano EP801 (85 Nm)', eta: 0.75, raceSurge: 1.02, speedBonus: 1.00, light: false },
+            specialized_turbo: { label: 'Specialized Turbo 2.2 / 3.1 (90–101 Nm)', eta: 0.76, raceSurge: 1.04, speedBonus: 1.02, light: false },
+            light_sx_tq: { label: 'Light e-MTB (Bosch SX / TQ HPR50 / Fazua)', eta: 0.77, raceSurge: 0.90, speedBonus: 0.94, light: true },
+            other_full: { label: 'Brose / Yamaha / Panasonic / Ostatní (85 Nm)', eta: 0.74, raceSurge: 1.01, speedBonus: 0.99, light: false }
+        };
+
+        const EMTB_RANGE_CALC_I18N = {
+            cs: {
+                jump_btn: 'Kalkulačka dojezdu',
+                badge: 'Interaktivní nástroj • Bez extenderu',
+                title: 'e-MTB Kalkulačka dojezdu na maraton',
+                subtitle: 'Spočítejte si přesnou spotřebu Wh, zbývající % baterie v cíli, optimální rozložení režimů a TOP 3 e-biky z katalogu pro libovolnou Stage, vlastní trasu nebo GPX.',
+                btn_collapse: 'Sbalit kalkulačku',
+                btn_expand: 'Otevřít kalkulačku dojezdu',
+                mode_race: 'Závodní režim (Maraton)',
+                mode_race_sub: 'Rychlé tempo, silnější asistence v kopcích',
+                mode_touring: 'Klasická turistická vyjížďka',
+                mode_touring_sub: 'Pohodové tempo, maximální úspora baterie',
+                sec_bike: '1. Jezdec & e-MTB (bez extenderu)',
+                lbl_catalog_bike: 'Vybrat model z katalogu e-MTB Speciály',
+                opt_custom_bike: 'Vlastní e-bike (ruční zadání parametrů)',
+                lbl_rider_weight: 'Váha jezdce s výbavou',
+                lbl_bike_weight: 'Hmotnost e-biku',
+                lbl_battery: 'Kapacita baterie (bez extenderu)',
+                lbl_motor: 'Motor / pohon',
+                lbl_fitness: 'Vlastní výkon jezdce & kadence',
+                fit_strong: 'Závodník / silný jezdec (220+ W)',
+                fit_medium: 'Sportovní hobby jezdec (170 W)',
+                fit_relaxed: 'Pohodový jezdec (120 W, více motoru)',
+                sec_route: '2. Volba trasy (Stage / Vlastní / GPX)',
+                src_stage: 'Stage z Kalendáře',
+                src_custom: 'Vlastní km & +m',
+                src_gpx: 'Vlastní .gpx',
+                lbl_stage_select: 'Vyberte závod z Kalendáře 2027',
+                lbl_custom_km: 'Délka trasy (km)',
+                lbl_custom_elev: 'Převýšení (+m)',
+                gpx_drop_title: 'Nahrát vlastní GPX soubor trasy (.gpx)',
+                gpx_drop_sub: 'Automaticky načte reálnou délku, převýšení, profil a souřadnice pro aktuální počasí',
+                gpx_clear: 'Odebrat GPX',
+                sec_conditions: '3. Počasí & podmínky zatěžující baterii',
+                btn_live_weather: 'Načíst aktuální počasí (Open-Meteo)',
+                btn_live_weather_loading: 'Načítám živé počasí…',
+                live_weather_applied: 'Aktuální počasí načteno',
+                live_weather_err: 'Nepodařilo se načíst počasí — můžete zvolit podmínky ručně.',
+                lbl_temp: 'Teplota vzduchu',
+                temp_optimal: 'Optimální (15–25 °C • 0 % ztráta)',
+                temp_cool: 'Chladno (5–14 °C • -7 % kapacita)',
+                temp_cold: 'Zima / mráz (< 5 °C • -16 % kapacita)',
+                temp_hot: 'Vedro (> 28 °C • -3 % kapacita)',
+                lbl_wind: 'Vítr',
+                wind_calm: 'Bezvetří / mírný (0 %)',
+                wind_moderate: 'Střední vítr 15–25 km/h (+7 %)',
+                wind_strong: 'Silný protivítr > 25 km/h (+16 %)',
+                lbl_surface: 'Povrch & bláto',
+                surf_dry: 'Suché traily / šotolina (0 %)',
+                surf_roots: 'Technické kořeny / kameny (+8 %)',
+                surf_mud: 'Mokro & bláto (+15 %)',
+                surf_deep_mud: 'Hluboké bahno / sníh (+24 %)',
+                lbl_tires: 'Pláště & tlak',
+                tire_xc: 'Rychlé XC / Marathon pláště (0 %)',
+                tire_trail: 'Trail / All-Mountain (+5 %)',
+                tire_enduro: 'Enduro / DH měkká směs (+11 %)',
+                lbl_health: 'Kondice baterie (SoH)',
+                health_100: '100 % (nová baterie)',
+                health_92: '92 % (1–2 sezóny)',
+                health_85: '85 % (starší / > 150 cyklů)',
+                verdict_safe: 'DOJEDEŠ S REZERVOU',
+                verdict_tight: 'NA HRANĚ — HLÍDEJ REŽIMY',
+                verdict_short: 'BATERIE DOJDE PŘED CÍLEM',
+                short_at_km: 'Bez zpomalení dojde baterie cca na',
+                kpi_consumed: 'Odhad spotřeby',
+                kpi_usable_of: 'dostupných z',
+                kpi_remaining: 'Zbývá v cíli',
+                kpi_extra_range: 'rezerva dojezdu',
+                kpi_avg: 'Průměrná spotřeba',
+                kpi_est_time: 'Odhad času',
+                kpi_impact: 'Vliv podmínek & počasí',
+                kpi_impact_extra: 'navíc zátěž',
+                kpi_impact_cap: 'ztráta kapacity',
+                modes_title: 'Doporučené rozložení režimů asistence',
+                modes_tip_safe_race: 'Máš bezpečnou rezervu — můžeš jet agresivně v eMTB a nechat BOOST na rozhodující KOM a cílový sprint.',
+                modes_tip_tight_race: 'Těsná rezerva — drž rovinaté a táhlé úseky v ECO/TOUR a eMTB/BOOST šetři čistě na strmé stěny.',
+                modes_tip_short_race: 'V plném závodním tempu kapacita nestačí (extendery jsou zakázané). Přepni většinu trati do ECO/TOUR nebo zvol model s větší baterií níže.',
+                modes_tip_safe_tour: 'Ideální turistický výlet s velkou rezervou — užij si plynulé TOUR a na prudkých kopcích si klidně pomoz eMTB.',
+                modes_tip_tight_tour: 'Na takto dlouhé vyjížďce drž vyšší kadenci (75–85 ot./min) a rovinaté přejezdy jeď v ECO.',
+                top3_title_race: 'TOP 3 e-biky z katalogu pro tuto trasu (Závodní režim)',
+                top3_title_tour: 'TOP 3 e-biky z katalogu pro tuto trasu (Turistická vyjížďka)',
+                top3_sub: 'Seřazeno bez extenderu podle reálné rezervy baterie v cíli, hmotnosti a jízdního hodnocení.',
+                top3_left: 'v cíli',
+                top3_short: 'dojde cca na',
+                top3_btn_detail: 'Detail & Recenze',
+                top3_btn_load: 'Načíst do kalkulačky',
+                top3_reason_race_1: 'Nejlepší závodní poměr výkon / rezerva',
+                top3_reason_race_2: 'Silný maratonský speciál bez extenderu',
+                top3_reason_tour_1: 'Nejvyšší rezerva dojezdu v cíli',
+                top3_reason_tour_2: 'Úsporná a komfortní volba na dlouhé trasy',
+                btn_copy: 'Zkopírovat výsledek pro sdílení',
+                btn_copied: 'Zkopírováno do schránky ✓'
+            },
+            sk: {
+                jump_btn: 'Kalkulačka dojazdu',
+                badge: 'Interaktívny nástroj • Bez extenderu',
+                title: 'e-MTB Kalkulačka dojazdu na maratón',
+                subtitle: 'Vypočítajte si presnú spotrebu Wh, zostávajúce % batérie v cieli, optimálne rozloženie režimov a TOP 3 e-biky z katalógu pre ľubovoľnú Stage alebo vlastné GPX.',
+                btn_collapse: 'Zbaliť kalkulačku',
+                btn_expand: 'Otvoriť kalkulačku dojazdu',
+                mode_race: 'Pretekársky režim (Maratón)',
+                mode_race_sub: 'Rýchle tempo, silnejšia asistencia v kopcoch',
+                mode_touring: 'Klasický turistický výjazd',
+                mode_touring_sub: 'Pohodové tempo, maximálna úspora batérie',
+                sec_bike: '1. Jazdec & e-MTB (bez extenderu)',
+                lbl_catalog_bike: 'Vybrať model z katalógu e-MTB Špeciály',
+                opt_custom_bike: 'Vlastný e-bike (ručné zadanie)',
+                lbl_rider_weight: 'Hmotnosť jazdca s výbavou',
+                lbl_bike_weight: 'Hmotnosť e-biku',
+                lbl_battery: 'Kapacita batérie (bez extenderu)',
+                lbl_motor: 'Motor / pohon',
+                lbl_fitness: 'Vlastný výkon jazdca & kadencia',
+                fit_strong: 'Pretekár / silný jazdec (220+ W)',
+                fit_medium: 'Športový hobby jazdec (170 W)',
+                fit_relaxed: 'Pohodový jazdec (120 W, viac motora)',
+                sec_route: '2. Voľba trate (Stage / Vlastná / GPX)',
+                src_stage: 'Stage z Kalendára',
+                src_custom: 'Vlastné km & +m',
+                src_gpx: 'Vlastné .gpx',
+                lbl_stage_select: 'Vyberte preteky z Kalendára 2027',
+                lbl_custom_km: 'Dĺžka trate (km)',
+                lbl_custom_elev: 'Prevýšenie (+m)',
+                gpx_drop_title: 'Nahrať vlastný GPX súbor trate (.gpx)',
+                gpx_drop_sub: 'Automaticky načíta reálnu dĺžku, prevýšenie, profil a súradnice pre počasie',
+                gpx_clear: 'Odobrať GPX',
+                sec_conditions: '3. Počasie & podmienky zaťažujúce batériu',
+                btn_live_weather: 'Načítať aktuálne počasie (Open-Meteo)',
+                btn_live_weather_loading: 'Načítavam živé počasie…',
+                live_weather_applied: 'Aktuálne počasie načítané',
+                live_weather_err: 'Počasie sa nepodarilo načítať — podmienky zvoľte ručne.',
+                lbl_temp: 'Teplota vzduchu',
+                temp_optimal: 'Optimálna (15–25 °C • 0 % strata)',
+                temp_cool: 'Chladno (5–14 °C • -7 % kapacita)',
+                temp_cold: 'Zima / mráz (< 5 °C • -16 % kapacita)',
+                temp_hot: 'Horúčava (> 28 °C • -3 % kapacita)',
+                lbl_wind: 'Vietor',
+                wind_calm: 'Bezvetrie / mierny (0 %)',
+                wind_moderate: 'Stredný vietor 15–25 km/h (+7 %)',
+                wind_strong: 'Silný protivietor > 25 km/h (+16 %)',
+                lbl_surface: 'Povrch & blato',
+                surf_dry: 'Suché traily / šotolina (0 %)',
+                surf_roots: 'Technické korene / kamene (+8 %)',
+                surf_mud: 'Mokro & blato (+15 %)',
+                surf_deep_mud: 'Hlboké bahno / sneh (+24 %)',
+                lbl_tires: 'Plášte & tlak',
+                tire_xc: 'Rýchle XC / Marathon plášte (0 %)',
+                tire_trail: 'Trail / All-Mountain (+5 %)',
+                tire_enduro: 'Enduro / DH mäkká zmes (+11 %)',
+                lbl_health: 'Kondícia batérie (SoH)',
+                health_100: '100 % (nová batéria)',
+                health_92: '92 % (1–2 sezóny)',
+                health_85: '85 % (staršia / > 150 cyklov)',
+                verdict_safe: 'DOJDEŠ S REZERVOU',
+                verdict_tight: 'NA HRANE — STRÁŽ REŽIMY',
+                verdict_short: 'BATÉRIA DÔJDE PRED CIEĽOM',
+                short_at_km: 'Bez spomalenia batéria dôjde cca na',
+                kpi_consumed: 'Odhad spotreby',
+                kpi_usable_of: 'dostupných z',
+                kpi_remaining: 'Zostáva v cieli',
+                kpi_extra_range: 'rezerva dojazdu',
+                kpi_avg: 'Priemerná spotreba',
+                kpi_est_time: 'Odhad času',
+                kpi_impact: 'Vplyv podmienok & počasia',
+                kpi_impact_extra: 'navyše záťaž',
+                kpi_impact_cap: 'strata kapacity',
+                modes_title: 'Odporúčané rozloženie režimov asistencie',
+                modes_tip_safe_race: 'Máš bezpečnú rezervu — môžeš ísť agresívne v eMTB a nechať BOOST na KOM a cieľový šprint.',
+                modes_tip_tight_race: 'Tesná rezerva — rovinaté úseky drž v ECO/TOUR a eMTB/BOOST šetri na strmé stúpania.',
+                modes_tip_short_race: 'V plnom pretekárskom tempe kapacita nestačí (extendery sú zakázané). Zvoľ viac ECO/TOUR alebo model s väčšou batériou.',
+                modes_tip_safe_tour: 'Ideálny turistický výjazd s veľkou rezervou — uži si plynulé TOUR a na prudkých kopcoch eMTB.',
+                modes_tip_tight_tour: 'Na dlhom výjazde drž vyššiu kadenciu (75–85 ot./min) a roviny prejdi v ECO.',
+                top3_title_race: 'TOP 3 e-biky z katalógu pre túto trasu (Pretekársky režim)',
+                top3_title_tour: 'TOP 3 e-biky z katalógu pre túto trasu (Turistický výjazd)',
+                top3_sub: 'Zoradené bez extenderu podľa reálnej rezervy batérie v cieli, hmotnosti a hodnotenia.',
+                top3_left: 'v cieli',
+                top3_short: 'dôjde cca na',
+                top3_btn_detail: 'Detail & Recenzia',
+                top3_btn_load: 'Načítať do kalkulačky',
+                top3_reason_race_1: 'Najlepší pretekársky pomer výkon / rezerva',
+                top3_reason_race_2: 'Silný maratónsky špeciál bez extenderu',
+                top3_reason_tour_1: 'Najvyššia rezerva dojazdu v cieli',
+                top3_reason_tour_2: 'Úsporná a komfortná voľba na dlhé trasy',
+                btn_copy: 'Skopírovať výsledok na zdieľanie',
+                btn_copied: 'Skopírované do schránky ✓'
+            },
+            pl: {
+                jump_btn: 'Kalkulator zasięgu',
+                badge: 'Narzędzie interaktywne • Bez extendera',
+                title: 'Kalkulator zasięgu e-MTB na maraton',
+                subtitle: 'Oblicz zużycie Wh, pozostały % baterii na mecie, optymalny podział trybów wspomagania oraz TOP 3 e-bike z katalogu dla wybranego etapu lub własnego GPX.',
+                btn_collapse: 'Zwiń kalkulator',
+                btn_expand: 'Otwórz kalkulator zasięgu',
+                mode_race: 'Tryb wyścigowy (Maraton)',
+                mode_race_sub: 'Szybkie tempo, mocniejsze wspomaganie na podjazdach',
+                mode_touring: 'Klasyczna wycieczka turystyczna',
+                mode_touring_sub: 'Spokojne tempo, maksymalna oszczędność baterii',
+                sec_bike: '1. Zawodnik & e-MTB (bez extendera)',
+                lbl_catalog_bike: 'Wybierz model z katalogu e-MTB',
+                opt_custom_bike: 'Własny e-bike (ręczne parametry)',
+                lbl_rider_weight: 'Waga kolarza z ekwipunkiem',
+                lbl_bike_weight: 'Waga e-bike',
+                lbl_battery: 'Pojemność baterii (bez extendera)',
+                lbl_motor: 'Silnik / napęd',
+                lbl_fitness: 'Moc własna kolarza & kadencja',
+                fit_strong: 'Zawodnik / mocny kolarz (220+ W)',
+                fit_medium: 'Sportowy amator (170 W)',
+                fit_relaxed: 'Rekreacyjny (120 W, więcej silnika)',
+                sec_route: '2. Wybór trasy (Etap / Własna / GPX)',
+                src_stage: 'Etap z Kalendarza',
+                src_custom: 'Własne km & +m',
+                src_gpx: 'Własny .gpx',
+                lbl_stage_select: 'Wybierz wyścig z Kalendarza 2027',
+                lbl_custom_km: 'Dystans trasy (km)',
+                lbl_custom_elev: 'Przewyższenie (+m)',
+                gpx_drop_title: 'Wgraj własny plik GPX trasy (.gpx)',
+                gpx_drop_sub: 'Automatycznie wczyta dystans, przewyższenie, profil i współrzędne dla pogody',
+                gpx_clear: 'Usuń GPX',
+                sec_conditions: '3. Pogoda i warunki obciążające baterię',
+                btn_live_weather: 'Pobierz aktualną pogodę (Open-Meteo)',
+                btn_live_weather_loading: 'Pobieranie pogody…',
+                live_weather_applied: 'Aktualna pogoda wczytana',
+                live_weather_err: 'Nie udało się pobrać pogody — ustaw warunki ręcznie.',
+                lbl_temp: 'Temperatura powietrza',
+                temp_optimal: 'Optymalna (15–25 °C • 0% strat)',
+                temp_cool: 'Chłodno (5–14 °C • -7% pojemności)',
+                temp_cold: 'Zimno / mróz (< 5 °C • -16% pojemności)',
+                temp_hot: 'Upał (> 28 °C • -3% pojemności)',
+                lbl_wind: 'Wiatr',
+                wind_calm: 'Bezwietrznie / lekki (0%)',
+                wind_moderate: 'Umiarkowany 15–25 km/h (+7%)',
+                wind_strong: 'Silny wiatr czołowy > 25 km/h (+16%)',
+                lbl_surface: 'Nawierzchnia i błoto',
+                surf_dry: 'Suche szlaki / szuter (0%)',
+                surf_roots: 'Korzenie / kamienie (+8%)',
+                surf_mud: 'Mokro i błoto (+15%)',
+                surf_deep_mud: 'Głębokie błoto / śnieg (+24%)',
+                lbl_tires: 'Opony i ciśnienie',
+                tire_xc: 'Szybkie opony XC / Maraton (0%)',
+                tire_trail: 'Trail / All-Mountain (+5%)',
+                tire_enduro: 'Enduro / DH miękka mieszanka (+11%)',
+                lbl_health: 'Kondycja baterii (SoH)',
+                health_100: '100% (nowa bateria)',
+                health_92: '92% (1–2 sezony)',
+                health_85: '85% (starsza / > 150 cykli)',
+                verdict_safe: 'DOJEDZIESZ Z ZAPASEM',
+                verdict_tight: 'NA STYK — PILNUJ TRYBÓW',
+                verdict_short: 'BATERIA SKOŃCZY SIĘ PRZED METĄ',
+                short_at_km: 'Bez zwolnienia bateria padnie ok.',
+                kpi_consumed: 'Szacowane zużycie',
+                kpi_usable_of: 'dostępnych z',
+                kpi_remaining: 'Zostanie na mecie',
+                kpi_extra_range: 'zapasu zasięgu',
+                kpi_avg: 'Średnie zużycie',
+                kpi_est_time: 'Szacowany czas',
+                kpi_impact: 'Wpływ warunków i pogody',
+                kpi_impact_extra: 'dodatkowe obciążenie',
+                kpi_impact_cap: 'strata pojemności',
+                modes_title: 'Zalecany podział trybów wspomagania',
+                modes_tip_safe_race: 'Masz bezpieczny zapas — możesz jechać agresywnie w eMTB i zostawić BOOST na KOM oraz finisz.',
+                modes_tip_tight_race: 'Mały zapas — płaskie odcinki jedź w ECO/TOUR, a eMTB/BOOST zachowaj na strome ścianki.',
+                modes_tip_short_race: 'W pełnym tempie wyścigowym bateria nie wystarczy (extendery są zakazane). Zwiększ udział ECO/TOUR lub wybierz większą baterię poniżej.',
+                modes_tip_safe_tour: 'Idealna wycieczka z dużym zapasem — ciesz się płynnym TOUR i eMTB na stromych podjazdach.',
+                modes_tip_tight_tour: 'Na długiej trasie utrzymuj wysoką kadencję (75–85 obr./min) i płaskie odcinki jedź w ECO.',
+                top3_title_race: 'TOP 3 e-bike z katalogu na tę trasę (Tryb wyścigowy)',
+                top3_title_tour: 'TOP 3 e-bike z katalogu na tę trasę (Wycieczka turystyczna)',
+                top3_sub: 'Ranking bez extendera wg realnego zapasu baterii na mecie, wagi i oceny.',
+                top3_left: 'na mecie',
+                top3_short: 'padnie ok.',
+                top3_btn_detail: 'Szczegóły i Recenzja',
+                top3_btn_load: 'Wczytaj do kalkulatora',
+                top3_reason_race_1: 'Najlepszy wyścigowy stosunek mocy do zapasu',
+                top3_reason_race_2: 'Mocny maratończyk bez extendera',
+                top3_reason_tour_1: 'Największy zapas baterii na mecie',
+                top3_reason_tour_2: 'Oszczędny i komfortowy wybór na długie trasy',
+                btn_copy: 'Skopiuj wynik do udostępnienia',
+                btn_copied: 'Skopiowano do schowka ✓'
+            },
+            de: {
+                jump_btn: 'Reichweitenrechner',
+                badge: 'Interaktives Tool • Ohne Extender',
+                title: 'e-MTB Marathon-Reichweitenrechner',
+                subtitle: 'Berechne Wh-Verbrauch, Restakku (%) im Ziel, optimale Unterstützungsstufen sowie die TOP 3 e-Bikes aus dem Katalog für jede Stage oder dein eigenes GPX.',
+                btn_collapse: 'Rechner einklappen',
+                btn_expand: 'Reichweitenrechner öffnen',
+                mode_race: 'Rennmodus (Marathon)',
+                mode_race_sub: 'Hohes Tempo, stärkere Unterstützung am Berg',
+                mode_touring: 'Klassische Tourenfahrt',
+                mode_touring_sub: 'Entspanntes Tempo, maximale Akkuschonung',
+                sec_bike: '1. Fahrer & e-MTB (ohne Extender)',
+                lbl_catalog_bike: 'Modell aus dem e-MTB Katalog wählen',
+                opt_custom_bike: 'Eigenes e-Bike (manuelle Eingabe)',
+                lbl_rider_weight: 'Fahrergewicht inkl. Ausrüstung',
+                lbl_bike_weight: 'e-Bike Gewicht',
+                lbl_battery: 'Akkukapazität (ohne Extender)',
+                lbl_motor: 'Motor / Antrieb',
+                lbl_fitness: 'Eigenleistung & Trittfrequenz',
+                fit_strong: 'Rennfahrer / stark (220+ W)',
+                fit_medium: 'Sportlicher Fahrer (170 W)',
+                fit_relaxed: 'Genussfahrer (120 W, mehr Motor)',
+                sec_route: '2. Strecke (Stage / Eigene / GPX)',
+                src_stage: 'Stage aus Kalender',
+                src_custom: 'Eigene km & +hm',
+                src_gpx: 'Eigene .gpx',
+                lbl_stage_select: 'Rennen aus dem Kalender 2027 wählen',
+                lbl_custom_km: 'Streckenlänge (km)',
+                lbl_custom_elev: 'Höhenmeter (+m)',
+                gpx_drop_title: 'Eigene GPX-Strecke hochladen (.gpx)',
+                gpx_drop_sub: 'Liest Distanz, Höhenmeter, Profil und Koordinaten für Live-Wetter automatisch aus',
+                gpx_clear: 'GPX entfernen',
+                sec_conditions: '3. Wetter & Akku-Belastungsfaktoren',
+                btn_live_weather: 'Aktuelles Wetter laden (Open-Meteo)',
+                btn_live_weather_loading: 'Lade Live-Wetter…',
+                live_weather_applied: 'Aktuelles Wetter übernommen',
+                live_weather_err: 'Wetter konnte nicht geladen werden — bitte manuell wählen.',
+                lbl_temp: 'Lufttemperatur',
+                temp_optimal: 'Optimal (15–25 °C • 0 % Verlust)',
+                temp_cool: 'Kühl (5–14 °C • -7 % Kapazität)',
+                temp_cold: 'Kalt / Frost (< 5 °C • -16 % Kapazität)',
+                temp_hot: 'Hitze (> 28 °C • -3 % Kapazität)',
+                lbl_wind: 'Wind',
+                wind_calm: 'Windstill / leicht (0 %)',
+                wind_moderate: 'Mäßiger Wind 15–25 km/h (+7 %)',
+                wind_strong: 'Starker Gegenwind > 25 km/h (+16 %)',
+                lbl_surface: 'Untergrund & Matsch',
+                surf_dry: 'Trockene Trails / Schotter (0 %)',
+                surf_roots: 'Wurzeln / Steine (+8 %)',
+                surf_mud: 'Nass & Matsch (+15 %)',
+                surf_deep_mud: 'Tiefer Schlamm / Schnee (+24 %)',
+                lbl_tires: 'Reifen & Luftdruck',
+                tire_xc: 'Schnelle XC / Marathon-Reifen (0 %)',
+                tire_trail: 'Trail / All-Mountain (+5 %)',
+                tire_enduro: 'Enduro / DH weiche Mischung (+11 %)',
+                lbl_health: 'Akkuzustand (SoH)',
+                health_100: '100 % (neuer Akku)',
+                health_92: '92 % (1–2 Saisons)',
+                health_85: '85 % (älter / > 150 Zyklen)',
+                verdict_safe: 'ZIEL SICHER ERREICHT',
+                verdict_tight: 'KNAPP — MODI MANAGEN',
+                verdict_short: 'AKKU REICHT NICHT BIS INS ZIEL',
+                short_at_km: 'Ohne Drosselung leer bei ca.',
+                kpi_consumed: 'Geschätzter Verbrauch',
+                kpi_usable_of: 'nutzbar von',
+                kpi_remaining: 'Restakku im Ziel',
+                kpi_extra_range: 'Reichweitenreserve',
+                kpi_avg: 'Durchschnittsverbrauch',
+                kpi_est_time: 'Geschätzte Fahrzeit',
+                kpi_impact: 'Einfluss Wetter & Bedingungen',
+                kpi_impact_extra: 'Mehrverbrauch',
+                kpi_impact_cap: 'Kapazitätsverlust',
+                modes_title: 'Empfohlene Verteilung der Unterstützungsmodi',
+                modes_tip_safe_race: 'Sichere Reserve — offensiv im eMTB fahren und BOOST für KOM und Zielsprint nutzen.',
+                modes_tip_tight_race: 'Knappe Reserve — Flachstücke in ECO/TOUR fahren und eMTB/BOOST für Steilstücke sparen.',
+                modes_tip_short_race: 'Im vollen Renntempo reicht der Akku nicht (Extender sind verboten). Mehr ECO/TOUR nutzen oder größeres Akkumodell wählen.',
+                modes_tip_safe_tour: 'Entspannte Tour mit großer Reserve — flüssig in TOUR und eMTB an steilen Rampen.',
+                modes_tip_tight_tour: 'Auf langen Touren hohe Trittfrequenz (75–85 U/min) halten und flach in ECO fahren.',
+                top3_title_race: 'TOP 3 e-Bikes aus dem Katalog für diese Strecke (Rennmodus)',
+                top3_title_tour: 'TOP 3 e-Bikes aus dem Katalog für diese Strecke (Tourenfahrt)',
+                top3_sub: 'Bewertet ohne Extender nach Restakku im Ziel, Gewicht und Fahrwertung.',
+                top3_left: 'im Ziel',
+                top3_short: 'leer bei ca.',
+                top3_btn_detail: 'Detail & Test',
+                top3_btn_load: 'In Rechner laden',
+                top3_reason_race_1: 'Bestes Renn-Verhältnis aus Power & Reserve',
+                top3_reason_race_2: 'Starker Marathon-Spezialist ohne Extender',
+                top3_reason_tour_1: 'Höchste Reichweitenreserve im Ziel',
+                top3_reason_tour_2: 'Sparsame & komfortable Langstreckenwahl',
+                btn_copy: 'Ergebnis zum Teilen kopieren',
+                btn_copied: 'In Zwischenablage kopiert ✓'
+            },
+            en: {
+                jump_btn: 'Range Calculator',
+                badge: 'Interactive Tool • No Extender',
+                title: 'e-MTB Marathon Range Calculator',
+                subtitle: 'Calculate exact Wh consumption, remaining battery % at the finish, recommended assist mode split, and TOP 3 catalog e-bikes for any Stage, custom route, or GPX.',
+                btn_collapse: 'Collapse calculator',
+                btn_expand: 'Open Range Calculator',
+                mode_race: 'Race Mode (Marathon)',
+                mode_race_sub: 'Fast pace, higher climb assist & acceleration',
+                mode_touring: 'Classic Touring Ride',
+                mode_touring_sub: 'Relaxed pace, maximum battery efficiency',
+                sec_bike: '1. Rider & e-MTB (No Extender)',
+                lbl_catalog_bike: 'Pick a model from e-MTB Specials catalog',
+                opt_custom_bike: 'Custom e-bike (manual setup)',
+                lbl_rider_weight: 'Rider weight w/ gear',
+                lbl_bike_weight: 'e-Bike weight',
+                lbl_battery: 'Battery capacity (no extender)',
+                lbl_motor: 'Motor / drive system',
+                lbl_fitness: 'Rider power & cadence',
+                fit_strong: 'Racer / strong rider (220+ W)',
+                fit_medium: 'Sporty rider (170 W)',
+                fit_relaxed: 'Casual rider (120 W, more motor)',
+                sec_route: '2. Course Selection (Stage / Custom / GPX)',
+                src_stage: '2027 Calendar Stage',
+                src_custom: 'Custom km & +m',
+                src_gpx: 'Upload .gpx',
+                lbl_stage_select: 'Choose a race from 2027 Calendar',
+                lbl_custom_km: 'Course distance (km)',
+                lbl_custom_elev: 'Elevation gain (+m)',
+                gpx_drop_title: 'Upload your own GPX track (.gpx)',
+                gpx_drop_sub: 'Automatically extracts real distance, climb, profile, and coordinates for live weather',
+                gpx_clear: 'Remove GPX',
+                sec_conditions: '3. Weather & Battery Load Factors',
+                btn_live_weather: 'Load Live Weather (Open-Meteo)',
+                btn_live_weather_loading: 'Loading live weather…',
+                live_weather_applied: 'Live weather applied',
+                live_weather_err: 'Could not load live weather — select conditions manually.',
+                lbl_temp: 'Air temperature',
+                temp_optimal: 'Optimal (15–25 °C • 0% loss)',
+                temp_cool: 'Cool (5–14 °C • -7% capacity)',
+                temp_cold: 'Cold / freezing (< 5 °C • -16% capacity)',
+                temp_hot: 'Hot (> 28 °C • -3% capacity)',
+                lbl_wind: 'Wind',
+                wind_calm: 'Calm / light (0%)',
+                wind_moderate: 'Moderate wind 15–25 km/h (+7%)',
+                wind_strong: 'Strong headwind > 25 km/h (+16%)',
+                lbl_surface: 'Trail surface & mud',
+                surf_dry: 'Dry trails / gravel (0%)',
+                surf_roots: 'Technical roots / rocks (+8%)',
+                surf_mud: 'Wet & muddy (+15%)',
+                surf_deep_mud: 'Deep mud / snow (+24%)',
+                lbl_tires: 'Tires & pressure',
+                tire_xc: 'Fast XC / Marathon tread (0%)',
+                tire_trail: 'Trail / All-Mountain (+5%)',
+                tire_enduro: 'Enduro / DH soft compound (+11%)',
+                lbl_health: 'Battery health (SoH)',
+                health_100: '100% (new battery)',
+                health_92: '92% (1–2 seasons)',
+                health_85: '85% (older / > 150 cycles)',
+                verdict_safe: 'FINISH WITH SAFE RESERVE',
+                verdict_tight: 'TIGHT — MANAGE MODES',
+                verdict_short: 'BATTERY RUNS OUT BEFORE FINISH',
+                short_at_km: 'At this pace battery depletes around',
+                kpi_consumed: 'Estimated Consumption',
+                kpi_usable_of: 'usable of',
+                kpi_remaining: 'Remaining at Finish',
+                kpi_extra_range: 'extra range',
+                kpi_avg: 'Average Draw',
+                kpi_est_time: 'Est. ride time',
+                kpi_impact: 'Weather & Conditions Load',
+                kpi_impact_extra: 'extra load',
+                kpi_impact_cap: 'capacity loss',
+                modes_title: 'Recommended Assist Mode Split',
+                modes_tip_safe_race: 'Safe margin — attack climbs in eMTB and keep BOOST for key KOM & sprint sections.',
+                modes_tip_tight_race: 'Tight margin — ride flats and long drags in ECO/TOUR, saving eMTB/BOOST for steep walls.',
+                modes_tip_short_race: 'Full race pace exceeds battery capacity (range extenders are banned). Shift more distance to ECO/TOUR or pick a larger-battery bike below.',
+                modes_tip_safe_tour: 'Great touring margin — cruise smoothly in TOUR and use eMTB comfortably on steep climbs.',
+                modes_tip_tight_tour: 'Keep a brisk cadence (75–85 rpm) and ride flats in ECO to finish comfortably.',
+                top3_title_race: 'TOP 3 Catalog e-Bikes for This Course (Race Mode)',
+                top3_title_tour: 'TOP 3 Catalog e-Bikes for This Course (Touring Ride)',
+                top3_sub: 'Ranked without range extenders by finish battery reserve, weight, and trail score.',
+                top3_left: 'at finish',
+                top3_short: 'empty around',
+                top3_btn_detail: 'Detail & Review',
+                top3_btn_load: 'Load into calculator',
+                top3_reason_race_1: 'Best race balance of speed & battery reserve',
+                top3_reason_race_2: 'Strong marathon contender without extender',
+                top3_reason_tour_1: 'Highest battery reserve at the finish',
+                top3_reason_tour_2: 'Efficient & comfortable long-distance pick',
+                btn_copy: 'Copy result to share',
+                btn_copied: 'Copied to clipboard ✓'
+            }
+        };
+
+        function getRangeCalcText(key) {
+            const lang = String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase();
+            const pack = EMTB_RANGE_CALC_I18N[lang] || EMTB_RANGE_CALC_I18N.cs;
+            return (pack && pack[key] !== undefined) ? pack[key] : (EMTB_RANGE_CALC_I18N.cs[key] || key);
+        }
+
+        function mapMotorNameToRangeProfileKey(motorName, category) {
+            const m = String(motorName || '').toLowerCase();
+            if (/dji|avinox/.test(m)) return 'dji_avinox';
+            if (/\bsx\b|tq|hpr50|fazua|mahle|sl\s*1\./.test(m) || category === 'light') return 'light_sx_tq';
+            if (/bosch/.test(m)) return 'bosch_cx';
+            if (/shimano|ep8|ep6/.test(m)) return 'shimano_ep801';
+            if (/specialized|turbo/.test(m)) return 'specialized_turbo';
+            return 'other_full';
+        }
+
+        function getRangeCalcActiveRouteMetrics() {
+            if (emtbRangeCalcState.routeSource === 'gpx' && emtbRangeCalcState.uploadedGpx) {
+                const g = emtbRangeCalcState.uploadedGpx;
+                return {
+                    name: g.gpxName || 'Vlastní GPX',
+                    km: Math.max(1, Number(g.distanceKm) || 40),
+                    elevM: Math.max(0, Number(g.elevGainM) || 0),
+                    maxGradePct: Number(g.maxGradePct) || 0,
+                    lat: g.centerLat,
+                    lon: g.centerLon,
+                    raceObj: null
+                };
+            }
+            if (emtbRangeCalcState.routeSource === 'stage') {
+                const sorted = getSortedCalendarForPublic(calendar);
+                const pick = sorted.find(x => x.race && x.race.id === emtbRangeCalcState.selectedRaceId)
+                    || sorted.find(x => x.race && !x.race.isVirtual && !x.isPast)
+                    || sorted.find(x => x.race && !x.race.isVirtual)
+                    || sorted[0];
+                if (pick && pick.race) {
+                    emtbRangeCalcState.selectedRaceId = pick.race.id;
+                    const rd = (pick.race.routeData && typeof pick.race.routeData === 'object') ? pick.race.routeData : null;
+                    const hasGpx = hasRaceGpxRoute(rd);
+                    const metrics = parseRaceTrackMetrics(pick.race.params);
+                    const km = hasGpx
+                        ? (Number(rd.distanceKm) || 50)
+                        : (parseFloat(String(metrics.km || '50').replace(/[^\d.,]/g, '').replace(',', '.')) || 50);
+                    const elevM = hasGpx
+                        ? (Number(rd.elevGainM) || 1200)
+                        : (parseInt(String(metrics.elev || '1200').replace(/[^\d]/g, ''), 10) || 1200);
+                    const stageTag = `${pick.race.isVirtual ? 'ROUVY' : 'TOURS'} Stage ${pick.stageNumber || pick.roundNumber || 1}`;
+                    return {
+                        name: `${stageTag} — ${pick.race.name}`,
+                        km: Math.max(1, Math.round(km * 10) / 10),
+                        elevM: Math.max(0, Math.round(elevM)),
+                        maxGradePct: hasGpx ? (Number(rd.maxGradePct) || 0) : 0,
+                        lat: hasGpx && isFinite(rd.centerLat) ? rd.centerLat : null,
+                        lon: hasGpx && isFinite(rd.centerLon) ? rd.centerLon : null,
+                        raceObj: pick.race
+                    };
+                }
+            }
+            return {
+                name: `${emtbRangeCalcState.customKm} km • +${emtbRangeCalcState.customElevM} m`,
+                km: Math.max(1, Number(emtbRangeCalcState.customKm) || 50),
+                elevM: Math.max(0, Number(emtbRangeCalcState.customElevM) || 1200),
+                maxGradePct: 0,
+                lat: null,
+                lon: null,
+                raceObj: null
+            };
+        }
+
+        function computeEmtbMarathonRange(opts) {
+            const distKm = Math.max(1, Number(opts.km) || 50);
+            const elevGainM = Math.max(0, Number(opts.elevM) || 1000);
+            const maxGradePct = Math.max(0, Number(opts.maxGradePct) || 0);
+            const riderKg = Math.max(40, Math.min(160, Number(opts.riderWeightKg) || 80));
+            const bikeKg = Math.max(12, Math.min(35, Number(opts.bikeWeightKg) || 21.5));
+            const nominalWh = Math.max(250, Math.min(1200, Number(opts.batteryWh) || 800));
+            const isRace = opts.rideMode !== 'touring';
+            const motorProf = EMTB_RANGE_MOTOR_PROFILES[opts.motorKey] || EMTB_RANGE_MOTOR_PROFILES.dji_avinox;
+
+            // Temperature capacity derating (real Li-ion cold loss)
+            const tempCapMap = { optimal: 1.00, cool: 0.93, cold: 0.84, hot: 0.97 };
+            const tempCapFactor = tempCapMap[opts.tempKey] || 1.00;
+            const healthFactor = Math.max(0.7, Math.min(1.0, (Number(opts.batteryHealthPct) || 100) / 100));
+            const usableWh = Math.round(nominalWh * tempCapFactor * healthFactor);
+            const tempCapacityLossWh = Math.round(nominalWh * (1 - tempCapFactor));
+            const healthCapacityLossWh = Math.round(nominalWh * tempCapFactor * (1 - healthFactor));
+
+            // Trail conditions & wind load multipliers
+            const windFactorMap = { calm: 1.00, moderate: 1.07, strong: 1.16 };
+            const surfaceCrrMap = { dry: 0.0110, roots: 0.0145, mud: 0.0185, deep_mud: 0.0240 };
+            const tireFactorMap = { xc: 1.00, trail: 1.05, enduro: 1.11 };
+            const fitnessMotorShareAdj = { strong: 0.86, medium: 1.00, relaxed: 1.16 }[opts.riderFitnessKey] || 1.00;
+
+            const windMult = windFactorMap[opts.windKey] || 1.00;
+            const crrBase = surfaceCrrMap.dry;
+            const crrActual = (surfaceCrrMap[opts.surfaceKey] || crrBase) * (tireFactorMap[opts.tireKey] || 1.00);
+
+            const totalMassKg = riderKg + bikeKg;
+            const climbDensity = elevGainM / distKm; // m per km
+
+            // 1) Climbing electrical work (Wh)
+            const mechClimbWh = (totalMassKg * 9.81 * elevGainM) / 3600;
+            const baseMotorClimbShare = isRace ? 0.68 : 0.52;
+            const motorClimbShare = Math.max(0.36, Math.min(0.84, baseMotorClimbShare * fitnessMotorShareAdj * (motorProf.light ? 0.88 : 1.0)));
+            const steepPenalty = maxGradePct > 13 ? 1.06 : (maxGradePct > 10 ? 1.03 : 1.0);
+            const climbWh = (mechClimbWh * motorClimbShare * steepPenalty * motorProf.raceSurge) / motorProf.eta;
+
+            // 2) Rolling + Aero + Acceleration electrical work (baseline dry XC calm vs actual conditions)
+            const speedBaseKmh = (isRace ? 24.4 : 18.2) * motorProf.speedBonus - Math.min(5.5, climbDensity * 0.11);
+            const avgSpeedKmh = Math.max(11.5, Math.min(28.5, speedBaseKmh / Math.sqrt(windMult) * (opts.surfaceKey === 'deep_mud' ? 0.86 : (opts.surfaceKey === 'mud' ? 0.92 : 1.0))));
+            const speedMs = avgSpeedKmh / 3.6;
+            const motorFlatShare = Math.max(0.30, Math.min(0.78, (isRace ? 0.60 : 0.44) * fitnessMotorShareAdj * (motorProf.light ? 0.88 : 1.0)));
+
+            const mechRollDryWh = (totalMassKg * 9.81 * crrBase * distKm * 1000) / 3600;
+            const mechRollActualWh = (totalMassKg * 9.81 * crrActual * distKm * 1000) / 3600;
+            const cdA = isRace ? 0.43 : 0.48;
+            const mechAeroBaseWh = (0.5 * 1.225 * cdA * speedMs * speedMs * distKm * 1000) / 3600;
+            const mechAeroActualWh = mechAeroBaseWh * windMult;
+            const surgeAccelWh = distKm * (isRace ? 1.45 : 0.55) * (totalMassKg / 100);
+
+            const baseFlatWh = ((mechRollDryWh + mechAeroBaseWh) * motorFlatShare + surgeAccelWh) / motorProf.eta;
+            const actualFlatWh = ((mechRollActualWh + mechAeroActualWh) * motorFlatShare + surgeAccelWh) / motorProf.eta;
+            const conditionsExtraWh = Math.max(0, Math.round(actualFlatWh - baseFlatWh));
+
+            const consumedWh = Math.max(15, Math.round(climbWh + actualFlatWh));
+            const remainingWh = usableWh - consumedWh;
+            const remainingPct = Math.round((remainingWh / Math.max(1, usableWh)) * 100);
+            const whPerKm = Math.round((consumedWh / distKm) * 10) / 10;
+            const kmBeforeEmpty = Math.round((usableWh / Math.max(1, consumedWh / distKm)) * 10) / 10;
+            const extraRangeKm = remainingWh > 0 ? Math.round((remainingWh / Math.max(1, consumedWh / distKm)) * 10) / 10 : 0;
+            const estDurationMin = Math.round((distKm / Math.max(8, avgSpeedKmh)) * 60);
+
+            let verdict = 'safe';
+            if (remainingPct <= 0) verdict = 'short';
+            else if (remainingPct < 15) verdict = 'tight';
+
+            // Dynamic mode split (ECO / TOUR / eMTB / BOOST) summing to 100%
+            let modePcts;
+            if (isRace) {
+                if (remainingPct >= 22) modePcts = { eco: 10, tour: 28, emtb: 44, boost: 18 };
+                else if (remainingPct >= 10) modePcts = { eco: 24, tour: 40, emtb: 28, boost: 8 };
+                else if (remainingPct > 0) modePcts = { eco: 38, tour: 42, emtb: 16, boost: 4 };
+                else modePcts = { eco: 56, tour: 34, emtb: 10, boost: 0 };
+            } else {
+                if (remainingPct >= 25) modePcts = { eco: 24, tour: 50, emtb: 22, boost: 4 };
+                else if (remainingPct > 0) modePcts = { eco: 46, tour: 40, emtb: 14, boost: 0 };
+                else modePcts = { eco: 66, tour: 28, emtb: 6, boost: 0 };
+            }
+
+            const modes = [
+                { key: 'ECO', pct: modePcts.eco, km: Math.round(distKm * modePcts.eco) / 100, color: '#22C55E' },
+                { key: 'TOUR', pct: modePcts.tour, km: Math.round(distKm * modePcts.tour) / 100, color: '#38BDF8' },
+                { key: 'eMTB', pct: modePcts.emtb, km: Math.round(distKm * modePcts.emtb) / 100, color: '#FACC15' },
+                { key: 'BOOST', pct: modePcts.boost, km: Math.round(distKm * modePcts.boost) / 100, color: '#EF4444' }
+            ];
+
+            return {
+                distKm,
+                elevGainM,
+                nominalWh,
+                usableWh,
+                consumedWh,
+                remainingWh,
+                remainingPct,
+                whPerKm,
+                kmBeforeEmpty,
+                extraRangeKm,
+                estDurationMin,
+                avgSpeedKmh: Math.round(avgSpeedKmh * 10) / 10,
+                verdict,
+                modes,
+                breakdown: {
+                    climbWh: Math.round(climbWh),
+                    baseRollAeroWh: Math.round(baseFlatWh),
+                    conditionsExtraWh,
+                    tempCapacityLossWh,
+                    healthCapacityLossWh
+                }
+            };
+        }
+
+        function computeTop3EmtbForRangeCalc(routeMetrics) {
+            const models = (typeof getNormalizedEmtbModels === 'function')
+                ? getNormalizedEmtbModels().filter(m => m && m.published && Number(m.batteryWh) > 0)
+                : [];
+            if (!models.length) return [];
+
+            const isRace = emtbRangeCalcState.rideMode !== 'touring';
+            const evaluated = models.map(bike => {
+                const motorKey = mapMotorNameToRangeProfileKey(bike.motorName, bike.category);
+                const weightKg = Number(bike.weightKg) > 10 ? Number(bike.weightKg) : 21.5;
+                const sim = computeEmtbMarathonRange({
+                    km: routeMetrics.km,
+                    elevM: routeMetrics.elevM,
+                    maxGradePct: routeMetrics.maxGradePct,
+                    riderWeightKg: emtbRangeCalcState.riderWeightKg,
+                    bikeWeightKg: weightKg,
+                    batteryWh: Number(bike.batteryWh), // Strictly NO extender!
+                    motorKey,
+                    rideMode: emtbRangeCalcState.rideMode,
+                    tempKey: emtbRangeCalcState.tempKey,
+                    windKey: emtbRangeCalcState.windKey,
+                    surfaceKey: emtbRangeCalcState.surfaceKey,
+                    tireKey: emtbRangeCalcState.tireKey,
+                    batteryHealthPct: emtbRangeCalcState.batteryHealthPct,
+                    riderFitnessKey: emtbRangeCalcState.riderFitnessKey
+                });
+
+                const overall = Number(bike.scoreOverall) || 8.0;
+                const climb = Number(bike.scoreClimbing) || 8.0;
+                const canFinish = sim.remainingPct > 0;
+                let rankScore = 0;
+
+                if (isRace) {
+                    // Race mode: finishing safely without extender is mandatory; then weight + race rating + climb + reserve
+                    const finishBonus = canFinish ? (sim.remainingPct >= 12 ? 120 : 85 + sim.remainingPct * 2) : (sim.remainingPct * 4);
+                    const weightScore = Math.max(0, (26 - weightKg) * 4.2);
+                    const ratingScore = overall * 9.5 + climb * 3.5;
+                    const reserveBonus = Math.min(28, Math.max(0, sim.remainingPct * 0.7));
+                    rankScore = finishBonus + weightScore + ratingScore + reserveBonus;
+                } else {
+                    // Touring mode: maximize safe range reserve + overall comfort/rating + reasonable weight
+                    const finishBonus = canFinish ? (100 + Math.min(65, sim.remainingPct * 1.4)) : (sim.remainingPct * 4);
+                    const ratingScore = overall * 6.5;
+                    const weightScore = Math.max(0, (26 - weightKg) * 1.8);
+                    rankScore = finishBonus + ratingScore + weightScore;
+                }
+
+                return { bike, sim, motorKey, weightKg, rankScore };
+            });
+
+            evaluated.sort((a, b) => b.rankScore - a.rankScore);
+            return evaluated.slice(0, 3);
+        }
+
+        function formatRangeCalcDuration(totalMin) {
+            const m = Math.max(1, Math.round(totalMin || 0));
+            const h = Math.floor(m / 60);
+            const rem = m % 60;
+            return h > 0 ? `${h} h ${String(rem).padStart(2, '0')} min` : `${rem} min`;
+        }
+
+        function mountEmtbRangeCalculator(hostKey) {
+            const targetKey = hostKey === 'calendar' ? 'calendar' : 'emtb';
+            emtbRangeCalcState.host = targetKey;
+            const hostEl = document.getElementById(targetKey === 'calendar' ? 'emtb-range-calc-host-calendar' : 'emtb-range-calc-host-emtb');
+            if (!hostEl) return;
+
+            let cardEl = document.getElementById('emtb-range-calculator-card');
+            if (!cardEl) {
+                cardEl = document.createElement('div');
+                cardEl.id = 'emtb-range-calculator-card';
+                hostEl.appendChild(cardEl);
+                renderEmtbRangeCalculator();
+                return;
+            }
+            if (cardEl.parentElement !== hostEl) {
+                hostEl.appendChild(cardEl);
+            }
+            renderEmtbRangeCalculator();
+        }
+
+        function scrollToEmtbRangeCalculator(hostKey) {
+            emtbRangeCalcState.collapsed = false;
+            mountEmtbRangeCalculator(hostKey);
+            const cardEl = document.getElementById('emtb-range-calculator-card');
+            if (cardEl && typeof cardEl.scrollIntoView === 'function') {
+                cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function openRangeCalculatorForRace(raceId) {
+            if (typeof closeRaceRouteModal === 'function') closeRaceRouteModal();
+            emtbRangeCalcState.routeSource = 'stage';
+            emtbRangeCalcState.selectedRaceId = raceId;
+            emtbRangeCalcState.collapsed = false;
+            emtbRangeCalcState.liveWeatherMeta = null;
+            if (currentMainTab !== 'public' || currentPublicSubTab !== 'calendar') {
+                if (typeof switchMainTab === 'function') switchMainTab('public');
+                if (typeof switchPublicSubTab === 'function') switchPublicSubTab('calendar');
+            }
+            mountEmtbRangeCalculator('calendar');
+            setTimeout(() => {
+                const cardEl = document.getElementById('emtb-range-calculator-card');
+                if (cardEl && typeof cardEl.scrollIntoView === 'function') {
+                    cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 80);
+        }
+
+        function toggleEmtbRangeCalculatorCollapsed() {
+            emtbRangeCalcState.collapsed = !emtbRangeCalcState.collapsed;
+            renderEmtbRangeCalculator();
+        }
+
+        function setEmtbRangeCalcMode(mode) {
+            emtbRangeCalcState.rideMode = mode === 'touring' ? 'touring' : 'race';
+            renderEmtbRangeCalculator();
+        }
+
+        function setEmtbRangeCalcRouteSource(src) {
+            emtbRangeCalcState.routeSource = ['stage', 'custom', 'gpx'].includes(src) ? src : 'stage';
+            emtbRangeCalcState.liveWeatherMeta = null;
+            renderEmtbRangeCalculator();
+        }
+
+        function selectEmtbModelInRangeCalc(bikeId) {
+            emtbRangeCalcState.selectedBikeId = bikeId || 'custom';
+            if (bikeId && bikeId !== 'custom' && typeof getNormalizedEmtbModels === 'function') {
+                const found = getNormalizedEmtbModels().find(m => m.id === bikeId);
+                if (found) {
+                    if (Number(found.batteryWh) > 0) emtbRangeCalcState.batteryWh = Math.round(Number(found.batteryWh));
+                    if (Number(found.weightKg) > 10) emtbRangeCalcState.bikeWeightKg = Math.round(Number(found.weightKg) * 10) / 10;
+                    emtbRangeCalcState.motorKey = mapMotorNameToRangeProfileKey(found.motorName, found.category);
+                }
+            }
+            renderEmtbRangeCalculator();
+            const cardEl = document.getElementById('emtb-range-calculator-card');
+            if (cardEl && typeof cardEl.scrollIntoView === 'function') {
+                cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function handleRangeCalcInputChange(field, value, fullRerender = false) {
+            if (field === 'riderWeightKg') emtbRangeCalcState.riderWeightKg = Math.max(45, Math.min(135, parseFloat(value) || 80));
+            else if (field === 'bikeWeightKg') { emtbRangeCalcState.bikeWeightKg = Math.max(14, Math.min(30, parseFloat(value) || 21.5)); emtbRangeCalcState.selectedBikeId = 'custom'; }
+            else if (field === 'batteryWh') { emtbRangeCalcState.batteryWh = Math.max(300, Math.min(1000, parseInt(value, 10) || 800)); emtbRangeCalcState.selectedBikeId = 'custom'; }
+            else if (field === 'motorKey') { emtbRangeCalcState.motorKey = value; emtbRangeCalcState.selectedBikeId = 'custom'; }
+            else if (field === 'selectedRaceId') { emtbRangeCalcState.selectedRaceId = value; emtbRangeCalcState.liveWeatherMeta = null; }
+            else if (field === 'customKm') emtbRangeCalcState.customKm = Math.max(5, Math.min(160, parseFloat(value) || 50));
+            else if (field === 'customElevM') emtbRangeCalcState.customElevM = Math.max(0, Math.min(4500, parseInt(value, 10) || 1200));
+            else if (field === 'tempKey') emtbRangeCalcState.tempKey = value;
+            else if (field === 'windKey') emtbRangeCalcState.windKey = value;
+            else if (field === 'surfaceKey') emtbRangeCalcState.surfaceKey = value;
+            else if (field === 'tireKey') emtbRangeCalcState.tireKey = value;
+            else if (field === 'batteryHealthPct') emtbRangeCalcState.batteryHealthPct = parseInt(value, 10) || 100;
+            else if (field === 'riderFitnessKey') emtbRangeCalcState.riderFitnessKey = value;
+
+            if (fullRerender) {
+                renderEmtbRangeCalculator();
+                return;
+            }
+            // Fast live update without re-creating slider DOM nodes (preserves drag focus)
+            const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            setTxt('rcalc-val-rider-kg', `${emtbRangeCalcState.riderWeightKg} kg`);
+            setTxt('rcalc-val-bike-kg', `${emtbRangeCalcState.bikeWeightKg} kg`);
+            setTxt('rcalc-val-battery-wh', `${emtbRangeCalcState.batteryWh} Wh`);
+            setTxt('rcalc-val-custom-km', `${emtbRangeCalcState.customKm} km`);
+            setTxt('rcalc-val-custom-elev', `+${emtbRangeCalcState.customElevM} m`);
+            const bikeSel = document.getElementById('rcalc-bike-select');
+            if (bikeSel && bikeSel.value !== emtbRangeCalcState.selectedBikeId) bikeSel.value = emtbRangeCalcState.selectedBikeId;
+            updateEmtbRangeCalcResultsPanel();
+        }
+
+        function handleRangeCalcGpxUpload(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = parseGpxXmlToRouteDraft(String(reader.result || ''), file.name);
+                    emtbRangeCalcState.uploadedGpx = parsed;
+                    emtbRangeCalcState.routeSource = 'gpx';
+                    emtbRangeCalcState.liveWeatherMeta = null;
+                    renderEmtbRangeCalculator();
+                } catch (err) {
+                    showModal('Chyba GPX souboru', err && err.message ? err.message : 'GPX soubor se nepodařilo načíst.');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function clearRangeCalcGpx() {
+            emtbRangeCalcState.uploadedGpx = null;
+            emtbRangeCalcState.liveWeatherMeta = null;
+            renderEmtbRangeCalculator();
+        }
+
+        async function loadLiveWeatherIntoRangeCalc() {
+            emtbRangeCalcState.liveWeatherLoading = true;
+            renderEmtbRangeCalculator();
+            try {
+                const route = getRangeCalcActiveRouteMetrics();
+                let lat = route.lat;
+                let lon = route.lon;
+                if (!isFinite(lat) || !isFinite(lon)) {
+                    if (route.raceObj && typeof resolveRaceWeatherCoords === 'function') {
+                        const c = await resolveRaceWeatherCoords(route.raceObj);
+                        lat = c.lat;
+                        lon = c.lon;
+                    } else {
+                        lat = 49.82;
+                        lon = 15.47; // Central Europe fallback
+                    }
+                }
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,precipitation,weather_code,wind_speed_10m&timezone=auto`;
+                const resp = await fetch(url);
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                const data = await resp.json();
+                const cur = data && data.current ? data.current : null;
+                if (!cur) throw new Error('No current weather');
+
+                const tempC = Number(cur.temperature_2m);
+                const windKmh = Number(cur.wind_speed_10m) || 0;
+                const rainMm = Number(cur.precipitation) || 0;
+                const wCode = Number(cur.weather_code) || 0;
+
+                // Map live Open-Meteo telemetry directly into battery load selectors
+                if (tempC < 5) emtbRangeCalcState.tempKey = 'cold';
+                else if (tempC < 15) emtbRangeCalcState.tempKey = 'cool';
+                else if (tempC > 28) emtbRangeCalcState.tempKey = 'hot';
+                else emtbRangeCalcState.tempKey = 'optimal';
+
+                if (windKmh > 25) emtbRangeCalcState.windKey = 'strong';
+                else if (windKmh >= 15) emtbRangeCalcState.windKey = 'moderate';
+                else emtbRangeCalcState.windKey = 'calm';
+
+                if (wCode >= 71 && wCode <= 77) emtbRangeCalcState.surfaceKey = 'deep_mud';
+                else if (rainMm >= 2.5 || [63, 65, 81, 82, 95, 96, 99].includes(wCode)) emtbRangeCalcState.surfaceKey = 'deep_mud';
+                else if (rainMm >= 0.3 || [51, 53, 55, 61, 80].includes(wCode)) emtbRangeCalcState.surfaceKey = 'mud';
+                else emtbRangeCalcState.surfaceKey = 'dry';
+
+                const wMeta = (typeof getWmoWeatherMeta === 'function') ? getWmoWeatherMeta(wCode) : { icon: 'fa-cloud-sun', label: '' };
+                emtbRangeCalcState.liveWeatherMeta = {
+                    ok: true,
+                    tempC: Math.round(tempC * 10) / 10,
+                    windKmh: Math.round(windKmh),
+                    rainMm: Math.round(rainMm * 10) / 10,
+                    label: wMeta.label,
+                    icon: wMeta.icon,
+                    locLabel: route.raceObj ? (route.raceObj.location || route.raceObj.name) : (emtbRangeCalcState.uploadedGpx ? emtbRangeCalcState.uploadedGpx.gpxName : 'CZ / Central Europe')
+                };
+            } catch (err) {
+                emtbRangeCalcState.liveWeatherMeta = { ok: false };
+            } finally {
+                emtbRangeCalcState.liveWeatherLoading = false;
+                renderEmtbRangeCalculator();
+            }
+        }
+
+        function copyEmtbRangeCalcSummary() {
+            const route = getRangeCalcActiveRouteMetrics();
+            const sim = computeEmtbMarathonRange({
+                km: route.km,
+                elevM: route.elevM,
+                maxGradePct: route.maxGradePct,
+                riderWeightKg: emtbRangeCalcState.riderWeightKg,
+                bikeWeightKg: emtbRangeCalcState.bikeWeightKg,
+                batteryWh: emtbRangeCalcState.batteryWh,
+                motorKey: emtbRangeCalcState.motorKey,
+                rideMode: emtbRangeCalcState.rideMode,
+                tempKey: emtbRangeCalcState.tempKey,
+                windKey: emtbRangeCalcState.windKey,
+                surfaceKey: emtbRangeCalcState.surfaceKey,
+                tireKey: emtbRangeCalcState.tireKey,
+                batteryHealthPct: emtbRangeCalcState.batteryHealthPct,
+                riderFitnessKey: emtbRangeCalcState.riderFitnessKey
+            });
+            const modeLbl = emtbRangeCalcState.rideMode === 'race' ? getRangeCalcText('mode_race') : getRangeCalcText('mode_touring');
+            const finishTxt = sim.remainingPct > 0
+                ? `${sim.remainingPct} % (${sim.remainingWh} Wh)`
+                : `0 % (${getRangeCalcText('short_at_km')} ${sim.kmBeforeEmpty} km)`;
+            const text = [
+                `⚡ Central Europe e-MTB Tour 2027 — ${getRangeCalcText('title')}`,
+                `📍 ${route.name} (${sim.distKm} km • +${sim.elevGainM} m)`,
+                `🚴 ${modeLbl} | ${emtbRangeCalcState.riderWeightKg} kg + ${emtbRangeCalcState.bikeWeightKg} kg | ${emtbRangeCalcState.batteryWh} Wh`,
+                `🔋 ${getRangeCalcText('kpi_consumed')}: ${sim.consumedWh} Wh (${sim.whPerKm} Wh/km) → ${getRangeCalcText('kpi_remaining')}: ${finishTxt}`,
+                `🌐 https://ceemtbtour.eu`
+            ].join('\n');
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(text).catch(() => {});
+            }
+            const btn = document.getElementById('rcalc-copy-btn');
+            if (btn) {
+                btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> ${escapeHtml(getRangeCalcText('btn_copied'))}`;
+                setTimeout(() => {
+                    const b2 = document.getElementById('rcalc-copy-btn');
+                    if (b2) b2.innerHTML = `<i class="fa-solid fa-share-nodes text-[#FACC15]"></i> ${escapeHtml(getRangeCalcText('btn_copy'))}`;
+                }, 2200);
+            }
+        }
+
+        function updateEmtbRangeCalcResultsPanel() {
+            const outEl = document.getElementById('rcalc-results-panel');
+            if (!outEl) return;
+
+            const route = getRangeCalcActiveRouteMetrics();
+            const sim = computeEmtbMarathonRange({
+                km: route.km,
+                elevM: route.elevM,
+                maxGradePct: route.maxGradePct,
+                riderWeightKg: emtbRangeCalcState.riderWeightKg,
+                bikeWeightKg: emtbRangeCalcState.bikeWeightKg,
+                batteryWh: emtbRangeCalcState.batteryWh,
+                motorKey: emtbRangeCalcState.motorKey,
+                rideMode: emtbRangeCalcState.rideMode,
+                tempKey: emtbRangeCalcState.tempKey,
+                windKey: emtbRangeCalcState.windKey,
+                surfaceKey: emtbRangeCalcState.surfaceKey,
+                tireKey: emtbRangeCalcState.tireKey,
+                batteryHealthPct: emtbRangeCalcState.batteryHealthPct,
+                riderFitnessKey: emtbRangeCalcState.riderFitnessKey
+            });
+            const top3 = computeTop3EmtbForRangeCalc(route);
+            const locale = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en-US' : 'cs-CZ';
+            const isRace = emtbRangeCalcState.rideMode !== 'touring';
+
+            const gaugePct = Math.max(0, Math.min(100, sim.remainingPct));
+            const verdictMeta = sim.verdict === 'safe'
+                ? { text: getRangeCalcText('verdict_safe'), cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/45', bar: 'from-emerald-500 to-lime-400', num: 'text-emerald-400' }
+                : (sim.verdict === 'tight'
+                    ? { text: getRangeCalcText('verdict_tight'), cls: 'bg-[#FACC15]/15 text-[#FACC15] border-[#FACC15]/45', bar: 'from-amber-500 to-[#FACC15]', num: 'text-[#FACC15]' }
+                    : { text: getRangeCalcText('verdict_short'), cls: 'bg-red-500/15 text-red-300 border-red-500/45', bar: 'from-red-600 to-orange-500', num: 'text-red-400' });
+
+            const modeTip = isRace
+                ? (sim.verdict === 'safe' ? getRangeCalcText('modes_tip_safe_race') : (sim.verdict === 'tight' ? getRangeCalcText('modes_tip_tight_race') : getRangeCalcText('modes_tip_short_race')))
+                : (sim.verdict === 'safe' ? getRangeCalcText('modes_tip_safe_tour') : getRangeCalcText('modes_tip_tight_tour'));
+
+            const totalCapLossWh = sim.breakdown.tempCapacityLossWh + sim.breakdown.healthCapacityLossWh;
+
+            const top3Html = top3.map((item, idx) => {
+                const b = item.bike;
+                const s = item.sim;
+                const imgSrc = (b.mainImageUrl && b.mainImageSource !== 'studio') ? b.mainImageUrl : buildEmtbStudioFallbackImage(b);
+                const finishBadge = s.remainingPct > 0
+                    ? `<span class="px-2 py-0.5 rounded-md ${s.remainingPct >= 15 ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' : 'bg-[#FACC15]/15 text-[#FACC15] border-[#FACC15]/35'} border text-[11px] font-black tabular-nums">${s.remainingPct} % ${escapeHtml(getRangeCalcText('top3_left'))} • ${s.remainingWh} Wh</span>`
+                    : `<span class="px-2 py-0.5 rounded-md bg-red-500/15 text-red-300 border border-red-500/35 text-[11px] font-black tabular-nums">${escapeHtml(getRangeCalcText('top3_short'))} ${s.kmBeforeEmpty} km</span>`;
+                const reasonText = isRace
+                    ? (idx === 0 ? getRangeCalcText('top3_reason_race_1') : getRangeCalcText('top3_reason_race_2'))
+                    : (idx === 0 ? getRangeCalcText('top3_reason_tour_1') : getRangeCalcText('top3_reason_tour_2'));
+                const rankBadgeCls = idx === 0 ? 'bg-[#FACC15] text-[#090C10]' : (idx === 1 ? 'bg-slate-300 text-[#090C10]' : 'bg-amber-700 text-white');
+                return `
+                    <div class="rounded-xl bg-[#090C10] border ${idx === 0 ? 'border-[#FACC15]/45' : 'border-white/[0.08]'} p-3 flex flex-col justify-between gap-2.5 hover:border-white/25 transition">
+                        <div class="flex items-start gap-2.5">
+                            <div class="relative w-20 h-14 rounded-lg overflow-hidden bg-[#12161F] border border-white/10 shrink-0">
+                                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(b.brand + ' ' + b.model)}" class="w-full h-full object-cover" loading="lazy">
+                                <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-black ${rankBadgeCls}">#${idx + 1}</span>
+                            </div>
+                            <div class="min-w-0 flex-1 space-y-0.5">
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#FACC15] truncate">${escapeHtml(b.brand)}</div>
+                                <div class="font-racing text-base font-black text-white uppercase leading-tight truncate">${escapeHtml(b.model)}</div>
+                                <div class="text-[10px] text-[#94A3B8] font-semibold truncate">${escapeHtml(b.motorName)} • ${b.batteryWh} Wh • ${item.weightKg} kg</div>
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                ${finishBadge}
+                                <span class="text-[10px] font-bold text-[#64748B] tabular-nums">${s.consumedWh} Wh</span>
+                            </div>
+                            <div class="text-[10px] text-[#94A3B8] leading-snug"><i class="fa-solid fa-star text-[#FACC15] mr-1 text-[9px]"></i>${escapeHtml(reasonText)}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 pt-1.5 border-t border-white/[0.06]">
+                            <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(b.slug)}')" class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] text-[11px] font-black transition text-center whitespace-nowrap">
+                                ${escapeHtml(getRangeCalcText('top3_btn_detail'))}
+                            </button>
+                            <button type="button" onclick="selectEmtbModelInRangeCalc('${escapeHtml(b.id)}')" class="px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] text-slate-200 border border-white/10 text-[11px] font-bold transition whitespace-nowrap" title="${escapeHtml(getRangeCalcText('top3_btn_load'))}">
+                                <i class="fa-solid fa-sliders"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            outEl.innerHTML = `
+                <!-- Verdict & Battery Gauge -->
+                <div class="rounded-xl bg-[#090C10] border border-white/[0.1] p-4 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="space-y-0.5 min-w-0">
+                            <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#64748B] truncate">${escapeHtml(route.name)}</div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-black uppercase tracking-wider ${verdictMeta.cls}">
+                                    <i class="fa-solid ${sim.verdict === 'safe' ? 'fa-circle-check' : (sim.verdict === 'tight' ? 'fa-triangle-exclamation' : 'fa-battery-empty')}"></i>
+                                    ${escapeHtml(verdictMeta.text)}
+                                </span>
+                                <span class="text-xs font-bold text-slate-300 tabular-nums">${sim.distKm} km • +${sim.elevGainM.toLocaleString(locale)} m</span>
+                            </div>
+                        </div>
+                        <div class="text-left sm:text-right shrink-0">
+                            <div class="font-racing text-4xl font-black leading-none tabular-nums ${verdictMeta.num}">${Math.max(0, sim.remainingPct)} %</div>
+                            <div class="text-[10px] font-bold text-[#94A3B8] mt-0.5 tabular-nums">
+                                ${sim.remainingPct > 0
+                                    ? `${sim.remainingWh} Wh • +${sim.extraRangeKm} km ${escapeHtml(getRangeCalcText('kpi_extra_range'))}`
+                                    : `${escapeHtml(getRangeCalcText('short_at_km'))} ${sim.kmBeforeEmpty} km`}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Battery Progress Bar -->
+                    <div class="w-full h-3.5 rounded-full bg-white/[0.06] overflow-hidden border border-white/10 p-0.5">
+                        <div class="h-full rounded-full bg-gradient-to-r ${verdictMeta.bar} transition-all duration-300" style="width:${Math.max(4, gaugePct)}%;"></div>
+                    </div>
+
+                    <!-- 4 KPI Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                        <div class="rounded-lg bg-[#12161F] border border-white/[0.06] p-2.5">
+                            <div class="text-[10px] font-bold uppercase text-[#64748B]">${escapeHtml(getRangeCalcText('kpi_consumed'))}</div>
+                            <div class="font-racing text-xl font-black text-white tabular-nums mt-0.5">${sim.consumedWh} Wh</div>
+                            <div class="text-[10px] text-[#94A3B8] tabular-nums">${sim.usableWh} ${escapeHtml(getRangeCalcText('kpi_usable_of'))} ${sim.nominalWh} Wh</div>
+                        </div>
+                        <div class="rounded-lg bg-[#12161F] border border-white/[0.06] p-2.5">
+                            <div class="text-[10px] font-bold uppercase text-[#64748B]">${escapeHtml(getRangeCalcText('kpi_remaining'))}</div>
+                            <div class="font-racing text-xl font-black ${verdictMeta.num} tabular-nums mt-0.5">${Math.max(0, sim.remainingWh)} Wh</div>
+                            <div class="text-[10px] text-[#94A3B8] tabular-nums">${sim.remainingPct > 0 ? `+${sim.extraRangeKm} km` : `${sim.kmBeforeEmpty} / ${sim.distKm} km`}</div>
+                        </div>
+                        <div class="rounded-lg bg-[#12161F] border border-white/[0.06] p-2.5">
+                            <div class="text-[10px] font-bold uppercase text-[#64748B]">${escapeHtml(getRangeCalcText('kpi_avg'))}</div>
+                            <div class="font-racing text-xl font-black text-[#38BDF8] tabular-nums mt-0.5">${sim.whPerKm} Wh/km</div>
+                            <div class="text-[10px] text-[#94A3B8] tabular-nums">${escapeHtml(getRangeCalcText('kpi_est_time'))}: ${escapeHtml(formatRangeCalcDuration(sim.estDurationMin))}</div>
+                        </div>
+                        <div class="rounded-lg bg-[#12161F] border border-white/[0.06] p-2.5">
+                            <div class="text-[10px] font-bold uppercase text-[#64748B]">${escapeHtml(getRangeCalcText('kpi_impact'))}</div>
+                            <div class="font-racing text-xl font-black text-orange-400 tabular-nums mt-0.5">+${sim.breakdown.conditionsExtraWh} Wh</div>
+                            <div class="text-[10px] text-[#94A3B8] tabular-nums">-${totalCapLossWh} Wh ${escapeHtml(getRangeCalcText('kpi_impact_cap'))}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Assist Mode Split (ECO / TOUR / eMTB / BOOST) -->
+                <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <h4 class="text-xs font-black uppercase tracking-wider text-white flex items-center gap-1.5">
+                            <i class="fa-solid fa-gauge-high text-[#FACC15]"></i> ${escapeHtml(getRangeCalcText('modes_title'))}
+                        </h4>
+                        <button type="button" id="rcalc-copy-btn" onclick="copyEmtbRangeCalcSummary()" class="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] text-slate-200 border border-white/10 text-[11px] font-bold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> ${escapeHtml(getRangeCalcText('btn_copy'))}
+                        </button>
+                    </div>
+                    <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-white/[0.05]">
+                        ${sim.modes.filter(m => m.pct > 0).map(m => `<div style="width:${m.pct}%; background:${m.color};" title="${m.key}: ${m.pct}% (${m.km.toFixed(1)} km)"></div>`).join('')}
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        ${sim.modes.map(m => `
+                            <div class="rounded-lg bg-[#12161F] border border-white/[0.06] px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-black text-white">
+                                    <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${m.color};"></span>${m.key}
+                                </span>
+                                <span class="text-[11px] font-extrabold text-slate-300 tabular-nums">${m.pct} % <span class="text-[#64748B] font-semibold">(${m.km.toFixed(0)} km)</span></span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <p class="text-[11px] text-[#94A3B8] leading-relaxed"><i class="fa-solid fa-lightbulb text-[#FACC15] mr-1"></i>${escapeHtml(modeTip)}</p>
+                </div>
+
+                <!-- TOP 3 Recommended e-Bikes from Catalog -->
+                ${top3.length ? `
+                    <div class="space-y-2.5">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+                            <div>
+                                <h4 class="font-racing text-lg sm:text-xl font-black uppercase tracking-wide text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-trophy text-[#FACC15]"></i>
+                                    <span>${escapeHtml(isRace ? getRangeCalcText('top3_title_race') : getRangeCalcText('top3_title_tour'))}</span>
+                                </h4>
+                                <p class="text-[11px] text-[#94A3B8]">${escapeHtml(getRangeCalcText('top3_sub'))}</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                            ${top3Html}
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function renderEmtbRangeCalculator() {
+            // Update header jump buttons text for active language
+            const jumpLbl = getRangeCalcText('jump_btn');
+            const j1 = document.getElementById('btn-jump-range-calc-emtb-label');
+            const j2 = document.getElementById('btn-jump-range-calc-cal-label');
+            if (j1) j1.textContent = jumpLbl;
+            if (j2) j2.textContent = jumpLbl;
+
+            const cardEl = document.getElementById('emtb-range-calculator-card');
+            if (!cardEl) return;
+
+            const isRace = emtbRangeCalcState.rideMode !== 'touring';
+            const src = emtbRangeCalcState.routeSource;
+
+            // Collapsed compact teaser bar
+            if (emtbRangeCalcState.collapsed) {
+                cardEl.innerHTML = `
+                    <div class="pro-panel p-4 sm:p-5 border-l-4 border-l-emerald-400 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">
+                                <i class="fa-solid fa-battery-three-quarters"></i> ${escapeHtml(getRangeCalcText('badge'))}
+                            </span>
+                            <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(getRangeCalcText('title'))}</h3>
+                            <p class="text-xs text-[#94A3B8]">${escapeHtml(getRangeCalcText('subtitle'))}</p>
+                        </div>
+                        <button type="button" onclick="toggleEmtbRangeCalculatorCollapsed()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] text-xs font-black uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap">
+                            <i class="fa-solid fa-calculator"></i> ${escapeHtml(getRangeCalcText('btn_expand'))}
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Build catalog bikes dropdown
+            const publishedBikes = (typeof getNormalizedEmtbModels === 'function')
+                ? getNormalizedEmtbModels().filter(m => m && m.published && Number(m.batteryWh) > 0)
+                : [];
+            const bikeOptions = [
+                `<option value="custom" ${emtbRangeCalcState.selectedBikeId === 'custom' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('opt_custom_bike'))}</option>`,
+                ...publishedBikes.map(b => `<option value="${escapeHtml(b.id)}" ${emtbRangeCalcState.selectedBikeId === b.id ? 'selected' : ''}>${escapeHtml(b.brand)} ${escapeHtml(b.model)} (${b.batteryWh} Wh • ${b.weightKg || '-'} kg • ${escapeHtml(b.motorName)})</option>`)
+            ].join('');
+
+            // Build calendar stages dropdown
+            const sortedStages = getSortedCalendarForPublic(calendar);
+            if (!emtbRangeCalcState.selectedRaceId && sortedStages.length) {
+                const nextReal = sortedStages.find(x => x.race && !x.race.isVirtual && !x.isPast) || sortedStages.find(x => x.race && !x.race.isVirtual) || sortedStages[0];
+                if (nextReal && nextReal.race) emtbRangeCalcState.selectedRaceId = nextReal.race.id;
+            }
+            const stageOptions = sortedStages.map(entry => {
+                const r = entry.race;
+                const sNum = entry.stageNumber || entry.roundNumber || 1;
+                const prefix = r.isVirtual ? `ROUVY Stage ${sNum}` : `TOURS Stage ${sNum}`;
+                const hasGpx = hasRaceGpxRoute(r.routeData);
+                const gpxTag = hasGpx ? ' [GPX]' : '';
+                return `<option value="${escapeHtml(r.id)}" ${emtbRangeCalcState.selectedRaceId === r.id ? 'selected' : ''}>${escapeHtml(prefix)}: ${escapeHtml(r.name)} (${escapeHtml(r.params || '—')})${gpxTag}</option>`;
+            }).join('');
+
+            const motorOptions = Object.keys(EMTB_RANGE_MOTOR_PROFILES).map(k =>
+                `<option value="${k}" ${emtbRangeCalcState.motorKey === k ? 'selected' : ''}>${escapeHtml(EMTB_RANGE_MOTOR_PROFILES[k].label)}</option>`
+            ).join('');
+
+            const liveW = emtbRangeCalcState.liveWeatherMeta;
+            const liveWeatherPill = liveW
+                ? (liveW.ok
+                    ? `<div class="rounded-lg bg-sky-500/10 border border-sky-500/35 px-3 py-1.5 text-[11px] font-bold text-sky-200 flex items-center justify-between gap-2 flex-wrap"><span><i class="fa-solid ${liveW.icon} mr-1.5"></i>${escapeHtml(getRangeCalcText('live_weather_applied'))}: <strong class="text-white">${liveW.tempC} °C</strong> • ${liveW.windKmh} km/h • ${liveW.rainMm} mm (${escapeHtml(liveW.label)})</span><span class="text-[10px] text-sky-300/80">${escapeHtml(liveW.locLabel)}</span></div>`
+                    : `<div class="rounded-lg bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 text-[11px] font-bold text-amber-300"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${escapeHtml(getRangeCalcText('live_weather_err'))}</div>`)
+                : '';
+
+            const gpxDraft = emtbRangeCalcState.uploadedGpx;
+            const routeBodyHtml = src === 'stage'
+                ? `
+                    <div class="space-y-1.5">
+                        <label for="rcalc-stage-select" class="block text-[10px] uppercase font-extrabold tracking-wider text-[#94A3B8]">${escapeHtml(getRangeCalcText('lbl_stage_select'))}</label>
+                        <select id="rcalc-stage-select" onchange="handleRangeCalcInputChange('selectedRaceId', this.value, true)" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold">
+                            ${stageOptions}
+                        </select>
+                    </div>
+                `
+                : (src === 'custom'
+                    ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                                    <span class="text-[#94A3B8]">${escapeHtml(getRangeCalcText('lbl_custom_km'))}</span>
+                                    <span id="rcalc-val-custom-km" class="text-white tabular-nums font-black">${emtbRangeCalcState.customKm} km</span>
+                                </div>
+                                <input type="range" id="rcalc-custom-km" min="10" max="140" step="1" value="${emtbRangeCalcState.customKm}" oninput="handleRangeCalcInputChange('customKm', this.value)" class="w-full accent-[#FACC15] cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                                    <span class="text-[#94A3B8]">${escapeHtml(getRangeCalcText('lbl_custom_elev'))}</span>
+                                    <span id="rcalc-val-custom-elev" class="text-[#FACC15] tabular-nums font-black">+${emtbRangeCalcState.customElevM} m</span>
+                                </div>
+                                <input type="range" id="rcalc-custom-elev" min="100" max="3800" step="50" value="${emtbRangeCalcState.customElevM}" oninput="handleRangeCalcInputChange('customElevM', this.value)" class="w-full accent-[#FACC15] cursor-pointer">
+                            </div>
+                        </div>
+                    `
+                    : `
+                        <div class="space-y-2">
+                            <label for="rcalc-gpx-file" class="flex flex-col items-center justify-center gap-1 p-3.5 rounded-xl border-2 border-dashed border-emerald-500/40 hover:border-[#FACC15]/70 bg-[#090C10] cursor-pointer transition text-center">
+                                <i class="fa-solid fa-route text-lg text-emerald-400"></i>
+                                <span class="text-xs font-black text-white">${escapeHtml(getRangeCalcText('gpx_drop_title'))}</span>
+                                <span class="text-[10px] text-[#94A3B8]">${escapeHtml(getRangeCalcText('gpx_drop_sub'))}</span>
+                                <input type="file" id="rcalc-gpx-file" accept=".gpx,application/gpx+xml,text/xml" onchange="handleRangeCalcGpxUpload(event)" class="hidden">
+                            </label>
+                            ${gpxDraft ? `
+                                <div class="rounded-lg bg-emerald-500/10 border border-emerald-500/35 p-2.5 space-y-2">
+                                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                                        <span class="font-bold text-emerald-300 truncate">${escapeHtml(gpxDraft.gpxName)} • ${gpxDraft.distanceKm} km • +${gpxDraft.elevGainM} m • max ${gpxDraft.maxGradePct} %</span>
+                                        <button type="button" onclick="clearRangeCalcGpx()" class="px-2 py-0.5 rounded bg-red-500/20 hover:bg-red-500 text-red-300 hover:text-white text-[10px] font-black transition shrink-0">${escapeHtml(getRangeCalcText('gpx_clear'))}</button>
+                                    </div>
+                                    ${buildRaceElevationSvg({ id: 'rcalc_gpx_mini', isVirtual: false, routeData: gpxDraft }, null)}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `);
+
+            cardEl.innerHTML = `
+                <div class="pro-panel p-4 sm:p-6 border-l-4 border-l-emerald-400 space-y-4">
+                    <!-- Calculator Header + Ride Mode Switch -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+                        <div class="space-y-1 max-w-2xl">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">
+                                <i class="fa-solid fa-battery-three-quarters"></i> ${escapeHtml(getRangeCalcText('badge'))}
+                            </span>
+                            <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(getRangeCalcText('title'))}</h3>
+                            <p class="text-xs text-[#94A3B8] leading-relaxed">${escapeHtml(getRangeCalcText('subtitle'))}</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <!-- Race vs Touring Segmented Switch -->
+                            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#090C10] border border-white/10">
+                                <button type="button" id="rcalc-mode-race" onclick="setEmtbRangeCalcMode('race')" class="px-3 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 ${isRace ? 'bg-[#FACC15] text-[#090C10] shadow' : 'text-[#94A3B8] hover:text-white'}">
+                                    <i class="fa-solid fa-flag-checkered"></i> <span>${escapeHtml(getRangeCalcText('mode_race'))}</span>
+                                </button>
+                                <button type="button" id="rcalc-mode-touring" onclick="setEmtbRangeCalcMode('touring')" class="px-3 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 ${!isRace ? 'bg-emerald-400 text-[#090C10] shadow' : 'text-[#94A3B8] hover:text-white'}">
+                                    <i class="fa-solid fa-tree"></i> <span>${escapeHtml(getRangeCalcText('mode_touring'))}</span>
+                                </button>
+                            </div>
+                            <button type="button" onclick="toggleEmtbRangeCalculatorCollapsed()" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-[#94A3B8] hover:text-white border border-white/10 text-xs font-bold transition" title="${escapeHtml(getRangeCalcText('btn_collapse'))}">
+                                <i class="fa-solid fa-chevron-up"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main 2-Column Interactive Studio -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+                        <!-- LEFT: Inputs (Bike + Route + Weather/Conditions) -->
+                        <div class="xl:col-span-5 space-y-4">
+                            <!-- Block 1: Rider & e-MTB -->
+                            <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3.5 space-y-3">
+                                <div class="text-[11px] font-black uppercase tracking-wider text-[#FACC15] flex items-center gap-1.5">
+                                    <i class="fa-solid fa-bicycle"></i> ${escapeHtml(getRangeCalcText('sec_bike'))}
+                                </div>
+                                <div>
+                                    <label for="rcalc-bike-select" class="block text-[10px] uppercase font-extrabold text-[#94A3B8] mb-1">${escapeHtml(getRangeCalcText('lbl_catalog_bike'))}</label>
+                                    <select id="rcalc-bike-select" onchange="selectEmtbModelInRangeCalc(this.value)" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold">
+                                        ${bikeOptions}
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                                            <span class="text-[#94A3B8]">${escapeHtml(getRangeCalcText('lbl_rider_weight'))}</span>
+                                            <span id="rcalc-val-rider-kg" class="text-white tabular-nums font-black">${emtbRangeCalcState.riderWeightKg} kg</span>
+                                        </div>
+                                        <input type="range" id="rcalc-rider-kg" min="45" max="135" step="1" value="${emtbRangeCalcState.riderWeightKg}" oninput="handleRangeCalcInputChange('riderWeightKg', this.value)" class="w-full accent-[#FACC15] cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                                            <span class="text-[#94A3B8]">${escapeHtml(getRangeCalcText('lbl_battery'))}</span>
+                                            <span id="rcalc-val-battery-wh" class="text-emerald-400 tabular-nums font-black">${emtbRangeCalcState.batteryWh} Wh</span>
+                                        </div>
+                                        <input type="range" id="rcalc-battery-wh" min="360" max="1000" step="10" value="${emtbRangeCalcState.batteryWh}" oninput="handleRangeCalcInputChange('batteryWh', this.value)" class="w-full accent-emerald-400 cursor-pointer">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+                                            <span class="text-[#94A3B8]">${escapeHtml(getRangeCalcText('lbl_bike_weight'))}</span>
+                                            <span id="rcalc-val-bike-kg" class="text-slate-200 tabular-nums font-black">${emtbRangeCalcState.bikeWeightKg} kg</span>
+                                        </div>
+                                        <input type="range" id="rcalc-bike-kg" min="15" max="28" step="0.5" value="${emtbRangeCalcState.bikeWeightKg}" oninput="handleRangeCalcInputChange('bikeWeightKg', this.value)" class="w-full accent-[#38BDF8] cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <label for="rcalc-motor-select" class="block text-[10px] uppercase font-extrabold text-[#94A3B8] mb-1">${escapeHtml(getRangeCalcText('lbl_motor'))}</label>
+                                        <select id="rcalc-motor-select" onchange="handleRangeCalcInputChange('motorKey', this.value)" class="pro-input w-full rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                                            ${motorOptions}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="rcalc-fitness-select" class="block text-[10px] uppercase font-extrabold text-[#94A3B8] mb-1">${escapeHtml(getRangeCalcText('lbl_fitness'))}</label>
+                                    <select id="rcalc-fitness-select" onchange="handleRangeCalcInputChange('riderFitnessKey', this.value)" class="pro-input w-full rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                                        <option value="strong" ${emtbRangeCalcState.riderFitnessKey === 'strong' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('fit_strong'))}</option>
+                                        <option value="medium" ${emtbRangeCalcState.riderFitnessKey === 'medium' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('fit_medium'))}</option>
+                                        <option value="relaxed" ${emtbRangeCalcState.riderFitnessKey === 'relaxed' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('fit_relaxed'))}</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Block 2: Route Source (Stage / Custom / GPX) -->
+                            <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3.5 space-y-3">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div class="text-[11px] font-black uppercase tracking-wider text-[#38BDF8] flex items-center gap-1.5">
+                                        <i class="fa-solid fa-route"></i> ${escapeHtml(getRangeCalcText('sec_route'))}
+                                    </div>
+                                    <div class="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#12161F] border border-white/10">
+                                        <button type="button" onclick="setEmtbRangeCalcRouteSource('stage')" class="px-2 py-1 rounded text-[10px] font-extrabold transition ${src === 'stage' ? 'bg-[#FACC15] text-[#090C10]' : 'text-[#94A3B8] hover:text-white'}">${escapeHtml(getRangeCalcText('src_stage'))}</button>
+                                        <button type="button" onclick="setEmtbRangeCalcRouteSource('custom')" class="px-2 py-1 rounded text-[10px] font-extrabold transition ${src === 'custom' ? 'bg-[#FACC15] text-[#090C10]' : 'text-[#94A3B8] hover:text-white'}">${escapeHtml(getRangeCalcText('src_custom'))}</button>
+                                        <button type="button" onclick="setEmtbRangeCalcRouteSource('gpx')" class="px-2 py-1 rounded text-[10px] font-extrabold transition ${src === 'gpx' ? 'bg-emerald-400 text-[#090C10]' : 'text-[#94A3B8] hover:text-white'}">${escapeHtml(getRangeCalcText('src_gpx'))}</button>
+                                    </div>
+                                </div>
+                                ${routeBodyHtml}
+                            </div>
+
+                            <!-- Block 3: Weather & Battery Load Conditions -->
+                            <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3.5 space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="text-[11px] font-black uppercase tracking-wider text-orange-400 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-cloud-sun-rain"></i> ${escapeHtml(getRangeCalcText('sec_conditions'))}
+                                    </div>
+                                    <button type="button" id="rcalc-live-weather-btn" onclick="loadLiveWeatherIntoRangeCalc()" ${emtbRangeCalcState.liveWeatherLoading ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[10px] font-black transition inline-flex items-center gap-1.5">
+                                        <i class="fa-solid ${emtbRangeCalcState.liveWeatherLoading ? 'fa-spinner fa-spin' : 'fa-cloud-arrow-down'}"></i>
+                                        <span>${escapeHtml(emtbRangeCalcState.liveWeatherLoading ? getRangeCalcText('btn_live_weather_loading') : getRangeCalcText('btn_live_weather'))}</span>
+                                    </button>
+                                </div>
+                                ${liveWeatherPill}
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    <div>
+                                        <label for="rcalc-temp-select" class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-0.5">${escapeHtml(getRangeCalcText('lbl_temp'))}</label>
+                                        <select id="rcalc-temp-select" onchange="handleRangeCalcInputChange('tempKey', this.value)" class="pro-input w-full rounded-lg px-2.5 py-1.5 text-[11px] font-bold">
+                                            <option value="optimal" ${emtbRangeCalcState.tempKey === 'optimal' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('temp_optimal'))}</option>
+                                            <option value="cool" ${emtbRangeCalcState.tempKey === 'cool' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('temp_cool'))}</option>
+                                            <option value="cold" ${emtbRangeCalcState.tempKey === 'cold' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('temp_cold'))}</option>
+                                            <option value="hot" ${emtbRangeCalcState.tempKey === 'hot' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('temp_hot'))}</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="rcalc-wind-select" class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-0.5">${escapeHtml(getRangeCalcText('lbl_wind'))}</label>
+                                        <select id="rcalc-wind-select" onchange="handleRangeCalcInputChange('windKey', this.value)" class="pro-input w-full rounded-lg px-2.5 py-1.5 text-[11px] font-bold">
+                                            <option value="calm" ${emtbRangeCalcState.windKey === 'calm' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('wind_calm'))}</option>
+                                            <option value="moderate" ${emtbRangeCalcState.windKey === 'moderate' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('wind_moderate'))}</option>
+                                            <option value="strong" ${emtbRangeCalcState.windKey === 'strong' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('wind_strong'))}</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="rcalc-surface-select" class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-0.5">${escapeHtml(getRangeCalcText('lbl_surface'))}</label>
+                                        <select id="rcalc-surface-select" onchange="handleRangeCalcInputChange('surfaceKey', this.value)" class="pro-input w-full rounded-lg px-2.5 py-1.5 text-[11px] font-bold">
+                                            <option value="dry" ${emtbRangeCalcState.surfaceKey === 'dry' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('surf_dry'))}</option>
+                                            <option value="roots" ${emtbRangeCalcState.surfaceKey === 'roots' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('surf_roots'))}</option>
+                                            <option value="mud" ${emtbRangeCalcState.surfaceKey === 'mud' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('surf_mud'))}</option>
+                                            <option value="deep_mud" ${emtbRangeCalcState.surfaceKey === 'deep_mud' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('surf_deep_mud'))}</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="rcalc-tire-select" class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-0.5">${escapeHtml(getRangeCalcText('lbl_tires'))}</label>
+                                        <select id="rcalc-tire-select" onchange="handleRangeCalcInputChange('tireKey', this.value)" class="pro-input w-full rounded-lg px-2.5 py-1.5 text-[11px] font-bold">
+                                            <option value="xc" ${emtbRangeCalcState.tireKey === 'xc' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('tire_xc'))}</option>
+                                            <option value="trail" ${emtbRangeCalcState.tireKey === 'trail' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('tire_trail'))}</option>
+                                            <option value="enduro" ${emtbRangeCalcState.tireKey === 'enduro' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('tire_enduro'))}</option>
+                                        </select>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label for="rcalc-health-select" class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-0.5">${escapeHtml(getRangeCalcText('lbl_health'))}</label>
+                                        <select id="rcalc-health-select" onchange="handleRangeCalcInputChange('batteryHealthPct', this.value)" class="pro-input w-full rounded-lg px-2.5 py-1.5 text-[11px] font-bold">
+                                            <option value="100" ${emtbRangeCalcState.batteryHealthPct === 100 ? 'selected' : ''}>${escapeHtml(getRangeCalcText('health_100'))}</option>
+                                            <option value="92" ${emtbRangeCalcState.batteryHealthPct === 92 ? 'selected' : ''}>${escapeHtml(getRangeCalcText('health_92'))}</option>
+                                            <option value="85" ${emtbRangeCalcState.batteryHealthPct === 85 ? 'selected' : ''}>${escapeHtml(getRangeCalcText('health_85'))}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: Live Telemetry, Mode Split & TOP 3 Catalog e-Bikes -->
+                        <div id="rcalc-results-panel" class="xl:col-span-7 space-y-3.5"></div>
+                    </div>
+                </div>
+            `;
+
+            updateEmtbRangeCalcResultsPanel();
         }
 
         // --- 5) Rider Profile & Head-to-Head (H2H) Comparison Modal ---
