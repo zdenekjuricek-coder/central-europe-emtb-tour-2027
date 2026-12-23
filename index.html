@@ -14,7 +14,13 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="e-MTB Tour 2027">
     <meta name="google-site-verification" id="seo-google-verification" content="">
-    <link rel="canonical" id="seo-canonical-link" href="">
+    <link rel="canonical" id="seo-canonical-link" href="https://ceemtbtour.eu/">
+    <link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/index.html">
+    <link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/index.html">
+    <link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/index.html">
+    <link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/index.html">
+    <link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/">
     <link rel="icon" id="seo-favicon-link" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" id="seo-apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E">
     <meta property="og:type" content="website">
@@ -14310,8 +14316,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(c.id)}')" title="Přidat závod do kalendáře (.ics)" aria-label="Přidat závod do kalendáře (.ics)" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-[#FACC15]/15 text-[#FACC15] border border-white/15 hover:border-[#FACC15]/45 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 whitespace-nowrap">
                                 <i class="fa-regular fa-calendar-plus text-[11px]"></i><span class="lg:hidden xl:inline">.ics</span>
                             </button>
-                            <button type="button" onclick="sharePortalUrl('#/calendar/${encodeURIComponent(c.id)}', '${escapeHtml(c.name)}')" title="Sdílet odkaz na závod" aria-label="Sdílet odkaz na závod" class="px-2 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] text-[#94A3B8] hover:text-white border border-white/15 rounded-lg text-xs font-bold transition inline-flex items-center justify-center">
-                                <i class="fa-solid fa-share-nodes text-[11px]"></i>
+                            <button type="button" onclick="sharePortalUrl('#/calendar/${encodeURIComponent(c.id)}', '${escapeHtml(c.name)}')" title="${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}" aria-label="${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-[#38BDF8]/15 text-[#94A3B8] hover:text-[#38BDF8] border border-white/15 hover:border-[#38BDF8]/40 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 whitespace-nowrap">
+                                <i class="fa-solid fa-share-nodes text-[11px]"></i><span class="sm:hidden">${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}</span>
                             </button>
                         </div>
                     </div>
@@ -23043,10 +23049,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (safeYtWatch) {
                     actHtml += `<a href="${escapeHtml(safeYtWatch)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-bold rounded-xl text-xs transition"><i class="fa-brands fa-youtube text-red-500"></i> ${escapeHtml(ui.openYoutube)}</a>`;
                 }
-                actHtml += `<button type="button" onclick="sharePortalUrl('#/news/${encodeURIComponent(newsId)}', '${escapeHtml(item.title || 'Novinka')}')" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white/[0.05] hover:bg-white/[0.12] text-slate-200 hover:text-white border border-white/15 font-bold rounded-xl text-xs transition"><i class="fa-solid fa-share-nodes text-[#FACC15]"></i> Sdílet článek</button>`;
+                const shareLbl = (typeof getPortalShareLabel === 'function') ? getPortalShareLabel() : 'Sdílet odkaz';
+                actHtml += `<button type="button" onclick="sharePortalUrl('#/news/${encodeURIComponent(newsId)}', '${escapeHtml(item.title || 'Novinka')}')" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border border-[#38BDF8]/40 font-bold rounded-xl text-xs transition"><i class="fa-solid fa-share-nodes"></i> ${escapeHtml(shareLbl)}</button>`;
                 actionsEl.innerHTML = actHtml;
             }
             modal.classList.remove('hidden');
+            if (item.title && typeof document !== 'undefined') {
+                document.title = `${item.title} – Central Europe e-MTB Tour 2027`;
+            }
             if (!options.skipHashUpdate && typeof setPortalHashSilently === 'function') {
                 setPortalHashSilently(`#/news/${encodeURIComponent(newsId)}`);
             }
@@ -23611,7 +23621,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         <span>${escapeHtml(ytId ? ui.detailVideo : (isLongText ? ui.readMore : ui.showDetail))}</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </span>
-                    ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-bold text-[#94A3B8] hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 py-1 rounded-md inline-flex items-center gap-1 transition"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> ${escapeHtml(localizeNewsLinkLabel(item.linkLabel) || ui.linkShort)}</a>` : ''}
+                    <div class="inline-flex items-center gap-1.5">
+                        ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-bold text-[#94A3B8] hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 py-1 rounded-md inline-flex items-center gap-1 transition"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> ${escapeHtml(localizeNewsLinkLabel(item.linkLabel) || ui.linkShort)}</a>` : ''}
+                        <button type="button" onclick="event.stopPropagation(); sharePortalUrl('#/news/${encodeURIComponent(item.id)}', '${escapeHtml(item.title || 'News')}')" title="${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}" class="text-[11px] font-bold text-[#38BDF8] hover:text-white bg-[#38BDF8]/10 hover:bg-[#38BDF8]/25 border border-[#38BDF8]/30 px-2 py-1 rounded-md inline-flex items-center gap-1 transition">
+                            <i class="fa-solid fa-share-nodes text-[10px]"></i> <span class="hidden sm:inline">${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}</span>
+                        </button>
+                    </div>
                 </div>
             `;
 
@@ -23633,7 +23648,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             <span>${escapeHtml(ytId ? ui.detailVideo : (isLongText ? ui.readMore : ui.showDetail))}</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </span>
-                        ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-bold text-[#94A3B8] hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 py-1 rounded-md inline-flex items-center gap-1 transition"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> ${escapeHtml(localizeNewsLinkLabel(item.linkLabel) || ui.linkShort)}</a>` : ''}
+                        <div class="inline-flex items-center gap-1.5">
+                            ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[11px] font-bold text-[#94A3B8] hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 px-2.5 py-1 rounded-md inline-flex items-center gap-1 transition"><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i> ${escapeHtml(localizeNewsLinkLabel(item.linkLabel) || ui.linkShort)}</a>` : ''}
+                            <button type="button" onclick="event.stopPropagation(); sharePortalUrl('#/news/${encodeURIComponent(item.id)}', '${escapeHtml(item.title || 'News')}')" title="${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}" class="text-[11px] font-bold text-[#38BDF8] hover:text-white bg-[#38BDF8]/10 hover:bg-[#38BDF8]/25 border border-[#38BDF8]/30 px-2 py-1 rounded-md inline-flex items-center gap-1 transition">
+                                <i class="fa-solid fa-share-nodes text-[10px]"></i> <span class="hidden sm:inline">${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}</span>
+                            </button>
+                        </div>
                     </div>
                 `;
             }
@@ -27278,18 +27298,32 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
         }
 
         function generateSitemapXmlContent(cfg) {
-            const baseUrl = cfg._canonicalUrl.replace(/\/$/, '');
+            const baseUrl = String((cfg && (cfg._canonicalUrl || cfg.siteUrl || cfg.canonicalUrl)) || 'https://ceemtbtour.eu').replace(/\/+$/, '');
             const today = typeof getTodayIsoDate === 'function' ? getTodayIsoDate() : new Date().toISOString().slice(0, 10);
-            const urls = [
-                { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily' },
-                { loc: `${baseUrl}/#news`, priority: '0.9', changefreq: 'daily' },
-                { loc: `${baseUrl}/#leaderboards`, priority: '0.9', changefreq: 'weekly' },
-                { loc: `${baseUrl}/#virtual`, priority: '0.8', changefreq: 'weekly' },
-                { loc: `${baseUrl}/#calendar`, priority: '0.8', changefreq: 'weekly' },
-                { loc: `${baseUrl}/#teams`, priority: '0.8', changefreq: 'weekly' }
+            const langs = ['cs', 'sk', 'pl', 'de', 'en'];
+            const publishedBikes = (typeof getNormalizedEmtbModels === 'function')
+                ? getNormalizedEmtbModels().filter(m => m && m.published && m.slug)
+                : [];
+
+            const makeEntry = (relPathBuilder, priority, changefreq, includeRoot = false) => {
+                const alts = langs.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${baseUrl}/${relPathBuilder(l)}" />`).join('\n');
+                const xDef = includeRoot ? `${baseUrl}/` : `${baseUrl}/${relPathBuilder('en')}`;
+                const rows = [];
+                if (includeRoot) {
+                    rows.push(`  <url>\n    <loc>${baseUrl}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${xDef}" />\n  </url>`);
+                }
+                langs.forEach(l => {
+                    rows.push(`  <url>\n    <loc>${baseUrl}/${relPathBuilder(l)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${includeRoot ? '0.9' : priority}</priority>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${xDef}" />\n  </url>`);
+                });
+                return rows.join('\n');
+            };
+
+            const blocks = [
+                makeEntry(l => `seo/${l}/index.html`, '1.0', 'daily', true),
+                makeEntry(l => `seo/${l}/calendar-2027.html`, '0.9', 'weekly', false),
+                ...publishedBikes.map(b => makeEntry(l => `seo/${l}/emtb/${encodeURIComponent(b.slug)}.html`, '0.85', 'weekly', false))
             ];
-            const itemsXml = urls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n');
-            return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${itemsXml}\n</urlset>\n`;
+            return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${blocks.join('\n')}\n</urlset>\n`;
         }
 
         function generateStaticSeoHeadSnippet(cfg) {
@@ -29834,13 +29868,16 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
 
                         <!-- Unified Bottom Action Row -->
                         <div class="px-4 sm:px-5 pb-4 pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
-                            <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="flex-1 px-4 py-2.5 ${isTunedCard ? 'bg-[#22C55E] hover:bg-emerald-400' : 'bg-[#FACC15] hover:bg-[#fde047]'} text-[#090C10] font-extrabold rounded-lg text-xs transition inline-flex items-center justify-center gap-2">
+                            <button type="button" onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="flex-1 px-3.5 py-2.5 ${isTunedCard ? 'bg-[#22C55E] hover:bg-emerald-400' : 'bg-[#FACC15] hover:bg-[#fde047]'} text-[#090C10] font-extrabold rounded-lg text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                                 <span>${escapeHtml(t('emtb_btn_read_review'))}</span>
                                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </button>
-                            <button type="button" onclick="toggleEmtbCompare('${escapeHtml(bike.id)}')" class="px-3.5 py-2.5 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap border ${isCompared ? 'bg-[#38BDF8] text-[#090C10] border-[#38BDF8]' : 'bg-[#090C10] hover:bg-white/[0.06] text-[#94A3B8] hover:text-white border-white/10'}">
+                            <button type="button" onclick="toggleEmtbCompare('${escapeHtml(bike.id)}')" class="px-3 py-2.5 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap border ${isCompared ? 'bg-[#38BDF8] text-[#090C10] border-[#38BDF8]' : 'bg-[#090C10] hover:bg-white/[0.06] text-[#94A3B8] hover:text-white border-white/10'}">
                                 <i class="fa-solid ${isCompared ? 'fa-square-check' : 'fa-regular fa-square'} text-[11px]"></i>
                                 <span>${escapeHtml(isCompared ? t('emtb_btn_compared') : t('emtb_btn_compare'))}</span>
+                            </button>
+                            <button type="button" onclick="event.stopPropagation(); sharePortalUrl('#/emtb/${encodeURIComponent(bike.slug)}', '${escapeHtml(`${bike.brand} ${bike.model}`)}')" title="${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}" aria-label="${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}" class="px-2.5 py-2.5 rounded-lg text-xs font-bold transition inline-flex items-center justify-center border bg-[#090C10] hover:bg-[#38BDF8]/15 text-[#38BDF8] border-white/10 hover:border-[#38BDF8]/40 shrink-0">
+                                <i class="fa-solid fa-share-nodes text-[11px]"></i>
                             </button>
                         </div>
                     </article>
@@ -30432,6 +30469,9 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
 
             const activeLang = String(currentLang || 'cs').toLowerCase().trim() || 'cs';
             const bike = getTranslatedPublicEmtbBike(bikeRaw, activeLang);
+            if (typeof document !== 'undefined' && bike && (bike.brand || bike.model)) {
+                document.title = `${bike.brand} ${bike.model} – Central Europe e-MTB Tour 2027`;
+            }
 
             const gallery = resolveEmtbGalleryItems(bike);
             const mainItem = gallery[0];
@@ -33170,32 +33210,43 @@ Pravidla:
             }, 3400);
         }
 
+        function getPortalShareLabel() {
+            const lang = String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase();
+            const map = { cs: 'Sdílet odkaz', sk: 'Zdieľať odkaz', pl: 'Udostępnij link', de: 'Link teilen', en: 'Share link' };
+            return map[lang] || map.cs;
+        }
+
         function buildPortalAbsoluteUrl(hashPath) {
             const cleanHash = String(hashPath || '').startsWith('#') ? String(hashPath) : `#${String(hashPath || '')}`;
+            const lang = String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase().trim();
+            const langQuery = ['sk', 'pl', 'de', 'en'].includes(lang) ? `?lang=${lang}` : '';
             if (window.location && window.location.origin && window.location.origin !== 'null') {
-                return `${window.location.origin}${window.location.pathname}${cleanHash}`;
+                return `${window.location.origin}${window.location.pathname}${langQuery}${cleanHash}`;
             }
             const domain = (seoDomainConfig && seoDomainConfig.siteUrl) ? String(seoDomainConfig.siteUrl).replace(/\/+$/, '') : 'https://ceemtbtour.eu';
-            return `${domain}/${cleanHash}`;
+            return `${domain}/${langQuery}${cleanHash}`;
         }
 
         async function sharePortalUrl(hashPath, titleText) {
             const fullUrl = buildPortalAbsoluteUrl(hashPath);
             const title = String(titleText || 'Central Europe e-MTB Tour 2027').trim();
+            const lang = String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase();
+            const sharedToast = { cs: 'Odkaz byl sdílen.', sk: 'Odkaz bol zdieľaný.', pl: 'Link został udostępniony.', de: 'Link wurde geteilt.', en: 'Link shared.' }[lang] || 'Odkaz byl sdílen.';
+            const copiedToast = { cs: 'Přímý odkaz zkopírován do schránky!', sk: 'Priamy odkaz skopírovaný do schránky!', pl: 'Bezpośredni link skopiowany do schowka!', de: 'Direktlink in die Zwischenablage kopiert!', en: 'Direct link copied to clipboard!' }[lang] || 'Přímý odkaz zkopírován do schránky!';
             try {
                 if (navigator.share) {
                     await navigator.share({ title, url: fullUrl });
-                    showProToast('Odkaz byl sdílen.', 'success');
-                    return;
+                    showProToast(sharedToast, 'success');
+                    return fullUrl;
                 }
             } catch (err) {
-                if (err && err.name === 'AbortError') return;
+                if (err && err.name === 'AbortError') return fullUrl;
             }
             try {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     await navigator.clipboard.writeText(fullUrl);
-                    showProToast('Přímý odkaz zkopírován do schránky!', 'success');
-                    return;
+                    showProToast(copiedToast, 'success');
+                    return fullUrl;
                 }
             } catch (e) { /* fallback below */ }
             try {
@@ -33207,10 +33258,11 @@ Pravidla:
                 ta.select();
                 document.execCommand('copy');
                 document.body.removeChild(ta);
-                showProToast('Přímý odkaz zkopírován do schránky!', 'success');
+                showProToast(copiedToast, 'success');
             } catch (e) {
                 showProToast(fullUrl, 'info');
             }
+            return fullUrl;
         }
 
         // --- 2) Global Deep-Linking Hash Router ---
@@ -33265,13 +33317,24 @@ Pravidla:
         }
 
         function applyGlobalHashRoute(fromHashChange = false) {
+            const rawSearch = String(window.location && window.location.search || '');
             const rawHash = String(window.location && window.location.hash || '').trim();
-            if (!rawHash || rawHash === '#' || rawHash === '#/') return;
-            if (/^#\/?emtb\b/i.test(rawHash)) {
+            const [hashPathOnly, hashQueryStr] = rawHash.split('?');
+
+            // Apply ?lang=cs|sk|pl|de|en from either URL query or hash query (for 5-language Google SEO landings)
+            const urlParams = new URLSearchParams(rawSearch);
+            const hashParams = new URLSearchParams(hashQueryStr || '');
+            const reqLang = String(urlParams.get('lang') || hashParams.get('lang') || '').toLowerCase().trim();
+            if (['cs', 'sk', 'pl', 'de', 'en'].includes(reqLang) && reqLang !== currentLang && typeof selectLanguage === 'function') {
+                selectLanguage(reqLang);
+            }
+
+            if (!hashPathOnly || hashPathOnly === '#' || hashPathOnly === '#/') return;
+            if (/^#\/?emtb\b/i.test(hashPathOnly)) {
                 if (typeof applyEmtbHashRoute === 'function') applyEmtbHashRoute();
                 return;
             }
-            const clean = rawHash.replace(/^#\/?/, '');
+            const clean = hashPathOnly.replace(/^#\/?/, '');
             const parts = clean.split('/').filter(Boolean).map(p => {
                 try { return decodeURIComponent(p); } catch (e) { return p; }
             });
@@ -34890,8 +34953,10 @@ Pravidla:
                 const safeWeb = normalizeRaceWebsiteUrl(race.website);
                 const calcBtnLabels = { cs: 'Spočítat dojezd', sk: 'Vypočítať dojazd', pl: 'Oblicz zasięg', de: 'Reichweite berechnen', en: 'Range Calculator' };
                 const calcBtnLbl = calcBtnLabels[String(currentLang || 'cs').toLowerCase()] || calcBtnLabels.cs;
+                const shareLbl = (typeof getPortalShareLabel === 'function') ? getPortalShareLabel() : 'Sdílet odkaz';
                 actionsTop.innerHTML = `
                     <button type="button" onclick="openRangeCalculatorForRace('${escapeHtml(race.id)}')" class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-battery-three-quarters"></i> ${escapeHtml(calcBtnLbl)}</button>
+                    <button type="button" onclick="sharePortalUrl('#/calendar/${encodeURIComponent(race.id)}', '${escapeHtml(race.name || 'Závod')}')" class="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-[#38BDF8]/20 text-slate-200 hover:text-[#38BDF8] border border-white/15 hover:border-[#38BDF8]/40 text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-share-nodes text-[#38BDF8]"></i> ${escapeHtml(shareLbl)}</button>
                     ${hasGpx ? `<button type="button" onclick="downloadRaceGpx('${escapeHtml(race.id)}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap shadow-md"><i class="fa-solid fa-download"></i> ${escapeHtml(getRouteUiText('download_gpx'))}</button>` : ''}
                     <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(race.id)}')" class="px-3 py-2 rounded-xl bg-[#FACC15]/15 hover:bg-[#FACC15]/25 text-[#FACC15] border border-[#FACC15]/35 text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-regular fa-calendar-plus"></i> ${escapeHtml(getRouteUiText('add_ics'))}</button>
                     ${safeWeb ? `<a href="${escapeHtml(safeWeb)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/15 text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-globe text-[#FACC15]"></i> ${escapeHtml(getRouteUiText('open_web'))}</a>` : ''}
