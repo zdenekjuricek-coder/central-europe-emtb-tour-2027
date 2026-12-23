@@ -544,31 +544,31 @@
 
     <!-- Single Unified Sticky Pro Racing Navbar -->
     <header id="site-header" class="sticky top-0 z-50 backdrop-blur-md bg-[#090C10]/90 border-b border-white/10 text-white">
-        <div class="max-w-[1400px] mx-auto px-3 sm:px-5 lg:px-6 h-16 lg:h-[70px] flex items-center justify-between gap-2 sm:gap-3">
+        <div class="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-5 h-16 lg:h-[70px] flex items-center justify-between gap-2">
             <!-- Left: Brand Logo -->
-            <a id="site-header-home-link" href="#home" onclick="return handleHeaderHomeClick(event)" title="Přejít na hlavní stránku webu" aria-label="Hlavní stránka webu" data-i18n-title="home_link_title" class="group flex items-center gap-2.5 min-w-0 shrink xl:shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] rounded-lg transition">
+            <a id="site-header-home-link" href="#home" onclick="return handleHeaderHomeClick(event)" title="Přejít na hlavní stránku webu" aria-label="Hlavní stránka webu" data-i18n-title="home_link_title" class="group flex items-center gap-2 min-w-0 shrink cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] rounded-lg transition">
                 <div id="site-header-logo-wrap" class="shrink-0 transition-transform duration-200 group-hover:scale-[1.03]">
                     <div class="w-9 h-9 rounded-lg bg-[#FACC15] text-[#090C10] font-black text-base flex items-center justify-center shadow-sm">
                         <i class="fa-solid fa-bolt"></i>
                     </div>
                 </div>
                 <div class="min-w-0 leading-none">
-                    <div id="site-header-brand" class="font-racing text-sm sm:text-base xl:text-lg font-black tracking-wide uppercase text-white truncate">
-                        Central Europe <span class="text-[#FACC15]">e-MTB Tour</span> <span class="text-[10px] bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 px-1.5 py-0.5 rounded font-extrabold ml-0.5 align-middle">2027</span>
+                    <div id="site-header-brand" class="font-racing text-sm sm:text-base lg:text-[13px] xl:text-[15px] 2xl:text-lg font-black tracking-wide uppercase text-white truncate">
+                        Central Europe <span class="text-[#FACC15]">e-MTB Tour</span> <span class="hidden sm:inline lg:hidden xl:inline text-[10px] bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 px-1.5 py-0.5 rounded font-extrabold ml-0.5 align-middle">2027</span>
                     </div>
-                    <p id="site-header-subtitle" class="text-[10px] sm:text-[11px] text-[#94A3B8] font-medium tracking-wide truncate mt-0.5">Official Pro Series eMTB Marathon</p>
+                    <p id="site-header-subtitle" class="hidden sm:block lg:hidden 2xl:block text-[10px] sm:text-[11px] text-[#94A3B8] font-medium tracking-wide truncate mt-0.5">Official Pro Series eMTB Marathon</p>
                 </div>
             </a>
 
             <!-- Center: Desktop Primary Navigation (>= 1024px) -->
-            <nav aria-label="Hlavní navigace" class="hidden lg:flex items-center gap-0.5 xl:gap-1 h-full">
-                <button type="button" id="nav-link-news" onclick="navigateProSection('news')" class="nav-link-pro is-active h-full px-2.5 xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
+            <nav aria-label="Hlavní navigace" class="hidden lg:flex items-center gap-0.5 xl:gap-1 h-full shrink-0">
+                <button type="button" id="nav-link-news" onclick="navigateProSection('news')" class="nav-link-pro is-active h-full px-2 xl:px-2.5 2xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
                     <span data-i18n="sub_news">News</span>
                 </button>
 
                 <!-- Žebříčky Dropdown -->
                 <div class="relative h-full flex items-center" id="nav-leaderboards-wrap">
-                    <button type="button" id="nav-link-leaderboards" onclick="toggleLeaderboardsNavDropdown(event)" aria-haspopup="true" aria-expanded="false" class="nav-link-pro h-full px-2.5 xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
+                    <button type="button" id="nav-link-leaderboards" onclick="toggleLeaderboardsNavDropdown(event)" aria-haspopup="true" aria-expanded="false" class="nav-link-pro h-full px-2 xl:px-2.5 2xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
                         <span data-i18n="nav_leaderboards_group">Žebříčky</span>
                         <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i>
                     </button>
@@ -593,33 +593,33 @@
                     </div>
                 </div>
 
-                <button type="button" id="nav-link-calendar" onclick="navigateProSection('calendar')" class="nav-link-pro h-full px-2.5 xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
+                <button type="button" id="nav-link-calendar" onclick="navigateProSection('calendar')" class="nav-link-pro h-full px-2 xl:px-2.5 2xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
                     <span data-i18n="sub_calendar">Kalendář 2027</span>
                 </button>
-                <button type="button" id="nav-link-teams" onclick="navigateProSection('teams')" class="nav-link-pro h-full px-2.5 xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
+                <button type="button" id="nav-link-teams" onclick="navigateProSection('teams')" class="nav-link-pro h-full px-2 xl:px-2.5 2xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
                     <span data-i18n="sub_teams">Týmy &amp; Jezdci</span>
                 </button>
-                <button type="button" id="nav-link-emtb" onclick="navigateProSection('emtb')" class="nav-link-pro h-full px-2.5 xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
+                <button type="button" id="nav-link-emtb" onclick="navigateProSection('emtb')" class="nav-link-pro h-full px-2 xl:px-2.5 2xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
                     <span data-i18n="nav_emtb_specials">e-MTB Speciály</span>
                 </button>
-                <button type="button" id="nav-link-rules" onclick="navigateProSection('rules')" class="nav-link-pro h-full px-2.5 xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
+                <button type="button" id="nav-link-rules" onclick="navigateProSection('rules')" class="nav-link-pro h-full px-2 xl:px-2.5 2xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
                     <span data-i18n="nav_rules_short">Pravidla</span>
                 </button>
-                <button type="button" id="nav-link-partners" onclick="navigateProSection('partners')" class="hidden nav-link-pro h-full px-2.5 xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
+                <button type="button" id="nav-link-partners" onclick="navigateProSection('partners')" class="hidden nav-link-pro h-full px-2 xl:px-2.5 2xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
                     <span data-i18n="partners_page_title">Partneři</span>
                 </button>
             </nav>
 
             <!-- Right: Language Selector + Primary Registration CTA + More/Mobile Drawer -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 shrink-0">
                 <!-- Compatibility button (when in Admin mode to jump back to Public Web) -->
-                <button onclick="switchMainTab('public')" id="btn-tab-public" class="hidden text-xs font-extrabold px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white border border-white/10 transition items-center gap-1.5 whitespace-nowrap">
+                <button onclick="switchMainTab('public')" id="btn-tab-public" class="hidden text-xs font-extrabold px-2.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white border border-white/10 transition items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-globe text-[#FACC15]"></i> <span class="hidden sm:inline" data-i18n="nav_public">Veřejný web</span>
                 </button>
 
                 <!-- Compact Language Selector (CZ ▾) -->
                 <div class="relative shrink-0">
-                    <button type="button" onclick="toggleLangDropdown()" id="lang-dropdown-btn" class="h-9 px-2.5 bg-[#12161F] hover:bg-[#171C28] text-slate-200 border border-white/10 hover:border-white/20 text-xs rounded-lg focus:outline-none focus:border-[#FACC15] font-bold flex items-center gap-1.5 transition whitespace-nowrap">
+                    <button type="button" onclick="toggleLangDropdown()" id="lang-dropdown-btn" class="h-9 px-2 bg-[#12161F] hover:bg-[#171C28] text-slate-200 border border-white/10 hover:border-white/20 text-xs rounded-lg focus:outline-none focus:border-[#FACC15] font-bold flex items-center gap-1.5 transition whitespace-nowrap">
                         <span id="current-lang-flag"><img src="https://flagcdn.com/24x18/cz.png" width="18" height="13" style="vertical-align: middle; border-radius: 2px;" alt="CZ"></span>
                         <span id="current-lang-code" class="uppercase font-extrabold tracking-wide text-[11px]">CZ</span>
                         <span id="current-lang-text" class="hidden">Čeština</span>
@@ -645,10 +645,10 @@
                 </div>
 
                 <!-- Primary Registration CTA -->
-                <button type="button" id="nav-btn-registration" onclick="navigateProSection('registration')" class="h-9 px-3 sm:px-4 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs tracking-wide transition shadow-md shadow-[#FACC15]/15 inline-flex items-center gap-1.5 whitespace-nowrap">
+                <button type="button" id="nav-btn-registration" onclick="navigateProSection('registration')" class="h-9 px-2.5 sm:px-3 2xl:px-4 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs tracking-wide transition shadow-md shadow-[#FACC15]/15 inline-flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-flag-checkered text-[11px] hidden sm:inline"></i>
-                    <span class="sm:hidden" data-i18n="nav_register_short">Registrace</span>
-                    <span class="hidden sm:inline" data-i18n="nav_register_rider">Registrace jezdce</span>
+                    <span class="2xl:hidden" data-i18n="nav_register_short">Registrace</span>
+                    <span class="hidden 2xl:inline" data-i18n="nav_register_rider">Registrace jezdce</span>
                 </button>
 
                 <!-- Desktop More / Admin / Custom Links Popover (>= 1024px) -->
@@ -1183,37 +1183,39 @@
         <section id="view-emtb" class="hidden space-y-5 sm:space-y-6">
             <!-- Overview Panel (#/emtb) -->
             <div id="emtb-overview-panel" class="space-y-5">
-                <!-- Pro Racing Section Header -->
-                <div class="pro-panel p-5 sm:p-7 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-                    <div class="space-y-2 max-w-3xl">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FACC15]/10 border border-[#FACC15]/25 text-[#FACC15] text-[10px] font-extrabold uppercase tracking-widest">
-                                <i class="fa-solid fa-bicycle"></i>
-                                <span data-i18n="emtb_badge">Maratonské e-MTB speciály 2027</span>
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#EF4444]/10 border border-[#EF4444]/25 text-red-300 text-[10px] font-extrabold uppercase tracking-wider">
-                                <i class="fa-solid fa-ban text-[#EF4444]"></i>
-                                <span data-i18n="emtb_no_extender_rule">Hodnocení bez extenderu • na závodech zakázány</span>
-                            </span>
+                <!-- Pro Racing Section Header (Clean 2-row responsive layout) -->
+                <div class="pro-panel p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div class="space-y-2 min-w-0 flex-1 max-w-4xl">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#FACC15]/10 border border-[#FACC15]/25 text-[#FACC15] text-[10px] font-extrabold uppercase tracking-widest">
+                                    <i class="fa-solid fa-bicycle"></i>
+                                    <span data-i18n="emtb_badge">Maratonské e-MTB speciály 2027</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#EF4444]/10 border border-[#EF4444]/25 text-red-300 text-[10px] font-extrabold uppercase tracking-wider">
+                                    <i class="fa-solid fa-ban text-[#EF4444]"></i>
+                                    <span data-i18n="emtb_no_extender_rule">Hodnocení bez extenderu • na závodech zakázány</span>
+                                </span>
+                            </div>
+                            <h2 class="font-racing text-2xl sm:text-4xl font-black uppercase tracking-wide text-white leading-tight" data-i18n="emtb_title">
+                                e-MTB speciály, recenze &amp; srovnání
+                            </h2>
+                            <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed" data-i18n="emtb_subtitle">
+                                Přehled nejlepších maratonských Light e-MTB a Full-Power závodních speciálů s reálným bodovým hodnocením, technickými parametry, orientačními cenami v Kč i EUR a tipy na závodní setup.
+                            </p>
                         </div>
-                        <h2 class="font-racing text-2xl sm:text-4xl font-black uppercase tracking-wide text-white leading-tight" data-i18n="emtb_title">
-                            e-MTB speciály, recenze &amp; srovnání
-                        </h2>
-                        <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed" data-i18n="emtb_subtitle">
-                            Přehled nejlepších maratonských Light e-MTB a Full-Power závodních speciálů s reálným bodovým hodnocením, technickými parametry, orientačními cenami v Kč i EUR a tipy na závodní setup.
-                        </p>
+                        <span id="emtb-overview-stats-pill" class="px-3.5 py-2 rounded-lg bg-[#090C10] border border-white/10 text-xs font-bold text-slate-200 inline-flex items-center gap-2 shrink-0 self-start whitespace-nowrap"></span>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <span id="emtb-overview-stats-pill" class="px-3.5 py-2 rounded-lg bg-[#090C10] border border-white/10 text-xs font-bold text-slate-200 inline-flex items-center gap-2"></span>
-                        <button type="button" onclick="openEmtbQuizModal()" class="px-3.5 py-2 bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border border-[#38BDF8]/45 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5">
+                    <div class="pt-3.5 border-t border-white/[0.06] flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openEmtbQuizModal()" class="px-3.5 py-2 bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border border-[#38BDF8]/45 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                             <span id="btn-open-emtb-quiz-label">Průvodce výběrem (30 s)</span>
                         </button>
-                        <button type="button" onclick="scrollToEmtbRangeCalculator('emtb')" class="px-3.5 py-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5">
+                        <button type="button" onclick="scrollToEmtbRangeCalculator('emtb')" class="px-3.5 py-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                             <i class="fa-solid fa-battery-three-quarters"></i>
                             <span id="btn-jump-range-calc-emtb-label">Kalkulačka dojezdu</span>
                         </button>
-                        <button type="button" onclick="scrollToEmtbComparison()" class="px-4 py-2 bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] rounded-lg text-xs font-extrabold transition inline-flex items-center gap-2">
+                        <button type="button" onclick="scrollToEmtbComparison()" class="px-4 py-2 bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] rounded-lg text-xs font-extrabold transition inline-flex items-center gap-2 whitespace-nowrap">
                             <i class="fa-solid fa-scale-balanced"></i>
                             <span data-i18n="emtb_btn_jump_compare">Srovnávací přehled</span>
                             <span id="emtb-compare-count-badge" class="px-1.5 py-0.5 rounded bg-[#090C10]/20 text-[10px] font-black tabular-nums hidden">0</span>
@@ -1916,7 +1918,7 @@
             <!-- SUBVIEW: CALENDAR 2027 -->
             <div id="subview-calendar" class="hidden space-y-5">
                 <div class="pro-panel p-5 sm:p-6 space-y-5">
-                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+                    <div class="space-y-4 border-b border-white/[0.08] pb-5">
                         <div class="space-y-1">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">Official 2027 Race Schedule</span>
@@ -1927,8 +1929,8 @@
                         </div>
 
                         <!-- Quick Filter [ Vše | Tours | Virtual ROUVY ] + Export .ics -->
-                        <div class="flex items-center gap-2 flex-wrap lg:flex-nowrap justify-between lg:justify-end">
-                            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-hide pb-0.5 shrink-0">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-hide pb-0.5">
                                 <button type="button" id="cal-filter-all" onclick="switchCalendarTypeFilter('all')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-[#FACC15] text-[#090C10] transition whitespace-nowrap shrink-0">
                                     <span data-i18n="cal_filter_all">Vše</span> <span id="cal-count-all" class="ml-1 opacity-80 tabular-nums">0</span>
                                 </button>
@@ -1941,12 +1943,14 @@
                                     <span>Virtual ROUVY</span> <span id="cal-count-virtual" class="opacity-75 tabular-nums">(0)</span>
                                 </button>
                             </div>
-                            <button type="button" onclick="scrollToEmtbRangeCalculator('calendar')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
-                                <i class="fa-solid fa-battery-three-quarters"></i> <span id="btn-jump-range-calc-cal-label">Kalkulačka dojezdu</span>
-                            </button>
-                            <button type="button" onclick="downloadSeasonCalendarIcs()" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-white/[0.04] hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 transition inline-flex items-center gap-1.5 whitespace-nowrap shrink-0" data-i18n-title="cal_ics_season_title" title="Stáhnout všechny závody sezóny 2027 do kalendáře (Apple / Google / Outlook)">
-                                <i class="fa-regular fa-calendar-plus"></i> <span data-i18n="cal_ics_season_btn">Celá sezóna (.ics)</span>
-                            </button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="scrollToEmtbRangeCalculator('calendar')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                                    <i class="fa-solid fa-battery-three-quarters"></i> <span id="btn-jump-range-calc-cal-label">Kalkulačka dojezdu</span>
+                                </button>
+                                <button type="button" onclick="downloadSeasonCalendarIcs()" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-white/[0.04] hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 transition inline-flex items-center gap-1.5 whitespace-nowrap" data-i18n-title="cal_ics_season_title" title="Stáhnout všechny závody sezóny 2027 do kalendáře (Apple / Google / Outlook)">
+                                    <i class="fa-regular fa-calendar-plus"></i> <span data-i18n="cal_ics_season_btn">Celá sezóna (.ics)</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -2255,15 +2259,15 @@
                     <!-- Right (1/3 = 4 cols): Live TOP 5 Standings Widget -->
                     <div id="home-top5-widget" onmouseenter="pauseHomeTop5AutoRotate(true)" onmouseleave="pauseHomeTop5AutoRotate(false)" class="lg:col-span-4 pro-panel p-4 sm:p-5 flex flex-col justify-between gap-4">
                         <div class="space-y-3.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
                                     <span id="home-top5-eyebrow" class="text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]">Live Classification</span>
-                                    <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-none mt-0.5" data-i18n="home_top5_title">Průběžné pořadí TOP 5</h3>
+                                    <div class="inline-flex items-center bg-[#090C10] border border-white/10 p-0.5 rounded-lg shrink-0">
+                                        <button type="button" id="home-top5-btn-tours" onclick="switchHomeTop5Series('tours')" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-[#FACC15] text-[#090C10] transition">Tours</button>
+                                        <button type="button" id="home-top5-btn-virtual" onclick="switchHomeTop5Series('virtual')" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-[#94A3B8] hover:text-[#38BDF8] transition">Virtual</button>
+                                    </div>
                                 </div>
-                                <div class="inline-flex items-center bg-[#090C10] border border-white/10 p-0.5 rounded-lg shrink-0">
-                                    <button type="button" id="home-top5-btn-tours" onclick="switchHomeTop5Series('tours')" class="px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-[#FACC15] text-[#090C10] transition">Tours</button>
-                                    <button type="button" id="home-top5-btn-virtual" onclick="switchHomeTop5Series('virtual')" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-[#94A3B8] hover:text-[#38BDF8] transition">Virtual</button>
-                                </div>
+                                <h3 class="font-racing text-xl xl:text-2xl font-black uppercase tracking-wide text-white leading-tight" data-i18n="home_top5_title">Průběžné pořadí TOP 5</h3>
                             </div>
 
                             <div id="home-top5-s2026-bar" class="hidden space-y-1.5"></div>
@@ -7331,13 +7335,13 @@
 
         <!-- Universal Compact Pro Racing Footer present on every view and tab -->
         <footer id="site-footer" class="pro-panel px-5 sm:px-6 py-5 mt-4">
-            <div class="flex flex-col lg:flex-row justify-between items-center gap-4 text-center lg:text-left">
-                <div class="flex items-center gap-2.5">
+            <div class="flex flex-col xl:flex-row justify-between items-center gap-4 text-center xl:text-left">
+                <div class="flex items-center gap-2.5 shrink-0">
                     <div class="w-8 h-8 rounded-lg bg-[#FACC15] text-[#090C10] font-black text-sm flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-bolt"></i>
                     </div>
                     <div class="text-left">
-                        <h3 id="site-footer-brand" class="font-racing text-base font-black tracking-wider uppercase text-white leading-none">Central Europe <span class="text-[#FACC15]">e-MTB Tour</span> <span class="text-[10px] bg-[#FACC15]/15 text-[#FACC15] px-1.5 py-0.5 rounded font-bold ml-1">2027</span></h3>
+                        <h3 id="site-footer-brand" class="font-racing text-base font-black tracking-wider uppercase text-white leading-none whitespace-nowrap">Central Europe <span class="text-[#FACC15]">e-MTB Tour</span> <span class="text-[10px] bg-[#FACC15]/15 text-[#FACC15] px-1.5 py-0.5 rounded font-bold ml-1">2027</span></h3>
                         <p id="site-footer-subtitle" class="text-[11px] text-[#64748B] font-medium mt-0.5">Official Pro Series • CZ • SK • PL • DE • AT • HU</p>
                     </div>
                 </div>
@@ -7349,7 +7353,7 @@
                     <a href="#" onclick="handleAdminNavClick(); return false;" class="hover:text-[#FACC15] transition">Administrace</a>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3">
+                <div class="flex flex-wrap items-center justify-center xl:justify-end gap-3">
                     <button type="button" id="footer-mediakit-btn" onclick="openMediaKitModal()" class="hidden px-3 py-1.5 rounded-lg bg-[#FACC15]/10 hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 text-[11px] font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-handshake"></i> <span data-i18n="footer_mediakit_btn">Pro partnery &amp; Media Kit 2027</span>
                     </button>
@@ -7530,22 +7534,22 @@
     <!-- Race Route Detail Modal: GPX Map + UCI Elevation Profile + Komoot / STRAVA / Mapy.cz + Live Weather -->
     <div id="race-route-detail-modal" onclick="if(event.target===this) closeRaceRouteModal()" class="fixed inset-0 bg-[#090C10]/88 backdrop-blur-md z-50 flex items-center justify-center hidden p-2.5 sm:p-4">
         <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-5xl w-full max-h-[93vh] overflow-y-auto shadow-2xl border border-white/15 space-y-4">
-            <!-- Header -->
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-white/[0.08] pb-3.5">
-                <div class="min-w-0 space-y-1">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span id="route-modal-stage-badge" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/35">TOURS • STAGE 1</span>
-                        <span id="route-modal-date-badge" class="text-xs font-bold text-[#94A3B8] tabular-nums"></span>
+            <!-- Header (Clean 2-row responsive layout: full-width title + Close on top, full-width actions toolbar below) -->
+            <div class="space-y-3 border-b border-white/[0.08] pb-3.5">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0 flex-1 space-y-1.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="route-modal-stage-badge" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/35 whitespace-nowrap">TOURS • STAGE 1</span>
+                            <span id="route-modal-date-badge" class="text-xs font-bold text-[#94A3B8] tabular-nums whitespace-nowrap"></span>
+                        </div>
+                        <h3 id="route-modal-title" class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight break-words">Detail trati</h3>
+                        <p id="route-modal-location" class="text-xs text-[#94A3B8] font-medium flex items-center gap-1.5"></p>
                     </div>
-                    <h3 id="route-modal-title" class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">Detail trati</h3>
-                    <p id="route-modal-location" class="text-xs text-[#94A3B8] font-medium flex items-center gap-1.5"></p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0 flex-wrap">
-                    <div id="route-modal-actions-top" class="flex items-center gap-1.5 flex-wrap"></div>
-                    <button type="button" onclick="closeRaceRouteModal()" class="px-3.5 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-200 border border-white/15 rounded-xl text-xs font-black transition whitespace-nowrap">
+                    <button type="button" onclick="closeRaceRouteModal()" class="px-3.5 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-200 border border-white/15 rounded-xl text-xs font-black transition whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-xmark mr-1"></i> <span data-i18n="btn_close">Zavřít</span>
                     </button>
                 </div>
+                <div id="route-modal-actions-top" class="flex items-center gap-2 flex-wrap pt-2.5 border-t border-white/[0.06]"></div>
             </div>
 
             <!-- Telemetry Stats Bar -->
@@ -44571,17 +44575,62 @@ Pravidla:
         };
 
         const MOTOR_DUEL_CATALOG_2027 = [
-            { id: 'dji_m2s', name: 'DJI Avinox M2S', brandMatch: 'DJI', cat: 'Full-Power Race', nm: 150, nmStd: 130, watts: 1500, kg: 2.52, assistPct: 1000, over25: 9.6, eff: 9.2 },
-            { id: 'dji_m1', name: 'DJI Avinox M1', brandMatch: 'DJI', cat: 'Full-Power Race', nm: 120, nmStd: 105, watts: 1000, kg: 2.52, assistPct: 800, over25: 9.5, eff: 9.3 },
-            { id: 'bosch_cx5', name: 'Bosch CX Gen 5 (BDU384Y)', brandMatch: 'Bosch', cat: 'Full-Power Race', nm: 100, nmStd: 85, watts: 750, kg: 2.80, assistPct: 400, over25: 9.2, eff: 9.5 },
-            { id: 'shimano_ep801', name: 'Shimano EP801 / RS Gen2', brandMatch: 'Shimano', cat: 'Full-Power / Light', nm: 85, nmStd: 85, watts: 600, kg: 2.70, assistPct: 400, over25: 9.4, eff: 9.1 },
-            { id: 'spec_31', name: 'Specialized S-Works 3.1', brandMatch: 'Specialized', cat: 'Full-Power Race', nm: 111, nmStd: 101, watts: 720, kg: 2.90, assistPct: 410, over25: 9.0, eff: 9.1 },
-            { id: 'brose_smag', name: 'Brose Drive S Mag / Peak', brandMatch: 'Brose', cat: 'Full-Power', nm: 95, nmStd: 90, watts: 600, kg: 2.90, assistPct: 410, over25: 8.7, eff: 8.8 },
-            { id: 'panasonic_gx', name: 'Panasonic GX Ultimate Pro', brandMatch: 'Panasonic', cat: 'Full-Power', nm: 95, nmStd: 95, watts: 600, kg: 2.95, assistPct: 300, over25: 8.5, eff: 8.7 },
-            { id: 'bosch_sx', name: 'Bosch Performance Line SX', brandMatch: 'Bosch', cat: 'Light e-MTB', nm: 60, nmStd: 55, watts: 600, kg: 2.00, assistPct: 340, over25: 9.7, eff: 9.6 },
-            { id: 'tq_hpr50', name: 'TQ-HPR50 / HPR60', brandMatch: 'TQ', cat: 'Light e-MTB', nm: 60, nmStd: 50, watts: 350, kg: 1.85, assistPct: 200, over25: 9.9, eff: 9.7 },
-            { id: 'fazua_60', name: 'Fazua Ride 60', brandMatch: 'Fazua', cat: 'Light e-MTB', nm: 60, nmStd: 60, watts: 450, kg: 1.96, assistPct: 300, over25: 9.6, eff: 9.4 }
+            // Hyper-Power & Extreme Race (105–150 Nm)
+            { id: 'dji_m2s', group: 'hyper', name: 'DJI Avinox M2S', brandMatch: 'DJI', cat: 'Hyper-Power Race', nm: 150, nmStd: 130, watts: 1500, kg: 2.52, assistPct: 1000, over25: 9.6, eff: 9.2 },
+            { id: 'bafang_m560', group: 'hyper', name: 'Bafang M560 (750 W)', brandMatch: 'Bafang', cat: 'Hyper-Power', nm: 130, nmStd: 130, watts: 750, kg: 3.30, assistPct: 450, over25: 8.2, eff: 8.3 },
+            { id: 'dji_m1', group: 'hyper', name: 'DJI Avinox M1', brandMatch: 'DJI', cat: 'Hyper-Power Race', nm: 120, nmStd: 105, watts: 1000, kg: 2.52, assistPct: 800, over25: 9.5, eff: 9.3 },
+            { id: 'sachs_rs', group: 'hyper', name: 'Sachs RS', brandMatch: 'Sachs', cat: 'Hyper-Power', nm: 112, nmStd: 112, watts: 700, kg: 3.50, assistPct: 400, over25: 8.1, eff: 8.2 },
+            { id: 'spec_31_sw', group: 'hyper', name: 'Specialized S-Works 3.1', brandMatch: 'Specialized', cat: 'Hyper-Power Race', nm: 111, nmStd: 101, watts: 720, kg: 2.90, assistPct: 410, over25: 9.0, eff: 9.1 },
+            { id: 'rm_dyname4', group: 'hyper', name: 'Rocky Mountain Dyname 4.0', brandMatch: 'Rocky Mountain', cat: 'Hyper-Power', nm: 108, nmStd: 108, watts: 700, kg: 3.00, assistPct: 400, over25: 9.1, eff: 8.7 },
+
+            // Full-Power Race & Marathon (85–105 Nm)
+            { id: 'spec_31_std', group: 'full', name: 'Specialized 3.1 (Standard)', brandMatch: 'Specialized', cat: 'Full-Power Race', nm: 101, nmStd: 101, watts: 666, kg: 2.90, assistPct: 410, over25: 9.0, eff: 9.2 },
+            { id: 'bosch_cx5', group: 'full', name: 'Bosch CX Gen 5 (BDU384Y / 100 Nm)', brandMatch: 'Bosch', cat: 'Full-Power Race', nm: 100, nmStd: 85, watts: 750, kg: 2.80, assistPct: 400, over25: 9.2, eff: 9.5 },
+            { id: 'bosch_cx_race', group: 'full', name: 'Bosch Performance Line CX Race', brandMatch: 'Bosch', cat: 'Full-Power Race', nm: 100, nmStd: 85, watts: 750, kg: 2.75, assistPct: 400, over25: 9.3, eff: 9.4 },
+            { id: 'brose_peak', group: 'full', name: 'Brose Drive³ Peak', brandMatch: 'Brose', cat: 'Full-Power', nm: 95, nmStd: 95, watts: 600, kg: 2.90, assistPct: 410, over25: 8.9, eff: 8.9 },
+            { id: 'panasonic_gx', group: 'full', name: 'Panasonic GX Ultimate Pro Fit', brandMatch: 'Panasonic', cat: 'Full-Power', nm: 95, nmStd: 95, watts: 600, kg: 2.95, assistPct: 300, over25: 8.5, eff: 8.7 },
+            { id: 'bafang_m510', group: 'full', name: 'Bafang M510', brandMatch: 'Bafang', cat: 'Full-Power', nm: 95, nmStd: 95, watts: 560, kg: 2.90, assistPct: 350, over25: 8.5, eff: 8.7 },
+            { id: 'sram_eagle_pt', group: 'full', name: 'SRAM Eagle Powertrain (Brose)', brandMatch: 'SRAM', cat: 'Full-Power Race', nm: 90, nmStd: 90, watts: 680, kg: 2.90, assistPct: 400, over25: 8.9, eff: 9.0 },
+            { id: 'polini_ep3mx', group: 'full', name: 'Polini E-P3+ MX', brandMatch: 'Polini', cat: 'Full-Power Race', nm: 90, nmStd: 90, watts: 600, kg: 2.95, assistPct: 400, over25: 8.8, eff: 8.8 },
+            { id: 'spec_22', group: 'full', name: 'Specialized 2.2 (Turbo Levo)', brandMatch: 'Specialized', cat: 'Full-Power', nm: 90, nmStd: 90, watts: 565, kg: 2.90, assistPct: 410, over25: 8.8, eff: 9.0 },
+            { id: 'brose_smag', group: 'full', name: 'Brose Drive S Mag', brandMatch: 'Brose', cat: 'Full-Power', nm: 90, nmStd: 90, watts: 580, kg: 2.90, assistPct: 410, over25: 8.7, eff: 8.8 },
+            { id: 'bosch_cx4', group: 'full', name: 'Bosch CX Gen 4 (Smart System)', brandMatch: 'Bosch', cat: 'Full-Power', nm: 85, nmStd: 85, watts: 600, kg: 2.90, assistPct: 340, over25: 8.9, eff: 9.3 },
+            { id: 'shimano_ep801', group: 'full', name: 'Shimano EP801', brandMatch: 'Shimano', cat: 'Full-Power Race', nm: 85, nmStd: 85, watts: 600, kg: 2.70, assistPct: 400, over25: 9.3, eff: 9.1 },
+            { id: 'shimano_ep801_rs', group: 'full', name: 'Shimano EP801 RS Gen2 MC (Orbea)', brandMatch: 'Shimano', cat: 'Full-Power / Light', nm: 85, nmStd: 60, watts: 600, kg: 2.70, assistPct: 400, over25: 9.4, eff: 9.3 },
+            { id: 'shimano_ep800', group: 'full', name: 'Shimano EP800', brandMatch: 'Shimano', cat: 'Full-Power', nm: 85, nmStd: 85, watts: 500, kg: 2.60, assistPct: 400, over25: 9.1, eff: 9.0 },
+            { id: 'shimano_ep600', group: 'full', name: 'Shimano EP600', brandMatch: 'Shimano', cat: 'Full-Power', nm: 85, nmStd: 85, watts: 500, kg: 3.00, assistPct: 350, over25: 8.9, eff: 9.0 },
+            { id: 'yamaha_pwxm', group: 'full', name: 'Yamaha PW-XM (Magnesium)', brandMatch: 'Yamaha', cat: 'Full-Power Race', nm: 85, nmStd: 85, watts: 600, kg: 2.60, assistPct: 360, over25: 9.0, eff: 9.1 },
+            { id: 'yamaha_pwx3', group: 'full', name: 'Yamaha PW-X3', brandMatch: 'Yamaha', cat: 'Full-Power', nm: 85, nmStd: 85, watts: 580, kg: 2.75, assistPct: 360, over25: 8.9, eff: 9.0 },
+            { id: 'giant_syncpro2', group: 'full', name: 'Giant SyncDrive Pro 2 (Yamaha)', brandMatch: 'Giant', cat: 'Full-Power', nm: 85, nmStd: 85, watts: 600, kg: 2.70, assistPct: 400, over25: 9.0, eff: 9.1 },
+            { id: 'pinion_mgu', group: 'full', name: 'Pinion MGU E1.12 (Motor + 12sp)', brandMatch: 'Pinion', cat: 'Motor + Gearbox', nm: 85, nmStd: 85, watts: 600, kg: 4.10, assistPct: 400, over25: 8.6, eff: 8.9 },
+
+            // Light & Super-Light e-MTB (50–75 Nm)
+            { id: 'bafang_m820', group: 'light', name: 'Bafang M820 (Light-Mid)', brandMatch: 'Bafang', cat: 'Light e-MTB', nm: 75, nmStd: 75, watts: 500, kg: 2.30, assistPct: 300, over25: 9.2, eff: 9.2 },
+            { id: 'yamaha_pws2', group: 'light', name: 'Yamaha PW-S2', brandMatch: 'Yamaha', cat: 'Mid-Power', nm: 75, nmStd: 75, watts: 500, kg: 2.85, assistPct: 300, over25: 8.9, eff: 9.2 },
+            { id: 'bosch_sx', group: 'light', name: 'Bosch Performance Line SX', brandMatch: 'Bosch', cat: 'Light e-MTB', nm: 60, nmStd: 55, watts: 600, kg: 2.00, assistPct: 340, over25: 9.7, eff: 9.6 },
+            { id: 'tq_hpr60', group: 'light', name: 'TQ-HPR60', brandMatch: 'TQ', cat: 'Light e-MTB', nm: 60, nmStd: 60, watts: 350, kg: 1.92, assistPct: 200, over25: 9.8, eff: 9.6 },
+            { id: 'fazua_60', group: 'light', name: 'Fazua Ride 60', brandMatch: 'Fazua', cat: 'Light e-MTB', nm: 60, nmStd: 60, watts: 450, kg: 1.96, assistPct: 300, over25: 9.6, eff: 9.4 },
+            { id: 'tq_hpr50', group: 'light', name: 'TQ-HPR50', brandMatch: 'TQ', cat: 'Super-Light e-MTB', nm: 50, nmStd: 50, watts: 300, kg: 1.85, assistPct: 200, over25: 9.9, eff: 9.7 },
+            { id: 'spec_sl12', group: 'light', name: 'Specialized SL 1.2', brandMatch: 'Specialized', cat: 'Super-Light e-MTB', nm: 50, nmStd: 50, watts: 320, kg: 1.95, assistPct: 200, over25: 9.7, eff: 9.6 }
         ];
+
+        function buildMotorDuelOptionsHtml(selectedId) {
+            const groups = [
+                { key: 'hyper', label: '⚡ Hyper-Power & Extreme Race (108–150 Nm)' },
+                { key: 'full', label: '🔥 Full-Power Race & Marathon (85–101 Nm)' },
+                { key: 'light', label: '🪶 Light & Super-Light e-MTB (50–75 Nm)' }
+            ];
+            return groups.map(g => {
+                const items = MOTOR_DUEL_CATALOG_2027.filter(m => m.group === g.key);
+                return `<optgroup label="${escapeHtml(g.label)}">${items.map(m => `<option value="${m.id}" ${m.id === selectedId ? 'selected' : ''}>${escapeHtml(m.name)} (${m.nm} Nm • ${m.watts} W • ${m.kg.toFixed(2)} kg)</option>`).join('')}</optgroup>`;
+            }).join('');
+        }
+
+        function pickMotorForDuel(slot, motorId) {
+            if (slot === 'A') growthUiState.motorA = motorId;
+            else growthUiState.motorB = motorId;
+            renderMotorDuelAndSetupWidget();
+        }
 
         let growthUiState = {
             motorSetupTab: 'motors', // 'motors' | 'setup'
@@ -44796,15 +44845,15 @@ Pravidla:
 
             host.innerHTML = `
                 <section class="pro-panel border-t-2 border-t-[#38BDF8] p-4 sm:p-6 space-y-4">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-white/[0.08] pb-3.5">
-                        <div class="space-y-1">
+                    <div class="space-y-3 border-b border-white/[0.08] pb-3.5">
+                        <div class="space-y-1 max-w-4xl">
                             <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/30 px-2.5 py-0.5 rounded-full">
                                 <i class="fa-solid fa-microchip"></i> ${escapeHtml(L.msEyebrow)}
                             </span>
                             <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(L.msTitle)}</h3>
                             <p class="text-xs text-[#94A3B8]">${escapeHtml(L.msSub)}</p>
                         </div>
-                        <div class="inline-flex bg-[#090C10] border border-white/10 p-1 rounded-xl shrink-0 self-start">
+                        <div class="inline-flex flex-wrap bg-[#090C10] border border-white/10 p-1 rounded-xl gap-1">
                             <button type="button" id="gm-tab-motors-btn" onclick="switchMotorSetupTab('motors')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap ${!isSetup ? 'bg-[#FACC15] text-[#090C10]' : 'text-[#94A3B8] hover:text-white'}">
                                 <i class="fa-solid fa-bolt"></i> ${escapeHtml(L.tabMotors)}
                             </button>
@@ -44818,18 +44867,18 @@ Pravidla:
                     <div class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="bg-[#090C10] border border-[#FACC15]/30 rounded-xl p-3 space-y-2">
-                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-[#FACC15]">${escapeHtml(L.motorA)}</label>
+                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-[#FACC15]">${escapeHtml(L.motorA)} (${MOTOR_DUEL_CATALOG_2027.length})</label>
                                 <select id="gm-motor-a-select" onchange="updateMotorDuelSelection()" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-black">
-                                    ${MOTOR_DUEL_CATALOG_2027.map(m => `<option value="${m.id}" ${m.id === mA.id ? 'selected' : ''}>${escapeHtml(m.name)} (${m.nm} Nm • ${m.kg} kg)</option>`).join('')}
+                                    ${buildMotorDuelOptionsHtml(mA.id)}
                                 </select>
                                 <button type="button" onclick="jumpToCatalogBikesByMotor('${escapeHtml(mA.brandMatch)}')" class="w-full py-1.5 px-3 rounded-lg bg-[#FACC15]/10 hover:bg-[#FACC15]/20 text-[#FACC15] border border-[#FACC15]/30 text-[11px] font-extrabold transition">
                                     ${escapeHtml(L.btnShowBikes)} (${escapeHtml(mA.brandMatch)})
                                 </button>
                             </div>
                             <div class="bg-[#090C10] border border-[#38BDF8]/30 rounded-xl p-3 space-y-2">
-                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8]">${escapeHtml(L.motorB)}</label>
+                                <label class="block text-[10px] font-extrabold uppercase tracking-wider text-[#38BDF8]">${escapeHtml(L.motorB)} (${MOTOR_DUEL_CATALOG_2027.length})</label>
                                 <select id="gm-motor-b-select" onchange="updateMotorDuelSelection()" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-black">
-                                    ${MOTOR_DUEL_CATALOG_2027.map(m => `<option value="${m.id}" ${m.id === mB.id ? 'selected' : ''}>${escapeHtml(m.name)} (${m.nm} Nm • ${m.kg} kg)</option>`).join('')}
+                                    ${buildMotorDuelOptionsHtml(mB.id)}
                                 </select>
                                 <button type="button" onclick="jumpToCatalogBikesByMotor('${escapeHtml(mB.brandMatch)}')" class="w-full py-1.5 px-3 rounded-lg bg-[#38BDF8]/10 hover:bg-[#38BDF8]/20 text-[#38BDF8] border border-[#38BDF8]/30 text-[11px] font-extrabold transition">
                                     ${escapeHtml(L.btnShowBikes)} (${escapeHtml(mB.brandMatch)})
@@ -44861,7 +44910,7 @@ Pravidla:
 
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <button type="button" onclick="toggleAllMotorsTable()" class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-slate-200 border border-white/10 text-xs font-bold transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid ${growthUiState.showAllMotorsTable ? 'fa-chevron-up' : 'fa-table-list'} text-[#FACC15]"></i> ${escapeHtml(L.btnAllMotorsToggle)}
+                                <i class="fa-solid ${growthUiState.showAllMotorsTable ? 'fa-chevron-up' : 'fa-table-list'} text-[#FACC15]"></i> ${escapeHtml(String(L.btnAllMotorsToggle).replace('10', String(MOTOR_DUEL_CATALOG_2027.length)))}
                             </button>
                             <button type="button" onclick="sharePortalUrl('#/emtb/motors', '${escapeHtml(mA.name)} vs. ${escapeHtml(mB.name)}')" class="px-3 py-1.5 rounded-lg bg-[#38BDF8]/10 hover:bg-[#38BDF8]/20 text-[#38BDF8] border border-[#38BDF8]/30 text-xs font-bold transition inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-share-nodes"></i> ${escapeHtml(L.btnShareMotors)}
@@ -44873,7 +44922,7 @@ Pravidla:
                             <table class="w-full text-left border-collapse text-xs">
                                 <thead>
                                     <tr class="bg-[#0D1118] text-[10px] uppercase font-extrabold tracking-wider text-[#64748B] border-b border-white/[0.08]">
-                                        <th class="px-3 py-2">Motor</th><th class="px-3 py-2">Nm</th><th class="px-3 py-2">W</th><th class="px-3 py-2">kg</th><th class="px-3 py-2">&gt;25 km/h</th><th class="px-3 py-2">Katalog</th>
+                                        <th class="px-3 py-2">Motor (${MOTOR_DUEL_CATALOG_2027.length})</th><th class="px-3 py-2">Nm</th><th class="px-3 py-2">W</th><th class="px-3 py-2">kg</th><th class="px-3 py-2">&gt;25 km/h</th><th class="px-3 py-2">Duel</th><th class="px-3 py-2">Katalog</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-white/[0.06]">
@@ -44884,6 +44933,10 @@ Pravidla:
                                             <td class="px-3 py-2 text-slate-300 tabular-nums">${m.watts} W</td>
                                             <td class="px-3 py-2 text-slate-300 tabular-nums">${m.kg.toFixed(2)} kg</td>
                                             <td class="px-3 py-2 text-emerald-400 font-bold tabular-nums">${m.over25.toFixed(1)}/10</td>
+                                            <td class="px-3 py-2 whitespace-nowrap">
+                                                <button type="button" onclick="pickMotorForDuel('A','${m.id}')" class="px-1.5 py-0.5 rounded text-[10px] font-black ${m.id === mA.id ? 'bg-[#FACC15] text-[#090C10]' : 'bg-white/10 text-[#FACC15] hover:bg-[#FACC15]/25'} mr-1">A</button>
+                                                <button type="button" onclick="pickMotorForDuel('B','${m.id}')" class="px-1.5 py-0.5 rounded text-[10px] font-black ${m.id === mB.id ? 'bg-[#38BDF8] text-[#090C10]' : 'bg-white/10 text-[#38BDF8] hover:bg-[#38BDF8]/25'}">B</button>
+                                            </td>
                                             <td class="px-3 py-2"><button type="button" onclick="jumpToCatalogBikesByMotor('${escapeHtml(m.brandMatch)}')" class="text-[#38BDF8] hover:underline font-bold whitespace-nowrap">${escapeHtml(m.brandMatch)} →</button></td>
                                         </tr>`).join('')}
                                 </tbody>
@@ -45235,15 +45288,15 @@ Pravidla:
 
             host.innerHTML = `
                 <section class="pro-panel border-t-2 border-t-[#38BDF8] p-5 sm:p-6 space-y-5">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
-                        <div class="space-y-1">
+                    <div class="space-y-3.5 border-b border-white/[0.08] pb-4">
+                        <div class="space-y-1 max-w-4xl">
                             <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/30 px-2.5 py-0.5 rounded-full">
                                 <i class="fa-solid fa-vr-cardboard"></i> ${escapeHtml(L.raEyebrow)}
                             </span>
                             <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(L.raTitle)}</h3>
-                            <p class="text-xs sm:text-sm text-[#94A3B8] max-w-3xl">${escapeHtml(L.raSub.replace('{min}', String(minReq)))}</p>
+                            <p class="text-xs sm:text-sm text-[#94A3B8]">${escapeHtml(L.raSub.replace('{min}', String(minReq)))}</p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="triggerRouvyTrialSignup()" class="px-4 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shadow-lg">
                                 <i class="fa-solid fa-play"></i> ${escapeHtml(L.raBtnTrial)}
                             </button>
@@ -45401,15 +45454,15 @@ Pravidla:
             const topCompanies = computeBusinessCupStandings().slice(0, 3);
             host.innerHTML = `
                 <div class="rounded-2xl bg-gradient-to-r from-emerald-500/10 via-[#090C10] to-[#38BDF8]/10 border border-emerald-500/35 p-4 sm:p-5 space-y-3.5">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                        <div class="space-y-1">
+                    <div class="space-y-3">
+                        <div class="space-y-1 max-w-4xl">
                             <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-2.5 py-0.5 rounded-full">
                                 <i class="fa-solid fa-building"></i> ${escapeHtml(L.bcEyebrow)}
                             </span>
-                            <h3 class="font-racing text-2xl font-black uppercase tracking-wide text-white">${escapeHtml(L.bcTitle)}</h3>
-                            <p class="text-xs text-[#94A3B8] max-w-2xl">${escapeHtml(L.bcSub)}</p>
+                            <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(L.bcTitle)}</h3>
+                            <p class="text-xs text-[#94A3B8]">${escapeHtml(L.bcSub)}</p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="openBusinessCupModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-1.5 shadow-lg">
                                 <i class="fa-solid fa-file-invoice"></i> ${escapeHtml(L.bcBtnRegister)}
                             </button>
