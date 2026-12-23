@@ -44159,6 +44159,12 @@ Pravidla:
                 sRiderKg: 'Váha jezdce s výbavou (kg)',
                 sBikeKg: 'Váha e-biku (kg)',
                 sTireW: 'Šířka plášťů',
+                sWheelSize: 'Velikost kol (29" / Mullet / 27,5")',
+                sWheel29: '29" / 29"',
+                sWheelMullet: 'Mullet (29" / 27,5")',
+                sWheel27: '27,5" / 27,5"',
+                sTireWFront: 'Přední plášť',
+                sTireWRear: 'Zadní plášť',
                 sTubeless: 'Systém plášťů',
                 sTubelessOpt1: 'Bezdušové (Tubeless)',
                 sTubelessOpt2: 'Tubeless + vložka (Insert)',
@@ -44241,6 +44247,12 @@ Pravidla:
                 sRiderKg: 'Váha jazdca s výbavou (kg)',
                 sBikeKg: 'Váha e-biku (kg)',
                 sTireW: 'Šírka plášťov',
+                sWheelSize: 'Veľkosť kolies (29" / Mullet / 27,5")',
+                sWheel29: '29" / 29"',
+                sWheelMullet: 'Mullet (29" / 27,5")',
+                sWheel27: '27,5" / 27,5"',
+                sTireWFront: 'Predný plášť',
+                sTireWRear: 'Zadný plášť',
                 sTubeless: 'Systém plášťov',
                 sTubelessOpt1: 'Bezdušové (Tubeless)',
                 sTubelessOpt2: 'Tubeless + vložka (Insert)',
@@ -44321,6 +44333,12 @@ Pravidla:
                 sRiderKg: 'Waga kolarza ze sprzętem (kg)',
                 sBikeKg: 'Waga e-bike (kg)',
                 sTireW: 'Szerokość opon',
+                sWheelSize: 'Rozmiar kół (29" / Mullet / 27,5")',
+                sWheel29: '29" / 29"',
+                sWheelMullet: 'Mullet (29" / 27,5")',
+                sWheel27: '27,5" / 27,5"',
+                sTireWFront: 'Opona przednia',
+                sTireWRear: 'Opona tylna',
                 sTubeless: 'System opon',
                 sTubelessOpt1: 'Bezdętkowe (Tubeless)',
                 sTubelessOpt2: 'Tubeless + wkładka (Insert)',
@@ -44401,6 +44419,12 @@ Pravidla:
                 sRiderKg: 'Fahrergewicht inkl. Ausrüstung (kg)',
                 sBikeKg: 'e-Bike Gewicht (kg)',
                 sTireW: 'Reifenbreite',
+                sWheelSize: 'Laufradgröße (29" / Mullet / 27,5")',
+                sWheel29: '29" / 29"',
+                sWheelMullet: 'Mullet (29" / 27,5")',
+                sWheel27: '27,5" / 27,5"',
+                sTireWFront: 'Vorderreifen',
+                sTireWRear: 'Hinterreifen',
                 sTubeless: 'Reifensystem',
                 sTubelessOpt1: 'Tubeless (Schlauchlos)',
                 sTubelessOpt2: 'Tubeless + Insert',
@@ -44481,6 +44505,12 @@ Pravidla:
                 sRiderKg: 'Rider Weight w/ Gear (kg)',
                 sBikeKg: 'e-Bike Weight (kg)',
                 sTireW: 'Tire Width',
+                sWheelSize: 'Wheel Size (29" / Mullet / 27.5")',
+                sWheel29: '29" / 29"',
+                sWheelMullet: 'Mullet (29" / 27.5")',
+                sWheel27: '27.5" / 27.5"',
+                sTireWFront: 'Front Tire',
+                sTireWRear: 'Rear Tire',
                 sTubeless: 'Tire Setup',
                 sTubelessOpt1: 'Tubeless',
                 sTubelessOpt2: 'Tubeless + Tire Insert',
@@ -44561,7 +44591,9 @@ Pravidla:
             setup: {
                 riderKg: 82,
                 bikeKg: 21,
-                tireWidth: 2.4,
+                wheelSetup: '29', // '29' | 'mullet' | '27'
+                tireWidthFront: 2.4,
+                tireWidthRear: 2.4,
                 tubeless: 'tubeless',
                 terrain: 'mix',
                 style: 'race',
@@ -44569,6 +44601,16 @@ Pravidla:
                 travelR: 140
             }
         };
+
+        function setMarathonWheelSetup(ws) {
+            const valid = ['29', 'mullet', '27'].includes(ws) ? ws : '29';
+            growthUiState.setup.wheelSetup = valid;
+            // Smart default for Mullet / 27.5": riders often run slightly wider rear tire (2.60" if previously matching 2.40")
+            if (valid === 'mullet' && Number(growthUiState.setup.tireWidthRear) === 2.4 && Number(growthUiState.setup.tireWidthFront) === 2.4) {
+                growthUiState.setup.tireWidthRear = 2.6;
+            }
+            renderMotorDuelAndSetupWidget();
+        }
 
         function getGrowthLangObj() {
             const code = String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase().trim();
@@ -44638,17 +44680,26 @@ Pravidla:
 
         function computeMarathonTireAndSag(s) {
             const totalKg = Math.max(60, Math.min(160, (Number(s.riderKg) || 82) + (Number(s.bikeKg) || 21)));
-            // Base pressure model for 2.4" tubeless e-MTB at 103 kg system weight (~1.55 F / 1.75 R bar)
+            const ws = ['29', 'mullet', '27'].includes(s.wheelSetup) ? s.wheelSetup : '29';
+            const frontDia = (ws === '27') ? '27.5"' : '29"';
+            const rearDia = (ws === '29') ? '29"' : '27.5"';
+            const frontW = Number(s.tireWidthFront || s.tireWidth || 2.4);
+            const rearW = Number(s.tireWidthRear || s.tireWidth || 2.4);
+
+            // Base pressure model for 2.4" 29" tubeless e-MTB at 103 kg system weight; 27.5" has smaller air volume (+0.08 bar)
             const weightFactor = (totalKg - 103) * 0.011;
-            const widthAdj = (2.4 - (Number(s.tireWidth) || 2.4)) * 0.65;
+            const frontWidthAdj = (2.4 - frontW) * 0.65;
+            const rearWidthAdj = (2.4 - rearW) * 0.65;
+            const frontDiaAdj = (ws === '27') ? 0.08 : 0;
+            const rearDiaAdj = (ws === '29') ? 0 : 0.08;
             const sysAdj = s.tubeless === 'insert' ? -0.14 : (s.tubeless === 'tube' ? 0.28 : 0);
             const terAdj = s.terrain === 'dry' ? 0.08 : (s.terrain === 'wet' ? -0.12 : (s.terrain === 'rock' ? 0.06 : 0));
             const styleAdj = s.style === 'race' ? 0.08 : -0.06;
 
-            let frontBar = 1.52 + weightFactor + widthAdj + sysAdj + terAdj + styleAdj;
-            let rearBar = 1.74 + weightFactor * 1.15 + widthAdj + sysAdj + terAdj + styleAdj;
-            frontBar = Math.max(1.05, Math.min(2.70, Math.round(frontBar * 20) / 20));
-            rearBar = Math.max(1.20, Math.min(2.95, Math.round(rearBar * 20) / 20));
+            let frontBar = 1.52 + weightFactor + frontWidthAdj + frontDiaAdj + sysAdj + terAdj + styleAdj;
+            let rearBar = 1.74 + weightFactor * 1.15 + rearWidthAdj + rearDiaAdj + sysAdj + terAdj + styleAdj;
+            frontBar = Math.max(1.00, Math.min(2.75, Math.round(frontBar * 20) / 20));
+            rearBar = Math.max(1.15, Math.min(3.00, Math.round(rearBar * 20) / 20));
 
             const frontPsi = Math.round(frontBar * 14.5038);
             const rearPsi = Math.round(rearBar * 14.5038);
@@ -44664,16 +44715,22 @@ Pravidla:
             const forkSagMm = Math.round(travelF * (forkSagPct / 100));
             const shockSagMm = Math.round(travelR * (shockSagPct / 100));
 
-            return { frontBar, rearBar, frontPsi, rearPsi, forkSagPct, shockSagPct, forkSagMm, shockSagMm, travelF, travelR };
+            return {
+                frontBar, rearBar, frontPsi, rearPsi,
+                forkSagPct, shockSagPct, forkSagMm, shockSagMm, travelF, travelR,
+                frontDia, rearDia, frontW, rearW, wheelSetup: ws
+            };
         }
 
         function updateMarathonSetupFromInputs() {
             const getNum = (id, fb) => { const v = Number(document.getElementById(id)?.value); return isNaN(v) ? fb : v; };
             const getStr = (id, fb) => String(document.getElementById(id)?.value || fb);
             growthUiState.setup = {
+                ...growthUiState.setup,
                 riderKg: getNum('gm-setup-rider-kg', 82),
                 bikeKg: getNum('gm-setup-bike-kg', 21),
-                tireWidth: getNum('gm-setup-tire-w', 2.4),
+                tireWidthFront: getNum('gm-setup-tire-wf', 2.4),
+                tireWidthRear: getNum('gm-setup-tire-wr', 2.4),
                 tubeless: getStr('gm-setup-tubeless', 'tubeless'),
                 terrain: getStr('gm-setup-terrain', 'mix'),
                 style: getStr('gm-setup-style', 'race'),
@@ -44685,9 +44742,9 @@ Pravidla:
             setTxt('gm-setup-rider-kg-val', `${growthUiState.setup.riderKg} kg`);
             setTxt('gm-setup-bike-kg-val', `${growthUiState.setup.bikeKg} kg`);
             setTxt('gm-res-front-bar', `${r.frontBar.toFixed(2)} bar`);
-            setTxt('gm-res-front-psi', `${r.frontPsi} PSI`);
+            setTxt('gm-res-front-psi', `${r.frontPsi} PSI • ${r.frontDia} × ${r.frontW.toFixed(2)}"`);
             setTxt('gm-res-rear-bar', `${r.rearBar.toFixed(2)} bar`);
-            setTxt('gm-res-rear-psi', `${r.rearPsi} PSI`);
+            setTxt('gm-res-rear-psi', `${r.rearPsi} PSI • ${r.rearDia} × ${r.rearW.toFixed(2)}"`);
             setTxt('gm-res-fork-sag', `${r.forkSagPct} %`);
             setTxt('gm-res-fork-mm', `${r.forkSagMm} mm / ${r.travelF} mm`);
             setTxt('gm-res-shock-sag', `${r.shockSagPct} %`);
@@ -44698,9 +44755,10 @@ Pravidla:
             const L = getGrowthLangObj();
             const s = growthUiState.setup;
             const r = computeMarathonTireAndSag(s);
-            const txt = `⚡ Central Europe e-MTB Tour 2027 – Marathon Setup (${s.riderKg} kg + ${s.bikeKg} kg e-bike, ${s.tireWidth}")\n` +
-                `• ${L.resFrontTire}: ${r.frontBar.toFixed(2)} bar (${r.frontPsi} PSI)\n` +
-                `• ${L.resRearTire}: ${r.rearBar.toFixed(2)} bar (${r.rearPsi} PSI)\n` +
+            const wheelTxt = r.wheelSetup === 'mullet' ? 'Mullet 29"/27.5"' : (r.wheelSetup === '27' ? '27.5"/27.5"' : '29"/29"');
+            const txt = `⚡ Central Europe e-MTB Tour 2027 – Marathon Setup (${s.riderKg} kg + ${s.bikeKg} kg e-bike, ${wheelTxt})\n` +
+                `• ${L.resFrontTire} (${r.frontDia} × ${r.frontW.toFixed(2)}"): ${r.frontBar.toFixed(2)} bar (${r.frontPsi} PSI)\n` +
+                `• ${L.resRearTire} (${r.rearDia} × ${r.rearW.toFixed(2)}"): ${r.rearBar.toFixed(2)} bar (${r.rearPsi} PSI)\n` +
                 `• ${L.resForkSag}: ${r.forkSagPct}% (${r.forkSagMm} mm)\n` +
                 `• ${L.resShockSag}: ${r.shockSagPct}% (${r.shockSagMm} mm)\n` +
                 `👉 https://ceemtbtour.eu/#/emtb/setup`;
@@ -44843,10 +44901,24 @@ Pravidla:
                                 <div class="flex justify-between text-[11px] font-bold text-[#94A3B8] mb-1"><span>${escapeHtml(L.sBikeKg)}</span><span id="gm-setup-bike-kg-val" class="text-[#38BDF8] font-black">${s.bikeKg} kg</span></div>
                                 <input type="range" id="gm-setup-bike-kg" min="16" max="26" step="0.5" value="${s.bikeKg}" oninput="updateMarathonSetupFromInputs()" class="w-full accent-[#38BDF8]">
                             </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1.5">${escapeHtml(L.sWheelSize)}</label>
+                                <div class="grid grid-cols-3 gap-1.5 bg-[#12161F] p-1 rounded-xl border border-white/10">
+                                    <button type="button" id="gm-wheel-29" onclick="setMarathonWheelSetup('29')" class="py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition ${res.wheelSetup === '29' ? 'bg-[#FACC15] text-[#090C10]' : 'text-[#94A3B8] hover:text-white'}">${escapeHtml(L.sWheel29)}</button>
+                                    <button type="button" id="gm-wheel-mullet" onclick="setMarathonWheelSetup('mullet')" class="py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition ${res.wheelSetup === 'mullet' ? 'bg-[#FACC15] text-[#090C10]' : 'text-[#94A3B8] hover:text-white'}">${escapeHtml(L.sWheelMullet)}</button>
+                                    <button type="button" id="gm-wheel-27" onclick="setMarathonWheelSetup('27')" class="py-1.5 px-2 rounded-lg text-[11px] font-extrabold transition ${res.wheelSetup === '27' ? 'bg-[#FACC15] text-[#090C10]' : 'text-[#94A3B8] hover:text-white'}">${escapeHtml(L.sWheel27)}</button>
+                                </div>
+                            </div>
                             <div>
-                                <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1">${escapeHtml(L.sTireW)}</label>
-                                <select id="gm-setup-tire-w" onchange="updateMarathonSetupFromInputs()" class="pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
-                                    ${[2.25, 2.35, 2.4, 2.5, 2.6].map(w => `<option value="${w}" ${Number(s.tireWidth) === w ? 'selected' : ''}>29" × ${w.toFixed(2)}"</option>`).join('')}
+                                <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1">${escapeHtml(L.sTireWFront)} (${res.frontDia})</label>
+                                <select id="gm-setup-tire-wf" onchange="updateMarathonSetupFromInputs()" class="pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
+                                    ${[2.25, 2.35, 2.4, 2.5, 2.6, 2.8].map(w => `<option value="${w}" ${Number(res.frontW) === w ? 'selected' : ''}>${res.frontDia} × ${w.toFixed(2)}"</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1">${escapeHtml(L.sTireWRear)} (${res.rearDia})</label>
+                                <select id="gm-setup-tire-wr" onchange="updateMarathonSetupFromInputs()" class="pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
+                                    ${[2.25, 2.35, 2.4, 2.5, 2.6, 2.8].map(w => `<option value="${w}" ${Number(res.rearW) === w ? 'selected' : ''}>${res.rearDia} × ${w.toFixed(2)}"</option>`).join('')}
                                 </select>
                             </div>
                             <div>
@@ -44879,7 +44951,7 @@ Pravidla:
                                     ${[120, 130, 140, 150, 160, 170].map(mm => `<option value="${mm}" ${Number(s.travelF) === mm ? 'selected' : ''}>${mm} mm</option>`).join('')}
                                 </select>
                             </div>
-                            <div>
+                            <div class="sm:col-span-2">
                                 <label class="block text-[10px] uppercase font-bold text-[#94A3B8] mb-1">${escapeHtml(L.sTravelR)}</label>
                                 <select id="gm-setup-travel-r" onchange="updateMarathonSetupFromInputs()" class="pro-input w-full rounded-lg px-2.5 py-2 text-xs font-bold">
                                     ${[100, 120, 130, 140, 150, 160].map(mm => `<option value="${mm}" ${Number(s.travelR) === mm ? 'selected' : ''}>${mm} mm</option>`).join('')}
@@ -44892,12 +44964,12 @@ Pravidla:
                                 <div class="rounded-xl bg-[#090C10] border border-[#FACC15]/35 p-3.5 text-center">
                                     <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.resFrontTire)}</div>
                                     <div id="gm-res-front-bar" class="font-racing text-3xl font-black text-[#FACC15] tabular-nums mt-1">${res.frontBar.toFixed(2)} bar</div>
-                                    <div id="gm-res-front-psi" class="text-[11px] font-bold text-slate-400 tabular-nums">${res.frontPsi} PSI</div>
+                                    <div id="gm-res-front-psi" class="text-[11px] font-bold text-slate-400 tabular-nums">${res.frontPsi} PSI • ${res.frontDia} × ${res.frontW.toFixed(2)}"</div>
                                 </div>
                                 <div class="rounded-xl bg-[#090C10] border border-[#FACC15]/35 p-3.5 text-center">
                                     <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.resRearTire)}</div>
                                     <div id="gm-res-rear-bar" class="font-racing text-3xl font-black text-[#FACC15] tabular-nums mt-1">${res.rearBar.toFixed(2)} bar</div>
-                                    <div id="gm-res-rear-psi" class="text-[11px] font-bold text-slate-400 tabular-nums">${res.rearPsi} PSI</div>
+                                    <div id="gm-res-rear-psi" class="text-[11px] font-bold text-slate-400 tabular-nums">${res.rearPsi} PSI • ${res.rearDia} × ${res.rearW.toFixed(2)}"</div>
                                 </div>
                                 <div class="rounded-xl bg-[#090C10] border border-[#38BDF8]/35 p-3.5 text-center">
                                     <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.resForkSag)}</div>
