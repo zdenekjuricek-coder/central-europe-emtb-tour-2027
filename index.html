@@ -35094,7 +35094,7 @@ Pravidla:
             riderWeightKg: 80,
             bikeWeightKg: 21.5,
             batteryWh: 800,
-            motorKey: 'dji_avinox',
+            motorKey: 'dji_avinox_m1',
             tempKey: 'optimal',        // 'optimal' | 'cool' | 'cold' | 'hot'
             windKey: 'calm',           // 'calm' | 'moderate' | 'strong'
             surfaceKey: 'dry',         // 'dry' | 'roots' | 'mud' | 'deep_mud'
@@ -35105,14 +35105,122 @@ Pravidla:
             liveWeatherLoading: false
         };
 
-        const EMTB_RANGE_MOTOR_PROFILES = {
-            dji_avinox: { label: 'DJI Avinox (105 Nm)', eta: 0.78, raceSurge: 1.04, speedBonus: 1.04, light: false },
-            bosch_cx: { label: 'Bosch CX Gen 5 / CX Race (85–100 Nm)', eta: 0.77, raceSurge: 1.03, speedBonus: 1.02, light: false },
-            shimano_ep801: { label: 'Shimano EP801 (85 Nm)', eta: 0.75, raceSurge: 1.02, speedBonus: 1.00, light: false },
-            specialized_turbo: { label: 'Specialized Turbo 2.2 / 3.1 (90–101 Nm)', eta: 0.76, raceSurge: 1.04, speedBonus: 1.02, light: false },
-            light_sx_tq: { label: 'Light e-MTB (Bosch SX / TQ HPR50 / Fazua)', eta: 0.77, raceSurge: 0.90, speedBonus: 0.94, light: true },
-            other_full: { label: 'Brose / Yamaha / Panasonic / Ostatní (85 Nm)', eta: 0.74, raceSurge: 1.01, speedBonus: 0.99, light: false }
-        };
+        function slugifyRangeCalcMotorKey(name) {
+            return String(name || 'motor')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '_')
+                .replace(/^_|_$/g, '') || 'other_full';
+        }
+
+        function buildMotorPhysicsProfileFromSpec(name, spec) {
+            const torque = Math.max(35, Math.round(Number(spec && spec.torque) || 85));
+            const boostTorque = Math.round(Number(spec && spec.boostTorque) || 0);
+            const maxNm = Math.max(torque, boostTorque);
+            const peakW = Math.max(200, Math.round(Number(spec && spec.peakW) || 600));
+            const weight = Number(spec && spec.weight) > 0 ? Math.round(Number(spec.weight) * 100) / 100 : null;
+            const nLow = String(name || '').toLowerCase();
+            const isLight = maxNm <= 65;
+
+            // Realistic electrical efficiency & race surge / speed factors derived from torque & peak power
+            let eta = 0.75;
+            if (/dji|avinox/.test(nLow)) eta = 0.78;
+            else if (/bosch|tq|fazua/.test(nLow)) eta = 0.77;
+            else if (/specialized|yamaha|giant/.test(nLow)) eta = 0.76;
+            else if (/shimano|brose|sram/.test(nLow)) eta = 0.75;
+            else if (/pinion/.test(nLow)) eta = 0.73;
+
+            let raceSurge = 1.00;
+            let speedBonus = 1.00;
+            if (isLight) {
+                raceSurge = peakW >= 550 ? 0.94 : (peakW >= 400 ? 0.90 : 0.86);
+                speedBonus = peakW >= 550 ? 0.96 : 0.93;
+            } else if (maxNm >= 140 || peakW >= 1300) {
+                // Hyper-Power 150 Nm / 1500 W (e.g. DJI Avinox M2S)
+                raceSurge = 1.12;
+                speedBonus = 1.09;
+            } else if (maxNm >= 115 || peakW >= 1000) {
+                // 115–130 Nm (e.g. DJI Avinox M2/M1, Bosch CX-R 120 Nm)
+                raceSurge = 1.07;
+                speedBonus = 1.06;
+            } else if (maxNm >= 100 || peakW >= 750) {
+                // 100–114 Nm (e.g. Specialized 3.1, Sachs RS, Dyname 4.0, Bosch CX Gen 5)
+                raceSurge = 1.04;
+                speedBonus = 1.03;
+            } else if (maxNm >= 90) {
+                raceSurge = 1.02;
+                speedBonus = 1.01;
+            }
+
+            const nmLabel = boostTorque > torque ? `${torque}/${boostTorque} Nm` : `${torque} Nm`;
+            const label = `${name} — ${nmLabel} • ${peakW} W`;
+            const tier = maxNm >= 110 ? 'hyper' : (maxNm >= 90 ? 'high' : (maxNm >= 70 ? 'full' : 'light'));
+
+            return {
+                key: slugifyRangeCalcMotorKey(name),
+                name,
+                label,
+                nmLabel,
+                torque,
+                boostTorque,
+                maxNm,
+                peakW,
+                weight,
+                tier,
+                eta,
+                raceSurge,
+                speedBonus,
+                light: isLight
+            };
+        }
+
+        function getRangeCalcMotorCatalog() {
+            const byKey = {};
+            const addEntry = (name, spec) => {
+                const cleanName = String(name || '').trim();
+                if (!cleanName) return;
+                const prof = buildMotorPhysicsProfileFromSpec(cleanName, spec);
+                if (!byKey[prof.key]) byKey[prof.key] = prof;
+            };
+
+            // 1) All reference catalog motors (includes DJI Avinox M2S 150 Nm, M2 125 Nm, M1 120 Nm, Bosch CX-R 120 Nm, etc.)
+            if (typeof motorReferenceCatalog !== 'undefined' && Array.isArray(motorReferenceCatalog)) {
+                motorReferenceCatalog.forEach(item => addEntry(item.name, item));
+            }
+            // 2) Any custom motors defined by admin in motorSpecs / availableMotors
+            const adminSpecs = (typeof motorSpecs !== 'undefined' && motorSpecs && typeof motorSpecs === 'object') ? motorSpecs : {};
+            const adminList = (typeof availableMotors !== 'undefined' && Array.isArray(availableMotors)) ? availableMotors : [];
+            const seenNorm = new Set(Object.values(byKey).map(p => p.name.toLowerCase()));
+            adminList.forEach(mName => {
+                const low = String(mName || '').toLowerCase().trim();
+                if (!low || seenNorm.has(low)) return;
+                // Skip shorthand duplicates already represented by full reference names
+                if (low === 'dji m2s' || low === 'dji m1' || low === 'dji avinox' || low === 'bosch cx race' || low === 'bosch performance line cx') return;
+                const sp = adminSpecs[mName] || { torque: 85, peakW: 600 };
+                addEntry(mName, sp);
+                seenNorm.add(low);
+            });
+
+            return Object.values(byKey).sort((a, b) => (b.maxNm - a.maxNm) || (b.peakW - a.peakW) || a.name.localeCompare(b.name));
+        }
+
+        function resolveRangeCalcMotorProfile(motorKey) {
+            const list = getRangeCalcMotorCatalog();
+            const legacyAliases = {
+                dji_avinox: 'dji_avinox_m1',
+                bosch_cx: 'bosch_performance_line_cx_gen_5',
+                shimano_ep801: 'shimano_ep801',
+                specialized_turbo: 'specialized_3_1',
+                light_sx_tq: 'bosch_performance_sx',
+                other_full: 'brose_s_mag'
+            };
+            const target = legacyAliases[motorKey] || motorKey;
+            return list.find(p => p.key === target) || list.find(p => p.key === 'dji_avinox_m1') || list[0] || {
+                key: 'dji_avinox_m1', name: 'DJI Avinox M1', label: 'DJI Avinox M1 — 105/120 Nm • 1000 W',
+                nmLabel: '105/120 Nm', torque: 105, boostTorque: 120, maxNm: 120, peakW: 1000, weight: 2.52,
+                tier: 'hyper', eta: 0.78, raceSurge: 1.07, speedBonus: 1.06, light: false
+            };
+        }
 
         const EMTB_RANGE_CALC_I18N = {
             cs: {
@@ -35583,14 +35691,48 @@ Pravidla:
             return (pack && pack[key] !== undefined) ? pack[key] : (EMTB_RANGE_CALC_I18N.cs[key] || key);
         }
 
-        function mapMotorNameToRangeProfileKey(motorName, category) {
+        function mapMotorNameToRangeProfileKey(motorName, category, motorNm = 0) {
             const m = String(motorName || '').toLowerCase();
-            if (/dji|avinox/.test(m)) return 'dji_avinox';
-            if (/\bsx\b|tq|hpr50|fazua|mahle|sl\s*1\./.test(m) || category === 'light') return 'light_sx_tq';
-            if (/bosch/.test(m)) return 'bosch_cx';
-            if (/shimano|ep8|ep6/.test(m)) return 'shimano_ep801';
-            if (/specialized|turbo/.test(m)) return 'specialized_turbo';
-            return 'other_full';
+            const nm = Number(motorNm) || 0;
+            const catalog = getRangeCalcMotorCatalog();
+
+            // Exact or substring match against catalog names first
+            const slug = slugifyRangeCalcMotorKey(motorName);
+            const exact = catalog.find(p => p.key === slug || p.name.toLowerCase() === m);
+            if (exact) return exact.key;
+
+            if (/m2s|150\s*nm/.test(m) || (/dji|avinox/.test(m) && nm >= 130)) return 'dji_avinox_m2s';
+            if (/\bm2\b|125\s*nm/.test(m) && /dji|avinox/.test(m)) return 'dji_avinox_m2';
+            if (/dji|avinox|\bm1\b/.test(m)) return 'dji_avinox_m1';
+            if (/cx[\s-]*r|120\s*nm/.test(m) && /bosch/.test(m)) return 'bosch_performance_line_cx_r_gen_5';
+            if (/bosch/.test(m) && (/gen\s*5|bdu38|100\s*nm/.test(m) || nm >= 95)) return 'bosch_performance_line_cx_gen_5';
+            if (/bosch/.test(m) && /race/.test(m)) return 'bosch_cx_race_gen_4';
+            if (/bosch/.test(m) && /\bsx\b/.test(m)) return 'bosch_performance_sx';
+            if (/bosch/.test(m)) return 'bosch_performance_line_cx_gen_4';
+            if (/s-?works.*3\.1|111\s*nm/.test(m)) return 'specialized_s_works_3_1';
+            if (/specialized|turbo/.test(m) && (/3\.1/.test(m) || nm >= 100)) return 'specialized_3_1';
+            if (/specialized|turbo/.test(m) && /sl|1\.2/.test(m)) return 'specialized_sl_1_2';
+            if (/specialized|turbo/.test(m)) return 'specialized_2_2_brose';
+            if (/ep801|ep8/.test(m)) return 'shimano_ep801';
+            if (/ep6/.test(m)) return 'shimano_ep6';
+            if (/hpr\s*60/.test(m)) return 'tq_hpr60';
+            if (/tq|hpr\s*50/.test(m)) return 'tq_hpr50';
+            if (/fazua/.test(m)) return 'fazua_ride_60';
+            if (/mahle/.test(m)) return 'mahle_x20';
+            if (/panasonic/.test(m)) return 'panasonic_gx_ultimate';
+            if (/pinion/.test(m)) return 'pinion_mgu_e1_12';
+            if (/sachs/.test(m)) return 'sachs_rs';
+            if (/dyname|rocky/.test(m)) return 'rocky_mountain_dyname_4_0';
+            if (/sram|eagle/.test(m)) return 'sram_eagle_powertrain';
+            if (/giant|syncdrive/.test(m)) return 'giant_syncdrive_pro_2';
+            if (/yamaha/.test(m) && /s2/.test(m)) return 'yamaha_pw_s2';
+            if (/yamaha/.test(m)) return 'yamaha_pw_x3';
+            if (/bafang/.test(m)) return 'bafang_m510';
+            if (/brose/.test(m)) return 'brose_s_mag';
+            if (category === 'light' || (nm > 0 && nm <= 65)) return 'bosch_performance_sx';
+            if (nm >= 120) return 'dji_avinox_m2s';
+            if (nm >= 100) return 'bosch_performance_line_cx_gen_5';
+            return 'brose_s_mag';
         }
 
         function getRangeCalcActiveRouteMetrics() {
@@ -35654,7 +35796,7 @@ Pravidla:
             const bikeKg = Math.max(12, Math.min(35, Number(opts.bikeWeightKg) || 21.5));
             const nominalWh = Math.max(250, Math.min(1200, Number(opts.batteryWh) || 800));
             const isRace = opts.rideMode !== 'touring';
-            const motorProf = EMTB_RANGE_MOTOR_PROFILES[opts.motorKey] || EMTB_RANGE_MOTOR_PROFILES.dji_avinox;
+            const motorProf = resolveRangeCalcMotorProfile(opts.motorKey);
 
             // Temperature capacity derating (real Li-ion cold loss)
             const tempCapMap = { optimal: 1.00, cool: 0.93, cold: 0.84, hot: 0.97 };
@@ -35766,7 +35908,7 @@ Pravidla:
 
             const isRace = emtbRangeCalcState.rideMode !== 'touring';
             const evaluated = models.map(bike => {
-                const motorKey = mapMotorNameToRangeProfileKey(bike.motorName, bike.category);
+                const motorKey = mapMotorNameToRangeProfileKey(bike.motorName, bike.category, bike.motorNm);
                 const weightKg = Number(bike.weightKg) > 10 ? Number(bike.weightKg) : 21.5;
                 const sim = computeEmtbMarathonRange({
                     km: routeMetrics.km,
@@ -35890,7 +36032,7 @@ Pravidla:
                 if (found) {
                     if (Number(found.batteryWh) > 0) emtbRangeCalcState.batteryWh = Math.round(Number(found.batteryWh));
                     if (Number(found.weightKg) > 10) emtbRangeCalcState.bikeWeightKg = Math.round(Number(found.weightKg) * 10) / 10;
-                    emtbRangeCalcState.motorKey = mapMotorNameToRangeProfileKey(found.motorName, found.category);
+                    emtbRangeCalcState.motorKey = mapMotorNameToRangeProfileKey(found.motorName, found.category, found.motorNm);
                 }
             }
             renderEmtbRangeCalculator();
@@ -35926,6 +36068,8 @@ Pravidla:
             setTxt('rcalc-val-battery-wh', `${emtbRangeCalcState.batteryWh} Wh`);
             setTxt('rcalc-val-custom-km', `${emtbRangeCalcState.customKm} km`);
             setTxt('rcalc-val-custom-elev', `+${emtbRangeCalcState.customElevM} m`);
+            const activeMotorProf = resolveRangeCalcMotorProfile(emtbRangeCalcState.motorKey);
+            setTxt('rcalc-motor-spec-pill', `${activeMotorProf.nmLabel} • ${activeMotorProf.peakW} W${activeMotorProf.weight ? ' • ' + activeMotorProf.weight + ' kg' : ''}`);
             const bikeSel = document.getElementById('rcalc-bike-select');
             if (bikeSel && bikeSel.value !== emtbRangeCalcState.selectedBikeId) bikeSel.value = emtbRangeCalcState.selectedBikeId;
             updateEmtbRangeCalcResultsPanel();
@@ -36298,9 +36442,23 @@ Pravidla:
                 return `<option value="${escapeHtml(r.id)}" ${emtbRangeCalcState.selectedRaceId === r.id ? 'selected' : ''}>${escapeHtml(prefix)}: ${escapeHtml(r.name)} (${escapeHtml(r.params || '—')})${gpxTag}</option>`;
             }).join('');
 
-            const motorOptions = Object.keys(EMTB_RANGE_MOTOR_PROFILES).map(k =>
-                `<option value="${k}" ${emtbRangeCalcState.motorKey === k ? 'selected' : ''}>${escapeHtml(EMTB_RANGE_MOTOR_PROFILES[k].label)}</option>`
-            ).join('');
+            const allMotors = getRangeCalcMotorCatalog();
+            const activeMotorProf = resolveRangeCalcMotorProfile(emtbRangeCalcState.motorKey);
+            emtbRangeCalcState.motorKey = activeMotorProf.key;
+            const motorTierDefs = [
+                { key: 'hyper', label: '🔥 Hyper-Power (110–150 Nm)' },
+                { key: 'high', label: '⚡ High-Power (90–109 Nm)' },
+                { key: 'full', label: '🏔️ Full-Power Standard (75–89 Nm)' },
+                { key: 'light', label: '🪶 Light e-MTB (50–65 Nm)' }
+            ];
+            const motorOptions = motorTierDefs.map(td => {
+                const items = allMotors.filter(m => m.tier === td.key);
+                if (!items.length) return '';
+                const optsHtml = items.map(m =>
+                    `<option value="${escapeHtml(m.key)}" ${activeMotorProf.key === m.key ? 'selected' : ''}>${escapeHtml(m.label)}</option>`
+                ).join('');
+                return `<optgroup label="${escapeHtml(td.label)}">${optsHtml}</optgroup>`;
+            }).filter(Boolean).join('');
 
             const liveW = emtbRangeCalcState.liveWeatherMeta;
             const liveWeatherPill = liveW
@@ -36417,6 +36575,15 @@ Pravidla:
                                         <input type="range" id="rcalc-battery-wh" min="360" max="1000" step="10" value="${emtbRangeCalcState.batteryWh}" oninput="handleRangeCalcInputChange('batteryWh', this.value)" class="w-full accent-emerald-400 cursor-pointer">
                                     </div>
                                 </div>
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                                        <label for="rcalc-motor-select" class="text-[10px] uppercase font-extrabold text-[#94A3B8]">${escapeHtml(getRangeCalcText('lbl_motor'))}</label>
+                                        <span id="rcalc-motor-spec-pill" class="px-2 py-0.5 rounded bg-[#FACC15]/10 border border-[#FACC15]/30 text-[10px] font-black text-[#FACC15] tabular-nums">${escapeHtml(activeMotorProf.nmLabel)} • ${activeMotorProf.peakW} W${activeMotorProf.weight ? ' • ' + activeMotorProf.weight + ' kg' : ''}</span>
+                                    </div>
+                                    <select id="rcalc-motor-select" onchange="handleRangeCalcInputChange('motorKey', this.value)" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold">
+                                        ${motorOptions}
+                                    </select>
+                                </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     <div>
                                         <div class="flex items-center justify-between text-[11px] font-bold mb-1">
@@ -36426,19 +36593,13 @@ Pravidla:
                                         <input type="range" id="rcalc-bike-kg" min="15" max="28" step="0.5" value="${emtbRangeCalcState.bikeWeightKg}" oninput="handleRangeCalcInputChange('bikeWeightKg', this.value)" class="w-full accent-[#38BDF8] cursor-pointer">
                                     </div>
                                     <div>
-                                        <label for="rcalc-motor-select" class="block text-[10px] uppercase font-extrabold text-[#94A3B8] mb-1">${escapeHtml(getRangeCalcText('lbl_motor'))}</label>
-                                        <select id="rcalc-motor-select" onchange="handleRangeCalcInputChange('motorKey', this.value)" class="pro-input w-full rounded-lg px-2.5 py-1.5 text-xs font-bold">
-                                            ${motorOptions}
+                                        <label for="rcalc-fitness-select" class="block text-[10px] uppercase font-extrabold text-[#94A3B8] mb-1">${escapeHtml(getRangeCalcText('lbl_fitness'))}</label>
+                                        <select id="rcalc-fitness-select" onchange="handleRangeCalcInputChange('riderFitnessKey', this.value)" class="pro-input w-full rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                                            <option value="strong" ${emtbRangeCalcState.riderFitnessKey === 'strong' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('fit_strong'))}</option>
+                                            <option value="medium" ${emtbRangeCalcState.riderFitnessKey === 'medium' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('fit_medium'))}</option>
+                                            <option value="relaxed" ${emtbRangeCalcState.riderFitnessKey === 'relaxed' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('fit_relaxed'))}</option>
                                         </select>
                                     </div>
-                                </div>
-                                <div>
-                                    <label for="rcalc-fitness-select" class="block text-[10px] uppercase font-extrabold text-[#94A3B8] mb-1">${escapeHtml(getRangeCalcText('lbl_fitness'))}</label>
-                                    <select id="rcalc-fitness-select" onchange="handleRangeCalcInputChange('riderFitnessKey', this.value)" class="pro-input w-full rounded-lg px-2.5 py-1.5 text-xs font-bold">
-                                        <option value="strong" ${emtbRangeCalcState.riderFitnessKey === 'strong' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('fit_strong'))}</option>
-                                        <option value="medium" ${emtbRangeCalcState.riderFitnessKey === 'medium' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('fit_medium'))}</option>
-                                        <option value="relaxed" ${emtbRangeCalcState.riderFitnessKey === 'relaxed' ? 'selected' : ''}>${escapeHtml(getRangeCalcText('fit_relaxed'))}</option>
-                                    </select>
                                 </div>
                             </div>
 
