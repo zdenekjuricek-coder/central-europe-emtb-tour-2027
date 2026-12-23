@@ -15129,19 +15129,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                             ${riderFlagIcon}
                                         </span>
                                         <div class="min-w-0 flex-1">
-                                            <div class="flex items-center justify-between gap-2">
-                                                <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-                                                    <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="font-racing font-bold text-white hover:text-[#FACC15] transition text-xl leading-tight tracking-wide uppercase text-left cursor-pointer">${escapeHtml(r.name)}</button>
-                                                    ${hasAnySponsors ? `<i class="fa-solid fa-handshake text-[11px] text-[#38BDF8]/80 shrink-0" title="${escapeHtml(t('tip_rider_has_sponsors'))}"></i>` : ''}
-                                                </div>
-                                                <div class="flex items-center gap-1 shrink-0">
-                                                    <button type="button" onclick="openViralStoryCardModal({ riderId: '${escapeHtml(r.id)}' })" class="px-2 py-1 rounded-md bg-gradient-to-r from-[#FACC15]/15 to-pink-500/15 hover:from-[#FACC15]/25 hover:to-pink-500/25 text-[#FACC15] border border-[#FACC15]/40 text-[10px] font-extrabold uppercase tracking-wider transition whitespace-nowrap inline-flex items-center gap-1" title="${escapeHtml(typeof getViralStoryBtnTitle === 'function' ? getViralStoryBtnTitle() : 'Stáhnout kartu na Instagram Stories / Facebook (9:16)')}">
-                                                        <i class="fa-brands fa-instagram text-[11px]"></i><span>${escapeHtml(typeof getViralStoryShortLabel === 'function' ? getViralStoryShortLabel() : 'IG Story')}</span>
-                                                    </button>
-                                                    <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#94A3B8] hover:text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[10px] font-extrabold uppercase tracking-wider transition whitespace-nowrap" title="${escapeHtml(t('tip_detail_h2h'))}">
-                                                        <i class="fa-solid fa-chart-line mr-1"></i>${escapeHtml(t('btn_detail_h2h'))}
-                                                    </button>
-                                                </div>
+                                            <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="font-racing font-bold text-white hover:text-[#FACC15] transition text-xl leading-tight tracking-wide uppercase text-left cursor-pointer break-words">${escapeHtml(r.name)}</button>
+                                                ${hasAnySponsors ? `<i class="fa-solid fa-handshake text-[11px] text-[#38BDF8]/80 shrink-0" title="${escapeHtml(t('tip_rider_has_sponsors'))}"></i>` : ''}
                                             </div>
                                             <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-[#94A3B8] font-medium mt-0.5">
                                                 <span class="text-[#F8FAFC] font-semibold truncate">${escapeHtml(r.team || t('lbl_individual_rider'))}</span>
@@ -15181,6 +15171,15 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                     ${renderSkillRow(t('skill_sprint'), sk.sprint ?? 8)}
                                     ${renderSkillRow(t('skill_kom'), sk.kom ?? 8)}
                                 </div>
+                            </div>
+                            <!-- Clean Card Footer Actions (No overlap with rider name) -->
+                            <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-end gap-2 flex-wrap">
+                                <button type="button" onclick="openViralStoryCardModal({ riderId: '${escapeHtml(r.id)}' })" class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-[#FACC15]/15 to-pink-500/15 hover:from-[#FACC15]/25 hover:to-pink-500/25 text-[#FACC15] border border-[#FACC15]/40 text-[11px] font-extrabold uppercase tracking-wider transition whitespace-nowrap inline-flex items-center gap-1.5" title="${escapeHtml(typeof getViralStoryBtnTitle === 'function' ? getViralStoryBtnTitle() : 'Stáhnout kartu na Instagram Stories / Facebook (9:16)')}">
+                                    <i class="fa-brands fa-instagram text-xs"></i><span>${escapeHtml(typeof getViralStoryShortLabel === 'function' ? getViralStoryShortLabel() : 'IG Story')} 9:16</span>
+                                </button>
+                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#94A3B8] hover:text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[11px] font-extrabold uppercase tracking-wider transition whitespace-nowrap inline-flex items-center gap-1.5" title="${escapeHtml(t('tip_detail_h2h'))}">
+                                    <i class="fa-solid fa-chart-line text-[11px]"></i><span>${escapeHtml(t('btn_detail_h2h'))}</span>
+                                </button>
                             </div>
                             ${hasAnySponsors ? `
                             <div class="sponsor-badges-reveal sponsor-reveal-divider pt-3 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center gap-2 flex-wrap">
