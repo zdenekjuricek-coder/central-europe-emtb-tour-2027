@@ -1215,6 +1215,10 @@
                             <i class="fa-solid fa-battery-three-quarters"></i>
                             <span id="btn-jump-range-calc-emtb-label">Kalkulačka dojezdu</span>
                         </button>
+                        <button type="button" id="btn-jump-motors-setup-emtb" onclick="scrollToMotorDuelAndSetup()" class="px-3.5 py-2 bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/40 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span id="btn-jump-motors-setup-emtb-label">Motory &amp; SAG</span>
+                        </button>
                         <button type="button" onclick="scrollToEmtbComparison()" class="px-4 py-2 bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] rounded-lg text-xs font-extrabold transition inline-flex items-center gap-2 whitespace-nowrap">
                             <i class="fa-solid fa-scale-balanced"></i>
                             <span data-i18n="emtb_btn_jump_compare">Srovnávací přehled</span>
@@ -44144,6 +44148,9 @@ Pravidla:
                 msEyebrow: 'CELOROČNÍ TECHNICKÉ NÁSTROJE 2027 • PRO RACING LAB',
                 msTitle: 'Souboj motorů 2027 & Kalkulačka tlaku plášťů / SAG',
                 msSub: 'Porovnejte top pohony 1 vs. 1 a během 15 sekund si nastavte ideální tlak plášťů i SAG odpružení na maraton.',
+                msBtnExpand: 'Otevřít Souboj motorů & SAG',
+                msBtnCollapse: 'Sbalit okno',
+                msJumpBtn: 'Motory & SAG',
                 tabMotors: 'Souboj motorů 2027 (1 vs. 1)',
                 tabSetup: 'Tlak plášťů & SAG na maraton',
                 motorA: 'Motor A',
@@ -44232,6 +44239,9 @@ Pravidla:
                 msEyebrow: 'CELOROČNÉ TECHNICKÉ NÁSTROJE 2027 • PRO RACING LAB',
                 msTitle: 'Súboj motorov 2027 & Kalkulačka tlaku plášťov / SAG',
                 msSub: 'Porovnajte top pohony 1 vs. 1 a za 15 sekúnd si nastavte ideálny tlak plášťov aj SAG odpruženia na maratón.',
+                msBtnExpand: 'Otvoriť Súboj motorov & SAG',
+                msBtnCollapse: 'Zbaliť okno',
+                msJumpBtn: 'Motory & SAG',
                 tabMotors: 'Súboj motorov 2027 (1 vs. 1)',
                 tabSetup: 'Tlak plášťov & SAG na maratón',
                 motorA: 'Motor A',
@@ -44318,6 +44328,9 @@ Pravidla:
                 msEyebrow: 'CAŁOROCZNE NARZĘDZIA TECHNICZNE 2027 • PRO RACING LAB',
                 msTitle: 'Pojedynek silników 2027 & Kalkulator ciśnienia opon / SAG',
                 msSub: 'Porównaj topowe napędy 1 vs. 1 i w 15 sekund dobierz idealne ciśnienie opon oraz SAG zawieszenia na maraton.',
+                msBtnExpand: 'Otwórz Pojedynek silników & SAG',
+                msBtnCollapse: 'Zwiń okno',
+                msJumpBtn: 'Silniki & SAG',
                 tabMotors: 'Pojedynek silników 2027 (1 vs. 1)',
                 tabSetup: 'Ciśnienie opon & SAG na maraton',
                 motorA: 'Silnik A',
@@ -44404,6 +44417,9 @@ Pravidla:
                 msEyebrow: 'GANZJÄHRIGE TECH-TOOLS 2027 • PRO RACING LAB',
                 msTitle: 'Motoren-Duell 2027 & Reifendruck- / SAG-Rechner',
                 msSub: 'Vergleiche die Top-Antriebe 1 vs. 1 und berechne in 15 Sekunden den optimalen Reifendruck & Fahrwerks-SAG für deinen Marathon.',
+                msBtnExpand: 'Motoren-Duell & SAG öffnen',
+                msBtnCollapse: 'Fenster einklappen',
+                msJumpBtn: 'Motoren & SAG',
                 tabMotors: 'Motoren-Duell 2027 (1 vs. 1)',
                 tabSetup: 'Reifendruck & SAG Rechner',
                 motorA: 'Motor A',
@@ -44490,6 +44506,9 @@ Pravidla:
                 msEyebrow: 'YEAR-ROUND TECH LAB 2027 • PRO RACING TOOLS',
                 msTitle: 'Motor Duel 2027 & Marathon Tire Pressure / SAG Calculator',
                 msSub: 'Compare top e-MTB drive units 1 vs. 1 and dial in your exact tire pressure & suspension SAG in 15 seconds.',
+                msBtnExpand: 'Open Motor Duel & SAG',
+                msBtnCollapse: 'Collapse panel',
+                msJumpBtn: 'Motors & SAG',
                 tabMotors: 'Motor Duel 2027 (1 vs. 1)',
                 tabSetup: 'Tire Pressure & SAG Setup',
                 motorA: 'Motor A',
@@ -44634,6 +44653,7 @@ Pravidla:
 
         let growthUiState = {
             motorSetupTab: 'motors', // 'motors' | 'setup'
+            motorSetupCollapsed: false,
             motorA: 'dji_m2s',
             motorB: 'bosch_cx5',
             showAllMotorsTable: false,
@@ -44687,8 +44707,26 @@ Pravidla:
         }
 
         // --- MODULE 2: MOTOR DUEL 2027 + TIRE PRESSURE & SAG CALCULATOR ---
+        function toggleMotorDuelAndSetupCollapsed() {
+            growthUiState.motorSetupCollapsed = !growthUiState.motorSetupCollapsed;
+            renderMotorDuelAndSetupWidget();
+        }
+
+        function scrollToMotorDuelAndSetup(tab) {
+            if (tab === 'motors' || tab === 'setup') {
+                growthUiState.motorSetupTab = tab;
+            }
+            growthUiState.motorSetupCollapsed = false;
+            renderMotorDuelAndSetupWidget();
+            const hostEl = document.getElementById('emtb-motors-setup-host');
+            if (hostEl && typeof hostEl.scrollIntoView === 'function') {
+                hostEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
         function switchMotorSetupTab(tab) {
             growthUiState.motorSetupTab = (tab === 'setup') ? 'setup' : 'motors';
+            growthUiState.motorSetupCollapsed = false;
             renderMotorDuelAndSetupWidget();
         }
 
@@ -44816,13 +44854,37 @@ Pravidla:
 
         function renderMotorDuelAndSetupWidget() {
             const host = document.getElementById('emtb-motors-setup-host');
-            if (!host) return;
+            const jumpBtn = document.getElementById('btn-jump-motors-setup-emtb');
+            const jumpLbl = document.getElementById('btn-jump-motors-setup-emtb-label');
             const cfg = getNormalizedGrowthModulesConfig();
+            const L = getGrowthLangObj();
+            if (jumpLbl && L.msJumpBtn) jumpLbl.textContent = L.msJumpBtn;
+            if (jumpBtn) jumpBtn.classList.toggle('hidden', !cfg.motorDuelAndSetupEnabled);
+            if (!host) return;
             if (!cfg.motorDuelAndSetupEnabled) {
                 host.innerHTML = '';
                 return;
             }
-            const L = getGrowthLangObj();
+
+            // Collapsed compact teaser bar (matches e-MTB Marathon Range Calculator)
+            if (growthUiState.motorSetupCollapsed) {
+                host.innerHTML = `
+                    <section class="pro-panel p-4 sm:p-5 border-l-4 border-l-[#38BDF8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1 min-w-0 flex-1">
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">
+                                <i class="fa-solid fa-microchip"></i> ${escapeHtml(L.msEyebrow)}
+                            </span>
+                            <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(L.msTitle)}</h3>
+                            <p class="text-xs text-[#94A3B8]">${escapeHtml(L.msSub)}</p>
+                        </div>
+                        <button type="button" id="gm-motors-setup-expand-btn" onclick="toggleMotorDuelAndSetupCollapsed()" class="px-4 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090C10] text-xs font-black uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap">
+                            <i class="fa-solid fa-sliders"></i> ${escapeHtml(L.msBtnExpand)}
+                        </button>
+                    </section>
+                `;
+                return;
+            }
+
             const isSetup = growthUiState.motorSetupTab === 'setup';
             const mA = MOTOR_DUEL_CATALOG_2027.find(m => m.id === growthUiState.motorA) || MOTOR_DUEL_CATALOG_2027[0];
             const mB = MOTOR_DUEL_CATALOG_2027.find(m => m.id === growthUiState.motorB) || MOTOR_DUEL_CATALOG_2027[2];
@@ -44844,14 +44906,19 @@ Pravidla:
             const res = computeMarathonTireAndSag(s);
 
             host.innerHTML = `
-                <section class="pro-panel border-t-2 border-t-[#38BDF8] p-4 sm:p-6 space-y-4">
+                <section class="pro-panel p-4 sm:p-6 border-l-4 border-l-[#38BDF8] space-y-4">
                     <div class="space-y-3 border-b border-white/[0.08] pb-3.5">
-                        <div class="space-y-1 max-w-4xl">
-                            <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/30 px-2.5 py-0.5 rounded-full">
-                                <i class="fa-solid fa-microchip"></i> ${escapeHtml(L.msEyebrow)}
-                            </span>
-                            <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(L.msTitle)}</h3>
-                            <p class="text-xs text-[#94A3B8]">${escapeHtml(L.msSub)}</p>
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="space-y-1 min-w-0 flex-1 max-w-4xl">
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#38BDF8]">
+                                    <i class="fa-solid fa-microchip"></i> ${escapeHtml(L.msEyebrow)}
+                                </span>
+                                <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(L.msTitle)}</h3>
+                                <p class="text-xs text-[#94A3B8]">${escapeHtml(L.msSub)}</p>
+                            </div>
+                            <button type="button" id="gm-motors-setup-collapse-btn" onclick="toggleMotorDuelAndSetupCollapsed()" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-[#94A3B8] hover:text-white border border-white/10 text-xs font-bold transition shrink-0 self-start" title="${escapeHtml(L.msBtnCollapse)}" aria-label="${escapeHtml(L.msBtnCollapse)}">
+                                <i class="fa-solid fa-chevron-up"></i>
+                            </button>
                         </div>
                         <div class="inline-flex flex-wrap bg-[#090C10] border border-white/10 p-1 rounded-xl gap-1">
                             <button type="button" id="gm-tab-motors-btn" onclick="switchMotorSetupTab('motors')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap ${!isSetup ? 'bg-[#FACC15] text-[#090C10]' : 'text-[#94A3B8] hover:text-white'}">
