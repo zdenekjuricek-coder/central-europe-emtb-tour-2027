@@ -7502,6 +7502,9 @@
             <div class="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
                 <div id="rider-detail-header" class="min-w-0 flex-1"></div>
                 <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="rider-detail-story-btn" onclick="openViralStoryCardModal({ riderId: activeRiderDetailModalId })" class="px-3 py-2 bg-gradient-to-r from-[#FACC15]/20 to-pink-500/20 hover:from-[#FACC15]/30 hover:to-pink-500/30 text-[#FACC15] border border-[#FACC15]/45 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5" title="IG Stories / FB (9:16)">
+                        <i class="fa-brands fa-instagram text-sm"></i> <span class="hidden sm:inline" id="rider-detail-story-btn-label">IG Story 9:16</span>
+                    </button>
                     <button type="button" id="rider-detail-share-btn" onclick="shareCurrentRiderProfile()" class="px-3 py-2 bg-white/[0.04] hover:bg-white/[0.1] text-slate-200 hover:text-white border border-white/15 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5">
                         <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> <span class="hidden sm:inline" data-i18n="btn_share_short">Sdílet</span>
                     </button>
@@ -7532,6 +7535,161 @@
 
             <!-- Head-to-Head Comparison View -->
             <div id="rider-detail-h2h-body" class="hidden space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- Viral "Jedu na závod!" & Post-Race IG Stories / Facebook (9:16 & 4:5) Card Generator Modal -->
+    <div id="viral-story-card-modal" onclick="if(event.target===this) closeViralStoryCardModal()" class="fixed inset-0 bg-[#090C10]/90 backdrop-blur-md z-[60] flex items-center justify-center hidden p-2.5 sm:p-4">
+        <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-5xl w-full max-h-[94vh] overflow-y-auto shadow-2xl border border-white/15 space-y-4">
+            <div class="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+                <div class="min-w-0">
+                    <div class="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-[#FACC15] bg-[#FACC15]/10 border border-[#FACC15]/30 px-2.5 py-0.5 rounded-full mb-1">
+                        <i class="fa-brands fa-instagram"></i>
+                        <span id="vsc-eyebrow">INSTAGRAM STORIES • FACEBOOK • STRAVA (9:16)</span>
+                    </div>
+                    <h3 id="vsc-modal-title" class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">Generátor závodní karty „Jedu na závod!“</h3>
+                    <p id="vsc-modal-sub" class="text-xs text-[#94A3B8] mt-0.5">Stáhněte si profi kartu 1080×1920 px před startem nebo s výsledkem po závodě a sdílejte ji na IG Stories, Facebooku či Stravě.</p>
+                </div>
+                <button type="button" onclick="closeViralStoryCardModal()" class="px-3 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-lg text-xs font-black transition shrink-0" aria-label="Zavřít">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Left Controls (7 cols) -->
+                <div class="lg:col-span-7 space-y-3.5">
+                    <!-- Mode Switcher: Pre-Race vs Post-Race -->
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-[#090C10] border border-white/10 rounded-xl">
+                        <button type="button" id="vsc-mode-pre-btn" onclick="setViralStoryMode('pre')" class="px-3 py-2.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-2 bg-[#FACC15] text-[#090C10]">
+                            <i class="fa-solid fa-fire"></i>
+                            <span id="vsc-mode-pre-label">Před závodem („Jedu!“)</span>
+                        </button>
+                        <button type="button" id="vsc-mode-post-btn" onclick="setViralStoryMode('post')" class="px-3 py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 text-[#94A3B8] hover:text-white">
+                            <i class="fa-solid fa-trophy"></i>
+                            <span id="vsc-mode-post-label">Po závodě (Výsledek)</span>
+                        </button>
+                    </div>
+
+                    <!-- Format Switcher -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-[#090C10]/70 border border-white/[0.08] rounded-xl px-3 py-2">
+                        <span id="vsc-format-label" class="text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8]">Formát grafiky</span>
+                        <div class="inline-flex gap-1.5">
+                            <button type="button" id="vsc-fmt-story-btn" onclick="setViralStoryFormat('story')" class="px-3 py-1 rounded-md text-[11px] font-extrabold bg-[#38BDF8] text-[#090C10] transition">9:16 Stories (1080×1920)</button>
+                            <button type="button" id="vsc-fmt-post-btn" onclick="setViralStoryFormat('post')" class="px-3 py-1 rounded-md text-[11px] font-bold bg-white/[0.05] text-[#94A3B8] hover:text-white transition">4:5 FB / Strava (1080×1350)</button>
+                        </div>
+                    </div>
+
+                    <!-- Race & Rider Selectors -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="vsc-race-select" id="vsc-lbl-race" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8] mb-1">Závod z Kalendáře 2027</label>
+                            <select id="vsc-race-select" onchange="onViralStoryRaceOrRiderChange()" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-bold"></select>
+                        </div>
+                        <div>
+                            <label for="vsc-rider-select" id="vsc-lbl-rider" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#94A3B8] mb-1">Jezdec z databáze (nebo vlastní)</label>
+                            <select id="vsc-rider-select" onchange="onViralStoryRaceOrRiderChange(true)" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-bold"></select>
+                        </div>
+                    </div>
+
+                    <!-- Rider identity fields -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div>
+                            <label for="vsc-rider-name" id="vsc-lbl-name" class="block text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1">Jméno jezdce</label>
+                            <input type="text" id="vsc-rider-name" oninput="renderViralStoryCanvas()" placeholder="např. Jan Novák" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label for="vsc-rider-team" id="vsc-lbl-team" class="block text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1">Tým / Klub</label>
+                            <input type="text" id="vsc-rider-team" oninput="renderViralStoryCanvas()" placeholder="např. e-MTB Racing CZ" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                        </div>
+                        <div>
+                            <label for="vsc-rider-country" id="vsc-lbl-country" class="block text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1">Země</label>
+                            <select id="vsc-rider-country" onchange="renderViralStoryCanvas()" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+                                <option value="CZ">🇨🇿 CZ</option>
+                                <option value="SK">🇸🇰 SK</option>
+                                <option value="PL">🇵🇱 PL</option>
+                                <option value="DE">🇩🇪 DE</option>
+                                <option value="AT">🇦🇹 AT</option>
+                                <option value="CH">🇨🇭 CH</option>
+                                <option value="EU">🇪🇺 EU</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="vsc-rider-ebike" id="vsc-lbl-ebike" class="block text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1">e-Bike (značka &amp; model)</label>
+                            <input type="text" id="vsc-rider-ebike" oninput="renderViralStoryCanvas()" placeholder="např. Amflow PL Carbon Pro / Orbea Rise" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label for="vsc-custom-note" id="vsc-lbl-note" class="block text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1">Krátký vzkaz / cíl (volitelné)</label>
+                            <input type="text" id="vsc-custom-note" oninput="renderViralStoryCanvas()" maxlength="48" placeholder="např. Cíl: TOP 10 bez extenderu!" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-semibold">
+                        </div>
+                    </div>
+
+                    <!-- Post-Race Specific Fields -->
+                    <div id="vsc-post-fields" class="hidden bg-[#090C10]/80 border border-[#FACC15]/25 rounded-xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="vsc-post-box-title" class="text-[11px] font-extrabold uppercase tracking-wider text-[#FACC15]"><i class="fa-solid fa-medal mr-1"></i>Výsledek ze závodu &amp; dres</span>
+                            <span id="vsc-auto-result-hint" class="text-[10px] text-emerald-400 font-bold"></span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label for="vsc-result-rank" id="vsc-lbl-rank" class="block text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1">Umístění</label>
+                                <input type="number" min="1" max="999" id="vsc-result-rank" oninput="renderViralStoryCanvas()" value="1" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-black tabular-nums">
+                            </div>
+                            <div>
+                                <label for="vsc-result-points" id="vsc-lbl-points" class="block text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1">Získané body</label>
+                                <input type="number" min="0" max="9999" id="vsc-result-points" oninput="renderViralStoryCanvas()" value="100" class="pro-input w-full rounded-xl px-3 py-2 text-xs font-black tabular-nums">
+                            </div>
+                            <div>
+                                <label for="vsc-result-jersey" id="vsc-lbl-jersey" class="block text-[10px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1">Dres / Ocenění</label>
+                                <select id="vsc-result-jersey" onchange="renderViralStoryCanvas()" class="pro-input w-full rounded-xl px-2.5 py-2 text-xs font-bold">
+                                    <option value="yellow">🟡 Žlutý dres (Lídr)</option>
+                                    <option value="green">🟢 Zelený dres (Sprint)</option>
+                                    <option value="kom">🔴 Puntíkatý (KOM)</option>
+                                    <option value="pink">🩷 Růžový (Konstruktér)</option>
+                                    <option value="virtual">🔵 ROUVY Virtual</option>
+                                    <option value="finisher">🏁 Finisher</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partner Branding Toggle -->
+                    <label class="flex items-center justify-between gap-2 bg-[#090C10]/60 border border-white/[0.08] rounded-xl px-3 py-2.5 cursor-pointer">
+                        <span class="text-xs font-bold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-crown text-[#FACC15]"></i>
+                            <span id="vsc-lbl-partner-toggle">Zobrazit logo / štítek partnera na kartě</span>
+                        </span>
+                        <input type="checkbox" id="vsc-show-partner" checked onchange="renderViralStoryCanvas()" class="w-4 h-4 accent-[#FACC15] rounded cursor-pointer">
+                    </label>
+
+                    <!-- Action Buttons -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                        <button type="button" onclick="downloadViralStoryPng()" class="px-4 py-3 rounded-xl bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-download"></i>
+                            <span id="vsc-btn-download">Stáhnout PNG</span>
+                        </button>
+                        <button type="button" onclick="shareViralStoryNative()" class="px-4 py-3 rounded-xl bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border border-[#38BDF8]/40 font-extrabold text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span id="vsc-btn-share">Sdílet do Stories</span>
+                        </button>
+                        <button type="button" onclick="copyViralStoryCaption()" class="px-4 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-200 border border-white/15 font-bold text-xs transition inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-hashtag text-[#FACC15]"></i>
+                            <span id="vsc-btn-caption">Kopírovat text &amp; #</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Live HD Preview (5 cols) -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center bg-[#090C10] border border-white/[0.08] rounded-2xl p-3 sm:p-4">
+                    <div class="w-full flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#64748B] mb-2 px-1">
+                        <span id="vsc-preview-badge">Náhled HD karty</span>
+                        <span id="vsc-preview-dims" class="tabular-nums text-[#FACC15]">1080 × 1920 px (9:16)</span>
+                    </div>
+                    <canvas id="viral-story-canvas" width="1080" height="1920" class="max-h-[540px] w-auto max-w-full rounded-xl shadow-2xl border border-white/10 bg-[#090C10]"></canvas>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -14313,6 +14471,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             <a href="${escapeHtml(safeYtUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/15 hover:border-red-400/50 rounded-lg text-xs font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                                 <i class="fa-solid fa-play text-[10px] text-[#EF4444]"></i> ${escapeHtml(t('cal_btn_video'))}
                             </a>`) : ''}
+                            <button type="button" onclick="openViralStoryCardModal({ raceId: '${escapeHtml(c.id)}' })" title="${escapeHtml(typeof getViralStoryBtnTitle === 'function' ? getViralStoryBtnTitle() : 'Stáhnout kartu na Instagram Stories / Facebook (9:16)')}" class="px-2.5 py-1.5 bg-gradient-to-r from-[#FACC15]/15 to-pink-500/15 hover:from-[#FACC15]/25 hover:to-pink-500/25 text-[#FACC15] border border-[#FACC15]/40 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1 whitespace-nowrap">
+                                <i class="fa-brands fa-instagram text-[12px]"></i><span>${escapeHtml(typeof getViralStoryShortLabel === 'function' ? getViralStoryShortLabel() : 'IG Story')}</span>
+                            </button>
                             <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(c.id)}')" title="Přidat závod do kalendáře (.ics)" aria-label="Přidat závod do kalendáře (.ics)" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-[#FACC15]/15 text-[#FACC15] border border-white/15 hover:border-[#FACC15]/45 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 whitespace-nowrap">
                                 <i class="fa-regular fa-calendar-plus text-[11px]"></i><span class="lg:hidden xl:inline">.ics</span>
                             </button>
@@ -14973,9 +15134,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                                     <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="font-racing font-bold text-white hover:text-[#FACC15] transition text-xl leading-tight tracking-wide uppercase text-left cursor-pointer">${escapeHtml(r.name)}</button>
                                                     ${hasAnySponsors ? `<i class="fa-solid fa-handshake text-[11px] text-[#38BDF8]/80 shrink-0" title="${escapeHtml(t('tip_rider_has_sponsors'))}"></i>` : ''}
                                                 </div>
-                                                <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#94A3B8] hover:text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[10px] font-extrabold uppercase tracking-wider transition whitespace-nowrap shrink-0" title="${escapeHtml(t('tip_detail_h2h'))}">
-                                                    <i class="fa-solid fa-chart-line mr-1"></i>${escapeHtml(t('btn_detail_h2h'))}
-                                                </button>
+                                                <div class="flex items-center gap-1 shrink-0">
+                                                    <button type="button" onclick="openViralStoryCardModal({ riderId: '${escapeHtml(r.id)}' })" class="px-2 py-1 rounded-md bg-gradient-to-r from-[#FACC15]/15 to-pink-500/15 hover:from-[#FACC15]/25 hover:to-pink-500/25 text-[#FACC15] border border-[#FACC15]/40 text-[10px] font-extrabold uppercase tracking-wider transition whitespace-nowrap inline-flex items-center gap-1" title="${escapeHtml(typeof getViralStoryBtnTitle === 'function' ? getViralStoryBtnTitle() : 'Stáhnout kartu na Instagram Stories / Facebook (9:16)')}">
+                                                        <i class="fa-brands fa-instagram text-[11px]"></i><span>${escapeHtml(typeof getViralStoryShortLabel === 'function' ? getViralStoryShortLabel() : 'IG Story')}</span>
+                                                    </button>
+                                                    <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="px-2 py-1 rounded-md bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#94A3B8] hover:text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[10px] font-extrabold uppercase tracking-wider transition whitespace-nowrap" title="${escapeHtml(t('tip_detail_h2h'))}">
+                                                        <i class="fa-solid fa-chart-line mr-1"></i>${escapeHtml(t('btn_detail_h2h'))}
+                                                    </button>
+                                                </div>
                                             </div>
                                             <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-[#94A3B8] font-medium mt-0.5">
                                                 <span class="text-[#F8FAFC] font-semibold truncate">${escapeHtml(r.team || t('lbl_individual_rider'))}</span>
@@ -33395,6 +33561,14 @@ Pravidla:
                     if (typeof openMediaKitModal === 'function') {
                         openMediaKitModal({ skipHashUpdate: true });
                     }
+                } else if (head === 'story' || head === 'ig-story') {
+                    if (typeof openViralStoryCardModal === 'function') {
+                        const subKind = (parts[1] || '').toLowerCase();
+                        const subId = parts[2] || '';
+                        if (subKind === 'race' && subId) openViralStoryCardModal({ raceId: subId });
+                        else if (subKind === 'rider' && subId) openViralStoryCardModal({ riderId: subId });
+                        else openViralStoryCardModal({});
+                    }
                 }
             } finally {
                 suppressHashSync = false;
@@ -34954,7 +35128,9 @@ Pravidla:
                 const calcBtnLabels = { cs: 'Spočítat dojezd', sk: 'Vypočítať dojazd', pl: 'Oblicz zasięg', de: 'Reichweite berechnen', en: 'Range Calculator' };
                 const calcBtnLbl = calcBtnLabels[String(currentLang || 'cs').toLowerCase()] || calcBtnLabels.cs;
                 const shareLbl = (typeof getPortalShareLabel === 'function') ? getPortalShareLabel() : 'Sdílet odkaz';
+                const storyLbl = (typeof getViralStoryShortLabel === 'function') ? getViralStoryShortLabel() : 'IG Story 9:16';
                 actionsTop.innerHTML = `
+                    <button type="button" onclick="openViralStoryCardModal({ raceId: '${escapeHtml(race.id)}' })" class="px-3 py-2 rounded-xl bg-gradient-to-r from-[#FACC15]/20 to-pink-500/20 hover:from-[#FACC15]/30 hover:to-pink-500/30 text-[#FACC15] border border-[#FACC15]/45 text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-brands fa-instagram text-sm"></i> ${escapeHtml(storyLbl)}</button>
                     <button type="button" onclick="openRangeCalculatorForRace('${escapeHtml(race.id)}')" class="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-battery-three-quarters"></i> ${escapeHtml(calcBtnLbl)}</button>
                     <button type="button" onclick="sharePortalUrl('#/calendar/${encodeURIComponent(race.id)}', '${escapeHtml(race.name || 'Závod')}')" class="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-[#38BDF8]/20 text-slate-200 hover:text-[#38BDF8] border border-white/15 hover:border-[#38BDF8]/40 text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-share-nodes text-[#38BDF8]"></i> ${escapeHtml(shareLbl)}</button>
                     ${hasGpx ? `<button type="button" onclick="downloadRaceGpx('${escapeHtml(race.id)}')" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] text-xs font-black transition inline-flex items-center gap-1.5 whitespace-nowrap shadow-md"><i class="fa-solid fa-download"></i> ${escapeHtml(getRouteUiText('download_gpx'))}</button>` : ''}
@@ -42528,6 +42704,1188 @@ Pravidla:
                 checkAndRunScheduledEmtbPriceWatch();
             }, 300);
         };
+
+        // ============================================================
+        // VIRAL "JEDU NA ZÁVOD!" & POST-RACE IG STORIES (9:16 / 4:5) CARD GENERATOR
+        // ============================================================
+        const VIRAL_STORY_I18N = {
+            cs: {
+                btnShort: 'IG Story',
+                btnTitle: 'Stáhnout kartu na Instagram Stories / Facebook (9:16)',
+                eyebrow: 'INSTAGRAM STORIES • FACEBOOK • STRAVA (9:16)',
+                modalTitle: 'Generátor závodní karty „Jedu na závod!“',
+                modalSub: 'Stáhněte si profi kartu 1080×1920 px před startem nebo s výsledkem po závodě a sdílejte ji na IG Stories, Facebooku či Stravě.',
+                modePre: 'Před závodem („Jedu!“)',
+                modePost: 'Po závodě (Výsledek)',
+                formatLabel: 'Formát grafiky',
+                lblRace: 'Závod z Kalendáře 2027',
+                lblRider: 'Jezdec z databáze (nebo vlastní)',
+                customRiderOpt: '✏️ Vlastní jezdec / Fanoušek',
+                lblName: 'Jméno jezdce',
+                lblTeam: 'Tým / Klub',
+                lblCountry: 'Země',
+                lblEbike: 'e-Bike (značka & model)',
+                lblNote: 'Krátký vzkaz / cíl (volitelné)',
+                postBoxTitle: 'Výsledek ze závodu & dres',
+                lblRank: 'Umístění',
+                lblPoints: 'Získané body',
+                lblJersey: 'Dres / Ocenění',
+                lblPartnerToggle: 'Zobrazit logo / štítek partnera na kartě',
+                btnDownload: 'Stáhnout PNG',
+                btnShare: 'Sdílet do Stories',
+                btnCaption: 'Kopírovat text & #',
+                previewBadge: 'Náhled HD karty',
+                autoFound: '✓ Načteno z výsledků závodu',
+                autoSeason: '✓ Načteno z průběžného pořadí',
+                canvasPreBadge: 'JEDU NA ZÁVOD!',
+                canvasPostBadge: 'VÝSLEDEK ZE ZÁVODU',
+                canvasDist: 'VZDÁLENOST',
+                canvasElev: 'PŘEVÝŠENÍ',
+                canvasCountdown: 'DO STARTU',
+                daysLeft: (d) => `ZBÝVÁ ${d} ${d === 1 ? 'DEN' : (d >= 2 && d <= 4 ? 'DNY' : 'DNÍ')}`,
+                raceToday: 'DNES STARTUJI!',
+                raceDone: 'ODJETO 2027',
+                placeLabel: 'MÍSTO',
+                pointsLabel: 'BODŮ',
+                riderLabel: 'JEZDEC',
+                ebikeLabel: 'ZÁVODNÍ E-BIKE',
+                noExtender: 'BEZ EXTENDERU',
+                profileLabel: 'VÝŠKOVÝ PROFIL TRASY',
+                partnerPrefix: 'PŘINÁŠÍ',
+                footerSub: 'OFICIÁLNÍ ŽEBŘÍČKY • KALENDÁŘ 2027 • E-MTB SPECIÁLY',
+                jerseys: {
+                    yellow: 'ŽLUTÝ DRES • LÍDR',
+                    green: 'ZELENÝ DRES • SPRINT',
+                    kom: 'PUNTÍKATÝ DRES • KOM',
+                    pink: 'RŮŽOVÝ DRES • KONSTRUKTÉR',
+                    virtual: 'ROUVY VIRTUAL SERIES',
+                    finisher: 'OFFICIAL RACE FINISHER'
+                },
+                toastDownloaded: 'HD karta PNG byla stažena! Můžete ji nahrát do IG Stories, na Facebook nebo Stravu.',
+                toastShared: 'Karta byla připravena ke sdílení.',
+                toastCaptionCopied: 'Popisek s hashtagy a odkazem zkopírován do schránky!',
+                captionPre: (stage, race, params, days, rider, bike, url) =>
+                    `⚡ Jedu na ${stage} – ${race}! (${params}${days ? ` • ${days}` : ''})\n🚴 ${rider}${bike ? ` na ${bike}` : ''} • Bez extenderu!\n👉 Detail závodu & žebříčky: ${url}\n#CEEMTB2027 #eMTB #eBikeMarathon #CentralEuropeEMTB`,
+                captionPost: (stage, race, rank, pts, jersey, rider, bike, url) =>
+                    `🏆 ${rank}. místo na ${stage} – ${race}! (+${pts} bodů • ${jersey})\n🚴 ${rider}${bike ? ` • ${bike}` : ''}\n👉 Kompletní výsledky & žebříčky: ${url}\n#CEEMTB2027 #eMTB #eBikeRacing #CentralEuropeEMTB`
+            },
+            sk: {
+                btnShort: 'IG Story',
+                btnTitle: 'Stiahnuť kartu na Instagram Stories / Facebook (9:16)',
+                eyebrow: 'INSTAGRAM STORIES • FACEBOOK • STRAVA (9:16)',
+                modalTitle: 'Generátor pretekárskej karty „Idem na preteky!“',
+                modalSub: 'Stiahnite si profi kartu 1080×1920 px pred štartom alebo s výsledkom po pretekoch a zdieľajte ju na IG Stories, Facebooku či Strave.',
+                modePre: 'Pred pretekmi („Idem!“)',
+                modePost: 'Po pretekoch (Výsledok)',
+                formatLabel: 'Formát grafiky',
+                lblRace: 'Preteky z Kalendára 2027',
+                lblRider: 'Jazdec z databázy (alebo vlastný)',
+                customRiderOpt: '✏️ Vlastný jazdec / Fanúšik',
+                lblName: 'Meno jazdca',
+                lblTeam: 'Tím / Klub',
+                lblCountry: 'Krajina',
+                lblEbike: 'e-Bike (značka & model)',
+                lblNote: 'Krátky odkaz / cieľ (voliteľné)',
+                postBoxTitle: 'Výsledok z pretekov & dres',
+                lblRank: 'Umiestnenie',
+                lblPoints: 'Získané body',
+                lblJersey: 'Dres / Ocenenie',
+                lblPartnerToggle: 'Zobraziť logo / štítok partnera na karte',
+                btnDownload: 'Stiahnuť PNG',
+                btnShare: 'Zdieľať do Stories',
+                btnCaption: 'Kopírovať text & #',
+                previewBadge: 'Náhľad HD karty',
+                autoFound: '✓ Načítané z výsledkov pretekov',
+                autoSeason: '✓ Načítané z priebežného poradia',
+                canvasPreBadge: 'IDEM NA PRETEKY!',
+                canvasPostBadge: 'VÝSLEDOK Z PRETEKOV',
+                canvasDist: 'VZDIALENOSŤ',
+                canvasElev: 'PREVÝŠENIE',
+                canvasCountdown: 'DO ŠTARTU',
+                daysLeft: (d) => `ZOSTÁVA ${d} ${d === 1 ? 'DEŇ' : (d >= 2 && d <= 4 ? 'DNI' : 'DNÍ')}`,
+                raceToday: 'DNES ŠTARTUJEM!',
+                raceDone: 'ODJAZDENÉ 2027',
+                placeLabel: 'MIESTO',
+                pointsLabel: 'BODOV',
+                riderLabel: 'JAZDEC',
+                ebikeLabel: 'PRETEKÁRSKY E-BIKE',
+                noExtender: 'BEZ EXTENDERA',
+                profileLabel: 'VÝŠKOVÝ PROFIL TRASY',
+                partnerPrefix: 'PRINÁŠA',
+                footerSub: 'OFICIÁLNE REBRÍČKY • KALENDÁR 2027 • E-MTB ŠPECIÁLY',
+                jerseys: {
+                    yellow: 'ŽLTÝ DRES • LÍDER',
+                    green: 'ZELENÝ DRES • ŠPRINT',
+                    kom: 'BODKOVANÝ DRES • KOM',
+                    pink: 'RUŽOVÝ DRES • KONŠTRUKTÉR',
+                    virtual: 'ROUVY VIRTUAL SERIES',
+                    finisher: 'OFFICIAL RACE FINISHER'
+                },
+                toastDownloaded: 'HD karta PNG bola stiahnutá! Môžete ju nahrať do IG Stories, na Facebook alebo Stravu.',
+                toastShared: 'Karta bola pripravená na zdieľanie.',
+                toastCaptionCopied: 'Popis s hashtagmi a odkazom skopírovaný do schránky!',
+                captionPre: (stage, race, params, days, rider, bike, url) =>
+                    `⚡ Idem na ${stage} – ${race}! (${params}${days ? ` • ${days}` : ''})\n🚴 ${rider}${bike ? ` na ${bike}` : ''} • Bez extendera!\n👉 Detail pretekov & rebríčky: ${url}\n#CEEMTB2027 #eMTB #eBikeMarathon #CentralEuropeEMTB`,
+                captionPost: (stage, race, rank, pts, jersey, rider, bike, url) =>
+                    `🏆 ${rank}. miesto na ${stage} – ${race}! (+${pts} bodov • ${jersey})\n🚴 ${rider}${bike ? ` • ${bike}` : ''}\n👉 Kompletné výsledky & rebríčky: ${url}\n#CEEMTB2027 #eMTB #eBikeRacing #CentralEuropeEMTB`
+            },
+            pl: {
+                btnShort: 'IG Story',
+                btnTitle: 'Pobierz kartę na Instagram Stories / Facebook (9:16)',
+                eyebrow: 'INSTAGRAM STORIES • FACEBOOK • STRAVA (9:16)',
+                modalTitle: 'Generator karty wyścigowej „Jadę na wyścig!”',
+                modalSub: 'Pobierz profesjonalną kartę 1080×1920 px przed startem lub z wynikiem po mecie i udostępnij ją na IG Stories, Facebooku lub Stravie.',
+                modePre: 'Przed wyścigiem („Jadę!”)',
+                modePost: 'Po wyścigu (Wynik)',
+                formatLabel: 'Format grafiki',
+                lblRace: 'Wyścig z Kalendarza 2027',
+                lblRider: 'Zawodnik z bazy (lub własny)',
+                customRiderOpt: '✏️ Własny zawodnik / Kibic',
+                lblName: 'Imię i nazwisko',
+                lblTeam: 'Zespół / Klub',
+                lblCountry: 'Kraj',
+                lblEbike: 'e-Bike (marka i model)',
+                lblNote: 'Krótki cel / hasło (opcjonalnie)',
+                postBoxTitle: 'Wynik wyścigu i koszulka',
+                lblRank: 'Miejsce',
+                lblPoints: 'Zdobyte punkty',
+                lblJersey: 'Koszulka / Wyróżnienie',
+                lblPartnerToggle: 'Pokaż logo / belkę partnera na karcie',
+                btnDownload: 'Pobierz PNG',
+                btnShare: 'Udostępnij w Stories',
+                btnCaption: 'Kopiuj opis i #',
+                previewBadge: 'Podgląd karty HD',
+                autoFound: '✓ Wczytano z wyników wyścigu',
+                autoSeason: '✓ Wczytano z klasyfikacji',
+                canvasPreBadge: 'JADĘ NA WYŚCIG!',
+                canvasPostBadge: 'WYNIK WYŚCIGU',
+                canvasDist: 'DYSTANS',
+                canvasElev: 'PRZEWYŻSZENIE',
+                canvasCountdown: 'DO STARTU',
+                daysLeft: (d) => `ZOSTAŁO ${d} ${d === 1 ? 'DZIEŃ' : 'DNI'}`,
+                raceToday: 'DZIŚ STARTUJĘ!',
+                raceDone: 'UKOŃCZONO 2027',
+                placeLabel: 'MIEJSCE',
+                pointsLabel: 'PKT',
+                riderLabel: 'ZAWODNIK',
+                ebikeLabel: 'WYŚCIGOWY E-BIKE',
+                noExtender: 'BEZ EXTENDERA',
+                profileLabel: 'PROFIL WYSOKOŚCIOWY TRASY',
+                partnerPrefix: 'PARTNER',
+                footerSub: 'OFICJALNE RANKINGI • KALENDARZ 2027 • TESTY E-MTB',
+                jerseys: {
+                    yellow: 'ŻÓŁTA KOSZULKA • LIDER',
+                    green: 'ZIELONA KOSZULKA • SPRINT',
+                    kom: 'KOSZULKA W GROCHY • KOM',
+                    pink: 'RÓŻOWA KOSZULKA • MARKI',
+                    virtual: 'ROUVY VIRTUAL SERIES',
+                    finisher: 'OFFICIAL RACE FINISHER'
+                },
+                toastDownloaded: 'Karta HD PNG pobrana! Możesz ją wrzucić na IG Stories, Facebooka lub Stravę.',
+                toastShared: 'Karta gotowa do udostępnienia.',
+                toastCaptionCopied: 'Opis z hashtagami i linkiem skopiowany do schowka!',
+                captionPre: (stage, race, params, days, rider, bike, url) =>
+                    `⚡ Jadę na ${stage} – ${race}! (${params}${days ? ` • ${days}` : ''})\n🚴 ${rider}${bike ? ` na ${bike}` : ''} • Bez extendera!\n👉 Szczegóły i rankingi: ${url}\n#CEEMTB2027 #eMTB #eBikeMarathon #CentralEuropeEMTB`,
+                captionPost: (stage, race, rank, pts, jersey, rider, bike, url) =>
+                    `🏆 ${rank}. miejsce na ${stage} – ${race}! (+${pts} pkt • ${jersey})\n🚴 ${rider}${bike ? ` • ${bike}` : ''}\n👉 Wyniki i klasyfikacje: ${url}\n#CEEMTB2027 #eMTB #eBikeRacing #CentralEuropeEMTB`
+            },
+            de: {
+                btnShort: 'IG Story',
+                btnTitle: 'Karte für Instagram Stories / Facebook (9:16) herunterladen',
+                eyebrow: 'INSTAGRAM STORIES • FACEBOOK • STRAVA (9:16)',
+                modalTitle: 'Rennkarten-Generator „Ich bin am Start!“',
+                modalSub: 'Lade deine HD-Karte (1080×1920 px) vor dem Start oder mit deinem Ergebnis nach dem Rennen herunter und teile sie auf IG Stories, Facebook oder Strava.',
+                modePre: 'Vor dem Rennen („Start!“)',
+                modePost: 'Nach dem Rennen (Ergebnis)',
+                formatLabel: 'Grafikformat',
+                lblRace: 'Rennen aus Kalender 2027',
+                lblRider: 'Fahrer aus Datenbank (oder eigen)',
+                customRiderOpt: '✏️ Eigener Fahrer / Fan',
+                lblName: 'Name des Fahrers',
+                lblTeam: 'Team / Verein',
+                lblCountry: 'Land',
+                lblEbike: 'e-Bike (Marke & Modell)',
+                lblNote: 'Kurzes Ziel / Motto (optional)',
+                postBoxTitle: 'Rennergebnis & Trikot',
+                lblRank: 'Platzierung',
+                lblPoints: 'Punkte',
+                lblJersey: 'Trikot / Auszeichnung',
+                lblPartnerToggle: 'Partner-Logo / Banner auf Karte anzeigen',
+                btnDownload: 'PNG herunterladen',
+                btnShare: 'In Stories teilen',
+                btnCaption: 'Text & # kopieren',
+                previewBadge: 'HD-Kartenvorschau',
+                autoFound: '✓ Aus Rennergebnis geladen',
+                autoSeason: '✓ Aus Gesamtwertung geladen',
+                canvasPreBadge: 'ICH BIN AM START!',
+                canvasPostBadge: 'RENNERGEBNIS',
+                canvasDist: 'DISTANZ',
+                canvasElev: 'HÖHENMETER',
+                canvasCountdown: 'COUNTDOWN',
+                daysLeft: (d) => `NOCH ${d} ${d === 1 ? 'TAG' : 'TAGE'}`,
+                raceToday: 'HEUTE IST RENNTAG!',
+                raceDone: 'BEENDET 2027',
+                placeLabel: 'PLATZ',
+                pointsLabel: 'PKT',
+                riderLabel: 'FAHRER',
+                ebikeLabel: 'RACE E-BIKE',
+                noExtender: 'OHNE EXTENDER',
+                profileLabel: 'HÖHENPROFIL DER STRECKE',
+                partnerPrefix: 'PRÄSENTIERT VON',
+                footerSub: 'OFFIZIELLE RANKINGS • KALENDER 2027 • E-MTB TESTS',
+                jerseys: {
+                    yellow: 'GELBES TRIKOT • LEADER',
+                    green: 'GRÜNES TRIKOT • SPRINT',
+                    kom: 'BERGTRIKOT • KOM',
+                    pink: 'ROSA TRIKOT • HERSTELLER',
+                    virtual: 'ROUVY VIRTUAL SERIES',
+                    finisher: 'OFFICIAL RACE FINISHER'
+                },
+                toastDownloaded: 'HD-PNG heruntergeladen! Jetzt direkt in IG Stories, Facebook oder Strava teilen.',
+                toastShared: 'Karte zum Teilen bereitgestellt.',
+                toastCaptionCopied: 'Text mit Hashtags und Link kopiert!',
+                captionPre: (stage, race, params, days, rider, bike, url) =>
+                    `⚡ Ich starte bei ${stage} – ${race}! (${params}${days ? ` • ${days}` : ''})\n🚴 ${rider}${bike ? ` auf ${bike}` : ''} • Ohne Extender!\n👉 Renndetails & Rankings: ${url}\n#CEEMTB2027 #eMTB #eBikeMarathon #CentralEuropeEMTB`,
+                captionPost: (stage, race, rank, pts, jersey, rider, bike, url) =>
+                    `🏆 Platz ${rank} bei ${stage} – ${race}! (+${pts} Pkt • ${jersey})\n🚴 ${rider}${bike ? ` • ${bike}` : ''}\n👉 Alle Ergebnisse & Rankings: ${url}\n#CEEMTB2027 #eMTB #eBikeRacing #CentralEuropeEMTB`
+            },
+            en: {
+                btnShort: 'IG Story',
+                btnTitle: 'Download Instagram Stories / Facebook Card (9:16)',
+                eyebrow: 'INSTAGRAM STORIES • FACEBOOK • STRAVA (9:16)',
+                modalTitle: '“I’m Racing!” IG Stories & Result Card Generator',
+                modalSub: 'Download a pro 1080×1920 px card before race day or with your finish result and share it on IG Stories, Facebook or Strava.',
+                modePre: 'Pre-Race (“I’m Racing!”)',
+                modePost: 'Post-Race (Result)',
+                formatLabel: 'Graphic format',
+                lblRace: '2027 Calendar Race',
+                lblRider: 'Registered Rider (or Custom)',
+                customRiderOpt: '✏️ Custom Rider / Fan',
+                lblName: 'Rider Name',
+                lblTeam: 'Team / Club',
+                lblCountry: 'Country',
+                lblEbike: 'e-Bike (Brand & Model)',
+                lblNote: 'Short Goal / Note (optional)',
+                postBoxTitle: 'Race Result & Jersey',
+                lblRank: 'Finish Place',
+                lblPoints: 'Points Earned',
+                lblJersey: 'Jersey / Award',
+                lblPartnerToggle: 'Show Official Partner Badge / Logo on card',
+                btnDownload: 'Download PNG',
+                btnShare: 'Share to Stories',
+                btnCaption: 'Copy Caption & #',
+                previewBadge: 'HD Card Preview',
+                autoFound: '✓ Loaded from race results',
+                autoSeason: '✓ Loaded from season standings',
+                canvasPreBadge: "I'M RACING!",
+                canvasPostBadge: 'RACE RESULT',
+                canvasDist: 'DISTANCE',
+                canvasElev: 'ELEVATION',
+                canvasCountdown: 'COUNTDOWN',
+                daysLeft: (d) => `${d} ${d === 1 ? 'DAY' : 'DAYS'} TO GO`,
+                raceToday: 'RACE DAY TODAY!',
+                raceDone: 'FINISHED 2027',
+                placeLabel: 'PLACE',
+                pointsLabel: 'PTS',
+                riderLabel: 'RIDER',
+                ebikeLabel: 'RACE E-BIKE',
+                noExtender: 'NO EXTENDER',
+                profileLabel: 'COURSE ELEVATION PROFILE',
+                partnerPrefix: 'PRESENTED BY',
+                footerSub: 'OFFICIAL STANDINGS • 2027 CALENDAR • E-MTB REVIEWS',
+                jerseys: {
+                    yellow: 'YELLOW JERSEY • LEADER',
+                    green: 'GREEN JERSEY • SPRINT',
+                    kom: 'POLKA DOT • KOM',
+                    pink: 'PINK JERSEY • BRANDS',
+                    virtual: 'ROUVY VIRTUAL SERIES',
+                    finisher: 'OFFICIAL RACE FINISHER'
+                },
+                toastDownloaded: 'HD PNG card downloaded! Ready to upload to IG Stories, Facebook or Strava.',
+                toastShared: 'Card ready to share.',
+                toastCaptionCopied: 'Caption with hashtags and link copied to clipboard!',
+                captionPre: (stage, race, params, days, rider, bike, url) =>
+                    `⚡ I'm racing ${stage} – ${race}! (${params}${days ? ` • ${days}` : ''})\n🚴 ${rider}${bike ? ` on ${bike}` : ''} • No range extender!\n👉 Race details & standings: ${url}\n#CEEMTB2027 #eMTB #eBikeMarathon #CentralEuropeEMTB`,
+                captionPost: (stage, race, rank, pts, jersey, rider, bike, url) =>
+                    `🏆 P${rank} at ${stage} – ${race}! (+${pts} pts • ${jersey})\n🚴 ${rider}${bike ? ` • ${bike}` : ''}\n👉 Full results & standings: ${url}\n#CEEMTB2027 #eMTB #eBikeRacing #CentralEuropeEMTB`
+            }
+        };
+
+        let viralStoryState = {
+            mode: 'pre', // 'pre' | 'post'
+            format: 'story', // 'story' (1080x1920) | 'post' (1080x1350)
+            partnerLogoCache: {}
+        };
+
+        function getViralStoryLangObj() {
+            const code = String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase().trim();
+            return VIRAL_STORY_I18N[code] || VIRAL_STORY_I18N.cs;
+        }
+        function getViralStoryShortLabel() { return getViralStoryLangObj().btnShort; }
+        function getViralStoryBtnTitle() { return getViralStoryLangObj().btnTitle; }
+
+        function applyViralStoryModalTranslations() {
+            const L = getViralStoryLangObj();
+            const map = {
+                'vsc-eyebrow': L.eyebrow,
+                'vsc-modal-title': L.modalTitle,
+                'vsc-modal-sub': L.modalSub,
+                'vsc-mode-pre-label': L.modePre,
+                'vsc-mode-post-label': L.modePost,
+                'vsc-format-label': L.formatLabel,
+                'vsc-lbl-race': L.lblRace,
+                'vsc-lbl-rider': L.lblRider,
+                'vsc-lbl-name': L.lblName,
+                'vsc-lbl-team': L.lblTeam,
+                'vsc-lbl-country': L.lblCountry,
+                'vsc-lbl-ebike': L.lblEbike,
+                'vsc-lbl-note': L.lblNote,
+                'vsc-lbl-rank': L.lblRank,
+                'vsc-lbl-points': L.lblPoints,
+                'vsc-lbl-jersey': L.lblJersey,
+                'vsc-lbl-partner-toggle': L.lblPartnerToggle,
+                'vsc-btn-download': L.btnDownload,
+                'vsc-btn-share': L.btnShare,
+                'vsc-btn-caption': L.btnCaption,
+                'vsc-preview-badge': L.previewBadge,
+                'rider-detail-story-btn-label': `${L.btnShort} 9:16`
+            };
+            Object.entries(map).forEach(([id, txt]) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = txt;
+            });
+            const postTitle = document.getElementById('vsc-post-box-title');
+            if (postTitle) postTitle.innerHTML = `<i class="fa-solid fa-medal mr-1"></i>${escapeHtml(L.postBoxTitle)}`;
+        }
+
+        function getViralStoryOrderedRaces() {
+            const list = Array.isArray(calendar) && calendar.length ? calendar : (Array.isArray(defaultCalendar) ? defaultCalendar : []);
+            if (typeof getCalendarRacesGroupedByStage === 'function') {
+                const { classicChrono, virtualChrono } = getCalendarRacesGroupedByStage(list);
+                return {
+                    tours: classicChrono.map(x => ({ race: x.race, stageNumber: x.stageNumber, isVirtual: false })),
+                    virtuals: virtualChrono.map(x => ({ race: x.race, stageNumber: x.stageNumber, isVirtual: true }))
+                };
+            }
+            const tours = list.filter(r => !r.isVirtual).map((r, i) => ({ race: r, stageNumber: i + 1, isVirtual: false }));
+            const virtuals = list.filter(r => r.isVirtual).map((r, i) => ({ race: r, stageNumber: i + 1, isVirtual: true }));
+            return { tours, virtuals };
+        }
+
+        function parseViralRaceMetrics(race) {
+            if (!race) return { km: '54', elev: '1 350', summary: '54 km • +1 350 m' };
+            const p = String(race.params || '');
+            let km = '';
+            let elev = '';
+            if (race.routeData && Number(race.routeData.distanceKm) > 0) {
+                km = String(Math.round(Number(race.routeData.distanceKm)));
+            } else {
+                const kmM = p.match(/(\d+(?:[.,]\d+)?)\s*km/i);
+                if (kmM) km = kmM[1];
+            }
+            if (race.routeData && Number(race.routeData.elevationGainM) > 0) {
+                elev = Math.round(Number(race.routeData.elevationGainM)).toLocaleString('cs-CZ');
+            } else {
+                const elM = p.match(/(?:\/|\+|↑)\s*(\d[\d\s\u00A0]*)\s*m\b/i);
+                if (elM) elev = elM[1].replace(/\s+/g, ' ').trim();
+            }
+            const summary = [km ? `${km} km` : '', elev ? `+${elev} m` : ''].filter(Boolean).join(' • ') || p || 'e-MTB Marathon';
+            return { km: km || '—', elev: elev ? `+${elev}` : '—', summary };
+        }
+
+        function getViralRaceDaysDiff(dateStr) {
+            if (!dateStr || !/^\d{4}-\d{2}-\d{2}/.test(String(dateStr))) return null;
+            const target = new Date(`${String(dateStr).slice(0, 10)}T00:00:00`);
+            if (isNaN(target.getTime())) return null;
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            return Math.round((target.getTime() - today.getTime()) / 86400000);
+        }
+
+        function detectViralPartnerInfo() {
+            let name = '';
+            let logoUrl = '';
+            if (typeof getActivePresenterPartnerInfo === 'function') {
+                const pres = getActivePresenterPartnerInfo();
+                if (pres && pres.enabled && pres.partnerName) {
+                    name = pres.partnerName;
+                }
+            }
+            if (Array.isArray(projectPartners) && projectPartners.length > 0) {
+                const gen = projectPartners.find(p => p && p.tier === 'general') || projectPartners[0];
+                if (gen) {
+                    if (!name && gen.name) name = String(gen.name).trim();
+                    if (gen.logoUrl) logoUrl = String(gen.logoUrl).trim();
+                }
+            }
+            if (!name && Array.isArray(webPartners) && webPartners.length > 0 && webPartners[0].name) {
+                name = String(webPartners[0].name).trim();
+                if (!logoUrl && webPartners[0].logoUrl) logoUrl = String(webPartners[0].logoUrl).trim();
+            }
+            return { name, logoUrl };
+        }
+
+        function getViralLoadedPartnerImg(url) {
+            if (!url) return null;
+            if (viralStoryState.partnerLogoCache[url] !== undefined) {
+                return viralStoryState.partnerLogoCache[url];
+            }
+            // Preload safely with anonymous CORS so canvas stays exportable (never taints toDataURL)
+            viralStoryState.partnerLogoCache[url] = null;
+            try {
+                const img = new Image();
+                if (!/^data:/i.test(url)) img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    viralStoryState.partnerLogoCache[url] = img;
+                    renderViralStoryCanvas();
+                };
+                img.onerror = () => {
+                    viralStoryState.partnerLogoCache[url] = null;
+                };
+                img.src = url;
+            } catch (e) {
+                viralStoryState.partnerLogoCache[url] = null;
+            }
+            return null;
+        }
+
+        function findRiderAutoResultForRace(riderId, raceEntry) {
+            if (!riderId || !raceEntry || !raceEntry.race) return null;
+            const rId = raceEntry.race.id;
+            const isVirt = !!raceEntry.isVirtual;
+            if (!isVirt && raceResults && raceResults[rId] && raceResults[rId][riderId]) {
+                const res = raceResults[rId][riderId];
+                const rank = Number(res.finish) || 0;
+                const fPts = typeof getFinishPoints === 'function' ? getFinishPoints(rank) : 0;
+                const sPts = typeof getSprintPoints === 'function' ? getSprintPoints(res.sprint || 0) : 0;
+                const kPts = typeof getKomPoints === 'function' ? getKomPoints(res.kom || 0) : 0;
+                if (rank > 0 || fPts > 0) {
+                    let jersey = 'finisher';
+                    if (rank === 1) jersey = 'yellow';
+                    else if (kPts > 0 && kPts >= sPts) jersey = 'kom';
+                    else if (sPts > 0) jersey = 'green';
+                    return { rank: rank || 1, pts: fPts + sPts + kPts, jersey, source: 'race' };
+                }
+            }
+            if (isVirt && virtualRaceResults && virtualRaceResults[rId] && virtualRaceResults[rId][riderId]) {
+                const vEntry = virtualRaceResults[rId][riderId];
+                const calc = typeof calculateVirtualStagePoints === 'function' ? calculateVirtualStagePoints(vEntry) : { rank: 0, rankPoints: 0, sprintPoints: 0, komPoints: 0, finishBonus: 0 };
+                const total = (calc.rankPoints || 0) + (calc.sprintPoints || 0) + (calc.komPoints || 0) + (calc.finishBonus || 0);
+                if ((calc.rank || 0) > 0 || total > 0) {
+                    return { rank: calc.rank || 1, pts: total, jersey: 'virtual', source: 'race' };
+                }
+            }
+            if (typeof collectRiderDetailedStats === 'function') {
+                const st = collectRiderDetailedStats(riderId);
+                if (st) {
+                    if (isVirt && st.virtualPts > 0) {
+                        return { rank: st.virtualRank || 1, pts: st.virtualPts, jersey: 'virtual', source: 'season' };
+                    }
+                    if (!isVirt && st.toursPts > 0) {
+                        const jersey = st.toursRank === 1 ? 'yellow' : (st.toursPolka > st.toursGreen && st.toursPolka > 0 ? 'kom' : (st.toursGreen > 0 ? 'green' : 'finisher'));
+                        return { rank: st.toursRank || 1, pts: st.toursPts, jersey, source: 'season' };
+                    }
+                }
+            }
+            return null;
+        }
+
+        function setViralStoryMode(mode) {
+            viralStoryState.mode = (mode === 'post') ? 'post' : 'pre';
+            const preBtn = document.getElementById('vsc-mode-pre-btn');
+            const postBtn = document.getElementById('vsc-mode-post-btn');
+            const postFields = document.getElementById('vsc-post-fields');
+            const isPost = viralStoryState.mode === 'post';
+            if (preBtn) {
+                preBtn.className = !isPost
+                    ? 'px-3 py-2.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-2 bg-[#FACC15] text-[#090C10]'
+                    : 'px-3 py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 text-[#94A3B8] hover:text-white';
+            }
+            if (postBtn) {
+                postBtn.className = isPost
+                    ? 'px-3 py-2.5 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-2 bg-[#FACC15] text-[#090C10]'
+                    : 'px-3 py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 text-[#94A3B8] hover:text-white';
+            }
+            if (postFields) postFields.classList.toggle('hidden', !isPost);
+            renderViralStoryCanvas();
+        }
+
+        function setViralStoryFormat(fmt) {
+            viralStoryState.format = (fmt === 'post') ? 'post' : 'story';
+            const sBtn = document.getElementById('vsc-fmt-story-btn');
+            const pBtn = document.getElementById('vsc-fmt-post-btn');
+            const dims = document.getElementById('vsc-preview-dims');
+            const isPost = viralStoryState.format === 'post';
+            if (sBtn) sBtn.className = !isPost ? 'px-3 py-1 rounded-md text-[11px] font-extrabold bg-[#38BDF8] text-[#090C10] transition' : 'px-3 py-1 rounded-md text-[11px] font-bold bg-white/[0.05] text-[#94A3B8] hover:text-white transition';
+            if (pBtn) pBtn.className = isPost ? 'px-3 py-1 rounded-md text-[11px] font-extrabold bg-[#38BDF8] text-[#090C10] transition' : 'px-3 py-1 rounded-md text-[11px] font-bold bg-white/[0.05] text-[#94A3B8] hover:text-white transition';
+            if (dims) dims.textContent = isPost ? '1080 × 1350 px (4:5)' : '1080 × 1920 px (9:16)';
+            renderViralStoryCanvas();
+        }
+
+        function onViralStoryRaceOrRiderChange(riderChanged = false) {
+            const L = getViralStoryLangObj();
+            const riderId = document.getElementById('vsc-rider-select')?.value || '';
+            const raceId = document.getElementById('vsc-race-select')?.value || '';
+            const { tours, virtuals } = getViralStoryOrderedRaces();
+            const allEntries = [...tours, ...virtuals];
+            const raceEntry = allEntries.find(x => x.race && x.race.id === raceId) || allEntries[0] || null;
+
+            if (riderChanged && riderId && riderId !== '__custom__') {
+                const r = (Array.isArray(riders) ? riders : []).find(x => x.id === riderId);
+                if (r) {
+                    const nameEl = document.getElementById('vsc-rider-name');
+                    const teamEl = document.getElementById('vsc-rider-team');
+                    const cEl = document.getElementById('vsc-rider-country');
+                    const bikeEl = document.getElementById('vsc-rider-ebike');
+                    if (nameEl) nameEl.value = r.name || '';
+                    if (teamEl) teamEl.value = r.team || '';
+                    if (cEl && r.country) cEl.value = String(r.country).toUpperCase();
+                    if (bikeEl) bikeEl.value = [r.ebike, r.ebikeModel].filter(Boolean).join(' ').trim();
+                }
+            }
+
+            const hintEl = document.getElementById('vsc-auto-result-hint');
+            if (riderId && riderId !== '__custom__' && raceEntry) {
+                const autoRes = findRiderAutoResultForRace(riderId, raceEntry);
+                if (autoRes) {
+                    const rkEl = document.getElementById('vsc-result-rank');
+                    const ptEl = document.getElementById('vsc-result-points');
+                    const jrEl = document.getElementById('vsc-result-jersey');
+                    if (rkEl) rkEl.value = String(autoRes.rank);
+                    if (ptEl) ptEl.value = String(autoRes.pts);
+                    if (jrEl) jrEl.value = autoRes.jersey;
+                    if (hintEl) hintEl.textContent = autoRes.source === 'race' ? L.autoFound : L.autoSeason;
+                } else if (hintEl) {
+                    hintEl.textContent = '';
+                }
+            } else if (hintEl) {
+                hintEl.textContent = '';
+            }
+            renderViralStoryCanvas();
+        }
+
+        function openViralStoryCardModal(options = {}) {
+            const modal = document.getElementById('viral-story-card-modal');
+            if (!modal) return;
+            applyViralStoryModalTranslations();
+
+            const L = getViralStoryLangObj();
+            const raceSel = document.getElementById('vsc-race-select');
+            const riderSel = document.getElementById('vsc-rider-select');
+            const { tours, virtuals } = getViralStoryOrderedRaces();
+            const allEntries = [...tours, ...virtuals];
+
+            if (raceSel) {
+                let html = '';
+                if (tours.length) {
+                    html += `<optgroup label="TOURS (${tours.length})">` + tours.map(x => `<option value="${escapeHtml(x.race.id)}">Stage ${x.stageNumber} – ${escapeHtml(x.race.name)} (${escapeHtml(x.race.date || '')})</option>`).join('') + '</optgroup>';
+                }
+                if (virtuals.length) {
+                    html += `<optgroup label="ROUVY VIRTUAL (${virtuals.length})">` + virtuals.map(x => `<option value="${escapeHtml(x.race.id)}">Virtual Stage ${x.stageNumber} – ${escapeHtml(x.race.name)} (${escapeHtml(x.race.date || '')})</option>`).join('') + '</optgroup>';
+                }
+                raceSel.innerHTML = html;
+                let pickRaceId = options.raceId || '';
+                if (!pickRaceId && allEntries.length) {
+                    const upcoming = allEntries.find(x => {
+                        const d = getViralRaceDaysDiff(x.race.date);
+                        return d !== null && d >= 0;
+                    });
+                    pickRaceId = (upcoming || allEntries[0]).race.id;
+                }
+                if (pickRaceId && allEntries.some(x => x.race.id === pickRaceId)) {
+                    raceSel.value = pickRaceId;
+                }
+            }
+
+            if (riderSel) {
+                const sortedRiders = (Array.isArray(riders) ? riders : [])
+                    .slice()
+                    .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'cs'));
+                riderSel.innerHTML = `<option value="__custom__">${escapeHtml(L.customRiderOpt)}</option>` +
+                    sortedRiders.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)}${r.ebike ? ` (${escapeHtml(r.ebike)})` : ''}</option>`).join('');
+                if (options.riderId && sortedRiders.some(r => r.id === options.riderId)) {
+                    riderSel.value = options.riderId;
+                } else if (!document.getElementById('vsc-rider-name')?.value && sortedRiders.length) {
+                    riderSel.value = sortedRiders[0].id;
+                } else if (!options.riderId) {
+                    riderSel.value = '__custom__';
+                }
+            }
+
+            onViralStoryRaceOrRiderChange(true);
+
+            // Auto-choose post-race mode if caller explicitly requested it or if selected rider has an actual result in the selected race
+            const selectedRaceId = raceSel ? raceSel.value : '';
+            const selectedRiderId = riderSel ? riderSel.value : '';
+            const chosenEntry = allEntries.find(x => x.race.id === selectedRaceId);
+            let defaultMode = options.mode || 'pre';
+            if (!options.mode && selectedRiderId && selectedRiderId !== '__custom__' && chosenEntry) {
+                const autoRes = findRiderAutoResultForRace(selectedRiderId, chosenEntry);
+                if (autoRes && autoRes.source === 'race') defaultMode = 'post';
+            }
+            setViralStoryMode(defaultMode);
+            setViralStoryFormat(options.format || viralStoryState.format || 'story');
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeViralStoryCardModal() {
+            const modal = document.getElementById('viral-story-card-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function wrapCanvasLines(ctx, text, maxWidth, maxLines = 3) {
+            const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+            if (!words.length) return [''];
+            const lines = [];
+            let line = words[0];
+            for (let i = 1; i < words.length; i++) {
+                const test = `${line} ${words[i]}`;
+                if (ctx.measureText(test).width <= maxWidth) {
+                    line = test;
+                } else {
+                    lines.push(line);
+                    line = words[i];
+                    if (lines.length >= maxLines - 1) {
+                        // Append remaining words and clip cleanly if needed
+                        const rest = words.slice(i).join(' ');
+                        line = rest;
+                        break;
+                    }
+                }
+            }
+            lines.push(line);
+            return lines.slice(0, maxLines);
+        }
+
+        function drawViralElevationSilhouette(ctx, race, x, y, w, h, accentColor) {
+            let pts = [];
+            if (race && typeof hasRaceGpxRoute === 'function' && hasRaceGpxRoute(race) && typeof getRaceGpxPoints === 'function') {
+                const gpx = getRaceGpxPoints(race);
+                if (Array.isArray(gpx) && gpx.length >= 4) {
+                    const step = Math.max(1, Math.floor(gpx.length / 72));
+                    for (let i = 0; i < gpx.length; i += step) {
+                        pts.push(Number(gpx[i][2] || 0));
+                    }
+                    pts.push(Number(gpx[gpx.length - 1][2] || 0));
+                }
+            }
+            if (pts.length < 4) {
+                // Clean alpine marathon silhouette fallback
+                pts = [320, 360, 440, 410, 560, 690, 740, 620, 580, 720, 880, 960, 910, 790, 860, 1020, 980, 740, 610, 490, 430, 380];
+            }
+            const minE = Math.min(...pts);
+            const maxE = Math.max(...pts);
+            const span = Math.max(20, maxE - minE);
+
+            ctx.save();
+            // Subtle horizontal guide lines
+            ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+            ctx.lineWidth = 1.5;
+            for (let g = 0; g < 3; g++) {
+                const gy = y + (g / 2) * h;
+                ctx.beginPath();
+                ctx.moveTo(x, gy);
+                ctx.lineTo(x + w, gy);
+                ctx.stroke();
+            }
+
+            ctx.beginPath();
+            pts.forEach((ele, idx) => {
+                const px = x + (idx / (pts.length - 1)) * w;
+                const py = y + h - ((ele - minE) / span) * (h * 0.84) - h * 0.08;
+                if (idx === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            });
+            // Fill gradient under profile
+            ctx.lineTo(x + w, y + h);
+            ctx.lineTo(x, y + h);
+            ctx.closePath();
+            const grad = ctx.createLinearGradient(0, y, 0, y + h);
+            grad.addColorStop(0, accentColor === '#38BDF8' ? 'rgba(56,189,248,0.34)' : 'rgba(250,204,21,0.34)');
+            grad.addColorStop(1, 'rgba(9,12,16,0.02)');
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            // Stroke ridge line
+            ctx.beginPath();
+            pts.forEach((ele, idx) => {
+                const px = x + (idx / (pts.length - 1)) * w;
+                const py = y + h - ((ele - minE) / span) * (h * 0.84) - h * 0.08;
+                if (idx === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            });
+            ctx.strokeStyle = accentColor;
+            ctx.lineWidth = 5;
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function renderViralStoryCanvas() {
+            const canvas = document.getElementById('viral-story-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const L = getViralStoryLangObj();
+            const isPost = viralStoryState.mode === 'post';
+            const isStory = viralStoryState.format !== 'post';
+            const W = 1080;
+            const H = isStory ? 1920 : 1350;
+            canvas.width = W;
+            canvas.height = H;
+
+            const raceId = document.getElementById('vsc-race-select')?.value || '';
+            const { tours, virtuals } = getViralStoryOrderedRaces();
+            const allEntries = [...tours, ...virtuals];
+            const entry = allEntries.find(x => x.race && x.race.id === raceId) || allEntries[0] || {
+                race: { id: 'rc1', name: 'Central Europe e-MTB Tour 2027', location: 'Central Europe', date: '2027-04-17', params: '54 km / +1 350 m' },
+                stageNumber: 1,
+                isVirtual: false
+            };
+            const race = entry.race;
+            const isVirtual = !!entry.isVirtual;
+            const metrics = parseViralRaceMetrics(race);
+            const daysDiff = getViralRaceDaysDiff(race.date);
+
+            const riderName = (document.getElementById('vsc-rider-name')?.value || '').trim() || 'E-BIKER 2027';
+            const riderTeam = (document.getElementById('vsc-rider-team')?.value || '').trim() || 'CENTRAL EUROPE PRO SERIES';
+            const riderCountry = (document.getElementById('vsc-rider-country')?.value || 'CZ').toUpperCase();
+            const riderBike = (document.getElementById('vsc-rider-ebike')?.value || '').trim() || 'e-MTB Marathon Special';
+            const customNote = (document.getElementById('vsc-custom-note')?.value || '').trim();
+            const rankVal = Math.max(1, parseInt(document.getElementById('vsc-result-rank')?.value || '1', 10) || 1);
+            const ptsVal = Math.max(0, parseInt(document.getElementById('vsc-result-points')?.value || '100', 10) || 0);
+            const jerseyKey = (document.getElementById('vsc-result-jersey')?.value || (isVirtual ? 'virtual' : 'yellow'));
+            const showPartner = document.getElementById('vsc-show-partner')?.checked !== false;
+
+            const jerseyColors = {
+                yellow: { accent: '#FACC15', glow: 'rgba(250,204,21,0.24)', fg: '#090C10' },
+                green: { accent: '#22C55E', glow: 'rgba(34,197,94,0.24)', fg: '#090C10' },
+                kom: { accent: '#EF4444', glow: 'rgba(239,68,68,0.24)', fg: '#FFFFFF' },
+                pink: { accent: '#EC4899', glow: 'rgba(236,72,153,0.24)', fg: '#FFFFFF' },
+                virtual: { accent: '#38BDF8', glow: 'rgba(56,189,248,0.26)', fg: '#090C10' },
+                finisher: { accent: isVirtual ? '#38BDF8' : '#FACC15', glow: isVirtual ? 'rgba(56,189,248,0.22)' : 'rgba(250,204,21,0.22)', fg: '#090C10' }
+            };
+            const theme = isPost
+                ? (jerseyColors[jerseyKey] || jerseyColors.yellow)
+                : (isVirtual ? jerseyColors.virtual : jerseyColors.yellow);
+            const accent = theme.accent;
+
+            const drawRounded = (x, y, w, h, r, fill, stroke, lw = 2) => {
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, r);
+                if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+                if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+            };
+
+            // 1) Carbon background + racing diagonal mesh + radial accent glow
+            const bg = ctx.createLinearGradient(0, 0, W, H);
+            bg.addColorStop(0, '#0C121D');
+            bg.addColorStop(0.5, '#090C10');
+            bg.addColorStop(1, '#101827');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+
+            // Subtle racing diagonal stripes
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255,255,255,0.025)';
+            ctx.lineWidth = 2;
+            for (let d = -H; d < W + H; d += 54) {
+                ctx.beginPath();
+                ctx.moveTo(d, 0);
+                ctx.lineTo(d - H * 0.45, H);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            const glowTop = ctx.createRadialGradient(W * 0.82, H * 0.14, 30, W * 0.82, H * 0.14, W * 0.72);
+            glowTop.addColorStop(0, theme.glow);
+            glowTop.addColorStop(1, 'rgba(9,12,16,0)');
+            ctx.fillStyle = glowTop;
+            ctx.fillRect(0, 0, W, H);
+
+            const glowBot = ctx.createRadialGradient(W * 0.18, H * 0.82, 20, W * 0.18, H * 0.82, W * 0.62);
+            glowBot.addColorStop(0, 'rgba(56,189,248,0.12)');
+            glowBot.addColorStop(1, 'rgba(9,12,16,0)');
+            ctx.fillStyle = glowBot;
+            ctx.fillRect(0, 0, W, H);
+
+            // Top & bottom Pro Racing bars
+            ctx.fillStyle = accent;
+            ctx.fillRect(0, 0, W, 14);
+            ctx.fillRect(0, H - 14, W, 14);
+
+            const pad = 68;
+            const innerW = W - pad * 2;
+            let cursorY = isStory ? 110 : 76;
+
+            // 2) Top brand header + Stage chip
+            ctx.fillStyle = accent;
+            ctx.font = '900 30px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText('⚡ CENTRAL EUROPE E-MTB TOUR 2027', pad, cursorY);
+
+            const stageText = `${isVirtual ? 'ROUVY VIRTUAL' : 'TOURS'} • STAGE ${entry.stageNumber}`;
+            ctx.font = '900 24px "Barlow Condensed", Inter, sans-serif';
+            const stW = ctx.measureText(stageText).width + 36;
+            drawRounded(W - pad - stW, cursorY - 30, stW, 42, 10, isVirtual ? 'rgba(56,189,248,0.16)' : 'rgba(250,204,21,0.16)', accent, 2);
+            ctx.fillStyle = accent;
+            ctx.fillText(stageText, W - pad - stW + 18, cursorY - 1);
+
+            cursorY += isStory ? 66 : 46;
+
+            // 3) Mode Hero Pill ("JEDU NA ZÁVOD!" or "VÝSLEDEK ZE ZÁVODU")
+            const pillText = isPost ? `🏆  ${L.canvasPostBadge}` : `🔥  ${L.canvasPreBadge}`;
+            ctx.font = '900 32px "Barlow Condensed", Inter, sans-serif';
+            const pillW = ctx.measureText(pillText).width + 52;
+            drawRounded(pad, cursorY, pillW, 56, 14, accent, null);
+            ctx.fillStyle = theme.fg;
+            ctx.fillText(pillText, pad + 26, cursorY + 39);
+
+            // Race Date chip on right
+            const dateDisplay = race.date ? String(race.date).split('-').reverse().join('.') : '2027';
+            ctx.font = '800 28px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillStyle = '#CBD5E1';
+            const dtW = ctx.measureText(dateDisplay).width;
+            ctx.fillText(dateDisplay, W - pad - dtW, cursorY + 38);
+
+            cursorY += isStory ? 146 : 114;
+
+            // 4) Race Name + Location
+            ctx.fillStyle = '#FFFFFF';
+            const titleSize = isStory ? 74 : 58;
+            ctx.font = `900 ${titleSize}px "Barlow Condensed", Inter, sans-serif`;
+            const titleLines = wrapCanvasLines(ctx, String(race.name || '').toUpperCase(), innerW, 2);
+            titleLines.forEach(line => {
+                ctx.fillText(line, pad, cursorY);
+                cursorY += Math.round(titleSize * 1.08);
+            });
+
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '700 28px Inter, sans-serif';
+            ctx.fillText(`📍 ${race.location || 'Central Europe'}`, pad, cursorY + 6);
+            cursorY += isStory ? 66 : 44;
+
+            // 5) Mode-specific Hero Block
+            if (!isPost) {
+                // PRE-RACE: 3 KPI Telemetry Cards (Distance, Elevation, Countdown)
+                const boxGap = 20;
+                const boxW = (innerW - boxGap * 2) / 3;
+                const boxH = isStory ? 186 : 138;
+                const countdownVal = daysDiff === null
+                    ? '2027'
+                    : (daysDiff > 0 ? L.daysLeft(daysDiff) : (daysDiff === 0 ? L.raceToday : L.raceDone));
+
+                const kpis = [
+                    { lbl: L.canvasDist, val: `${metrics.km} KM`, hi: false },
+                    { lbl: L.canvasElev, val: `${metrics.elev} M`, hi: false },
+                    { lbl: L.canvasCountdown, val: countdownVal, hi: true }
+                ];
+                kpis.forEach((k, idx) => {
+                    const bx = pad + idx * (boxW + boxGap);
+                    drawRounded(bx, cursorY, boxW, boxH, 20, k.hi ? 'rgba(250,204,21,0.12)' : '#12161F', k.hi ? accent : 'rgba(255,255,255,0.10)', k.hi ? 3 : 2);
+                    ctx.fillStyle = k.hi ? accent : '#94A3B8';
+                    ctx.font = '800 22px "Barlow Condensed", Inter, sans-serif';
+                    ctx.fillText(k.lbl, bx + 22, cursorY + (isStory ? 48 : 38));
+
+                    ctx.fillStyle = k.hi ? accent : '#FFFFFF';
+                    let fontSize = isStory ? 54 : 44;
+                    ctx.font = `900 ${fontSize}px "Barlow Condensed", Inter, sans-serif`;
+                    while (ctx.measureText(k.val).width > boxW - 44 && fontSize > 22) {
+                        fontSize -= 2;
+                        ctx.font = `900 ${fontSize}px "Barlow Condensed", Inter, sans-serif`;
+                    }
+                    ctx.fillText(k.val, bx + 22, cursorY + (isStory ? 128 : 102));
+                });
+                cursorY += boxH + (isStory ? 52 : 28);
+            } else {
+                // POST-RACE: Medal Rank + Points + Jersey Hero Panel
+                const panelH = isStory ? 316 : 228;
+                drawRounded(pad, cursorY, innerW, panelH, 26, '#12161F', accent, 3);
+
+                // Left podium stripe
+                const rankColor = rankVal === 1 ? '#FACC15' : (rankVal === 2 ? '#E2E8F0' : (rankVal === 3 ? '#F59E0B' : accent));
+                ctx.fillStyle = rankColor;
+                ctx.beginPath();
+                ctx.roundRect(pad, cursorY, 16, panelH, [26, 0, 0, 26]);
+                ctx.fill();
+
+                // Giant Place Number
+                ctx.fillStyle = rankColor;
+                ctx.font = `900 ${isStory ? 168 : 126}px "Barlow Condensed", Inter, sans-serif`;
+                const rankStr = `${rankVal}.`;
+                ctx.fillText(rankStr, pad + 56, cursorY + (isStory ? 178 : 136));
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = '800 32px "Barlow Condensed", Inter, sans-serif';
+                ctx.fillText(L.placeLabel, pad + 60, cursorY + (isStory ? 238 : 184));
+
+                // Right column: Points + Jersey Badge
+                const rightX = pad + Math.round(innerW * 0.44);
+                const rightW = innerW - Math.round(innerW * 0.44) - 34;
+
+                // Points Box
+                drawRounded(rightX, cursorY + 28, rightW, isStory ? 116 : 86, 18, '#090C10', 'rgba(255,255,255,0.10)', 2);
+                ctx.fillStyle = '#94A3B8';
+                ctx.font = '800 22px "Barlow Condensed", Inter, sans-serif';
+                ctx.fillText(L.pointsLabel, rightX + 24, cursorY + (isStory ? 62 : 52));
+                ctx.fillStyle = '#FACC15';
+                ctx.font = `900 ${isStory ? 62 : 48}px "Barlow Condensed", Inter, sans-serif`;
+                ctx.fillText(`+${ptsVal}`, rightX + 24, cursorY + (isStory ? 126 : 100));
+
+                // Jersey Box (authentic Polka Dot pattern for KOM!)
+                const jY = cursorY + (isStory ? 164 : 126);
+                const jH = isStory ? 118 : 78;
+                if (jerseyKey === 'kom') {
+                    drawRounded(rightX, jY, rightW, jH, 18, '#FFFFFF', '#EF4444', 3);
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.roundRect(rightX, jY, rightW, jH, 18);
+                    ctx.clip();
+                    ctx.fillStyle = 'rgba(239,68,68,0.22)';
+                    for (let dx = rightX + 22; dx < rightX + rightW; dx += 44) {
+                        for (let dy = jY + 20; dy < jY + jH; dy += 38) {
+                            ctx.beginPath();
+                            ctx.arc(dx + ((dy % 76 === 0) ? 16 : 0), dy, 10, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                    ctx.restore();
+                    ctx.fillStyle = '#B91C1C';
+                } else {
+                    drawRounded(rightX, jY, rightW, jH, 18, accent, null);
+                    ctx.fillStyle = theme.fg;
+                }
+                const jerseyTitle = (L.jerseys && L.jerseys[jerseyKey]) || L.jerseys.yellow;
+                let jFontSize = isStory ? 34 : 26;
+                ctx.font = `900 ${jFontSize}px "Barlow Condensed", Inter, sans-serif`;
+                while (ctx.measureText(jerseyTitle).width > rightW - 40 && jFontSize > 18) {
+                    jFontSize -= 2;
+                    ctx.font = `900 ${jFontSize}px "Barlow Condensed", Inter, sans-serif`;
+                }
+                ctx.fillText(jerseyTitle, rightX + 22, jY + Math.round(jH * 0.62));
+
+                cursorY += panelH + (isStory ? 44 : 24);
+            }
+
+            // 6) Elevation Profile Card (Real GPX if available!)
+            const profH = isStory ? 260 : 136;
+            drawRounded(pad, cursorY, innerW, profH, 22, 'rgba(18,22,31,0.88)', 'rgba(255,255,255,0.08)', 2);
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '800 20px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText(L.profileLabel, pad + 26, cursorY + 36);
+            ctx.fillStyle = '#F8FAFC';
+            const sumW = ctx.measureText(metrics.summary).width;
+            ctx.fillText(metrics.summary, pad + innerW - 26 - sumW, cursorY + 36);
+            drawViralElevationSilhouette(ctx, race, pad + 22, cursorY + 52, innerW - 44, profH - 68, accent);
+
+            cursorY += profH + (isStory ? 50 : 22);
+
+            // 7) Rider & e-Bike Identity Card
+            const riderCardH = customNote ? (isStory ? 355 : 265) : (isStory ? 295 : 220);
+            drawRounded(pad, cursorY, innerW, riderCardH, 24, '#12161F', 'rgba(255,255,255,0.12)', 2);
+            ctx.fillStyle = accent;
+            ctx.beginPath();
+            ctx.roundRect(pad, cursorY, 12, riderCardH, [24, 0, 0, 24]);
+            ctx.fill();
+
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '800 22px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText(L.riderLabel, pad + 42, cursorY + 44);
+
+            // Country pill on right
+            drawRounded(W - pad - 110, cursorY + 24, 82, 40, 10, '#090C10', 'rgba(255,255,255,0.15)', 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '900 24px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText(riderCountry, W - pad - 83, cursorY + 52);
+
+            // Rider Name
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `900 ${isStory ? 66 : 52}px "Barlow Condensed", Inter, sans-serif`;
+            const nameText = riderName.toUpperCase().slice(0, 28);
+            ctx.fillText(nameText, pad + 42, cursorY + (isStory ? 114 : 94));
+
+            // Team
+            ctx.fillStyle = accent;
+            ctx.font = `800 ${isStory ? 28 : 23}px Inter, sans-serif`;
+            ctx.fillText(riderTeam.slice(0, 42), pad + 42, cursorY + (isStory ? 156 : 128));
+
+            // e-Bike Tech Strip inside Rider Card
+            const bikeBoxY = cursorY + (isStory ? 182 : 146);
+            const bikeBoxH = isStory ? 82 : 58;
+            drawRounded(pad + 38, bikeBoxY, innerW - 64, bikeBoxH, 16, '#090C10', 'rgba(255,255,255,0.09)', 2);
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '800 18px "Barlow Condensed", Inter, sans-serif';
+            ctx.fillText(`⚡ ${L.ebikeLabel}`, pad + 58, bikeBoxY + (isStory ? 30 : 23));
+            ctx.fillStyle = '#F8FAFC';
+            ctx.font = `900 ${isStory ? 32 : 25}px "Barlow Condensed", Inter, sans-serif`;
+            ctx.fillText(riderBike.toUpperCase().slice(0, 34), pad + 58, bikeBoxY + (isStory ? 64 : 49));
+
+            // No-Extender Badge inside tech strip
+            ctx.font = '900 18px "Barlow Condensed", Inter, sans-serif';
+            const noExtW = ctx.measureText(L.noExtender).width + 26;
+            drawRounded(pad + innerW - 44 - noExtW, bikeBoxY + Math.round((bikeBoxH - 34) / 2), noExtW, 34, 8, 'rgba(34,197,94,0.16)', '#22C55E', 1.5);
+            ctx.fillStyle = '#4ADE80';
+            ctx.fillText(L.noExtender, pad + innerW - 44 - noExtW + 13, bikeBoxY + Math.round(bikeBoxH / 2) + 7);
+
+            if (customNote) {
+                ctx.fillStyle = '#CBD5E1';
+                ctx.font = 'italic 700 24px Inter, sans-serif';
+                ctx.fillText(`“${customNote}”`, pad + 42, bikeBoxY + bikeBoxH + (isStory ? 48 : 34));
+            }
+
+            // 8) Partner Strip + Domain Footer (Anchored cleanly to bottom!)
+            const footerBaseY = H - (isStory ? 148 : 112);
+            if (showPartner) {
+                const partner = detectViralPartnerInfo();
+                if (partner.name) {
+                    const pBarH = isStory ? 88 : 66;
+                    const pBarY = footerBaseY - pBarH - (isStory ? 28 : 18);
+                    drawRounded(pad, pBarY, innerW, pBarH, 16, 'rgba(250,204,21,0.08)', 'rgba(250,204,21,0.32)', 2);
+                    const loadedLogo = partner.logoUrl ? getViralLoadedPartnerImg(partner.logoUrl) : null;
+                    let textStartX = pad + 28;
+                    if (loadedLogo && loadedLogo.naturalWidth > 0) {
+                        const maxH = pBarH - 22;
+                        const maxW = 160;
+                        const scale = Math.min(maxW / loadedLogo.naturalWidth, maxH / loadedLogo.naturalHeight);
+                        const lw = Math.round(loadedLogo.naturalWidth * scale);
+                        const lh = Math.round(loadedLogo.naturalHeight * scale);
+                        ctx.drawImage(loadedLogo, pad + 24, pBarY + Math.round((pBarH - lh) / 2), lw, lh);
+                        textStartX = pad + 42 + lw;
+                    }
+                    ctx.fillStyle = '#94A3B8';
+                    ctx.font = '800 20px "Barlow Condensed", Inter, sans-serif';
+                    ctx.fillText(`👑 ${L.partnerPrefix}:`, textStartX, pBarY + Math.round(pBarH * 0.42));
+                    ctx.fillStyle = '#FACC15';
+                    ctx.font = `900 ${isStory ? 34 : 26}px "Barlow Condensed", Inter, sans-serif`;
+                    ctx.fillText(partner.name.toUpperCase().slice(0, 32), textStartX, pBarY + Math.round(pBarH * 0.80));
+                }
+            }
+
+            // Divider & Domain CTA
+            ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(pad, footerBaseY);
+            ctx.lineTo(W - pad, footerBaseY);
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `900 ${isStory ? 54 : 42}px "Barlow Condensed", Inter, sans-serif`;
+            ctx.fillText('CEEMTBTOUR.EU', pad, footerBaseY + (isStory ? 62 : 48));
+
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = `700 ${isStory ? 22 : 18}px Inter, sans-serif`;
+            ctx.fillText(L.footerSub, pad, footerBaseY + (isStory ? 98 : 78));
+
+            // Right small lightning badge
+            ctx.fillStyle = accent;
+            ctx.font = `900 ${isStory ? 30 : 24}px "Barlow Condensed", Inter, sans-serif`;
+            const hashTag = '#CEEMTB2027';
+            const htW = ctx.measureText(hashTag).width;
+            ctx.fillText(hashTag, W - pad - htW, footerBaseY + (isStory ? 62 : 48));
+        }
+
+        function getViralStoryFilename() {
+            const raceId = document.getElementById('vsc-race-select')?.value || 'stage';
+            const riderName = (document.getElementById('vsc-rider-name')?.value || 'rider')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'rider';
+            const mode = viralStoryState.mode === 'post' ? 'result' : 'im-racing';
+            const fmt = viralStoryState.format === 'post' ? '4x5' : '9x16';
+            return `ceemtb-2027-${mode}-${raceId}-${riderName}-${fmt}.png`;
+        }
+
+        function downloadViralStoryPng() {
+            renderViralStoryCanvas();
+            const canvas = document.getElementById('viral-story-canvas');
+            if (!canvas) return;
+            const L = getViralStoryLangObj();
+            try {
+                const url = canvas.toDataURL('image/png');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = getViralStoryFilename();
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                if (typeof showProToast === 'function') showProToast(L.toastDownloaded, 'success');
+            } catch (err) {
+                console.error('Viral Story PNG export error:', err);
+                if (typeof showProToast === 'function') showProToast('Export PNG selhal: ' + err.message, 'error');
+            }
+        }
+
+        function buildViralStoryCaptionText() {
+            const L = getViralStoryLangObj();
+            const raceId = document.getElementById('vsc-race-select')?.value || '';
+            const { tours, virtuals } = getViralStoryOrderedRaces();
+            const entry = [...tours, ...virtuals].find(x => x.race && x.race.id === raceId) || tours[0] || virtuals[0];
+            const race = entry ? entry.race : { id: 'rc1', name: 'Central Europe e-MTB Tour 2027', date: '2027-04-17' };
+            const stageLabel = `${entry && entry.isVirtual ? 'ROUVY Virtual ' : ''}Stage ${entry ? entry.stageNumber : 1}`;
+            const metrics = parseViralRaceMetrics(race);
+            const daysDiff = getViralRaceDaysDiff(race.date);
+            const daysStr = daysDiff === null ? '' : (daysDiff > 0 ? L.daysLeft(daysDiff) : (daysDiff === 0 ? L.raceToday : ''));
+            const riderName = (document.getElementById('vsc-rider-name')?.value || '').trim() || 'e-Biker';
+            const riderBike = (document.getElementById('vsc-rider-ebike')?.value || '').trim();
+            const shareUrl = typeof buildPortalAbsoluteUrl === 'function'
+                ? buildPortalAbsoluteUrl(`#/calendar/${encodeURIComponent(race.id)}`)
+                : `https://ceemtbtour.eu/#/calendar/${encodeURIComponent(race.id)}`;
+
+            if (viralStoryState.mode === 'post') {
+                const rank = document.getElementById('vsc-result-rank')?.value || '1';
+                const pts = document.getElementById('vsc-result-points')?.value || '100';
+                const jerseyKey = document.getElementById('vsc-result-jersey')?.value || 'yellow';
+                const jerseyTxt = (L.jerseys && L.jerseys[jerseyKey]) || L.jerseys.yellow;
+                return L.captionPost(stageLabel, race.name, rank, pts, jerseyTxt, riderName, riderBike, shareUrl);
+            }
+            return L.captionPre(stageLabel, race.name, metrics.summary, daysStr, riderName, riderBike, shareUrl);
+        }
+
+        function copyViralStoryCaption() {
+            const L = getViralStoryLangObj();
+            const txt = buildViralStoryCaptionText();
+            if (typeof copyTextToClipboard === 'function') {
+                copyTextToClipboard(txt, L.toastCaptionCopied);
+                return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => {
+                    if (typeof showProToast === 'function') showProToast(L.toastCaptionCopied, 'success');
+                }).catch(() => {});
+            }
+        }
+
+        async function shareViralStoryNative() {
+            renderViralStoryCanvas();
+            const canvas = document.getElementById('viral-story-canvas');
+            const L = getViralStoryLangObj();
+            if (!canvas) return;
+            const caption = buildViralStoryCaptionText();
+            const filename = getViralStoryFilename();
+            try {
+                if (navigator.share && typeof canvas.toBlob === 'function') {
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                    if (blob) {
+                        const file = new File([blob], filename, { type: 'image/png' });
+                        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                            await navigator.share({
+                                title: 'Central Europe e-MTB Tour 2027',
+                                text: caption,
+                                files: [file]
+                            });
+                            if (typeof showProToast === 'function') showProToast(L.toastShared, 'success');
+                            return;
+                        }
+                    }
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+            // Fallback on desktop: download PNG + copy caption
+            downloadViralStoryPng();
+            copyViralStoryCaption();
+        }
 
         window.addEventListener('resize', () => {
             if (typeof syncRegistrationAccordionForViewport === 'function') {
