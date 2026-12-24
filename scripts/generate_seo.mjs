@@ -732,6 +732,7 @@ function escapeXml(str) {
 
 function slugify(str) {
   return String(str || '')
+    .replace(/[łŁ]/g, 'l')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
