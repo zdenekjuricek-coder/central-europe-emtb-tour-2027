@@ -8,6 +8,8 @@
     <meta name="keywords" content="e-MTB, elektrokola, e-bike závody 2027, Central Europe e-MTB Tour, ROUVY virtuální závody, Bosch CX, DJI Avinox, výsledky e-MTB, žebříček elektrokol">
     <meta name="author" content="Central Europe e-MTB Tour">
     <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com https://cdn.sheetjs.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://*.open-meteo.com https://nominatim.openstreetmap.org https://api.rss2json.com https://api.allorigins.win https://api.microlink.io https://api.mymemory.translated.net https://r.jina.ai https://generativelanguage.googleapis.com https://translate.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://cdn.sheetjs.com https://www.google-analytics.com; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com https://www.komoot.com https://www.komoot.de https://frame.mapy.cz https://mapy.cz https://mapy.com https://www.strava.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
     <meta name="theme-color" content="#090C10">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -34,6 +36,15 @@
     <meta name="twitter:title" content="Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol">
     <meta name="twitter:description" content="Oficiální portál Central Europe e-MTB Tour 2027 a virtuální série ROUVY. Novinky, žebříčky, kalendář 2027 a profily e-bikerů.">
     <script type="application/ld+json" id="seo-jsonld-script">{"@context":"https://schema.org","@type":"SportsOrganization","name":"Central Europe e-MTB Tour 2027","sport":"e-MTB"}</script>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://img.youtube.com" crossorigin>
+    <link rel="dns-prefetch" href="https://flagcdn.com">
+    <link rel="dns-prefetch" href="https://api.open-meteo.com">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -57,18 +68,10 @@
             }
         };
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://img.youtube.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous"></noscript>
+    <!-- Heavy libraries (SheetJS, pdf-lib, fontkit, pdf.js, Leaflet) are lazy-loaded on demand via ensureExternalLib() to save ~2.1 MB on initial load -->
     
     <!-- Firebase SDKs (Modular) & Auth Binding -->
     <script type="module">
@@ -149,6 +152,15 @@
             background-color: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             border-radius: 0.75rem;
+        }
+
+        /* Performance: skip off-screen layout/paint for heavy sections & grids */
+        #emtb-comparison-section,
+        #riders-profiles-grid > article,
+        #emtb-cards-grid > article,
+        #news-feed-grid > article {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 340px;
         }
 
         .pro-input {
@@ -620,26 +632,26 @@
                 <!-- Compact Language Selector (CZ ▾) -->
                 <div class="relative shrink-0">
                     <button type="button" onclick="toggleLangDropdown()" id="lang-dropdown-btn" class="h-9 px-2 bg-[#12161F] hover:bg-[#171C28] text-slate-200 border border-white/10 hover:border-white/20 text-xs rounded-lg focus:outline-none focus:border-[#FACC15] font-bold flex items-center gap-1.5 transition whitespace-nowrap">
-                        <span id="current-lang-flag"><img src="https://flagcdn.com/24x18/cz.png" width="18" height="13" style="vertical-align: middle; border-radius: 2px;" alt="CZ"></span>
+                        <span id="current-lang-flag"><img src="https://flagcdn.com/24x18/cz.png" width="18" height="13" style="vertical-align: middle; border-radius: 2px;" alt="CZ" loading="lazy" decoding="async"></span>
                         <span id="current-lang-code" class="uppercase font-extrabold tracking-wide text-[11px]">CZ</span>
                         <span id="current-lang-text" class="hidden">Čeština</span>
                         <i class="fa-solid fa-chevron-down text-[9px] text-[#64748B]"></i>
                     </button>
                     <div id="lang-dropdown-menu" class="hidden absolute right-0 mt-2 w-44 bg-[#12161F] border border-white/10 rounded-xl shadow-2xl shadow-black/70 z-50 overflow-hidden py-1.5">
                         <button type="button" onclick="selectLanguage('cs', 'Čeština', 'cz')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.06] hover:text-[#FACC15] flex items-center gap-2.5 transition">
-                            <img src="https://flagcdn.com/24x18/cz.png" width="18" height="13" style="border-radius: 2px;" alt="CZ"> Čeština
+                            <img src="https://flagcdn.com/24x18/cz.png" width="18" height="13" style="border-radius: 2px;" alt="CZ" loading="lazy" decoding="async"> Čeština
                         </button>
                         <button type="button" onclick="selectLanguage('sk', 'Slovenčina', 'sk')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.06] hover:text-[#FACC15] flex items-center gap-2.5 transition">
-                            <img src="https://flagcdn.com/24x18/sk.png" width="18" height="13" style="border-radius: 2px;" alt="SK"> Slovenčina
+                            <img src="https://flagcdn.com/24x18/sk.png" width="18" height="13" style="border-radius: 2px;" alt="SK" loading="lazy" decoding="async"> Slovenčina
                         </button>
                         <button type="button" onclick="selectLanguage('pl', 'Polski', 'pl')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.06] hover:text-[#FACC15] flex items-center gap-2.5 transition">
-                            <img src="https://flagcdn.com/24x18/pl.png" width="18" height="13" style="border-radius: 2px;" alt="PL"> Polski
+                            <img src="https://flagcdn.com/24x18/pl.png" width="18" height="13" style="border-radius: 2px;" alt="PL" loading="lazy" decoding="async"> Polski
                         </button>
                         <button type="button" onclick="selectLanguage('de', 'Deutsch', 'de')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.06] hover:text-[#FACC15] flex items-center gap-2.5 transition">
-                            <img src="https://flagcdn.com/24x18/de.png" width="18" height="13" style="border-radius: 2px;" alt="DE"> Deutsch
+                            <img src="https://flagcdn.com/24x18/de.png" width="18" height="13" style="border-radius: 2px;" alt="DE" loading="lazy" decoding="async"> Deutsch
                         </button>
                         <button type="button" onclick="selectLanguage('en', 'English', 'gb')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-white/[0.06] hover:text-[#FACC15] flex items-center gap-2.5 transition">
-                            <img src="https://flagcdn.com/24x18/gb.png" width="18" height="13" style="border-radius: 2px;" alt="GB"> English
+                            <img src="https://flagcdn.com/24x18/gb.png" width="18" height="13" style="border-radius: 2px;" alt="GB" loading="lazy" decoding="async"> English
                         </button>
                     </div>
                 </div>
@@ -2053,25 +2065,25 @@
 
                     <!-- Section 1: Týmy seriálu -->
                     <div id="public-teams-section-wrap" class="space-y-3 pt-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white flex items-center gap-2">
-                                <i class="fa-solid fa-shield-halved text-[#FACC15] text-sm"></i>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white flex items-center gap-2 min-w-0">
+                                <i class="fa-solid fa-shield-halved text-[#FACC15] text-sm shrink-0"></i>
                                 <span data-i18n="teams_roster_title">Týmy seriálu a jejich soupisky</span>
                             </h3>
                             <span id="public-teams-hover-hint" class="hidden"></span>
-                            <span id="public-teams-count" class="text-[11px] font-bold text-[#94A3B8] bg-[#090C10] border border-white/10 px-2.5 py-1 rounded-lg tabular-nums"></span>
+                            <span id="public-teams-count" class="text-[11px] font-bold text-[#94A3B8] bg-[#090C10] border border-white/10 px-2.5 py-1 rounded-lg tabular-nums shrink-0 whitespace-nowrap"></span>
                         </div>
                         <div id="teams-roster-grid" class="space-y-2.5"></div>
                     </div>
 
                     <!-- Section 2: Profily jezdců (Modern 2-Column Stat Cards) -->
                     <div id="public-riders-section-wrap" class="space-y-3 pt-2 border-t border-white/[0.08]">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white flex items-center gap-2">
-                                <i class="fa-solid fa-id-card text-[#FACC15] text-sm"></i>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white flex items-center gap-2 min-w-0">
+                                <i class="fa-solid fa-id-card text-[#FACC15] text-sm shrink-0"></i>
                                 <span data-i18n="riders_individual_heading">Profily jezdců &amp; statistiky</span>
                             </h3>
-                            <span id="public-riders-section-count" class="text-[11px] font-bold text-[#94A3B8] bg-[#090C10] border border-white/10 px-2.5 py-1 rounded-lg tabular-nums"></span>
+                            <span id="public-riders-section-count" class="text-[11px] font-bold text-[#94A3B8] bg-[#090C10] border border-white/10 px-2.5 py-1 rounded-lg tabular-nums shrink-0 whitespace-nowrap"></span>
                         </div>
                         <div id="riders-profiles-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-3.5"></div>
                     </div>
@@ -2313,20 +2325,20 @@
                     <h2 class="text-xl font-black text-white">Zabezpečená administrace</h2>
                     <p class="text-xs text-slate-400">Pro přístup k úpravám výsledků a týmů se přihlaste svým účtem z Firebase Authentication.</p>
                 </div>
-                <div class="space-y-4">
+                <form onsubmit="event.preventDefault(); performFirebaseLogin();" class="space-y-4" autocomplete="on">
                     <div>
-                        <label class="block text-xs uppercase font-black text-slate-400 mb-1.5">Admin E-mail</label>
-                        <input type="email" id="admin-login-email" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="zdenek@fragcze.cz" value="zdenek@fragcze.cz">
+                        <label for="admin-login-email" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Admin E-mail</label>
+                        <input type="email" id="admin-login-email" autocomplete="username" spellcheck="false" required class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="admin@ceemtbtour.eu" value="">
                     </div>
                     <div>
-                        <label class="block text-xs uppercase font-black text-slate-400 mb-1.5">Heslo</label>
-                        <input type="password" id="admin-login-password" class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="••••••••">
+                        <label for="admin-login-password" class="block text-xs uppercase font-black text-slate-400 mb-1.5">Heslo</label>
+                        <input type="password" id="admin-login-password" autocomplete="current-password" required class="w-full bg-slate-800 border border-slate-700 text-white rounded-xl p-3 text-sm font-bold focus:border-amber-400 outline-none" placeholder="••••••••">
                     </div>
-                    <button onclick="performFirebaseLogin()" class="w-full py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition">
+                    <button type="submit" id="admin-login-submit-btn" class="w-full py-3.5 bg-amber-400 hover:bg-amber-300 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider shadow-lg transition">
                         Přihlásit se do administrace
                     </button>
-                    <p id="admin-login-error" class="text-xs text-red-400 text-center font-semibold min-h-[16px]"></p>
-                </div>
+                    <p id="admin-login-error" class="text-xs text-red-400 text-center font-semibold min-h-[16px]" role="alert"></p>
+                </form>
             </div>
 
             <!-- Protected Admin Dashboard Content (Hidden until authenticated) -->
@@ -5958,7 +5970,7 @@
                                     <div class="lg:col-span-4 rounded-xl bg-slate-900 border border-slate-700/80 p-3 space-y-2">
                                         <div class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Náhled záložky prohlížeče</div>
                                         <div class="flex items-center gap-2 bg-[#1e293b] border border-slate-600/80 rounded-t-xl px-3 py-2 shadow-inner">
-                                            <img id="seo-favicon-preview-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E" alt="Favicon preview" class="w-5 h-5 rounded object-contain shrink-0 bg-slate-950/60">
+                                            <img id="seo-favicon-preview-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E" alt="Favicon preview" class="w-5 h-5 rounded object-contain shrink-0 bg-slate-950/60" loading="lazy" decoding="async">
                                             <span id="seo-favicon-preview-title" class="text-[11px] font-bold text-slate-100 truncate flex-1">Central Europe e-MTB Tour 2027</span>
                                             <i class="fa-solid fa-xmark text-[10px] text-slate-400 shrink-0"></i>
                                         </div>
@@ -5993,7 +6005,7 @@
                                 <i class="fa-brands fa-google text-amber-400"></i> Živý náhled výsledku ve vyhledávači Google
                             </div>
                             <div class="flex items-center gap-2 min-w-0">
-                                <img id="seo-serp-favicon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E" alt="Google SERP favicon" class="w-4 h-4 rounded-sm object-contain shrink-0">
+                                <img id="seo-serp-favicon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Cpath d='M36 10L16 36h14l-4 18 22-26H34l2-18z' fill='%23fbbf24'/%3E%3C/svg%3E" alt="Google SERP favicon" class="w-4 h-4 rounded-sm object-contain shrink-0" loading="lazy" decoding="async">
                                 <div id="seo-serp-url" class="text-xs text-emerald-400 font-medium truncate">https://vasedomena.cz</div>
                             </div>
                             <div id="seo-serp-title" class="text-base sm:text-lg font-bold text-sky-400 leading-snug">Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol</div>
@@ -8012,7 +8024,7 @@
                 </button>
             </div>
             <div class="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 flex items-center justify-center">
-                <img id="emtb-lightbox-img" src="" alt="" class="w-full max-h-[76vh] object-contain">
+                <img id="emtb-lightbox-img" src="" alt="" class="w-full max-h-[76vh] object-contain" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
@@ -11273,7 +11285,7 @@
             const langCodeEl = document.getElementById('current-lang-code');
             if (langCodeEl) langCodeEl.textContent = (effCountry === 'gb' ? 'EN' : effCountry.toUpperCase());
             const langFlagEl = document.getElementById('current-lang-flag');
-            if (langFlagEl) langFlagEl.innerHTML = `<img src="https://flagcdn.com/24x18/${effCountry}.png" width="18" height="13" style="vertical-align: middle; border-radius: 2px;" alt="${effCountry.toUpperCase()}">`;
+            if (langFlagEl) langFlagEl.innerHTML = `<img src="https://flagcdn.com/24x18/${effCountry}.png" width="18" height="13" style="vertical-align: middle; border-radius: 2px;" alt="${effCountry.toUpperCase()}" loading="lazy" decoding="async">`;
             const langMenuEl = document.getElementById('lang-dropdown-menu');
             if (langMenuEl) langMenuEl.classList.add('hidden');
 
@@ -11412,7 +11424,7 @@
         function getFlagIcon(countryCode) {
             if (!countryCode) return '';
             const code = countryCode.toLowerCase();
-            return `<img src="https://flagcdn.com/24x18/${code}.png" srcset="https://flagcdn.com/48x36/${code}.png 2x" width="20" height="15" alt="${code.toUpperCase()}" style="vertical-align: middle; border-radius: 2px; margin-right: 4px; display: inline-block;" />`;
+            return `<img src="https://flagcdn.com/24x18/${code}.png" srcset="https://flagcdn.com/48x36/${code}.png 2x" width="20" height="15" alt="${code.toUpperCase()}" style="vertical-align: middle; border-radius: 2px; margin-right: 4px; display: inline-block;" / loading="lazy" decoding="async">`;
         }
 
         const defaultMotorHandicaps = {
@@ -12276,6 +12288,197 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             }
         }
 
+        // ============================================================
+        // PERFORMANCE & SECURITY CORE LAYER (Lazy Loaders, URL/Embed Sanitization, Auth Guard)
+        // ============================================================
+        const _externalLibPromises = Object.create(null);
+        const EXTERNAL_LIB_REGISTRY = {
+            xlsx: {
+                check: () => typeof window !== 'undefined' && typeof window.XLSX !== 'undefined' && !!window.XLSX.utils,
+                js: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'
+            },
+            pdflib: {
+                check: () => typeof window !== 'undefined' && typeof window.PDFLib !== 'undefined' && !!window.PDFLib.PDFDocument,
+                js: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+            },
+            fontkit: {
+                check: () => typeof window !== 'undefined' && typeof window.fontkit !== 'undefined',
+                js: 'https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js'
+            },
+            pdfjs: {
+                check: () => typeof window !== 'undefined' && typeof window.pdfjsLib !== 'undefined' && typeof window.pdfjsLib.getDocument === 'function',
+                js: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
+            },
+            leaflet: {
+                check: () => typeof window !== 'undefined' && typeof window.L !== 'undefined' && typeof window.L.map === 'function',
+                css: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+                js: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
+            }
+        };
+
+        function ensureExternalLib(libKey) {
+            const def = EXTERNAL_LIB_REGISTRY[libKey];
+            if (!def) return Promise.reject(new Error('Unknown library: ' + libKey));
+            if (def.check()) return Promise.resolve(true);
+            if (_externalLibPromises[libKey]) return _externalLibPromises[libKey];
+
+            _externalLibPromises[libKey] = new Promise((resolve, reject) => {
+                if (typeof document === 'undefined') {
+                    reject(new Error('DOM unavailable'));
+                    return;
+                }
+                if (def.css && !document.querySelector(`link[data-lazy-lib="${libKey}"]`)) {
+                    const link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = def.css;
+                    link.crossOrigin = 'anonymous';
+                    link.setAttribute('data-lazy-lib', libKey);
+                    document.head.appendChild(link);
+                }
+                const script = document.createElement('script');
+                script.src = def.js;
+                script.async = true;
+                script.crossOrigin = 'anonymous';
+                script.setAttribute('data-lazy-lib', libKey);
+                script.onload = () => {
+                    if (def.check()) resolve(true);
+                    else {
+                        delete _externalLibPromises[libKey];
+                        reject(new Error(`Library ${libKey} loaded but global was missing.`));
+                    }
+                };
+                script.onerror = () => {
+                    delete _externalLibPromises[libKey];
+                    reject(new Error(`Failed to load ${libKey} from CDN.`));
+                };
+                document.head.appendChild(script);
+            });
+            return _externalLibPromises[libKey];
+        }
+
+        function scheduleIdleWork(fn, timeoutMs = 450) {
+            if (typeof fn !== 'function') return;
+            if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(() => { try { fn(); } catch (e) { console.warn('Deferred task error:', e); } }, { timeout: timeoutMs });
+            } else {
+                setTimeout(() => { try { fn(); } catch (e) { console.warn('Deferred task error:', e); } }, 45);
+            }
+        }
+
+        function sanitizeSafeUrl(rawUrl, options = {}) {
+            const s = String(rawUrl || '').trim();
+            if (!s) return '';
+            // Block ASCII control characters, whitespace smuggling, and protocol-relative open redirects
+            const cleaned = s.replace(/[\u0000-\u001F\u007F]+/g, '').trim();
+            if (!cleaned || cleaned.startsWith('//')) return '';
+            if (options.allowRelative && (cleaned.startsWith('#') || (cleaned.startsWith('/') && !cleaned.startsWith('//')))) {
+                return cleaned;
+            }
+            if (options.allowDataImage && /^data:image\/(png|jpeg|jpg|webp|gif|avif);base64,[A-Za-z0-9+/=\s]+$/i.test(cleaned)) {
+                return cleaned;
+            }
+            if (options.allowMailto && /^mailto:[^\s<>"]+$/i.test(cleaned)) {
+                return cleaned;
+            }
+            const candidate = /^https?:\/\//i.test(cleaned)
+                ? cleaned
+                : (options.autoHttps && /^[a-z0-9][a-z0-9.-]+\.[a-z]{2,}(\/|$|\?|#)/i.test(cleaned) ? 'https://' + cleaned : cleaned);
+            try {
+                const parsed = new URL(candidate);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (e) { /* reject malformed URL */ }
+            return '';
+        }
+
+        const ALLOWED_EMBED_HOSTS = [
+            'www.youtube-nocookie.com', 'youtube-nocookie.com',
+            'www.youtube.com', 'youtube.com',
+            'www.komoot.com', 'komoot.com', 'www.komoot.de', 'komoot.de',
+            'frame.mapy.cz', 'mapy.cz', 'www.mapy.cz', 'mapy.com', 'www.mapy.com',
+            'www.strava.com', 'strava.com'
+        ];
+
+        function sanitizeEmbedUrl(rawUrl, allowedHosts = ALLOWED_EMBED_HOSTS) {
+            const safe = sanitizeSafeUrl(rawUrl);
+            if (!safe) return '';
+            try {
+                const u = new URL(safe);
+                if (u.protocol !== 'https:') return '';
+                const host = u.hostname.toLowerCase();
+                if (allowedHosts.some(h => host === h || host.endsWith('.' + h))) {
+                    return u.href;
+                }
+            } catch (e) { /* reject */ }
+            return '';
+        }
+
+        function stripPrototypePollution(node) {
+            if (node === null || node === undefined || typeof node !== 'object') return node;
+            if (Array.isArray(node)) return node.map(stripPrototypePollution);
+            const clean = {};
+            Object.keys(node).forEach(k => {
+                if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+                clean[k] = stripPrototypePollution(node[k]);
+            });
+            return clean;
+        }
+
+        function validateUploadFileSize(file, maxMb = 15) {
+            if (!file) return false;
+            const limit = Math.max(1, Number(maxMb) || 15) * 1024 * 1024;
+            if (file.size > limit) {
+                if (typeof showModal === 'function') {
+                    showModal('Soubor je příliš velký', `Maximální povolená velikost souboru je ${maxMb} MB (nahraný soubor má ${(file.size / (1024 * 1024)).toFixed(1)} MB).`);
+                }
+                return false;
+            }
+            return true;
+        }
+
+        const ADMIN_LOGIN_GUARD_KEY = 'ce_emtb_admin_auth_guard_v1';
+        const ADMIN_IDLE_TIMEOUT_MS = 60 * 60 * 1000; // 60 minutes idle auto-logout
+        let _adminIdleTimer = null;
+        let _adminLoginInFlight = false;
+
+        function _readAdminLoginGuard() {
+            try {
+                const raw = sessionStorage.getItem(ADMIN_LOGIN_GUARD_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                if (parsed && typeof parsed === 'object') {
+                    return { fails: Number(parsed.fails) || 0, lockedUntil: Number(parsed.lockedUntil) || 0 };
+                }
+            } catch (e) { /* ignore */ }
+            return { fails: 0, lockedUntil: 0 };
+        }
+
+        function _writeAdminLoginGuard(state) {
+            try { sessionStorage.setItem(ADMIN_LOGIN_GUARD_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+        }
+
+        function _resetAdminIdleTimer() {
+            if (_adminIdleTimer) clearTimeout(_adminIdleTimer);
+            if (!window.auth || !window.auth.currentUser) return;
+            _adminIdleTimer = setTimeout(() => {
+                if (window.auth && window.auth.currentUser) {
+                    logoutAdminSession();
+                    if (typeof showModal === 'function') {
+                        showModal('Relace vypršela', 'Z bezpečnostních důvodů jste byli po 60 minutách nečinnosti automaticky odhlášeni z administrace.');
+                    }
+                }
+            }, ADMIN_IDLE_TIMEOUT_MS);
+        }
+
+        if (typeof window !== 'undefined' && !window._adminIdleBound) {
+            window._adminIdleBound = true;
+            ['click', 'keydown', 'pointerdown'].forEach(evt => {
+                window.addEventListener(evt, () => {
+                    if (window.auth && window.auth.currentUser) _resetAdminIdleTimer();
+                }, { passive: true });
+            });
+        }
+
         function initAuthListener() {
             if (window.auth && window.firebaseModules) {
                 const { onAuthStateChanged } = window.firebaseModules;
@@ -12283,8 +12486,12 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     const loginCard = document.getElementById('admin-login-card');
                     const dashboardWrapper = document.getElementById('admin-dashboard-wrapper');
                     const statusLabel = document.getElementById('admin-user-status-label');
+                    const pwdEl = document.getElementById('admin-login-password');
+                    if (pwdEl) pwdEl.value = '';
 
                     if (user) {
+                        _writeAdminLoginGuard({ fails: 0, lockedUntil: 0 });
+                        _resetAdminIdleTimer();
                         if (loginCard) loginCard.classList.add('hidden');
                         if (dashboardWrapper) dashboardWrapper.classList.remove('hidden');
                         if (statusLabel) statusLabel.textContent = `Přihlášen jako: ${user.email}`;
@@ -12292,6 +12499,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             initFirebaseSync();
                         }
                     } else {
+                        if (_adminIdleTimer) { clearTimeout(_adminIdleTimer); _adminIdleTimer = null; }
                         if (loginCard) loginCard.classList.remove('hidden');
                         if (dashboardWrapper) dashboardWrapper.classList.add('hidden');
                     }
@@ -12313,26 +12521,64 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         }
 
         async function performFirebaseLogin() {
-            const emailInput = document.getElementById('admin-login-email').value.trim();
-            const passwordInput = document.getElementById('admin-login-password').value;
+            if (_adminLoginInFlight) return;
+            const emailEl = document.getElementById('admin-login-email');
+            const passwordEl = document.getElementById('admin-login-password');
+            const submitBtn = document.getElementById('admin-login-submit-btn');
             const errorEl = document.getElementById('admin-login-error');
+            if (!emailEl || !passwordEl || !errorEl) return;
+
+            const guard = _readAdminLoginGuard();
+            const now = Date.now();
+            if (guard.lockedUntil > now) {
+                const waitSec = Math.ceil((guard.lockedUntil - now) / 1000);
+                errorEl.textContent = `Příliš mnoho neúspěšných pokusů. Zkuste to znovu za ${waitSec} s.`;
+                return;
+            }
+
+            const emailInput = emailEl.value.trim();
+            const passwordInput = passwordEl.value;
             errorEl.textContent = '';
 
             if (!emailInput || !passwordInput) {
                 errorEl.textContent = 'Zadejte prosím e-mail i heslo.';
                 return;
             }
+            if (!window.auth || !window.firebaseModules || typeof window.firebaseModules.signInWithEmailAndPassword !== 'function') {
+                errorEl.textContent = 'Přihlášení není momentálně dostupné (Firebase Auth offline).';
+                return;
+            }
 
+            _adminLoginInFlight = true;
+            if (submitBtn) submitBtn.disabled = true;
             try {
                 const { signInWithEmailAndPassword } = window.firebaseModules;
                 await signInWithEmailAndPassword(window.auth, emailInput, passwordInput);
+                _writeAdminLoginGuard({ fails: 0, lockedUntil: 0 });
+                passwordEl.value = '';
             } catch (err) {
-                console.error("Firebase auth login error:", err);
-                errorEl.textContent = 'Chyba přihlášení: Nesprávný e-mail nebo heslo.';
+                passwordEl.value = '';
+                const nextFails = (guard.fails || 0) + 1;
+                let lockedUntil = 0;
+                if (nextFails >= 5) {
+                    const step = Math.min(4, nextFails - 5);
+                    const cooldownSec = [30, 60, 180, 300, 600][step] || 300;
+                    lockedUntil = Date.now() + cooldownSec * 1000;
+                    errorEl.textContent = `Příliš mnoho neúspěšných pokusů (${nextFails}). Přihlášení je dočasně uzamčeno na ${cooldownSec} s.`;
+                } else {
+                    errorEl.textContent = 'Chyba přihlášení: Nesprávný e-mail nebo heslo.';
+                }
+                _writeAdminLoginGuard({ fails: nextFails, lockedUntil });
+            } finally {
+                _adminLoginInFlight = false;
+                if (submitBtn) submitBtn.disabled = false;
             }
         }
 
         function logoutAdminSession() {
+            const pwdEl = document.getElementById('admin-login-password');
+            if (pwdEl) pwdEl.value = '';
+            if (_adminIdleTimer) { clearTimeout(_adminIdleTimer); _adminIdleTimer = null; }
             if (window.auth && window.firebaseModules) {
                 const { signOut } = window.firebaseModules;
                 signOut(window.auth).then(() => {
@@ -12544,35 +12790,77 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 }
                 setFirebaseStatus('Firebase: Synchronizováno ✓', 'ok');
                 applySeoAndDomainConfig();
-                updateHeroVideoPlayer();
-                updateSponsorsHoverModeUI();
-                populateCategorySelects();
-                populateAdminSelects();
-                renderPublicLeaderboards();
-                renderPublicVirtualLeaderboards();
-                if (typeof renderPublicLeaderboard2026 === 'function') renderPublicLeaderboard2026();
-                populatePublicRaceResultsSelect();
-                renderPublicRaceResults();
-                renderCalendar();
-                renderTeamsAndRidersView();
-                renderPublicNews();
-                updateNewsHoverCaptionUI();
-                if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
-                if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
-                if (typeof renderPublicHeroLiveStream === 'function') renderPublicHeroLiveStream();
-                renderWebPartnersSlider();
-                renderSiteBackground();
                 renderHeader();
                 renderFooter();
-                if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
-                if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
-                if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
-                if (typeof renderAllSponsorMonetizationUI === 'function') renderAllSponsorMonetizationUI();
-                if (typeof renderAdminGrowthModulesPanel === 'function') renderAdminGrowthModulesPanel();
-                if (typeof renderAllGrowthModulesUI === 'function') renderAllGrowthModulesUI();
+                renderSiteBackground();
+                renderWebPartnersSlider();
+                updateSponsorsHoverModeUI();
+                populateCategorySelects();
                 if (typeof updateActiveProNavUI === 'function') updateActiveProNavUI();
-                if (typeof updateAdminFirebaseUsageMeter === 'function') updateAdminFirebaseUsageMeter();
                 if (typeof resolvePendingPortalDeepLink === 'function') resolvePendingPortalDeepLink();
+
+                // Fast-path: render currently visible view immediately for instant FCP/TTI
+                const activeMain = (typeof currentMainTab !== 'undefined') ? currentMainTab : 'public';
+                const activeSub = (typeof currentPublicSubTab !== 'undefined') ? currentPublicSubTab : 'news';
+                if (activeMain === 'public' && activeSub === 'news') {
+                    updateHeroVideoPlayer();
+                    renderPublicNews();
+                    updateNewsHoverCaptionUI();
+                    if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
+                    if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
+                    if (typeof renderPublicHeroLiveStream === 'function') renderPublicHeroLiveStream();
+                    if (typeof renderAllSponsorMonetizationUI === 'function') renderAllSponsorMonetizationUI();
+                } else if (activeMain === 'public' && activeSub === 'leaderboards') {
+                    renderPublicLeaderboards();
+                } else if (activeMain === 'public' && activeSub === 'virtual_leaderboards') {
+                    renderPublicVirtualLeaderboards();
+                } else if (activeMain === 'public' && activeSub === 'leaderboard_2026') {
+                    if (typeof renderPublicLeaderboard2026 === 'function') renderPublicLeaderboard2026();
+                } else if (activeMain === 'public' && activeSub === 'race_results') {
+                    populatePublicRaceResultsSelect();
+                    renderPublicRaceResults();
+                } else if (activeMain === 'public' && activeSub === 'calendar') {
+                    renderCalendar();
+                } else if (activeMain === 'public' && activeSub === 'teams') {
+                    renderTeamsAndRidersView();
+                } else if (activeMain === 'emtb') {
+                    if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
+                } else if (activeMain === 'registration') {
+                    if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
+                } else if (activeMain === 'partners') {
+                    if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
+                }
+                if (typeof renderAllGrowthModulesUI === 'function') renderAllGrowthModulesUI();
+
+                // Defer hidden/off-screen heavy sections to idle time so main thread stays responsive
+                scheduleIdleWork(() => {
+                    if (!(activeMain === 'public' && activeSub === 'news')) {
+                        updateHeroVideoPlayer();
+                        renderPublicNews();
+                        updateNewsHoverCaptionUI();
+                        if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
+                        if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
+                        if (typeof renderPublicHeroLiveStream === 'function') renderPublicHeroLiveStream();
+                        if (typeof renderAllSponsorMonetizationUI === 'function') renderAllSponsorMonetizationUI();
+                    }
+                    if (!(activeMain === 'public' && activeSub === 'leaderboards')) renderPublicLeaderboards();
+                    if (!(activeMain === 'public' && activeSub === 'virtual_leaderboards')) renderPublicVirtualLeaderboards();
+                    if (!(activeMain === 'public' && activeSub === 'leaderboard_2026') && typeof renderPublicLeaderboard2026 === 'function') renderPublicLeaderboard2026();
+                    if (!(activeMain === 'public' && activeSub === 'race_results')) {
+                        populatePublicRaceResultsSelect();
+                        renderPublicRaceResults();
+                    }
+                    if (!(activeMain === 'public' && activeSub === 'calendar')) renderCalendar();
+                    if (!(activeMain === 'public' && activeSub === 'teams')) renderTeamsAndRidersView();
+                    if (activeMain !== 'registration' && typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
+                    if (activeMain !== 'emtb' && typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
+                    if (activeMain !== 'partners' && typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
+                    if (window.auth && window.auth.currentUser) {
+                        populateAdminSelects();
+                        if (typeof renderAdminGrowthModulesPanel === 'function') renderAdminGrowthModulesPanel();
+                        if (typeof updateAdminFirebaseUsageMeter === 'function') updateAdminFirebaseUsageMeter();
+                    }
+                }, 400);
                 if (!document.getElementById('view-admin').classList.contains('hidden')) {
                     const activeEl = document.activeElement;
                     const isEditingIn = (containerId) => {
@@ -12661,27 +12949,29 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             headerConfig = JSON.parse(JSON.stringify(defaultHeaderConfig));
             backgroundConfig = JSON.parse(JSON.stringify(defaultBackgroundConfig));
             applySeoAndDomainConfig();
-            updateHeroVideoPlayer();
+            renderHeader();
+            renderFooter();
+            renderSiteBackground();
+            renderWebPartnersSlider();
             updateSponsorsHoverModeUI();
             populateCategorySelects();
-            populateAdminSelects();
-            renderPublicLeaderboards();
-            renderPublicVirtualLeaderboards();
-            if (typeof renderPublicLeaderboard2026 === 'function') renderPublicLeaderboard2026();
-            populatePublicRaceResultsSelect();
-            renderPublicRaceResults();
-            renderCalendar();
+            updateHeroVideoPlayer();
             renderPublicNews();
             updateNewsHoverCaptionUI();
             if (typeof renderPublicNewsTicker === 'function') renderPublicNewsTicker();
             if (typeof renderPublicHomeHeroTexts === 'function') renderPublicHomeHeroTexts();
-            renderWebPartnersSlider();
-            renderSiteBackground();
-            renderHeader();
-            renderFooter();
-            if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
-            if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
-            if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
+            scheduleIdleWork(() => {
+                renderPublicLeaderboards();
+                renderPublicVirtualLeaderboards();
+                if (typeof renderPublicLeaderboard2026 === 'function') renderPublicLeaderboard2026();
+                populatePublicRaceResultsSelect();
+                renderPublicRaceResults();
+                renderCalendar();
+                if (typeof renderPublicRegistrationView === 'function') renderPublicRegistrationView();
+                if (typeof renderPublicEmtbView === 'function') renderPublicEmtbView();
+                if (typeof renderPublicPartnersView === 'function') renderPublicPartnersView();
+                if (window.auth && window.auth.currentUser) populateAdminSelects();
+            }, 400);
         };
 
         // ============================================================
@@ -12834,6 +13124,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 setFirebaseStatus('Chyba: Firebase není připojena', 'error');
                 return { ok: false, error: new Error('Databáze Firebase není inicializována.') };
             }
+            if (!window.auth || !window.auth.currentUser) {
+                setFirebaseStatus('Zápis zamítnut: vyžadováno přihlášení admina', 'error');
+                return { ok: false, error: new Error('Pro zápis do databáze musíte být přihlášeni jako administrátor.') };
+            }
             const prevMeta = { ...emtbStorageMeta };
             try {
                 setFirebaseStatus('Firebase: Ukládám…', 'pending');
@@ -12857,7 +13151,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     }
                     const out = {};
                     Object.keys(node).forEach(k => {
-                        if (k === '') return; // Firestore rejects empty field names
+                        if (k === '' || k === '__proto__' || k === 'constructor' || k === 'prototype') return; // Block empty & prototype-pollution keys
                         const v = node[k];
                         if (v === undefined) return;
                         if (k === 'routeData' && v && typeof v === 'object' && !Array.isArray(v)) {
@@ -16054,9 +16348,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (fb) fb.textContent = 'Vložen vzorový JSON — upravte pořadí a klikněte na „Spárovat JSON a uložit výsledky etapy“.';
         }
 
-        function downloadVirtualStageXlsxTemplate() {
+        async function downloadVirtualStageXlsxTemplate() {
+            try { await ensureExternalLib('xlsx'); } catch (e) { /* handled below */ }
             if (typeof XLSX === 'undefined') {
-                showModal("Chyba", "Knihovna SheetJS (XLSX) není načtena. Zkontrolujte prosím připojení k internetu.");
+                showModal("Chyba", "Knihovna SheetJS (XLSX) se nepodařila načíst. Zkontrolujte prosím připojení k internetu.");
                 return;
             }
             const rouvyRiders = riders.filter(r => String(r.rouvyId || '').trim());
@@ -16198,11 +16493,16 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             await applyVirtualStageBulkEntries(raceId, list);
         }
 
-        function handleVirtualStageXlsxUpload(event) {
+        async function handleVirtualStageXlsxUpload(event) {
             const file = event && event.target && event.target.files ? event.target.files[0] : null;
             if (!file) return;
+            if (!validateUploadFileSize(file, 20)) {
+                event.target.value = '';
+                return;
+            }
+            try { await ensureExternalLib('xlsx'); } catch (e) { /* handled below */ }
             if (typeof XLSX === 'undefined') {
-                showModal("Chyba", "Knihovna SheetJS (XLSX) není načtena. Zkontrolujte připojení k internetu.");
+                showModal("Chyba", "Knihovna SheetJS (XLSX) se nepodařila načíst. Zkontrolujte připojení k internetu.");
                 event.target.value = '';
                 return;
             }
@@ -17634,9 +17934,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             return parsed;
         }
 
-        function handleRidersXlsxFileSelect(event) {
+        async function handleRidersXlsxFileSelect(event) {
             const file = event && event.target && event.target.files ? event.target.files[0] : null;
             if (!file) return;
+            if (!validateUploadFileSize(file, 20)) {
+                event.target.value = '';
+                return;
+            }
+            try { await ensureExternalLib('xlsx'); } catch (e) { /* handled below */ }
             if (typeof XLSX === 'undefined') {
                 showModal("Chyba knihovny Excel", "Knihovna SheetJS (XLSX) se nepodařila načíst. Zkontrolujte prosím připojení k internetu a obnovte stránku.");
                 event.target.value = '';
@@ -17885,9 +18190,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             }
         }
 
-        function downloadRidersXlsxTemplate() {
+        async function downloadRidersXlsxTemplate() {
+            try { await ensureExternalLib('xlsx'); } catch (e) { /* handled below */ }
             if (typeof XLSX === 'undefined') {
-                showModal("Chyba knihovny Excel", "Knihovna SheetJS (XLSX) není načtena.");
+                showModal("Chyba knihovny Excel", "Knihovna SheetJS (XLSX) se nepodařila načíst.");
                 return;
             }
             const sampleRows = [
@@ -17930,9 +18236,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             XLSX.writeFile(wb, 'sablona_databaze_jezdcu_2027.xlsx');
         }
 
-        function exportRidersDatabaseToXlsx() {
+        async function exportRidersDatabaseToXlsx() {
+            try { await ensureExternalLib('xlsx'); } catch (e) { /* handled below */ }
             if (typeof XLSX === 'undefined') {
-                showModal("Chyba knihovny Excel", "Knihovna SheetJS (XLSX) není načtena.");
+                showModal("Chyba knihovny Excel", "Knihovna SheetJS (XLSX) se nepodařila načíst.");
                 return;
             }
             const statsObj = calculateRiderTotals();
@@ -19937,7 +20244,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 previewEl.innerHTML = `<span class="text-xs ${bgStyle === 'light' ? 'text-slate-500' : 'text-slate-500'} italic">Zde se zobrazí náhled loga</span>`;
                 return;
             }
-            previewEl.innerHTML = `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(nameVal)}" class="w-full h-full object-contain rounded-xl" onerror="this.outerHTML='<span class=&quot;text-xs text-red-400 font-bold&quot;>Obrázek se nepodařilo načíst</span>'">`;
+            previewEl.innerHTML = `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(nameVal)}" class="w-full h-full object-contain rounded-xl" onerror="this.outerHTML='<span class=&quot;text-xs text-red-400 font-bold&quot; loading="lazy" decoding="async">Obrázek se nepodařilo načíst</span>'">`;
         }
 
         async function addOrUpdateWebPartner() {
@@ -20111,7 +20418,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     <div class="space-y-3">
                         <div class="h-24 rounded-xl border ${logoBoxClass} flex items-center justify-center overflow-hidden">
                             ${displayLogo
-                                ? `<img src="${escapeHtml(displayLogo)}" alt="${escapeHtml(p.name)}" class="max-h-14 max-w-full object-contain">`
+                                ? `<img src="${escapeHtml(displayLogo)}" alt="${escapeHtml(p.name)}" class="max-h-14 max-w-full object-contain" loading="lazy" decoding="async">`
                                 : `<span class="text-xs font-black text-amber-400">${escapeHtml(p.name)}</span>`}
                         </div>
                         <div class="space-y-1">
@@ -20190,7 +20497,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 : 'max-h-full max-w-full object-contain select-none';
             const onloadAttr = !isLightCard ? ' onload="applyPartnerLogoUniformSize(this)"' : '';
             const innerHtml = safeLogo
-                ? `<img src="${escapeHtml(effectiveLogo)}" alt="${safeName}" title="${safeName}" loading="lazy"${inkDensityAttr}${uniformStyleAttr}${onloadAttr} class="${imgClasses}">`
+                ? `<img src="${escapeHtml(effectiveLogo)}" alt="${safeName}" title="${safeName}" loading="lazy"${inkDensityAttr}${uniformStyleAttr}${onloadAttr} class="${imgClasses}" decoding="async">`
                 : `<span class="font-racing text-lg sm:text-2xl font-extrabold uppercase tracking-[0.2em] text-white whitespace-nowrap select-none">${safeName}</span>`;
 
             if (safeWeb) {
@@ -20705,7 +21012,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 previewEl.innerHTML = `<span class="text-xs text-slate-500 italic">Zde se zobrazí náhled loga</span>`;
                 return;
             }
-            previewEl.innerHTML = `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(nameVal)}" class="w-full h-full object-contain rounded-xl" onerror="this.outerHTML='<span class=&quot;text-xs text-red-400 font-bold&quot;>Obrázek se nepodařilo načíst</span>'">`;
+            previewEl.innerHTML = `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(nameVal)}" class="w-full h-full object-contain rounded-xl" onerror="this.outerHTML='<span class=&quot;text-xs text-red-400 font-bold&quot; loading="lazy" decoding="async">Obrázek se nepodařilo načíst</span>'">`;
         }
 
         function updatePartnersSectionToggleUI() {
@@ -20968,8 +21275,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         <div class="border ${cardBorder} rounded-2xl p-4 shadow-xl space-y-3 flex flex-col justify-between">
                             <div class="space-y-3">
                                 <div class="h-24 rounded-xl border ${logoBoxClass} flex items-center justify-center p-2 overflow-hidden">
-                                    ${p.logoUrl
-                                        ? `<img src="${escapeHtml(p.logoUrl)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain rounded-lg">`
+                                    ${sanitizeSafeUrl(p.logoUrl, { allowDataImage: true })
+                                        ? `<img src="${escapeHtml(sanitizeSafeUrl(p.logoUrl, { allowDataImage: true }))}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" class="w-full h-full object-contain rounded-lg">`
                                         : `<span class="text-xs font-black text-amber-400">${escapeHtml(p.name)}</span>`}
                                 </div>
                                 <div class="space-y-1">
@@ -20980,8 +21287,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                         </span>
                                     </div>
                                     ${p.description ? `<p class="text-[11px] text-slate-400 line-clamp-2">${escapeHtml(p.description)}</p>` : ''}
-                                    ${p.website
-                                        ? `<a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1 truncate"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ${escapeHtml(p.website)}</a>`
+                                    ${sanitizeSafeUrl(p.website, { autoHttps: true })
+                                        ? `<a href="${escapeHtml(sanitizeSafeUrl(p.website, { autoHttps: true }))}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1 truncate"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ${escapeHtml(p.website)}</a>`
                                         : `<span class="text-[11px] text-slate-500 italic block">Bez odkazu na web</span>`}
                                 </div>
                             </div>
@@ -21052,14 +21359,16 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     ? 'grid-cols-1 max-w-3xl mx-auto'
                     : 'grid-cols-1 lg:grid-cols-2';
                 const generalCardsHtml = general.map(p => {
+                    const safeWebsite = sanitizeSafeUrl(p.website, { autoHttps: true });
+                    const safeLogo = sanitizeSafeUrl(p.logoUrl, { allowDataImage: true });
                     const logoBoxClass = p.bgStyle === 'light'
                         ? 'bg-white border-amber-300/60'
                         : 'bg-[#090f1c] border-slate-700/80';
-                    const logoContent = p.logoUrl
-                        ? `<img src="${escapeHtml(p.logoUrl)}" alt="${escapeHtml(p.name)}" loading="lazy" class="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-[1.03]">`
+                    const logoContent = safeLogo
+                        ? `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-[1.03]">`
                         : `<span class="text-xl sm:text-2xl font-black text-amber-300">${escapeHtml(p.name)}</span>`;
-                    const logoWrap = p.website
-                        ? `<a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer" class="group h-44 sm:h-52 w-full rounded-2xl border ${logoBoxClass} flex items-center justify-center p-5 sm:p-7 overflow-hidden shadow-inner hover:border-amber-400 transition">${logoContent}</a>`
+                    const logoWrap = safeWebsite
+                        ? `<a href="${escapeHtml(safeWebsite)}" target="_blank" rel="noopener noreferrer" class="group h-44 sm:h-52 w-full rounded-2xl border ${logoBoxClass} flex items-center justify-center p-5 sm:p-7 overflow-hidden shadow-inner hover:border-amber-400 transition">${logoContent}</a>`
                         : `<div class="group h-44 sm:h-52 w-full rounded-2xl border ${logoBoxClass} flex items-center justify-center p-5 sm:p-7 overflow-hidden shadow-inner">${logoContent}</div>`;
                     return `
                         <article class="bg-gradient-to-br from-amber-950/30 via-[#111827] to-[#0b1120] border-2 border-amber-400/50 hover:border-amber-300 rounded-3xl p-5 sm:p-7 shadow-2xl shadow-amber-500/10 flex flex-col justify-between gap-5 transition">
@@ -21075,9 +21384,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                     ${p.description ? `<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(p.description)}</p>` : ''}
                                 </div>
                             </div>
-                            ${p.website ? `
+                            ${safeWebsite ? `
                                 <div class="pt-2 border-t border-amber-400/20 flex justify-center sm:justify-end">
-                                    <a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg shadow-amber-400/20 transition">
+                                    <a href="${escapeHtml(safeWebsite)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg shadow-amber-400/20 transition">
                                         <span>${escapeHtml(t('partners_visit_website'))}</span>
                                         <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                                     </a>
@@ -21105,14 +21414,16 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             // 2. Classic Partners & Project Supporters ORDERED BELOW
             if (supporters.length > 0) {
                 const supporterCardsHtml = supporters.map(p => {
+                    const safeWebsite = sanitizeSafeUrl(p.website, { autoHttps: true });
+                    const safeLogo = sanitizeSafeUrl(p.logoUrl, { allowDataImage: true });
                     const logoBoxClass = p.bgStyle === 'light'
                         ? 'bg-white border-slate-200'
                         : 'bg-[#090f1c] border-slate-800';
-                    const logoContent = p.logoUrl
-                        ? `<img src="${escapeHtml(p.logoUrl)}" alt="${escapeHtml(p.name)}" loading="lazy" class="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-[1.04]">`
+                    const logoContent = safeLogo
+                        ? `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-[1.04]">`
                         : `<span class="text-base font-black text-amber-300">${escapeHtml(p.name)}</span>`;
-                    const logoWrap = p.website
-                        ? `<a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer" class="group h-32 w-full rounded-2xl border ${logoBoxClass} flex items-center justify-center p-4 overflow-hidden shadow-inner hover:border-amber-400/70 transition">${logoContent}</a>`
+                    const logoWrap = safeWebsite
+                        ? `<a href="${escapeHtml(safeWebsite)}" target="_blank" rel="noopener noreferrer" class="group h-32 w-full rounded-2xl border ${logoBoxClass} flex items-center justify-center p-4 overflow-hidden shadow-inner hover:border-amber-400/70 transition">${logoContent}</a>`
                         : `<div class="group h-32 w-full rounded-2xl border ${logoBoxClass} flex items-center justify-center p-4 overflow-hidden shadow-inner">${logoContent}</div>`;
                     return `
                         <article class="bg-gradient-to-br from-[#131c31] via-[#111827] to-[#0b1120] border border-slate-800 hover:border-slate-600 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-xl flex flex-col justify-between gap-4 transition hover:-translate-y-0.5">
@@ -21128,9 +21439,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                     ${p.description ? `<p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(p.description)}</p>` : ''}
                                 </div>
                             </div>
-                            ${p.website ? `
+                            ${safeWebsite ? `
                                 <div class="pt-3 border-t border-slate-800/90">
-                                    <a href="${escapeHtml(p.website)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-amber-400 text-slate-200 hover:text-slate-950 border border-slate-700 hover:border-amber-300 font-black text-xs transition">
+                                    <a href="${escapeHtml(safeWebsite)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-amber-400 text-slate-200 hover:text-slate-950 border border-slate-700 hover:border-amber-300 font-black text-xs transition">
                                         <span>${escapeHtml(t('partners_visit_website'))}</span>
                                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                     </a>
@@ -21524,7 +21835,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const fallbackHtml = previewMode
                     ? '<span class=&quot;text-xs text-red-400 font-bold&quot;>Obrázek loga se nepodařilo načíst</span>'
                     : '<div class=&quot;w-9 h-9 rounded-lg bg-[#FACC15] text-[#090C10] flex items-center justify-center font-black text-lg shadow-sm&quot;><i class=&quot;fa-solid fa-bolt&quot;></i></div>';
-                return `<div class="${wrapperClass}"><img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(altText)}" style="height: ${logoHeight}px; max-width: ${maxW};" class="w-auto object-contain rounded" onerror="this.outerHTML='${fallbackHtml}'"></div>`;
+                return `<div class="${wrapperClass}"><img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(altText)}" style="height: ${logoHeight}px; max-width: ${maxW};" class="w-auto object-contain rounded" onerror="this.outerHTML='${fallbackHtml}'" loading="lazy" decoding="async"></div>`;
             }
 
             if (cfg.logoType === 'image' && previewMode) {
@@ -23424,7 +23735,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     mediaEl.innerHTML = `<div class="aspect-video w-full"><iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1" title="${escapeHtml(item.title || 'YouTube video')}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
                 } else if (safeImg) {
                     mediaEl.classList.remove('hidden');
-                    mediaEl.innerHTML = `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title || 'Obrázek')}" class="w-full max-h-[420px] object-cover">`;
+                    mediaEl.innerHTML = `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title || 'Obrázek')}" class="w-full max-h-[420px] object-cover" loading="lazy" decoding="async">`;
                 } else {
                     mediaEl.classList.add('hidden');
                     mediaEl.innerHTML = '';
@@ -23967,7 +24278,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     : 'relative aspect-video w-full bg-[#090C10] overflow-hidden';
                 mediaBlock = `
                     <div id="news-yt-slot-${escapeHtml(item.id)}" class="${mediaWrapClass}">
-                        <img src="${escapeHtml(thumbUrl)}"${ytFallbackAttrs} alt="${escapeHtml(item.title || 'Video')}" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition duration-300">
+                        <img src="${escapeHtml(thumbUrl)}"${ytFallbackAttrs} alt="${escapeHtml(item.title || 'Video')}" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition duration-300" decoding="async">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#090C10]/75 via-transparent to-transparent pointer-events-none"></div>
                         <button type="button" onclick="event.stopPropagation(); playNewsYoutubeInline('${escapeHtml(item.id)}')" aria-label="Přehrát video" title="Přehrát video" class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-[#090C10]/75 hover:bg-[#FACC15] text-white hover:text-[#090C10] border border-white/25 hover:border-[#FACC15] backdrop-blur-md flex items-center justify-center transition shadow-lg">
                             <i class="fa-solid fa-play text-xs ml-0.5"></i>
@@ -23983,7 +24294,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     : 'relative aspect-video w-full bg-[#090C10] overflow-hidden';
                 mediaBlock = `
                     <div class="${mediaWrapClass}">
-                        <img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title || 'News')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <img src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.title || 'News')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" decoding="async">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#090C10]/60 via-transparent to-transparent pointer-events-none"></div>
                     </div>
                 `;
@@ -24150,7 +24461,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const thumb = safeImg || `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg`;
                 box.innerHTML = `
                     <div class="relative w-full h-full">
-                        <img src="${escapeHtml(thumb)}" alt="Náhled YouTube videa" class="w-full h-full object-cover">
+                        <img src="${escapeHtml(thumb)}" alt="Náhled YouTube videa" class="w-full h-full object-cover" loading="lazy" decoding="async">
                         <div class="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
                             <span class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-lg"><i class="fa-solid fa-play ml-0.5"></i></span>
                         </div>
@@ -24158,7 +24469,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     </div>
                 `;
             } else if (safeImg) {
-                box.innerHTML = `<img src="${escapeHtml(safeImg)}" alt="Náhled obrázku" class="w-full h-full object-cover">`;
+                box.innerHTML = `<img src="${escapeHtml(safeImg)}" alt="Náhled obrázku" class="w-full h-full object-cover" loading="lazy" decoding="async">`;
             } else {
                 box.innerHTML = `<span class="text-xs text-slate-500 italic">Vložte YouTube URL nebo obrázek pro živý náhled</span>`;
             }
@@ -26708,7 +27019,7 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                     <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
                         ${ytId ? `
                         <a href="${escapeHtml(safeYtWatch)}" target="_blank" rel="noopener noreferrer" class="relative w-full lg:w-44 aspect-video rounded-xl overflow-hidden border border-red-500/40 bg-black shrink-0 group block" title="Přehrát video na YouTube">
-                            <img src="https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="${escapeHtml(draft.title || 'YouTube video')}" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition duration-300">
+                            <img src="https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg" alt="${escapeHtml(draft.title || 'YouTube video')}" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:scale-105 group-hover:opacity-100 transition duration-300" decoding="async">
                             <div class="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
                                 <span class="w-10 h-10 rounded-xl bg-red-600/95 text-white flex items-center justify-center shadow-lg">
                                     <i class="fa-solid fa-play text-sm ml-0.5"></i>
@@ -28891,6 +29202,10 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
             const cfg = getNormalizedPdfRegistrationConfig(cfgInput);
             const d = prefillData || {};
 
+            try {
+                await Promise.all([ensureExternalLib('pdflib'), ensureExternalLib('fontkit').catch(() => false)]);
+            } catch (e) { /* fallback handled below */ }
+
             if (typeof window === 'undefined' || !window.PDFLib || !window.PDFLib.PDFDocument) {
                 return buildFallbackInteractivePdfBytes(d, cfg);
             }
@@ -30165,7 +30480,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                         <div>
                             <!-- Clean Dark Showcase Stage with Radial Spotlight -->
                             <div onclick="navigateToEmtbDetail('${escapeHtml(bike.slug)}')" class="bike-showcase-stage relative aspect-[16/10] w-full overflow-hidden cursor-pointer border-b border-white/[0.06]">
-                                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" loading="lazy" class="w-full h-full object-cover ${shouldFlipCard ? '-scale-x-100' : 'group-hover:scale-[1.03]'} transition duration-300">
+                                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" loading="lazy" class="w-full h-full object-cover ${shouldFlipCard ? '-scale-x-100' : 'group-hover:scale-[1.03]'} transition duration-300" decoding="async">
                                 <div class="absolute inset-0 bg-gradient-to-t from-[#12161F]/80 via-transparent to-transparent pointer-events-none"></div>
                                 <div class="absolute top-3 left-3 flex flex-wrap items-center gap-1 max-w-[70%]">
                                     ${catBadge}
@@ -30781,7 +31096,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 const shouldFlipMain = !!(bike.mainImageFlipX && bike.mainImageSource !== 'studio' && normalizeLogoUrl(bike.mainImageUrl));
                 thumbsWrap.innerHTML = gallery.map((g, idx) => `
                     <button type="button" onclick="selectEmtbDetailGalleryPhoto('${escapeHtml(g.url)}', '${escapeHtml(g.caption).replace(/'/g, '&#39;')}', ${idx})" class="emtb-gallery-thumb aspect-[16/10] rounded-xl overflow-hidden bg-slate-950 border-2 ${idx === 0 ? 'border-amber-400' : 'border-slate-700'} hover:border-amber-300 transition">
-                        <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-cover ${idx === 0 && shouldFlipMain ? '-scale-x-100' : ''}">
+                        <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-cover ${idx === 0 && shouldFlipMain ? '-scale-x-100' : ''}" loading="lazy" decoding="async">
                     </button>
                 `).join('');
             }
@@ -30917,7 +31232,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 <div class="pro-panel ${isTunedView ? 'border-t-2 border-t-[#22C55E]' : 'border-t-2 border-t-[#FACC15]'} p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-7 space-y-3">
                         <div class="bike-showcase-stage relative aspect-[16/10] rounded-xl overflow-hidden border border-white/[0.08] group cursor-zoom-in" onclick="openEmtbLightbox(document.getElementById('emtb-detail-main-img').src, document.getElementById('emtb-detail-main-img').getAttribute('data-caption'))">
-                            <img id="emtb-detail-main-img" src="${escapeHtml(mainItem.url)}" data-caption="${escapeHtml(mainItem.caption)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" class="w-full h-full object-cover ${shouldFlipMain ? '-scale-x-100' : ''}">
+                            <img id="emtb-detail-main-img" src="${escapeHtml(mainItem.url)}" data-caption="${escapeHtml(mainItem.caption)}" alt="${escapeHtml(`${bike.brand} ${bike.model}`)}" onerror="this.onerror=null;this.src='${escapeHtml(fallbackImg)}'" class="w-full h-full object-cover ${shouldFlipMain ? '-scale-x-100' : ''}" loading="lazy" decoding="async">
                             ${hasSale ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-[#EF4444] text-white text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5"><i class="fa-solid fa-fire"></i> ${escapeHtml(t('emtb_sale_badge'))} -${bike.discountPercent}%</span>` : ''}
                             <span class="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-lg bg-[#090C10]/85 text-slate-200 border border-white/15 text-[11px] font-bold backdrop-blur-sm inline-flex items-center gap-1.5">
                                 <i class="fa-solid fa-magnifying-glass-plus text-[#FACC15]"></i> ${escapeHtml(t('emtb_zoom_photo'))}
@@ -30927,7 +31242,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                         <div id="emtb-detail-gallery-thumbs" class="grid grid-cols-4 sm:grid-cols-5 gap-2">
                             ${gallery.map((g, idx) => `
                                 <button type="button" onclick="selectEmtbDetailGalleryPhoto('${escapeHtml(g.url)}', '${escapeHtml(g.caption).replace(/'/g, '&#39;')}', ${idx})" class="emtb-gallery-thumb aspect-[16/10] rounded-lg overflow-hidden bg-[#090C10] border-2 ${idx === 0 ? 'border-[#FACC15]' : 'border-white/10'} hover:border-[#FACC15]/70 transition">
-                                    <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-cover ${idx === 0 && shouldFlipMain ? '-scale-x-100' : ''}">
+                                    <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-cover ${idx === 0 && shouldFlipMain ? '-scale-x-100' : ''}" loading="lazy" decoding="async">
                                 </button>
                             `).join('')}
                         </div>
@@ -31456,8 +31771,8 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 }
             }
 
-            // 3. Large product <img> tags (src / data-src / srcset)
-            const imgRe = /<img\s+[^>]*>/gi;
+            // 3. Large product <img loading="lazy" decoding="async"> tags (src / data-src / srcset)
+            const imgRe = /<img\s+[^ loading="lazy" decoding="async">]*>/gi;
             let imgCount = 0;
             while ((m = imgRe.exec(text)) !== null && imgCount < 80) {
                 imgCount++;
@@ -31516,7 +31831,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                         return `
                             <div class="rounded-xl overflow-hidden border ${isSelected ? 'border-amber-400 ring-1 ring-amber-400/50' : 'border-slate-700'} bg-slate-900 flex flex-col justify-between">
                                 <div class="aspect-[16/10] bg-slate-950 overflow-hidden cursor-pointer" onclick="selectAdminEmtbCandidateAsMain(${idx})">
-                                    <img src="${escapeHtml(c.url)}" alt="${escapeHtml(c.caption || '')}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition">
+                                    <img src="${escapeHtml(c.url)}" alt="${escapeHtml(c.caption || '')}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition" decoding="async">
                                 </div>
                                 <div class="p-1.5 flex items-center justify-between gap-1 bg-slate-950/90">
                                     <button type="button" onclick="selectAdminEmtbCandidateAsMain(${idx})" class="flex-1 px-1.5 py-1 rounded-lg text-[10px] font-black transition ${isSelected ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 hover:bg-amber-400 hover:text-slate-950 text-amber-300'}">
@@ -31605,7 +31920,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 }
             } catch (e) { /* continue to HTML extractor */ }
 
-            // Source 2: AllOrigins read-only HTML parser (extracts JSON-LD Product.image[], og:image, high-res <img>)
+            // Source 2: AllOrigins read-only HTML parser (extracts JSON-LD Product.image[], og:image, high-res <img loading="lazy" decoding="async">)
             try {
                 const r2 = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(rawUrl)}`);
                 if (r2.ok) {
@@ -31680,7 +31995,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     weightKg: document.getElementById('admin-emtb-weight-kg')?.value || 18.5
                 });
                 const fbSvg = buildEmtbStudioFallbackImage(fallbackBike);
-                box.innerHTML = `<img src="${escapeHtml(safe)}" alt="Preview" onerror="this.onerror=null;this.src='${escapeHtml(fbSvg)}'" class="w-full h-full object-cover ${flipX ? '-scale-x-100' : ''}">`;
+                box.innerHTML = `<img src="${escapeHtml(safe)}" alt="Preview" onerror="this.onerror=null;this.src='${escapeHtml(fbSvg)}'" class="w-full h-full object-cover ${flipX ? '-scale-x-100' : ''}" loading="lazy" decoding="async">`;
             } else {
                 const previewBike = normalizeEmtbModel({
                     brand: document.getElementById('admin-emtb-brand')?.value || 'e-MTB',
@@ -31690,7 +32005,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                     batteryWh: document.getElementById('admin-emtb-battery-wh')?.value || 600,
                     weightKg: document.getElementById('admin-emtb-weight-kg')?.value || 18.5
                 });
-                box.innerHTML = `<img src="${escapeHtml(buildEmtbStudioFallbackImage(previewBike))}" alt="Studio preview" class="w-full h-full object-cover">`;
+                box.innerHTML = `<img src="${escapeHtml(buildEmtbStudioFallbackImage(previewBike))}" alt="Studio preview" class="w-full h-full object-cover" loading="lazy" decoding="async">`;
             }
         }
 
@@ -31703,7 +32018,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
             }
             listEl.innerHTML = adminEmtbGalleryDraft.map((g, idx) => `
                 <div class="relative rounded-xl overflow-hidden border border-slate-700 bg-slate-900 group">
-                    <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption || '')}" class="w-full h-20 object-cover">
+                    <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption || '')}" class="w-full h-20 object-cover" loading="lazy" decoding="async">
                     <div class="px-1.5 py-1 text-[10px] text-slate-300 truncate bg-slate-950/90">${escapeHtml(g.caption || `Detail #${idx + 1}`)}</div>
                     <button type="button" onclick="removeAdminEmtbGalleryItem(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-md bg-rose-600/90 hover:bg-rose-500 text-white text-[10px] flex items-center justify-center shadow" title="Smazat fotku">
                         <i class="fa-solid fa-xmark"></i>
@@ -32074,7 +32389,7 @@ Pohon Bosch Performance Line SX má specifický závodní charakter – pokud je
                 return `
                     <div class="bg-slate-900/80 border ${m.published ? 'border-slate-800' : 'border-slate-800/60 opacity-70'} rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div class="flex items-center gap-3.5 min-w-0">
-                            <img src="${escapeHtml(thumb)}" alt="${escapeHtml(m.model)}" class="w-24 h-16 rounded-xl object-cover bg-slate-950 border border-slate-700 shrink-0">
+                            <img src="${escapeHtml(thumb)}" alt="${escapeHtml(m.model)}" class="w-24 h-16 rounded-xl object-cover bg-slate-950 border border-slate-700 shrink-0" loading="lazy" decoding="async">
                             <div class="min-w-0 space-y-1">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     ${getFlagIcon(m.country)}
@@ -32932,7 +33247,7 @@ Pravidla:
             previewEl.classList.remove('hidden');
             previewEl.innerHTML = `
                 <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-900 border border-red-500/35">
-                    <img src="https://img.youtube.com/vi/${encodeURIComponent(ytId)}/mqdefault.jpg" alt="YouTube preview" class="w-24 h-14 rounded-lg object-cover shrink-0 bg-black">
+                    <img src="https://img.youtube.com/vi/${encodeURIComponent(ytId)}/mqdefault.jpg" alt="YouTube preview" class="w-24 h-14 rounded-lg object-cover shrink-0 bg-black" loading="lazy" decoding="async">
                     <div class="min-w-0 text-xs">
                         <div class="font-black text-red-300 flex items-center gap-1.5"><i class="fa-brands fa-youtube text-red-500"></i> YouTube video rozpoznáno (ID: ${escapeHtml(ytId)})</div>
                         <div class="text-[11px] text-slate-400 mt-0.5">Diváci si video recenzi přehrají přímo v detailu tohoto e-biku.</div>
@@ -35175,7 +35490,18 @@ Pravidla:
                 return;
             }
 
-            // Offline / CDN-blocked fallback: Crisp Interactive Topographic SVG Route Map
+            // Lazy-load Leaflet on demand and upgrade smoothly once ready (keeps initial page load ~150 KB lighter)
+            if (typeof ensureExternalLib === 'function' && !container.dataset.leafletLoading) {
+                container.dataset.leafletLoading = '1';
+                ensureExternalLib('leaflet').then(() => {
+                    const liveContainer = document.getElementById('route-gpx-map-canvas');
+                    if (liveContainer && activeRouteModalRaceId === (race && race.id) && activeRouteModalTab === 'gpx') {
+                        renderRaceGpxLeafletOrSvgMap(race, rd);
+                    }
+                }).catch(() => { /* stay on crisp SVG topo fallback */ });
+            }
+
+            // Instant / Offline fallback: Crisp Interactive Topographic SVG Route Map
             let minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
             pts.forEach(p => {
                 if (p[0] < minLat) minLat = p[0];
@@ -35254,10 +35580,16 @@ Pravidla:
                 return `<button type="button" onclick="switchRaceRouteModalTab('${tb.key}')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 ${isActive ? 'bg-[#FACC15] text-[#090C10] shadow-md' : 'bg-[#090C10] text-slate-300 border border-white/10 hover:border-white/25 hover:text-white'}"><i class="fa-solid ${tb.icon}"></i> ${escapeHtml(tb.label)}</button>`;
             }).join('');
 
+            const safeKomootUrl = sanitizeSafeUrl(komootRaw);
+            const safeStravaUrl = sanitizeSafeUrl(stravaRaw);
+            const safeMapyUrl = sanitizeSafeUrl(mapyRaw);
+            const safeKomootEmbed = sanitizeEmbedUrl(komootEmbed);
+            const safeMapyEmbed = sanitizeEmbedUrl(mapyEmbed);
+
             const externalLinksHtml = [
-                komootRaw ? `<a href="${escapeHtml(komootRaw)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-lime-500/15 hover:bg-lime-500/25 text-lime-300 border border-lime-500/35 text-xs font-extrabold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-compass"></i> ${escapeHtml(getRouteUiText('open_komoot'))}</a>` : '',
-                stravaRaw ? `<a href="${escapeHtml(stravaRaw)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/35 text-xs font-extrabold transition inline-flex items-center gap-1.5"><i class="fa-brands fa-strava"></i> ${escapeHtml(getRouteUiText('open_strava'))}</a>` : '',
-                mapyRaw ? `<a href="${escapeHtml(mapyRaw)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-extrabold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-map"></i> ${escapeHtml(getRouteUiText('open_mapy'))}</a>` : ''
+                safeKomootUrl ? `<a href="${escapeHtml(safeKomootUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-lime-500/15 hover:bg-lime-500/25 text-lime-300 border border-lime-500/35 text-xs font-extrabold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-compass"></i> ${escapeHtml(getRouteUiText('open_komoot'))}</a>` : '',
+                safeStravaUrl ? `<a href="${escapeHtml(safeStravaUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 border border-orange-500/35 text-xs font-extrabold transition inline-flex items-center gap-1.5"><i class="fa-brands fa-strava"></i> ${escapeHtml(getRouteUiText('open_strava'))}</a>` : '',
+                safeMapyUrl ? `<a href="${escapeHtml(safeMapyUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-extrabold transition inline-flex items-center gap-1.5"><i class="fa-solid fa-map"></i> ${escapeHtml(getRouteUiText('open_mapy'))}</a>` : ''
             ].filter(Boolean).join('');
 
             tabsBar.innerHTML = `
@@ -35282,20 +35614,20 @@ Pravidla:
                 return;
             }
 
-            if (activeRouteModalTab === 'komoot' && komootEmbed) {
+            if (activeRouteModalTab === 'komoot' && safeKomootEmbed) {
                 stageEl.innerHTML = `
                     <div class="rounded-xl overflow-hidden border border-lime-500/30 bg-[#090C10]">
-                        <iframe src="${escapeHtml(komootEmbed)}" class="w-full h-[460px] sm:h-[540px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Komoot Route Embed"></iframe>
+                        <iframe src="${escapeHtml(safeKomootEmbed)}" class="w-full h-[460px] sm:h-[540px] border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Komoot Route Embed"></iframe>
                     </div>
                 `;
                 return;
             }
 
-            if (activeRouteModalTab === 'mapy' && mapyRaw) {
-                if (mapyEmbed) {
+            if (activeRouteModalTab === 'mapy' && safeMapyUrl) {
+                if (safeMapyEmbed) {
                     stageEl.innerHTML = `
                         <div class="rounded-xl overflow-hidden border border-emerald-500/30 bg-[#090C10]">
-                            <iframe src="${escapeHtml(mapyEmbed)}" class="w-full h-[440px] sm:h-[520px] border-0" loading="lazy" title="Mapy.cz Route Embed"></iframe>
+                            <iframe src="${escapeHtml(safeMapyEmbed)}" class="w-full h-[440px] sm:h-[520px] border-0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Mapy.cz Route Embed"></iframe>
                         </div>
                     `;
                 } else {
@@ -35308,7 +35640,7 @@ Pravidla:
                                 <h4 class="font-racing text-2xl font-black text-white uppercase">${escapeHtml(race.name)}</h4>
                                 <p class="text-xs text-[#94A3B8] max-w-xl">${escapeHtml(getRouteUiText('mapy_card_desc'))}</p>
                             </div>
-                            <a href="${escapeHtml(mapyRaw)}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shrink-0">
+                            <a href="${escapeHtml(safeMapyUrl)}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shrink-0">
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i> ${escapeHtml(getRouteUiText('open_mapy'))}
                             </a>
                         </div>
@@ -36823,7 +37155,7 @@ Pravidla:
                     <div class="rounded-xl bg-[#090C10] border ${idx === 0 ? 'border-[#FACC15]/45' : 'border-white/[0.08]'} p-3 flex flex-col justify-between gap-2.5 hover:border-white/25 transition">
                         <div class="flex items-start gap-2.5">
                             <div class="relative w-20 h-14 rounded-lg overflow-hidden bg-[#12161F] border border-white/10 shrink-0">
-                                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(b.brand + ' ' + b.model)}" class="w-full h-full object-cover" loading="lazy">
+                                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(b.brand + ' ' + b.model)}" class="w-full h-full object-cover" loading="lazy" decoding="async">
                                 <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-black ${rankBadgeCls}">#${idx + 1}</span>
                             </div>
                             <div class="min-w-0 flex-1 space-y-0.5">
@@ -37084,28 +37416,28 @@ Pravidla:
 
             cardEl.innerHTML = `
                 <div class="pro-panel p-4 sm:p-6 border-l-4 border-l-emerald-400 space-y-4">
-                    <!-- Calculator Header + Ride Mode Switch -->
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-                        <div class="space-y-1 max-w-2xl">
-                            <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">
-                                <i class="fa-solid fa-battery-three-quarters"></i> ${escapeHtml(getRangeCalcText('badge'))}
-                            </span>
-                            <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(getRangeCalcText('title'))}</h3>
-                            <p class="text-xs text-[#94A3B8] leading-relaxed">${escapeHtml(getRangeCalcText('subtitle'))}</p>
+                    <!-- Calculator Header + Ride Mode Switch (Clean 2-row responsive layout) -->
+                    <div class="space-y-3 border-b border-white/[0.08] pb-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="space-y-1 min-w-0 flex-1 max-w-4xl">
+                                <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">
+                                    <i class="fa-solid fa-battery-three-quarters"></i> ${escapeHtml(getRangeCalcText('badge'))}
+                                </span>
+                                <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(getRangeCalcText('title'))}</h3>
+                                <p class="text-xs text-[#94A3B8] leading-relaxed">${escapeHtml(getRangeCalcText('subtitle'))}</p>
+                            </div>
+                            <button type="button" onclick="toggleEmtbRangeCalculatorCollapsed()" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-[#94A3B8] hover:text-white border border-white/10 text-xs font-bold transition shrink-0 self-start" title="${escapeHtml(getRangeCalcText('btn_collapse'))}" aria-label="${escapeHtml(getRangeCalcText('btn_collapse'))}">
+                                <i class="fa-solid fa-chevron-up"></i>
+                            </button>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <!-- Race vs Touring Segmented Switch -->
-                            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#090C10] border border-white/10">
-                                <button type="button" id="rcalc-mode-race" onclick="setEmtbRangeCalcMode('race')" class="px-3 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 ${isRace ? 'bg-[#FACC15] text-[#090C10] shadow' : 'text-[#94A3B8] hover:text-white'}">
-                                    <i class="fa-solid fa-flag-checkered"></i> <span>${escapeHtml(getRangeCalcText('mode_race'))}</span>
-                                </button>
-                                <button type="button" id="rcalc-mode-touring" onclick="setEmtbRangeCalcMode('touring')" class="px-3 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 ${!isRace ? 'bg-emerald-400 text-[#090C10] shadow' : 'text-[#94A3B8] hover:text-white'}">
-                                    <i class="fa-solid fa-tree"></i> <span>${escapeHtml(getRangeCalcText('mode_touring'))}</span>
-                                </button>
-                            </div>
-                            <button type="button" onclick="toggleEmtbRangeCalculatorCollapsed()" class="px-3 py-2 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-[#94A3B8] hover:text-white border border-white/10 text-xs font-bold transition" title="${escapeHtml(getRangeCalcText('btn_collapse'))}">
-                                <i class="fa-solid fa-chevron-up"></i>
+                        <!-- Race vs Touring Segmented Switch -->
+                        <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#090C10] border border-white/10">
+                            <button type="button" id="rcalc-mode-race" onclick="setEmtbRangeCalcMode('race')" class="px-3 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap ${isRace ? 'bg-[#FACC15] text-[#090C10] shadow' : 'text-[#94A3B8] hover:text-white'}">
+                                <i class="fa-solid fa-flag-checkered"></i> <span>${escapeHtml(getRangeCalcText('mode_race'))}</span>
+                            </button>
+                            <button type="button" id="rcalc-mode-touring" onclick="setEmtbRangeCalcMode('touring')" class="px-3 py-2 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap ${!isRace ? 'bg-emerald-400 text-[#090C10] shadow' : 'text-[#94A3B8] hover:text-white'}">
+                                <i class="fa-solid fa-tree"></i> <span>${escapeHtml(getRangeCalcText('mode_touring'))}</span>
                             </button>
                         </div>
                     </div>
@@ -38191,7 +38523,7 @@ Pravidla:
                             <div class="rounded-2xl bg-[#090C10] border ${sWin ? 'border-[#FACC15]/55' : 'border-white/10'} overflow-hidden flex flex-col justify-between">
                                 <div class="p-4 space-y-3.5">
                                     <div class="relative aspect-[16/10] rounded-xl bg-[#12161F] border border-white/[0.07] overflow-hidden flex items-center justify-center p-2">
-                                        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(bike.brand)} ${escapeHtml(bike.model)}" class="max-h-full max-w-full object-contain">
+                                        <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(bike.brand)} ${escapeHtml(bike.model)}" class="max-h-full max-w-full object-contain" loading="lazy" decoding="async">
                                         <span class="absolute top-2 right-2 px-2.5 py-1 rounded-lg font-racing text-lg font-black ${sWin ? 'bg-[#FACC15] text-[#090C10]' : 'bg-[#090C10]/90 text-[#FACC15] border border-[#FACC15]/40'} tabular-nums">
                                             ${dm.scoreOverall.toFixed(1)}
                                         </span>
@@ -38762,7 +39094,7 @@ Pravidla:
                                 <div class="rounded-2xl bg-[#090C10] border ${idx === 0 ? 'border-[#FACC15]/55 shadow-lg' : 'border-white/10'} overflow-hidden flex flex-col justify-between">
                                     <div class="p-3.5 space-y-3">
                                         <div class="relative aspect-[16/10] rounded-xl bg-[#12161F] border border-white/[0.07] overflow-hidden flex items-center justify-center p-2">
-                                            <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(b.brand)} ${escapeHtml(b.model)}" class="max-h-full max-w-full object-contain">
+                                            <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(b.brand)} ${escapeHtml(b.model)}" class="max-h-full max-w-full object-contain" loading="lazy" decoding="async">
                                             <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-black ${rankCls}">#${idx + 1}</span>
                                             <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-emerald-500 text-[#090C10] text-[10px] font-black tabular-nums">${item.matchPct} % ${escapeHtml(getEmtbAdvisorText('quiz_match'))}</span>
                                         </div>
@@ -39346,7 +39678,7 @@ Pravidla:
                             ${subTxt ? `<p class="text-[11px] text-[#94A3B8] leading-snug">${escapeHtml(subTxt)}</p>` : ''}
                         </div>
                         <div class="relative w-full aspect-video rounded-lg overflow-hidden bg-black border border-white/10 shadow-xl">
-                            <iframe src="${escapeHtml(info.embedUrl)}" title="${escapeHtml(titleTxt)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            <iframe src="${escapeHtml(sanitizeEmbedUrl(info.embedUrl))}" title="${escapeHtml(titleTxt)}" class="w-full h-full border-0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         </div>
                         <div class="flex items-center justify-between gap-2 pt-0.5">
                             <button type="button" onclick="navigateProSection('registration')" class="flex-1 py-2 px-3 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5">
@@ -39370,7 +39702,10 @@ Pravidla:
             if (lastRenderedHeroLiveKey === renderKey && fullWrap.querySelector('iframe')) return;
             lastRenderedHeroLiveKey = renderKey;
 
-            const showChatPanel = !!(cfg.showChat && info.mode === 'direct' && info.chatUrl);
+            const safeLiveEmbedUrl = sanitizeEmbedUrl(info.embedUrl);
+            const safeLiveChatUrl = sanitizeEmbedUrl(info.chatUrl);
+            const safeLiveWatchUrl = sanitizeSafeUrl(info.watchUrl);
+            const showChatPanel = !!(cfg.showChat && info.mode === 'direct' && safeLiveChatUrl);
             const allSorted = (typeof getSortedCalendarForPublic === 'function') ? getSortedCalendarForPublic(calendar) : [];
             const nextRace = (allSorted.find(x => !x.isPast) || allSorted[0] || {}).race || null;
 
@@ -39389,9 +39724,9 @@ Pravidla:
                         ${subTxt ? `<p class="text-xs sm:text-sm text-[#94A3B8] max-w-3xl leading-snug">${escapeHtml(subTxt)}</p>` : ''}
                     </div>
                     <div class="flex items-center gap-2 flex-wrap shrink-0">
-                        <a href="${escapeHtml(info.watchUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/35 text-red-200 border border-red-500/45 font-bold text-xs transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                        ${safeLiveWatchUrl ? `<a href="${escapeHtml(safeLiveWatchUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/35 text-red-200 border border-red-500/45 font-bold text-xs transition inline-flex items-center gap-1.5 whitespace-nowrap">
                             <i class="fa-brands fa-youtube text-red-500"></i> ${escapeHtml(t('live_btn_open_yt'))}
-                        </a>
+                        </a>` : ''}
                         <button type="button" onclick="sharePortalUrl('#/news', '${escapeHtml(titleTxt)}')" class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 font-bold text-xs transition inline-flex items-center gap-1.5 whitespace-nowrap">
                             <i class="fa-solid fa-share-nodes text-[#FACC15]"></i> ${escapeHtml(t('live_btn_share'))}
                         </button>
@@ -39400,15 +39735,15 @@ Pravidla:
 
                 <div class="grid grid-cols-1 ${showChatPanel ? 'lg:grid-cols-12' : ''} gap-3.5 items-stretch">
                     <div class="${showChatPanel ? 'lg:col-span-8' : ''} relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-red-500/35 shadow-2xl">
-                        <iframe src="${escapeHtml(info.embedUrl)}" title="${escapeHtml(titleTxt)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <iframe src="${escapeHtml(safeLiveEmbedUrl)}" title="${escapeHtml(titleTxt)}" class="w-full h-full border-0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                     </div>
                     ${showChatPanel ? `
                     <div class="lg:col-span-4 rounded-xl overflow-hidden bg-[#090C10] border border-white/10 flex flex-col min-h-[340px] lg:min-h-0">
                         <div class="px-3 py-2 bg-[#12161F] border-b border-white/[0.08] flex items-center justify-between text-[11px] font-extrabold text-slate-200">
                             <span><i class="fa-regular fa-comments text-[#38BDF8] mr-1.5"></i>${escapeHtml(t('live_chat_title'))}</span>
-                            <a href="${escapeHtml(info.watchUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-sky-400 hover:text-sky-300 font-bold">${escapeHtml(t('live_chat_open_app'))}</a>
+                            ${safeLiveWatchUrl ? `<a href="${escapeHtml(safeLiveWatchUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-sky-400 hover:text-sky-300 font-bold">${escapeHtml(t('live_chat_open_app'))}</a>` : ''}
                         </div>
-                        <iframe src="${escapeHtml(info.chatUrl)}" title="YouTube Live Chat" class="w-full flex-1 border-0 min-h-[300px]"></iframe>
+                        <iframe src="${escapeHtml(safeLiveChatUrl)}" title="YouTube Live Chat" class="w-full flex-1 border-0 min-h-[300px]" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                     </div>` : ''}
                 </div>
 
@@ -40084,8 +40419,9 @@ Pravidla:
 
         async function downloadMediaKitPdf() {
             try {
+                try { await ensureExternalLib('pdflib'); } catch (e) { /* handled below */ }
                 if (typeof PDFLib === 'undefined' || !PDFLib.PDFDocument) {
-                    showModal("PDF knihovna se načítá", "Zkuste to prosím za okamžik – knihovna pro generování PDF se právě dokončuje.");
+                    showModal("PDF knihovna se nenačetla", "Knihovnu pro generování PDF se nepodařilo načíst. Zkontrolujte připojení k internetu.");
                     return;
                 }
                 const cfg = getNormalizedSponsorMonetizationConfig();
@@ -41855,8 +42191,12 @@ Pravidla:
         let season2026SurnameHints = [];
 
         async function extractLinesFromPdfFile(file) {
+            if (!validateUploadFileSize(file, 25)) {
+                throw new Error('PDF soubor překračuje maximální povolenou velikost 25 MB.');
+            }
+            try { await ensureExternalLib('pdfjs'); } catch (e) { /* handled below */ }
             if (typeof window.pdfjsLib === 'undefined' || !window.pdfjsLib.getDocument) {
-                throw new Error('Knihovna pdf.js se ještě nenačetla (zkontrolujte internetové připojení nebo zkopírujte text z PDF do pole vpravo).');
+                throw new Error('Knihovna pdf.js se nepodařila načíst (zkontrolujte internetové připojení nebo zkopírujte text z PDF do pole vpravo).');
             }
             if (window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
                 window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -41938,8 +42278,12 @@ Pravidla:
         }
 
         async function extractLinesFromSpreadsheetFile(file) {
+            if (!validateUploadFileSize(file, 20)) {
+                throw new Error('Soubor překračuje maximální povolenou velikost 20 MB.');
+            }
+            try { await ensureExternalLib('xlsx'); } catch (e) { /* handled below */ }
             if (typeof XLSX === 'undefined' || !XLSX.read) {
-                throw new Error('Knihovna SheetJS (XLSX) není načtena.');
+                throw new Error('Knihovna SheetJS (XLSX) se nepodařila načíst.');
             }
             const buf = await file.arrayBuffer();
             const wb = XLSX.read(buf, { type: 'array' });
@@ -42869,9 +43213,12 @@ Pravidla:
             }
         }
 
-        function exportSeason2026ToExcel() {
+        async function exportSeason2026ToExcel() {
+            try {
+                await ensureExternalLib('xlsx');
+            } catch (e) { /* handled below */ }
             if (typeof XLSX === 'undefined' || !XLSX.utils) {
-                showModal('Export nedostupný', 'Knihovna Excel (SheetJS) není načtena.');
+                showModal('Export nedostupný', 'Knihovna Excel (SheetJS) se nepodařila načíst. Zkontrolujte připojení k internetu.');
                 return;
             }
             const snap = calculateSeason2026Standings();
@@ -45485,7 +45832,7 @@ Pravidla:
                     <td class="px-4 py-3.5 sticky-col-left">
                         <div class="flex items-center gap-2.5">
                             <span class="font-racing text-lg font-black w-7 text-right shrink-0 tabular-nums ${rankColor}">${idx + 1}.</span>
-                            ${safeLogo ? `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(item.companyName)}" class="w-8 h-8 rounded-lg object-contain bg-white/10 p-1 shrink-0 border border-white/10">` : `<span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-building text-xs"></i></span>`}
+                            ${safeLogo ? `<img src="${escapeHtml(safeLogo)}" alt="${escapeHtml(item.companyName)}" class="w-8 h-8 rounded-lg object-contain bg-white/10 p-1 shrink-0 border border-white/10" loading="lazy" decoding="async">` : `<span class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0"><i class="fa-solid fa-building text-xs"></i></span>`}
                             ${safeWeb ? `<a href="${escapeHtml(safeWeb)}" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-emerald-300 transition whitespace-nowrap">${escapeHtml(item.companyName)} <i class="fa-solid fa-arrow-up-right-from-square text-[9px] opacity-60 ml-1"></i></a>` : `<span class="font-bold text-white whitespace-nowrap">${escapeHtml(item.companyName)}</span>`}
                         </div>
                     </td>
