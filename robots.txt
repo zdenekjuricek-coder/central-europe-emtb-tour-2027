@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Central Europe e-MTB Tour 2027 – 5-language SEO Sitemap (CZ / SK / PL / DE / EN)
+Sitemap: https://ceemtbtour.eu/sitemap.xml

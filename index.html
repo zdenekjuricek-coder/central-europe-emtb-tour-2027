@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="cs">
+<!-- Build: 2026-12-24-v2 (closed-calculators + lb2026-mobile-fix) -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -173,6 +174,11 @@
             border-color: var(--accent-yellow);
             box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.15);
             outline: none;
+        }
+        select.pro-input {
+            max-width: 100%;
+            min-width: 0;
+            text-overflow: ellipsis;
         }
 
         .polka-dot {
@@ -1517,13 +1523,13 @@
                 </div>
 
                 <!-- Leaderboards Filter Bar + Standings Table -->
-                <div class="pro-panel p-4 sm:p-5 space-y-4">
-                    <div class="flex flex-col xl:flex-row justify-between items-stretch xl:items-center gap-3">
+                <div class="pro-panel p-4 sm:p-5 space-y-4 overflow-hidden">
+                    <div class="flex flex-col xl:flex-row justify-between items-stretch xl:items-center gap-3 min-w-0">
                         <!-- Left: Category Dropdown + Quick Rider Search -->
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                            <div class="flex items-center gap-2">
-                                <label for="rider-category-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap" data-i18n="filter_cat">Kategorie:</label>
-                                <select id="rider-category-filter" onchange="renderPublicLeaderboards()" class="pro-input flex-1 sm:w-44 rounded-lg px-3 py-2 text-xs font-bold">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 min-w-0">
+                            <div class="flex items-center gap-2 min-w-0 w-full sm:w-auto">
+                                <label for="rider-category-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap shrink-0" data-i18n="filter_cat">Kategorie:</label>
+                                <select id="rider-category-filter" onchange="renderPublicLeaderboards()" class="pro-input flex-1 min-w-0 w-full sm:w-44 rounded-lg px-3 py-2 text-xs font-bold">
                                     <option value="all">Všechny kategorie</option>
                                     <option value="Elite">Elite</option>
                                     <option value="Masters">Masters (35+)</option>
@@ -1676,12 +1682,12 @@
                 </div>
 
                 <!-- Virtual Leaderboards Table -->
-                <div class="pro-panel p-4 sm:p-5 space-y-4">
-                    <div class="flex flex-col xl:flex-row justify-between items-stretch xl:items-center gap-3">
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                            <div class="flex items-center gap-2">
-                                <label for="virtual-rider-category-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap" data-i18n="filter_cat">Kategorie:</label>
-                                <select id="virtual-rider-category-filter" onchange="renderPublicVirtualLeaderboards()" class="pro-input flex-1 sm:w-44 rounded-lg px-3 py-2 text-xs font-bold">
+                <div class="pro-panel p-4 sm:p-5 space-y-4 overflow-hidden">
+                    <div class="flex flex-col xl:flex-row justify-between items-stretch xl:items-center gap-3 min-w-0">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 min-w-0">
+                            <div class="flex items-center gap-2 min-w-0 w-full sm:w-auto">
+                                <label for="virtual-rider-category-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap shrink-0" data-i18n="filter_cat">Kategorie:</label>
+                                <select id="virtual-rider-category-filter" onchange="renderPublicVirtualLeaderboards()" class="pro-input flex-1 min-w-0 w-full sm:w-44 rounded-lg px-3 py-2 text-xs font-bold">
                                     <option value="all">Všechny kategorie</option>
                                 </select>
                             </div>
@@ -1787,23 +1793,23 @@
                 <div id="lb2026-scoring-summary-bar" class="pro-panel px-4 py-3 border-l-4 border-l-[#FACC15] flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]"></div>
 
                 <!-- Filters & Standings Table -->
-                <div class="pro-panel p-4 sm:p-5 space-y-4">
-                    <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3">
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-wrap">
-                            <div class="flex items-center gap-2">
-                                <label for="lb2026-race-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap" data-i18n="lb2026_filter_race">Závod 2026:</label>
-                                <select id="lb2026-race-filter" onchange="renderPublicLeaderboard2026()" class="pro-input flex-1 sm:w-56 rounded-lg px-3 py-2 text-xs font-bold">
+                <div class="pro-panel p-4 sm:p-5 space-y-4 overflow-hidden">
+                    <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3 min-w-0">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:flex-wrap min-w-0 w-full lg:w-auto">
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0 w-full sm:w-auto">
+                                <label for="lb2026-race-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap shrink-0" data-i18n="lb2026_filter_race">Závod 2026:</label>
+                                <select id="lb2026-race-filter" onchange="renderPublicLeaderboard2026()" class="pro-input w-full min-w-0 sm:w-56 rounded-lg px-3 py-2 text-xs font-bold">
                                     <option value="all">Celkový žebříček 2026</option>
                                 </select>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <label for="lb2026-category-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap" data-i18n="filter_cat">Kategorie:</label>
-                                <select id="lb2026-category-filter" onchange="renderPublicLeaderboard2026()" class="pro-input flex-1 sm:w-44 rounded-lg px-3 py-2 text-xs font-bold">
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 min-w-0 w-full sm:w-auto">
+                                <label for="lb2026-category-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap shrink-0" data-i18n="filter_cat">Kategorie:</label>
+                                <select id="lb2026-category-filter" onchange="renderPublicLeaderboard2026()" class="pro-input w-full min-w-0 sm:w-44 rounded-lg px-3 py-2 text-xs font-bold">
                                     <option value="all">Všechny kategorie</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="relative w-full lg:w-64">
+                        <div class="relative w-full lg:w-64 shrink-0">
                             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B] text-xs pointer-events-none"></i>
                             <input type="text" id="lb2026-search" oninput="renderPublicLeaderboard2026()" class="pro-input w-full rounded-lg pl-8 pr-3 py-2 text-xs font-semibold" placeholder="Hledat e-bikera, tým, kolo…">
                         </div>
@@ -1893,9 +1899,9 @@
                 <!-- Results Table Panel -->
                 <div class="pro-panel p-4 sm:p-5 space-y-4">
                     <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-3">
-                        <div class="flex items-center gap-2 w-full lg:w-auto">
-                            <label for="public-race-results-category-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap" data-i18n="filter_cat">Kategorie:</label>
-                            <select id="public-race-results-category-filter" onchange="renderPublicRaceResults()" class="pro-input flex-1 sm:w-48 rounded-lg px-3 py-2 text-xs font-bold">
+                        <div class="flex items-center gap-2 w-full lg:w-auto min-w-0">
+                            <label for="public-race-results-category-filter" class="text-[11px] uppercase font-bold tracking-wider text-[#64748B] whitespace-nowrap shrink-0" data-i18n="filter_cat">Kategorie:</label>
+                            <select id="public-race-results-category-filter" onchange="renderPublicRaceResults()" class="pro-input flex-1 min-w-0 w-full sm:w-48 rounded-lg px-3 py-2 text-xs font-bold">
                                 <option value="all">Všechny kategorie</option>
                             </select>
                         </div>
@@ -22071,7 +22077,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const accentPart = escapeHtml(cfg.brandAccent || '');
                 const badgePart = escapeHtml(cfg.brandBadge || '');
                 const hasAnyBrandText = !!(String(cfg.brandTitle || '').trim() || String(cfg.brandAccent || '').trim() || String(cfg.brandBadge || '').trim());
-                brandEl.innerHTML = `${mainPart}${mainPart && accentPart ? ' ' : ''}${accentPart ? `<span class="text-[#FACC15]">${accentPart}</span>` : ''}${badgePart ? ` <span class="text-[11px] bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 px-1.5 py-0.5 rounded font-bold ml-1 align-middle">${badgePart}</span>` : ''}`;
+                brandEl.innerHTML = `${mainPart}${mainPart && accentPart ? ' ' : ''}${accentPart ? `<span class="text-[#FACC15]">${accentPart}</span>` : ''}${badgePart ? ` <span class="hidden sm:inline lg:hidden xl:inline text-[10px] bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 px-1.5 py-0.5 rounded font-extrabold ml-0.5 align-middle">${badgePart}</span>` : ''}`;
                 brandEl.classList.toggle('hidden', !hasAnyBrandText);
             }
             if (subEl) {
@@ -35981,7 +35987,7 @@ Pravidla:
         // --- 4C) Interactive e-MTB Marathon Range Calculator (No Extender) — Embedded in e-MTB Speciály & Kalendář 2027 ---
         const emtbRangeCalcState = {
             host: 'emtb',
-            collapsed: false,
+            collapsed: true,
             rideMode: 'race',          // 'race' | 'touring'
             routeSource: 'stage',      // 'stage' | 'custom' | 'gpx'
             selectedRaceId: '',
@@ -45000,7 +45006,7 @@ Pravidla:
 
         let growthUiState = {
             motorSetupTab: 'motors', // 'motors' | 'setup'
-            motorSetupCollapsed: false,
+            motorSetupCollapsed: true,
             motorA: 'dji_m2s',
             motorB: 'bosch_cx5',
             showAllMotorsTable: false,

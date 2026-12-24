@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// ============================================================================
+// Central Europe e-MTB Tour 2027 — Production Firestore Security Rules
+// ============================================================================
+// JAK NASADIT:
+// 1. Otevřete Firebase Console -> Firestore Database -> Rules.
+// 2. Zkopírujte tento soubor a doplňte svůj skutečný admin e-mail (nebo UID)
+//    do funkce isAdmin() níže.
+// 3. Klikněte na "Publish" (Publikovat).
+// 4. V Firebase Console -> Authentication -> Sign-in method se ujistěte, že je
+//    vypnutá veřejná registrace nových účtů (nebo povolujte jen ručně přidané
+//    administrátory) a nastavte silné heslo.
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      // DOPORUČENO: Nahraďte níže konkrétním e-mailem (nebo Firebase UID) administrátora!
+      // Příklad: return request.auth != null && request.auth.token.email in ['vas-admin@domena.cz'];
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email in [
+          'REPLACE_WITH_YOUR_ADMIN_EMAIL@example.com'
+        ];
+    }
+
+    function isValidPortalDocId(docId) {
+      return docId.matches('^central-europe-emtb-tour-2027(__emtb_[0-9]{1,3})?$');
+    }
+
+    // Veřejná data portálu a shardovaný katalog e-MTB
+    match /artifacts/{docId} {
+      // Diváci mohou data pouze číst (pouze povolené dokumenty portálu)
+      allow get: if isValidPortalDocId(docId);
+      allow list: if isAdmin();
+
+      // Zápis, úpravy a mazání POUZE pro přihlášeného administrátora
+      allow create, update: if isAdmin()
+        && isValidPortalDocId(docId)
+        && request.resource.data.keys().size() <= 100;
+
+      allow delete: if isAdmin()
+        && docId.matches('^central-europe-emtb-tour-2027__emtb_[0-9]{1,3}$');
+    }
+
+    // Výchozí zákaz pro všechny ostatní kolekce (Deny-by-default)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
