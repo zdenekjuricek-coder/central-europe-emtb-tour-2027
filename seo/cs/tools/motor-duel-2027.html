@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Souboj motorů 2027: DJI Avinox M2S vs. Bosch CX Gen 5 vs. Shimano EP801</title>
+  <title>Souboj motorů 2027: DJI Avinox M2S (150 Nm) vs. Bosch CX Gen 5 vs. Panasonic vs. Shimano</title>
   <meta name="description" content="Velké srovnání 32 e-MTB motorů sezóny 2027: krouticí moment (Nm), špičkový výkon (W), hmotnost, poměr síla/váha, odpor nad 25 km/h a efektivita na maratonech.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ceemtbtour.eu/seo/cs/tools/motor-duel-2027.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="https://ceemtbtour.eu/favicon-96x96.png">
@@ -21,17 +21,15 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Central Europe e-MTB Tour 2027">
   <meta property="og:locale" content="cs_CZ">
-  <meta property="og:title" content="Souboj motorů 2027: DJI Avinox M2S vs. Bosch CX Gen 5 vs. Shimano EP801">
+  <meta property="og:title" content="Souboj motorů 2027: DJI Avinox M2S (150 Nm) vs. Bosch CX Gen 5 vs. Panasonic vs. Shimano">
   <meta property="og:description" content="Velké srovnání 32 e-MTB motorů sezóny 2027: krouticí moment (Nm), špičkový výkon (W), hmotnost, poměr síla/váha, odpor nad 25 km/h a efektivita na maratonech.">
   <meta property="og:url" content="https://ceemtbtour.eu/seo/cs/tools/motor-duel-2027.html">
   <meta property="og:image" content="https://ceemtbtour.eu/og-cover.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Souboj motorů 2027: DJI Avinox M2S vs. Bosch CX Gen 5 vs. Shimano EP801">
+  <meta name="twitter:title" content="Souboj motorů 2027: DJI Avinox M2S (150 Nm) vs. Bosch CX Gen 5 vs. Panasonic vs. Shimano">
   <meta name="twitter:description" content="Velké srovnání 32 e-MTB motorů sezóny 2027: krouticí moment (Nm), špičkový výkon (W), hmotnost, poměr síla/váha, odpor nad 25 km/h a efektivita na maratonech.">
   <meta name="twitter:image" content="https://ceemtbtour.eu/og-cover.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Který e-MTB motor má v roce 2027 nejlepší poměr výkonu a hmotnosti?","acceptedAnswer":{"@type":"Answer","text":"Mezi Full-Power pohony vyniká DJI Avinox M2S (150 Nm / 2,52 kg) a DJI Avinox M1 (120 Nm / 2,52 kg), následovaný Bosch Performance Line CX Gen 5 (100 Nm / 2,80 kg) a Specialized 3.1 S-Works (111 Nm / 2,88 kg)."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Který e-MTB motor má v roce 2027 nejlepší poměr výkonu a hmotnosti?","acceptedAnswer":{"@type":"Answer","text":"Mezi Full-Power pohony vyniká DJI Avinox M2S (150 Nm / 2,52 kg) a DJI Avinox M1 (120 Nm / 2,52 kg), následovaný Bosch Performance Line CX Gen 5 (100–120 Nm / 2,80 kg), Panasonic GXM AMXXPRO a Specialized 3.1 S-Works."}}]}</script>
   <style>
 :root{--bg:#090C10;--card:#12161F;--border:rgba(255,255,255,.09);--yellow:#FACC15;--cyan:#38BDF8;--green:#22C55E;--text:#F8FAFC;--muted:#94A3B8;--dim:#64748B}
 *{box-sizing:border-box}
@@ -56,6 +54,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(9,12,16,.92);backdrop-fi
 .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
 main{padding:28px 0 48px}
 .hero{background:linear-gradient(135deg,#12161F 0%,#0B1018 100%);border:1px solid var(--border);border-top:3px solid var(--yellow);border-radius:16px;padding:24px;margin-bottom:24px}
+.hero-virtual{border-top-color:var(--cyan)}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.25);padding:4px 10px;border-radius:999px;margin-bottom:10px}
 .eyebrow.cyan{color:var(--cyan);background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.28)}
 .eyebrow.green{color:var(--green);background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.28)}
@@ -71,19 +70,25 @@ p.lead{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:74ch}
 .card:hover{border-color:rgba(255,255,255,.18)}
 .card-tour{border-left:4px solid var(--yellow)}
 .card-virtual{border-left:4px solid var(--cyan)}
+.bike-thumb{width:100%;aspect-ratio:16/10;object-fit:contain;background:radial-gradient(circle at 50% 55%,rgba(250,204,21,.12),rgba(9,12,16,.95) 70%);border-radius:11px;border:1px solid var(--border);padding:8px}
+.bike-hero-img{width:100%;max-height:360px;object-fit:contain;background:radial-gradient(circle at 50% 55%,rgba(250,204,21,.14),rgba(9,12,16,.95) 72%);border-radius:14px;border:1px solid var(--border);padding:14px;margin:14px 0 6px}
+.video-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
 .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:700}
 .kpi-val{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}
 .kpi-val.yellow{color:var(--yellow)}
+.kpi-val.cyan{color:var(--cyan)}
 .kpi-val.green{color:var(--green)}
-.score-pill{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:9px;background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.4);color:var(--yellow);font-weight:900;font-size:14px;font-variant-numeric:tabular-nums}
+.score-pill{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:9px;background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.4);color:var(--yellow);font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;flex-shrink:0}
 .bar-row{display:flex;flex-direction:column;gap:5px}
 .bar-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}
 .bar-track{height:7px;background:#090C10;border-radius:999px;overflow:hidden;border:1px solid var(--border)}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--yellow));border-radius:999px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:13px}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:13px}
 th,td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:left}
 th{background:rgba(255,255,255,.03);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
 tr:last-child td{border-bottom:none}
+.win{color:var(--green);font-weight:900}
 ul.clean{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
 ul.clean li{margin-bottom:6px}
 .tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--muted)}
@@ -111,28 +116,30 @@ footer{border-top:1px solid var(--border);padding:24px 0 36px;color:var(--dim);f
     <div class="breadcrumbs"><a href="../index.html">Přehled série</a> / <span>Tools</span> / <span>Motor Duel 2027</span></div>
     <section class="hero">
       <span class="eyebrow">32 e-MTB Drive Units • Season 2027</span>
-      <h1>Souboj motorů 2027: DJI Avinox M2S vs. Bosch CX Gen 5 vs. Shimano EP801</h1>
+      <h1>Souboj motorů 2027: DJI Avinox M2S (150 Nm) vs. Bosch CX Gen 5 vs. Panasonic vs. Shimano</h1>
       <p class="lead">Velké srovnání 32 e-MTB motorů sezóny 2027: krouticí moment (Nm), špičkový výkon (W), hmotnost, poměr síla/váha, odpor nad 25 km/h a efektivita na maratonech.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="../../../index.html#/emtb/motors">Porovnat 32 motorů 1 vs. 1 →</a>
         <a class="btn btn-cyan" href="tire-pressure-sag.html">Spočítat tlak plášťů &amp; SAG →</a>
       </div>
     </section>
-    <table>
-      <thead><tr><th>Motor 2027</th><th>Nm</th><th>Peak W</th><th>Weight</th><th>&gt;25 km/h</th><th>Efficiency</th></tr></thead>
-      <tbody>
-        <tr><td><strong>DJI Avinox M2S (Race)</strong></td><td style="color:var(--yellow);font-weight:900">150 Nm</td><td>1200 W</td><td>2.52 kg</td><td style="color:var(--green)">9.4/10</td><td>9.1/10</td></tr><tr><td><strong>DJI Avinox M1 (Boost)</strong></td><td style="color:var(--yellow);font-weight:900">120 Nm</td><td>1000 W</td><td>2.52 kg</td><td style="color:var(--green)">9.2/10</td><td>9.2/10</td></tr><tr><td><strong>Specialized 3.1 S-Works</strong></td><td style="color:var(--yellow);font-weight:900">111 Nm</td><td>720 W</td><td>2.88 kg</td><td style="color:var(--green)">8.9/10</td><td>8.9/10</td></tr><tr><td><strong>Bosch CX-R Race Gen 5</strong></td><td style="color:var(--yellow);font-weight:900">100 Nm</td><td>750 W</td><td>2.70 kg</td><td style="color:var(--green)">8.8/10</td><td>9.0/10</td></tr><tr><td><strong>Bosch Performance CX Gen 5</strong></td><td style="color:var(--yellow);font-weight:900">100 Nm</td><td>750 W</td><td>2.80 kg</td><td style="color:var(--green)">8.7/10</td><td>9.4/10</td></tr><tr><td><strong>Brose Drive S Mag / 3 Peak</strong></td><td style="color:var(--yellow);font-weight:900">95 Nm</td><td>660 W</td><td>2.90 kg</td><td style="color:var(--green)">9.0/10</td><td>8.6/10</td></tr><tr><td><strong>Shimano EP801</strong></td><td style="color:var(--yellow);font-weight:900">85 Nm</td><td>600 W</td><td>2.70 kg</td><td style="color:var(--green)">8.6/10</td><td>8.8/10</td></tr><tr><td><strong>Yamaha PW-X3 / SyncDrive Pro 2</strong></td><td style="color:var(--yellow);font-weight:900">85 Nm</td><td>600 W</td><td>2.75 kg</td><td style="color:var(--green)">8.3/10</td><td>8.7/10</td></tr><tr><td><strong>Pinion MGU E1.12 (Motor+Gearbox)</strong></td><td style="color:var(--yellow);font-weight:900">85 Nm</td><td>600 W</td><td>4.10 kg</td><td style="color:var(--green)">8.4/10</td><td>8.5/10</td></tr><tr><td><strong>TQ-HPR60 (Light e-MTB)</strong></td><td style="color:var(--yellow);font-weight:900">60 Nm</td><td>350 W</td><td>1.92 kg</td><td style="color:var(--green)">9.7/10</td><td>9.5/10</td></tr><tr><td><strong>Bosch Performance Line SX</strong></td><td style="color:var(--yellow);font-weight:900">60 Nm</td><td>600 W</td><td>2.00 kg</td><td style="color:var(--green)">9.3/10</td><td>9.3/10</td></tr><tr><td><strong>Fazua Ride 60</strong></td><td style="color:var(--yellow);font-weight:900">60 Nm</td><td>450 W</td><td>1.96 kg</td><td style="color:var(--green)">9.5/10</td><td>9.2/10</td></tr>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Motor 2027</th><th>Nm</th><th>Peak W</th><th>Weight</th><th>&gt;25 km/h</th><th>Efficiency</th></tr></thead>
+        <tbody>
+          <tr><td><strong>DJI Avinox M2S (Race)</strong></td><td style="color:var(--yellow);font-weight:900">150 Nm</td><td>1300 W</td><td>2.52 kg</td><td style="color:var(--green)">9.4/10</td><td>9.1/10</td></tr><tr><td><strong>Gobao X1P (eCVT Gearbox)</strong></td><td style="color:var(--yellow);font-weight:900">150 Nm</td><td>1000 W</td><td>3.80 kg</td><td style="color:var(--green)">8.7/10</td><td>8.8/10</td></tr><tr><td><strong>DJI Avinox M1 (Boost)</strong></td><td style="color:var(--yellow);font-weight:900">120 Nm</td><td>1000 W</td><td>2.52 kg</td><td style="color:var(--green)">9.2/10</td><td>9.2/10</td></tr><tr><td><strong>Bosch Performance CX Gen 5 (Update)</strong></td><td style="color:var(--yellow);font-weight:900">120 Nm</td><td>750 W</td><td>2.80 kg</td><td style="color:var(--green)">8.8/10</td><td>9.4/10</td></tr><tr><td><strong>Panasonic GXM AMXXPRO</strong></td><td style="color:var(--yellow);font-weight:900">120 Nm</td><td>750 W</td><td>2.95 kg</td><td style="color:var(--green)">8.6/10</td><td>9.1/10</td></tr><tr><td><strong>Specialized 3.1 S-Works</strong></td><td style="color:var(--yellow);font-weight:900">111 Nm</td><td>720 W</td><td>2.88 kg</td><td style="color:var(--green)">8.9/10</td><td>8.9/10</td></tr><tr><td><strong>Dyname S4 Pro (Rocky Mountain)</strong></td><td style="color:var(--yellow);font-weight:900">110 Nm</td><td>700 W</td><td>3.00 kg</td><td style="color:var(--green)">8.8/10</td><td>8.8/10</td></tr><tr><td><strong>Bosch CX-R Race Gen 5</strong></td><td style="color:var(--yellow);font-weight:900">100 Nm</td><td>750 W</td><td>2.70 kg</td><td style="color:var(--green)">8.8/10</td><td>9.0/10</td></tr><tr><td><strong>Brose Drive S Mag / 3 Peak</strong></td><td style="color:var(--yellow);font-weight:900">95 Nm</td><td>660 W</td><td>2.90 kg</td><td style="color:var(--green)">9.0/10</td><td>8.6/10</td></tr><tr><td><strong>Shimano EP801 / EP810</strong></td><td style="color:var(--yellow);font-weight:900">85 Nm</td><td>600 W</td><td>2.70 kg</td><td style="color:var(--green)">8.6/10</td><td>8.8/10</td></tr><tr><td><strong>Yamaha PW-X3 / SyncDrive Pro 2</strong></td><td style="color:var(--yellow);font-weight:900">85 Nm</td><td>600 W</td><td>2.75 kg</td><td style="color:var(--green)">8.3/10</td><td>8.7/10</td></tr><tr><td><strong>Pinion MGU E1.12 (Motor+Gearbox)</strong></td><td style="color:var(--yellow);font-weight:900">85 Nm</td><td>600 W</td><td>4.10 kg</td><td style="color:var(--green)">8.4/10</td><td>8.5/10</td></tr><tr><td><strong>TQ-HPR60 (Light e-MTB)</strong></td><td style="color:var(--yellow);font-weight:900">60 Nm</td><td>350 W</td><td>1.92 kg</td><td style="color:var(--green)">9.7/10</td><td>9.5/10</td></tr><tr><td><strong>Bosch Performance Line SX</strong></td><td style="color:var(--yellow);font-weight:900">60 Nm</td><td>600 W</td><td>2.00 kg</td><td style="color:var(--green)">9.3/10</td><td>9.3/10</td></tr><tr><td><strong>Fazua Ride 60</strong></td><td style="color:var(--yellow);font-weight:900">60 Nm</td><td>450 W</td><td>1.96 kg</td><td style="color:var(--green)">9.5/10</td><td>9.2/10</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="card" style="margin-top:18px">
       <h2 style="margin-top:0">Který e-MTB motor má v roce 2027 nejlepší poměr výkonu a hmotnosti?</h2>
-      <p style="margin:0;color:var(--muted);font-size:14px">Mezi Full-Power pohony vyniká DJI Avinox M2S (150 Nm / 2,52 kg) a DJI Avinox M1 (120 Nm / 2,52 kg), následovaný Bosch Performance Line CX Gen 5 (100 Nm / 2,80 kg) a Specialized 3.1 S-Works (111 Nm / 2,88 kg).</p>
+      <p style="margin:0;color:var(--muted);font-size:14px">Mezi Full-Power pohony vyniká DJI Avinox M2S (150 Nm / 2,52 kg) a DJI Avinox M1 (120 Nm / 2,52 kg), následovaný Bosch Performance Line CX Gen 5 (100–120 Nm / 2,80 kg), Panasonic GXM AMXXPRO a Specialized 3.1 S-Works.</p>
     </div>
   </main>
   <footer>
     <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
       <div>© 2027 Central Europe e-MTB Tour 2027 • info@ceemtbtour.eu</div>
-      <div>Statická SEO verze pro vyhledávače • Interaktivní data, kalkulačka, GPX profily a žebříčky jsou dostupné v hlavní aplikaci.</div>
+      <div>Statická SEO verze pro vyhledávače • Interaktivní data, kalkulačka, GPX profily, počasí a žebříčky jsou dostupné v hlavní aplikaci.</div>
     </div>
   </footer>
 </body>

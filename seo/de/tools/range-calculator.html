@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>e-MTB Marathon Reichweitenrechner (ohne Range Extender) 2027</title>
-  <meta name="description" content="Berechne die reale e-Bike Reichweite in den Bergen ohne Extender. Unterstützt 400–900 Wh Akkus, eigene GPX-Tracks, Wetterdaten sowie Race- und Tour-Modus.">
-  <meta name="robots" content="index, follow">
+  <meta name="description" content="Berechne die reale e-Bike Reichweite in den Bergen ohne Extender. Unterstützt 400–936 Wh Akkus, eigene GPX-Tracks, Wetterdaten sowie Race- und Tour-Modus.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ceemtbtour.eu/seo/de/tools/range-calculator.html">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="96x96" href="https://ceemtbtour.eu/favicon-96x96.png">
@@ -22,16 +22,14 @@
   <meta property="og:site_name" content="Central Europe e-MTB Tour 2027">
   <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="e-MTB Marathon Reichweitenrechner (ohne Range Extender) 2027">
-  <meta property="og:description" content="Berechne die reale e-Bike Reichweite in den Bergen ohne Extender. Unterstützt 400–900 Wh Akkus, eigene GPX-Tracks, Wetterdaten sowie Race- und Tour-Modus.">
+  <meta property="og:description" content="Berechne die reale e-Bike Reichweite in den Bergen ohne Extender. Unterstützt 400–936 Wh Akkus, eigene GPX-Tracks, Wetterdaten sowie Race- und Tour-Modus.">
   <meta property="og:url" content="https://ceemtbtour.eu/seo/de/tools/range-calculator.html">
   <meta property="og:image" content="https://ceemtbtour.eu/og-cover.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="e-MTB Marathon Reichweitenrechner (ohne Range Extender) 2027">
-  <meta name="twitter:description" content="Berechne die reale e-Bike Reichweite in den Bergen ohne Extender. Unterstützt 400–900 Wh Akkus, eigene GPX-Tracks, Wetterdaten sowie Race- und Tour-Modus.">
+  <meta name="twitter:description" content="Berechne die reale e-Bike Reichweite in den Bergen ohne Extender. Unterstützt 400–936 Wh Akkus, eigene GPX-Tracks, Wetterdaten sowie Race- und Tour-Modus.">
   <meta name="twitter:image" content="https://ceemtbtour.eu/og-cover.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie weit kommt ein e-MTB mit 800-Wh-Akku in den Bergen ohne Extender?","acceptedAnswer":{"@type":"Answer","text":"Im Race-Marathon-Tempo (80 kg Fahrer + 21 kg e-Bike) schafft ein 800-Wh-Akku ca. 55–68 km bei 1.400–1.800 Hm; im Touren-Modus ECO/TOUR rund 85–110 km."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie weit kommt ein e-MTB mit 800-Wh-Akku in den Bergen ohne Extender?","acceptedAnswer":{"@type":"Answer","text":"Im Race-Marathon-Tempo (80 kg Fahrer + 21 kg e-Bike) schafft ein 800-Wh-Akku ca. 55–68 km bei 1.400–1.800 Hm; im Touren-Modus ECO/TOUR rund 85–115 km."}}]}</script>
   <style>
 :root{--bg:#090C10;--card:#12161F;--border:rgba(255,255,255,.09);--yellow:#FACC15;--cyan:#38BDF8;--green:#22C55E;--text:#F8FAFC;--muted:#94A3B8;--dim:#64748B}
 *{box-sizing:border-box}
@@ -56,6 +54,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(9,12,16,.92);backdrop-fi
 .btn-ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
 main{padding:28px 0 48px}
 .hero{background:linear-gradient(135deg,#12161F 0%,#0B1018 100%);border:1px solid var(--border);border-top:3px solid var(--yellow);border-radius:16px;padding:24px;margin-bottom:24px}
+.hero-virtual{border-top-color:var(--cyan)}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--yellow);background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.25);padding:4px 10px;border-radius:999px;margin-bottom:10px}
 .eyebrow.cyan{color:var(--cyan);background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.28)}
 .eyebrow.green{color:var(--green);background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.28)}
@@ -71,19 +70,25 @@ p.lead{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:74ch}
 .card:hover{border-color:rgba(255,255,255,.18)}
 .card-tour{border-left:4px solid var(--yellow)}
 .card-virtual{border-left:4px solid var(--cyan)}
+.bike-thumb{width:100%;aspect-ratio:16/10;object-fit:contain;background:radial-gradient(circle at 50% 55%,rgba(250,204,21,.12),rgba(9,12,16,.95) 70%);border-radius:11px;border:1px solid var(--border);padding:8px}
+.bike-hero-img{width:100%;max-height:360px;object-fit:contain;background:radial-gradient(circle at 50% 55%,rgba(250,204,21,.14),rgba(9,12,16,.95) 72%);border-radius:14px;border:1px solid var(--border);padding:14px;margin:14px 0 6px}
+.video-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
 .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:700}
 .kpi-val{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}
 .kpi-val.yellow{color:var(--yellow)}
+.kpi-val.cyan{color:var(--cyan)}
 .kpi-val.green{color:var(--green)}
-.score-pill{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:9px;background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.4);color:var(--yellow);font-weight:900;font-size:14px;font-variant-numeric:tabular-nums}
+.score-pill{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:9px;background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.4);color:var(--yellow);font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;flex-shrink:0}
 .bar-row{display:flex;flex-direction:column;gap:5px}
 .bar-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}
 .bar-track{height:7px;background:#090C10;border-radius:999px;overflow:hidden;border:1px solid var(--border)}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--yellow));border-radius:999px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:13px}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:13px}
 th,td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:left}
 th{background:rgba(255,255,255,.03);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
 tr:last-child td{border-bottom:none}
+.win{color:var(--green);font-weight:900}
 ul.clean{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
 ul.clean li{margin-bottom:6px}
 .tag{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--muted)}
@@ -112,31 +117,33 @@ footer{border-top:1px solid var(--border);padding:24px 0 36px;color:var(--dim);f
     <section class="hero">
       <span class="eyebrow green">Ohne Range Extender bewertet (Rennreglement 2027)</span>
       <h1>e-MTB Marathon Reichweitenrechner (ohne Range Extender) 2027</h1>
-      <p class="lead">Berechne die reale e-Bike Reichweite in den Bergen ohne Extender. Unterstützt 400–900 Wh Akkus, eigene GPX-Tracks, Wetterdaten sowie Race- und Tour-Modus.</p>
+      <p class="lead">Berechne die reale e-Bike Reichweite in den Bergen ohne Extender. Unterstützt 400–936 Wh Akkus, eigene GPX-Tracks, Wetterdaten sowie Race- und Tour-Modus.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="../../../index.html?lang=de#/emtb">Reichweitenrechner starten →</a>
         <a class="btn btn-ghost" href="../calendar-2027.html">Saisonkalender 2027</a>
       </div>
     </section>
-    <table>
-      <thead><tr><th>Battery (No Extender)</th><th>Race Mode (km / +m)</th><th>Touring ECO/TOUR (km / +m)</th><th>Category</th></tr></thead>
-      <tbody>
-        <tr><td><strong>400 Wh</strong></td><td>30 – 40 km / +950 m</td><td>50 – 68 km / +1 400 m</td><td>Light e-MTB</td></tr>
-        <tr><td><strong>600 Wh</strong></td><td>44 – 55 km / +1 350 m</td><td>68 – 90 km / +1 900 m</td><td>Light / Mid e-MTB</td></tr>
-        <tr><td><strong>750 Wh</strong></td><td>52 – 64 km / +1 600 m</td><td>80 – 105 km / +2 300 m</td><td>Full-Power e-MTB</td></tr>
-        <tr><td><strong>800 Wh</strong></td><td style="color:var(--yellow);font-weight:900">55 – 68 km / +1 750 m</td><td style="color:var(--green);font-weight:900">85 – 115 km / +2 500 m</td><td>Full-Power Race 2027</td></tr>
-        <tr><td><strong>900 Wh</strong></td><td>62 – 76 km / +2 000 m</td><td>95 – 128 km / +2 800 m</td><td>Endurance Full-Power</td></tr>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Battery (No Extender)</th><th>Race Mode (km / +m)</th><th>Touring ECO/TOUR (km / +m)</th><th>Category</th></tr></thead>
+        <tbody>
+          <tr><td><strong>400 Wh</strong></td><td>30 – 40 km / +950 m</td><td>50 – 68 km / +1 400 m</td><td>Light e-MTB</td></tr>
+          <tr><td><strong>600 Wh</strong></td><td>44 – 55 km / +1 350 m</td><td>68 – 90 km / +1 900 m</td><td>Light / Mid e-MTB</td></tr>
+          <tr><td><strong>700 Wh</strong></td><td>50 – 62 km / +1 550 m</td><td>78 – 102 km / +2 200 m</td><td>Full-Power Light Race</td></tr>
+          <tr><td><strong>800 Wh</strong></td><td style="color:var(--yellow);font-weight:900">55 – 68 km / +1 750 m</td><td style="color:var(--green);font-weight:900">85 – 115 km / +2 500 m</td><td>Full-Power Race 2027</td></tr>
+          <tr><td><strong>936 Wh</strong></td><td>65 – 80 km / +2 100 m</td><td>98 – 132 km / +2 900 m</td><td>Ultra Endurance Full-Power</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="card" style="margin-top:18px">
       <h2 style="margin-top:0">Wie weit kommt ein e-MTB mit 800-Wh-Akku in den Bergen ohne Extender?</h2>
-      <p style="margin:0;color:var(--muted);font-size:14px">Im Race-Marathon-Tempo (80 kg Fahrer + 21 kg e-Bike) schafft ein 800-Wh-Akku ca. 55–68 km bei 1.400–1.800 Hm; im Touren-Modus ECO/TOUR rund 85–110 km.</p>
+      <p style="margin:0;color:var(--muted);font-size:14px">Im Race-Marathon-Tempo (80 kg Fahrer + 21 kg e-Bike) schafft ein 800-Wh-Akku ca. 55–68 km bei 1.400–1.800 Hm; im Touren-Modus ECO/TOUR rund 85–115 km.</p>
     </div>
   </main>
   <footer>
     <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
       <div>© 2027 Central Europe e-MTB Tour 2027 • info@ceemtbtour.eu</div>
-      <div>Statische SEO-Seite für Suchmaschinen • Interaktive Daten, Rechner, GPX-Profile und Ranglisten finden Sie in der Haupt-App.</div>
+      <div>Statische SEO-Seite für Suchmaschinen • Interaktive Daten, Rechner, GPX-Profile, Wetter und Ranglisten finden Sie in der Haupt-App.</div>
     </div>
   </footer>
 </body>
