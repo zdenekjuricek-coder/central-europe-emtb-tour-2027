@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="cs">
-<!-- Build: 2026-12-24-v2 (closed-calculators + lb2026-mobile-fix) -->
+<!-- Build: 2026-12-24-v3.1 (osm-calendar-map) -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1986,7 +1986,7 @@
                             <span class="text-[11px] text-[#64748B] font-medium" data-i18n="cal_map_hint">Klikněte na bod závodu pro detail tratě a výškový profil</span>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-                            <div id="calendar-map-svg-wrap" class="lg:col-span-7 relative rounded-xl bg-gradient-to-br from-[#0D131D] via-[#0A0F17] to-[#090C10] border border-white/[0.07] p-2 sm:p-3 overflow-hidden min-h-[210px] flex items-center justify-center"></div>
+                            <div id="calendar-map-svg-wrap" class="lg:col-span-7 relative rounded-xl bg-[#090C10] border border-white/[0.1] overflow-hidden min-h-[290px] sm:min-h-[340px] lg:min-h-[360px]"></div>
                             <div id="calendar-map-selected-card" class="lg:col-span-5 rounded-xl bg-[#12161F] border border-white/[0.08] p-4 flex flex-col justify-between gap-3"></div>
                         </div>
                     </div>
@@ -34257,11 +34257,31 @@ Pravidla:
             downloadSingleRaceIcs(nextEntry.race.id);
         }
 
-        // --- 4) Interactive Central Europe Race Map + Elevation Profile Preview ---
+        // --- 4) Interactive Central Europe Race Map (OpenStreetMap / OpenTopoMap / Dark Leaflet + SVG Fallback) ---
         let selectedCalendarMapRaceId = null;
+        let calendarTourLeafletMap = null;
+        let calendarTourLeafletTileLayer = null;
+        let calendarTourLeafletOverlayGroup = null;
+        let calendarTourLeafletTileMode = 'topo'; // 'topo' | 'osm' | 'dark'
+        let calendarTourLeafletBounds = null;
+        let calendarTourLeafletLoading = false;
 
         function getCentralEuropeRaceCoords(race) {
+            const rd = (race && race.routeData && typeof race.routeData === 'object') ? race.routeData : null;
+            const gpxPts = (typeof getRaceGpxPoints === 'function') ? getRaceGpxPoints(rd) : [];
             const text = `${race && race.name || ''} ${race && race.location || ''}`.toLowerCase();
+            const detectCountry = () => {
+                if (/\bsk\b|slovak|slovens|tatr|jur|rajeck|svit|hrabu|fatra|donoval|bratislav|žilina|zilina|poprad|košic|kosic/.test(text)) return 'SK';
+                if (/\bpl\b|polsk|poland|wis[łl]a|bielaw|jakuszy|silesi|szklarsk|karpacz|zakopan/.test(text)) return 'PL';
+                if (/\bde\b|deutsch|german|bayern|bavaria|erzgebirg/.test(text)) return 'DE';
+                if (/\bat\b|austria|rakousk|salzkammer|tirol|steiermark/.test(text)) return 'AT';
+                if (/\bhu\b|hungar|maďar|madar|balaton|budapest/.test(text)) return 'HU';
+                return 'CZ';
+            };
+            // Prefer exact GPX track start coordinates whenever uploaded for this race
+            if (gpxPts && gpxPts.length >= 2 && Number.isFinite(Number(gpxPts[0][0])) && Number.isFinite(Number(gpxPts[0][1]))) {
+                return { lat: Number(gpxPts[0][0]), lon: Number(gpxPts[0][1]), country: detectCountry() };
+            }
             const known = [
                 { match: /sv[äa]t[ýy]\s*jur|svatojur/, lat: 48.252, lon: 17.215, country: 'SK' },
                 { match: /harrachov|jakuszyce/, lat: 50.773, lon: 15.431, country: 'CZ/PL' },
@@ -34272,13 +34292,28 @@ Pravidla:
                 { match: /bielawa|sov[íi]\s*hory/, lat: 50.688, lon: 16.623, country: 'PL' },
                 { match: /horal|svit|vysok[ée]\s*tatry/, lat: 49.060, lon: 20.207, country: 'SK' },
                 { match: /wis[łl]a|silesia|beskyd/, lat: 49.656, lon: 18.859, country: 'PL' },
-                { match: /sudety|teplice\s*nad\s*metuj/, lat: 50.594, lon: 16.169, country: 'CZ' }
+                { match: /sudety|teplice\s*nad\s*metuj/, lat: 50.594, lon: 16.169, country: 'CZ' },
+                { match: /[šs]umav|zadov|lipno|[žz]elezn[áa]\s*ruda/, lat: 49.068, lon: 13.621, country: 'CZ' },
+                { match: /krkono[šs]|[šs]pindler|pec\s*pod/, lat: 50.726, lon: 15.609, country: 'CZ' },
+                { match: /jesen[íi]k|kouty|doln[íi]\s*morav/, lat: 50.105, lon: 17.118, country: 'CZ' },
+                { match: /orlick|de[šs]tn[ée]/, lat: 50.306, lon: 16.352, country: 'CZ' },
+                { match: /kl[íi]novec|kru[šs]n[ée]|bo[žz][íi]\s*dar/, lat: 50.396, lon: 12.968, country: 'CZ' },
+                { match: /karlovy\s*vary|loket/, lat: 50.231, lon: 12.871, country: 'CZ' },
+                { match: /nov[ée]\s*m[ěe]sto\s*na\s*morav|vyso[čc]in/, lat: 49.561, lon: 16.074, country: 'CZ' },
+                { match: /donovaly|n[íi]zke\s*tatry|fatra/, lat: 48.879, lon: 19.224, country: 'SK' },
+                { match: /salzkammer|bad\s*goisern/, lat: 47.643, lon: 13.617, country: 'AT' },
+                { match: /szklarsk|karpacz/, lat: 50.826, lon: 15.524, country: 'PL' },
+                { match: /brno|moravsk[ýy]\s*kras/, lat: 49.260, lon: 16.670, country: 'CZ' },
+                { match: /ostrava|beskydy|lys[áa]\s*hora/, lat: 49.546, lon: 18.448, country: 'CZ' }
             ];
             for (const k of known) {
                 if (k.match.test(text)) return k;
             }
-            if (/\bsk\b|slovak|slovens/.test(text)) return { lat: 48.85, lon: 19.3, country: 'SK' };
-            if (/\bpl\b|polsk|poland/.test(text)) return { lat: 50.25, lon: 17.8, country: 'PL' };
+            const c = detectCountry();
+            if (c === 'SK') return { lat: 48.85, lon: 19.3, country: 'SK' };
+            if (c === 'PL') return { lat: 50.25, lon: 17.8, country: 'PL' };
+            if (c === 'AT') return { lat: 47.75, lon: 14.5, country: 'AT' };
+            if (c === 'DE') return { lat: 50.45, lon: 12.8, country: 'DE' };
             return { lat: 49.85, lon: 15.6, country: 'CZ' };
         }
 
@@ -34288,6 +34323,72 @@ Pravidla:
             const x = 30 + ((lon - minLon) / (maxLon - minLon)) * 540;
             const y = 22 + ((maxLat - lat) / (maxLat - minLat)) * 216;
             return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+        }
+
+        function destroyCalendarTourLeafletMap() {
+            if (calendarTourLeafletMap) {
+                try { calendarTourLeafletMap.remove(); } catch (e) { /* ignore */ }
+            }
+            calendarTourLeafletMap = null;
+            calendarTourLeafletTileLayer = null;
+            calendarTourLeafletOverlayGroup = null;
+            calendarTourLeafletBounds = null;
+        }
+
+        function invalidateCalendarTourMapSize() {
+            if (calendarTourLeafletMap) {
+                setTimeout(() => {
+                    try {
+                        calendarTourLeafletMap.invalidateSize();
+                        if (calendarTourLeafletBounds && calendarTourLeafletBounds.isValid()) {
+                            calendarTourLeafletMap.fitBounds(calendarTourLeafletBounds, { padding: [34, 34], maxZoom: 9 });
+                        }
+                    } catch (e) { /* ignore */ }
+                }, 120);
+            }
+        }
+
+        function switchCalendarTourTileLayer(mode) {
+            calendarTourLeafletTileMode = ['topo', 'osm', 'dark'].includes(mode) ? mode : 'topo';
+            if (calendarTourLeafletMap && typeof window.L !== 'undefined') {
+                if (calendarTourLeafletTileLayer) {
+                    try { calendarTourLeafletMap.removeLayer(calendarTourLeafletTileLayer); } catch (e) { /* ignore */ }
+                }
+                const layerCfg = calendarTourLeafletTileMode === 'dark'
+                    ? {
+                        url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+                        attr: '&copy; OpenStreetMap &copy; CARTO',
+                        maxZoom: 18
+                    }
+                    : (calendarTourLeafletTileMode === 'osm'
+                        ? {
+                            url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                            attr: '&copy; OpenStreetMap contributors',
+                            maxZoom: 18
+                        }
+                        : {
+                            url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+                            attr: '&copy; OpenStreetMap, SRTM | &copy; OpenTopoMap',
+                            maxZoom: 17
+                        });
+                calendarTourLeafletTileLayer = window.L.tileLayer(layerCfg.url, {
+                    maxZoom: layerCfg.maxZoom,
+                    attribution: layerCfg.attr
+                }).addTo(calendarTourLeafletMap);
+            }
+            ['topo', 'osm', 'dark'].forEach(k => {
+                const btn = document.getElementById(`btn-cal-map-layer-${k}`);
+                if (!btn) return;
+                btn.className = calendarTourLeafletTileMode === k
+                    ? 'px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-[#FACC15] text-[#090C10] shadow transition'
+                    : 'px-2.5 py-1 rounded-md text-[10px] font-black uppercase bg-[#090C10]/85 text-slate-300 border border-white/15 hover:text-white transition';
+            });
+        }
+
+        function resetCalendarTourMapBounds() {
+            if (calendarTourLeafletMap && calendarTourLeafletBounds && calendarTourLeafletBounds.isValid()) {
+                calendarTourLeafletMap.fitBounds(calendarTourLeafletBounds, { padding: [34, 34], maxZoom: 9, animate: true });
+            }
         }
 
         function buildRaceElevationSvg(race, metrics) {
@@ -34386,6 +34487,48 @@ Pravidla:
             `;
         }
 
+        function renderCalendarTourLeafletOverlays(mapped) {
+            if (!calendarTourLeafletMap || typeof window.L === 'undefined') return;
+            if (calendarTourLeafletOverlayGroup) {
+                try { calendarTourLeafletMap.removeLayer(calendarTourLeafletOverlayGroup); } catch (e) { /* ignore */ }
+            }
+            const group = window.L.layerGroup().addTo(calendarTourLeafletMap);
+            calendarTourLeafletOverlayGroup = group;
+
+            const latLngs = mapped.map(m => [m.geo.lat, m.geo.lon]);
+            if (latLngs.length >= 2) {
+                window.L.polyline(latLngs, { color: '#090C10', weight: 4.5, opacity: 0.65, dashArray: '6 6' }).addTo(group);
+                window.L.polyline(latLngs, { color: '#FACC15', weight: 2.4, opacity: 0.92, dashArray: '6 6' }).addTo(group);
+            }
+
+            mapped.forEach(m => {
+                const isActive = m.race.id === selectedCalendarMapRaceId;
+                const sNum = m.stageNumber || m.roundNumber || 1;
+                const rNum = String(sNum).padStart(2, '0');
+                const size = isActive ? 34 : 26;
+                const pinHtml = isActive
+                    ? `<div style="position:relative;width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);cursor:pointer;">
+                           <span style="position:absolute;inset:-6px;border-radius:9999px;background:rgba(250,204,21,0.28);border:1.5px solid #FACC15;box-shadow:0 0 14px rgba(250,204,21,0.75);"></span>
+                           <span style="position:relative;width:${size}px;height:${size}px;border-radius:9999px;background:#FACC15;color:#090C10;border:2.5px solid #FFFFFF;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.65);">${rNum}</span>
+                       </div>`
+                    : `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:#090C10;color:#FACC15;border:2px solid #FACC15;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);box-shadow:0 3px 8px rgba(0,0,0,0.6);cursor:pointer;">${rNum}</div>`;
+
+                const icon = window.L.divIcon({ className: '', html: pinHtml, iconSize: [0, 0] });
+                const marker = window.L.marker([m.geo.lat, m.geo.lon], {
+                    icon,
+                    zIndexOffset: isActive ? 1000 : 100
+                }).addTo(group);
+
+                const tooltipTxt = `<strong>Stage ${sNum}</strong> — ${escapeHtml(m.race.name)}${m.race.location ? `<br><span style="opacity:.85">${escapeHtml(m.race.location)} • ${escapeHtml(formatCalendarDateDisplay(m.race.date))}</span>` : ''}`;
+                marker.bindTooltip(tooltipTxt, { direction: 'top', offset: [0, isActive ? -18 : -14], opacity: 0.96 });
+                marker.on('click', () => {
+                    selectCalendarMapRace(m.race.id, false);
+                });
+            });
+
+            calendarTourLeafletBounds = latLngs.length ? window.L.latLngBounds(latLngs) : null;
+        }
+
         function renderCalendarCentralEuropeMap(allSorted) {
             const svgWrap = document.getElementById('calendar-map-svg-wrap');
             const detailWrap = document.getElementById('calendar-map-selected-card');
@@ -34393,7 +34536,8 @@ Pravidla:
 
             const realRaces = (allSorted || []).filter(x => x.race && !x.race.isVirtual);
             if (!realRaces.length) {
-                svgWrap.innerHTML = `<div class="text-xs text-[#64748B] italic">${escapeHtml(t('cal_map_empty'))}</div>`;
+                destroyCalendarTourLeafletMap();
+                svgWrap.innerHTML = `<div class="w-full h-full min-h-[260px] flex items-center justify-center text-xs text-[#64748B] italic p-4">${escapeHtml(t('cal_map_empty'))}</div>`;
                 detailWrap.innerHTML = '';
                 return;
             }
@@ -34402,49 +34546,110 @@ Pravidla:
                 selectedCalendarMapRaceId = nextReal.race.id;
             }
 
-            // Stylized accurate outlines of Czechia, Slovakia, and Southern Poland belt
-            const czOutline = [[50.85,14.3],[51.05,14.9],[50.75,15.6],[50.55,16.4],[50.25,17.3],[49.85,18.4],[49.55,18.85],[48.95,17.9],[48.65,16.95],[48.78,15.8],[48.58,14.3],[49.0,13.5],[49.8,12.5],[50.3,12.2],[50.7,13.5]].map(p => projectCeMapPoint(p[0], p[1]));
-            const skOutline = [[49.55,18.85],[49.3,19.7],[49.25,20.9],[49.05,22.25],[48.4,22.1],[48.1,20.6],[47.8,18.8],[47.95,17.2],[48.65,16.95],[48.95,17.9]].map(p => projectCeMapPoint(p[0], p[1]));
-            const plBelt = [[51.25,14.7],[51.25,21.5],[49.55,21.5],[49.25,20.9],[49.3,19.7],[49.55,18.85],[49.85,18.4],[50.25,17.3],[50.55,16.4],[50.75,15.6],[51.05,14.9]].map(p => projectCeMapPoint(p[0], p[1]));
-            const toPoly = arr => arr.map(p => `${p.x},${p.y}`).join(' ');
-
             const mapped = realRaces.map(entry => {
                 const geo = getCentralEuropeRaceCoords(entry.race);
                 const pt = projectCeMapPoint(geo.lat, geo.lon);
                 return { ...entry, geo, pt };
             });
 
-            const routePts = mapped.map(m => `${m.pt.x},${m.pt.y}`).join(' ');
-            const czLbl = projectCeMapPoint(49.68, 14.8);
-            const skLbl = projectCeMapPoint(48.52, 19.3);
-            const plLbl = projectCeMapPoint(50.95, 18.2);
+            const calSubview = document.getElementById('subview-calendar');
+            const isCalVisible = !!(calSubview && !calSubview.classList.contains('hidden'));
+            const layerLabels = {
+                cs: { topo: 'Topo', osm: 'OSM', dark: 'Tmavá', reset: 'Celá trasa' },
+                sk: { topo: 'Topo', osm: 'OSM', dark: 'Tmavá', reset: 'Celá trasa' },
+                pl: { topo: 'Topo', osm: 'OSM', dark: 'Ciemna', reset: 'Cała trasa' },
+                de: { topo: 'Topo', osm: 'OSM', dark: 'Dunkel', reset: 'Alle Etappen' },
+                en: { topo: 'Topo', osm: 'OSM', dark: 'Dark', reset: 'Fit All' }
+            };
+            const lLbl = layerLabels[String(currentLang || 'cs').toLowerCase()] || layerLabels.cs;
 
-            const pinsSvg = mapped.map(m => {
-                const isActive = m.race.id === selectedCalendarMapRaceId;
-                const sNum = m.stageNumber || m.roundNumber || 1;
-                const rNum = String(sNum).padStart(2, '0');
-                return `
-                    <g onclick="selectCalendarMapRace('${escapeHtml(m.race.id)}', false)" style="cursor:pointer;">
-                        ${isActive ? `<circle cx="${m.pt.x}" cy="${m.pt.y}" r="15" fill="rgba(250,204,21,0.18)" stroke="#FACC15" stroke-width="1.2"/>` : ''}
-                        <circle cx="${m.pt.x}" cy="${m.pt.y}" r="${isActive ? 9.5 : 7}" fill="${isActive ? '#FACC15' : '#12161F'}" stroke="${isActive ? '#FFFFFF' : '#FACC15'}" stroke-width="${isActive ? 2 : 1.8}"/>
-                        <text x="${m.pt.x}" y="${m.pt.y + 3.2}" text-anchor="middle" font-size="${isActive ? 8.5 : 7.5}" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="${isActive ? '#090C10' : '#FACC15'}">${rNum}</text>
-                        <title>Stage ${sNum} — ${escapeHtml(m.race.name)} (${escapeHtml(m.race.location || '')})</title>
-                    </g>
+            if (typeof window.L !== 'undefined' && typeof window.L.map === 'function') {
+                let canvasEl = document.getElementById('calendar-tour-leaflet-canvas');
+                if (!canvasEl || !calendarTourLeafletMap) {
+                    destroyCalendarTourLeafletMap();
+                    svgWrap.innerHTML = `
+                        <div class="absolute top-2.5 right-2.5 z-[1001] flex items-center gap-1 bg-[#090C10]/85 backdrop-blur-sm p-1 rounded-lg border border-white/15 shadow-lg">
+                            <button type="button" id="btn-cal-map-layer-topo" onclick="switchCalendarTourTileLayer('topo')" class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase">${escapeHtml(lLbl.topo)}</button>
+                            <button type="button" id="btn-cal-map-layer-osm" onclick="switchCalendarTourTileLayer('osm')" class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase">${escapeHtml(lLbl.osm)}</button>
+                            <button type="button" id="btn-cal-map-layer-dark" onclick="switchCalendarTourTileLayer('dark')" class="px-2.5 py-1 rounded-md text-[10px] font-black uppercase">${escapeHtml(lLbl.dark)}</button>
+                            <button type="button" onclick="resetCalendarTourMapBounds()" title="${escapeHtml(lLbl.reset)}" aria-label="${escapeHtml(lLbl.reset)}" class="px-2 py-1 rounded-md text-[10px] font-black bg-[#090C10]/85 text-[#FACC15] border border-[#FACC15]/30 hover:bg-[#FACC15] hover:text-[#090C10] transition"><i class="fa-solid fa-expand"></i></button>
+                        </div>
+                        <div id="calendar-tour-leaflet-canvas" class="w-full h-[290px] sm:h-[340px] lg:h-full lg:min-h-[360px]"></div>
+                    `;
+                    canvasEl = document.getElementById('calendar-tour-leaflet-canvas');
+                    calendarTourLeafletMap = window.L.map(canvasEl, {
+                        scrollWheelZoom: false,
+                        zoomControl: true,
+                        center: [49.45, 17.5],
+                        zoom: 6
+                    });
+                    switchCalendarTourTileLayer(calendarTourLeafletTileMode);
+                    renderCalendarTourLeafletOverlays(mapped);
+                    if (calendarTourLeafletBounds && calendarTourLeafletBounds.isValid()) {
+                        calendarTourLeafletMap.fitBounds(calendarTourLeafletBounds, { padding: [34, 34], maxZoom: 9 });
+                    }
+                    invalidateCalendarTourMapSize();
+                } else {
+                    ['topo', 'osm', 'dark'].forEach(k => {
+                        const btn = document.getElementById(`btn-cal-map-layer-${k}`);
+                        if (btn) btn.textContent = lLbl[k];
+                    });
+                    switchCalendarTourTileLayer(calendarTourLeafletTileMode);
+                    renderCalendarTourLeafletOverlays(mapped);
+                    if (isCalVisible) {
+                        setTimeout(() => { try { calendarTourLeafletMap.invalidateSize(); } catch (e) {} }, 60);
+                    }
+                }
+            } else {
+                // Lazy-load Leaflet only when user actually views Calendar (keeps initial Homepage ~150 KB lighter)
+                if (isCalVisible && typeof ensureExternalLib === 'function' && !calendarTourLeafletLoading) {
+                    calendarTourLeafletLoading = true;
+                    ensureExternalLib('leaflet').then(() => {
+                        calendarTourLeafletLoading = false;
+                        const liveSorted = getSortedCalendarForPublic(calendar);
+                        renderCalendarCentralEuropeMap(liveSorted);
+                    }).catch(() => {
+                        calendarTourLeafletLoading = false;
+                    });
+                }
+
+                // Instant / Offline SVG Fallback while Leaflet CDN loads
+                const czOutline = [[50.85,14.3],[51.05,14.9],[50.75,15.6],[50.55,16.4],[50.25,17.3],[49.85,18.4],[49.55,18.85],[48.95,17.9],[48.65,16.95],[48.78,15.8],[48.58,14.3],[49.0,13.5],[49.8,12.5],[50.3,12.2],[50.7,13.5]].map(p => projectCeMapPoint(p[0], p[1]));
+                const skOutline = [[49.55,18.85],[49.3,19.7],[49.25,20.9],[49.05,22.25],[48.4,22.1],[48.1,20.6],[47.8,18.8],[47.95,17.2],[48.65,16.95],[48.95,17.9]].map(p => projectCeMapPoint(p[0], p[1]));
+                const plBelt = [[51.25,14.7],[51.25,21.5],[49.55,21.5],[49.25,20.9],[49.3,19.7],[49.55,18.85],[49.85,18.4],[50.25,17.3],[50.55,16.4],[50.75,15.6],[51.05,14.9]].map(p => projectCeMapPoint(p[0], p[1]));
+                const toPoly = arr => arr.map(p => `${p.x},${p.y}`).join(' ');
+                const routePts = mapped.map(m => `${m.pt.x},${m.pt.y}`).join(' ');
+                const czLbl = projectCeMapPoint(49.68, 14.8);
+                const skLbl = projectCeMapPoint(48.52, 19.3);
+                const plLbl = projectCeMapPoint(50.95, 18.2);
+                const pinsSvg = mapped.map(m => {
+                    const isActive = m.race.id === selectedCalendarMapRaceId;
+                    const sNum = m.stageNumber || m.roundNumber || 1;
+                    const rNum = String(sNum).padStart(2, '0');
+                    return `
+                        <g onclick="selectCalendarMapRace('${escapeHtml(m.race.id)}', false)" style="cursor:pointer;">
+                            ${isActive ? `<circle cx="${m.pt.x}" cy="${m.pt.y}" r="15" fill="rgba(250,204,21,0.18)" stroke="#FACC15" stroke-width="1.2"/>` : ''}
+                            <circle cx="${m.pt.x}" cy="${m.pt.y}" r="${isActive ? 9.5 : 7}" fill="${isActive ? '#FACC15' : '#12161F'}" stroke="${isActive ? '#FFFFFF' : '#FACC15'}" stroke-width="${isActive ? 2 : 1.8}"/>
+                            <text x="${m.pt.x}" y="${m.pt.y + 3.2}" text-anchor="middle" font-size="${isActive ? 8.5 : 7.5}" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="${isActive ? '#090C10' : '#FACC15'}">${rNum}</text>
+                            <title>Stage ${sNum} — ${escapeHtml(m.race.name)} (${escapeHtml(m.race.location || '')})</title>
+                        </g>
+                    `;
+                }).join('');
+                svgWrap.innerHTML = `
+                    <div class="w-full h-full min-h-[290px] sm:min-h-[340px] flex items-center justify-center p-2 bg-gradient-to-br from-[#0D131D] via-[#0A0F17] to-[#090C10]">
+                        <svg viewBox="0 0 600 260" class="w-full h-auto max-h-[300px] select-none" role="img" aria-label="Central Europe e-MTB Tour 2027 Map">
+                            <polygon points="${toPoly(plBelt)}" fill="rgba(56,189,248,0.06)" stroke="rgba(148,163,184,0.22)" stroke-width="1.1"/>
+                            <polygon points="${toPoly(czOutline)}" fill="rgba(250,204,21,0.07)" stroke="rgba(250,204,21,0.32)" stroke-width="1.3"/>
+                            <polygon points="${toPoly(skOutline)}" fill="rgba(34,197,94,0.07)" stroke="rgba(34,197,94,0.32)" stroke-width="1.3"/>
+                            <text x="${czLbl.x}" y="${czLbl.y}" font-size="14" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="rgba(255,255,255,0.16)" letter-spacing="3">CZECHIA</text>
+                            <text x="${skLbl.x}" y="${skLbl.y}" font-size="13" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="rgba(255,255,255,0.16)" letter-spacing="3">SLOVAKIA</text>
+                            <text x="${plLbl.x}" y="${plLbl.y}" font-size="13" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="rgba(255,255,255,0.15)" letter-spacing="3">POLAND</text>
+                            <polyline points="${routePts}" fill="none" stroke="rgba(250,204,21,0.38)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round"/>
+                            ${pinsSvg}
+                        </svg>
+                    </div>
                 `;
-            }).join('');
-
-            svgWrap.innerHTML = `
-                <svg viewBox="0 0 600 260" class="w-full h-auto max-h-[250px] select-none" role="img" aria-label="Central Europe e-MTB Tour 2027 Map">
-                    <polygon points="${toPoly(plBelt)}" fill="rgba(56,189,248,0.06)" stroke="rgba(148,163,184,0.22)" stroke-width="1.1"/>
-                    <polygon points="${toPoly(czOutline)}" fill="rgba(250,204,21,0.07)" stroke="rgba(250,204,21,0.32)" stroke-width="1.3"/>
-                    <polygon points="${toPoly(skOutline)}" fill="rgba(34,197,94,0.07)" stroke="rgba(34,197,94,0.32)" stroke-width="1.3"/>
-                    <text x="${czLbl.x}" y="${czLbl.y}" font-size="14" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="rgba(255,255,255,0.16)" letter-spacing="3">CZECHIA</text>
-                    <text x="${skLbl.x}" y="${skLbl.y}" font-size="13" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="rgba(255,255,255,0.16)" letter-spacing="3">SLOVAKIA</text>
-                    <text x="${plLbl.x}" y="${plLbl.y}" font-size="13" font-weight="800" font-family="Barlow Condensed, sans-serif" fill="rgba(255,255,255,0.15)" letter-spacing="3">POLAND</text>
-                    <polyline points="${routePts}" fill="none" stroke="rgba(250,204,21,0.38)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linejoin="round"/>
-                    ${pinsSvg}
-                </svg>
-            `;
+            }
 
             const activeEntry = mapped.find(m => m.race.id === selectedCalendarMapRaceId) || mapped[0];
             const c = activeEntry.race;
