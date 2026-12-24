@@ -564,9 +564,13 @@ ${buildHreflangTags(pathSuffix)}
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+  <meta property="og:image" content="${escapeHtml(`${SITE_URL}/og-cover.jpg`)}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(title)}">
   <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${escapeHtml(`${SITE_URL}/og-cover.jpg`)}">
 ${jsonLdScripts}
   <style>${SHARED_CSS}</style>
 </head>
@@ -961,6 +965,357 @@ function generateAll() {
       );
       totalFiles++;
     }
+    const TOOLS_SEO = {
+      cs: {
+        secHeading: 'Technické nástroje, Kalkulačky & Průvodci 2027',
+        rcTitle: 'e-MTB Kalkulačka dojezdu na maraton (bez extenderu) 2027',
+        rcDesc: 'Spočítejte si reálný dojezd elektrokola v kopcích bez přídavného extenderu. Podpora baterií 400–900 Wh, vlastního GPX profilu, počasí a závodního i turistického tempa.',
+        rcCta: 'Spustit kalkulačku dojezdu →',
+        mdTitle: 'Souboj motorů 2027: DJI Avinox M2S vs. Bosch CX Gen 5 vs. Shimano EP801',
+        mdDesc: 'Velké srovnání 32 e-MTB motorů sezóny 2027: krouticí moment (Nm), špičkový výkon (W), hmotnost, poměr síla/váha, odpor nad 25 km/h a efektivita na maratonech.',
+        mdCta: 'Porovnat 32 motorů 1 vs. 1 →',
+        tsTitle: 'Kalkulačka tlaku plášťů (29" / Mullet / 27,5") & SAG odpružení e-MTB',
+        tsDesc: 'Během 15 sekund nastavte ideální tlak bezdušových plášťů (bar / PSI) i SAG vidlice a tlumiče pro váš e-bike na sucho, mokro, kameny i klasický maraton.',
+        tsCta: 'Spočítat tlak plášťů & SAG →',
+        raTitle: 'ROUVY Akademie pro nováčky, Odznak FINISHER 2027 & Firemní pohár',
+        raDesc: 'Jak odjet první virtuální závod na ROUVY za 3 minuty, jak získat digitální odznak FINISHER 2027 za 3 etapy a jak přihlásit 2–4 kolegy do Firemního poháru 2027.',
+        raCta: 'Otevřít ROUVY Akademii & Firemní pohár →',
+        rcFaqQ: 'Kolik km ujede e-bike s 800 Wh baterií v kopcích bez extenderu?',
+        rcFaqA: 'V závodním maratonském tempu (80 kg jezdec + 21 kg e-bike, suchý povrch) zvládne 800 Wh baterie bez extenderu přibližně 55–68 km při převýšení 1 400–1 800 m. V turistickém režimu ECO/TOUR pak 85–110 km.',
+        mdFaqQ: 'Který e-MTB motor má v roce 2027 nejlepší poměr výkonu a hmotnosti?',
+        mdFaqA: 'Mezi Full-Power pohony vyniká DJI Avinox M2S (150 Nm / 2,52 kg) a DJI Avinox M1 (120 Nm / 2,52 kg), následovaný Bosch Performance Line CX Gen 5 (100 Nm / 2,80 kg) a Specialized 3.1 S-Works (111 Nm / 2,88 kg).',
+        tsFaqQ: 'Jaký tlak plášťů zvolit na e-MTB maraton pro 29" vs. Mullet (29"/27,5")?',
+        tsFaqA: 'Pro 80 kg jezdce na 21 kg e-MTB s bezdušovými plášti 2,4" se závodní tlak pohybuje kolem 1,50–1,60 bar vpředu a 1,70–1,85 bar vzadu. Menší zadní kolo 27,5" (Mullet) vyžaduje zhruba o 0,08 bar vyšší tlak (nebo širší plášť 2,6").'
+      },
+      sk: {
+        secHeading: 'Technické nástroje, Kalkulačky & Sprievodcovia 2027',
+        rcTitle: 'e-MTB Kalkulačka dojazdu na maratón (bez extendera) 2027',
+        rcDesc: 'Vypočítajte si reálny dojazd elektrobicykla v kopcoch bez prídavného extendera. Podpora batérií 400–900 Wh, vlastného GPX profilu a počasia.',
+        rcCta: 'Spustiť kalkulačku dojazdu →',
+        mdTitle: 'Súboj motorov 2027: DJI Avinox M2S vs. Bosch CX Gen 5 vs. Shimano EP801',
+        mdDesc: 'Veľké porovnanie 32 e-MTB motorov sezóny 2027: krútiaci moment (Nm), špičkový výkon (W), hmotnosť, odpor nad 25 km/h a efektivita na maratónoch.',
+        mdCta: 'Porovnať 32 motorov 1 vs. 1 →',
+        tsTitle: 'Kalkulačka tlaku plášťov (29" / Mullet / 27,5") & SAG odpruženia e-MTB',
+        tsDesc: 'Za 15 sekúnd nastavte ideálny tlak bezdušových plášťov (bar / PSI) aj SAG vidlice a tlmiča pre váš e-bike na maratón.',
+        tsCta: 'Vypočítať tlak plášťov & SAG →',
+        raTitle: 'ROUVY Akadémia pre nováčikov, Odznak FINISHER 2027 & Firemný pohár',
+        raDesc: 'Ako zajazdiť prvé virtuálne preteky na ROUVY za 3 minúty, získať odznak FINISHER 2027 za 3 etapy a prihlásiť firemný tím.',
+        raCta: 'Otvoriť ROUVY Akadémiu & Firemný pohár →',
+        rcFaqQ: 'Koľko km prejde e-bike s 800 Wh batériou v kopcoch bez extendera?',
+        rcFaqA: 'V pretekárskom maratónskom tempe (80 kg jazdec + 21 kg e-bike) zvládne 800 Wh batéria bez extendera cca 55–68 km pri prevýšení 1 400–1 800 m, v turistickom režime 85–110 km.',
+        mdFaqQ: 'Ktorý e-MTB motor má v roku 2027 najlepší pomer výkonu a hmotnosti?',
+        mdFaqA: 'Špičkou sú DJI Avinox M2S (150 Nm / 2,52 kg) a DJI Avinox M1 (120 Nm / 2,52 kg), za nimi Bosch CX Gen 5 (100 Nm / 2,80 kg) a Specialized 3.1 S-Works (111 Nm).',
+        tsFaqQ: 'Aký tlak plášťov zvoliť na e-MTB maratón pre 29" vs. Mullet?',
+        tsFaqA: 'Pre 80 kg jazdca na 21 kg e-MTB s 2,4" tubeless plášťami je optimálny tlak cca 1,50–1,60 bar vpredu a 1,70–1,85 bar vzadu (pri 27,5" zadnom kolese o ~0,08 bar viac).'
+      },
+      pl: {
+        secHeading: 'Narzędzia techniczne, Kalkulatory i Poradniki 2027',
+        rcTitle: 'Kalkulator zasięgu e-MTB na maraton (bez range extendera) 2027',
+        rcDesc: 'Oblicz realny zasięg roweru elektrycznego w górach bez extendera. Obsługa baterii 400–900 Wh, własnych plików GPX, pogody oraz trybu wyścigowego i turystycznego.',
+        rcCta: 'Uruchom kalkulator zasięgu →',
+        mdTitle: 'Pojedynek silników 2027: DJI Avinox M2S vs. Bosch CX Gen 5 vs. Shimano EP801',
+        mdDesc: 'Kompletne porównanie 32 silników e-MTB na sezon 2027: moment obrotowy (Nm), moc szczytowa (W), waga, opór powyżej 25 km/h i efektywność zasięgu.',
+        mdCta: 'Porównaj 32 silniki 1 vs. 1 →',
+        tsTitle: 'Kalkulator ciśnienia opon (29" / Mullet / 27,5") i SAG zawieszenia e-MTB',
+        tsDesc: 'W 15 sekund dobierz idealne ciśnienie opon bezdętkowych (bar / PSI) oraz SAG amortyzatora na maraton e-MTB.',
+        tsCta: 'Oblicz ciśnienie opon i SAG →',
+        raTitle: 'Akademia ROUVY dla debiutantów, Odznaka FINISHER 2027 i Puchar Firm',
+        raDesc: 'Jak pojechać pierwszy wyścig wirtualny na ROUVY w 3 minuty, zdobyć odznakę FINISHER 2027 za 3 etapy i zgłosić zespół firmowy.',
+        raCta: 'Otwórz Akademię ROUVY i Puchar Firm →',
+        rcFaqQ: 'Ile kilometrów przejedzie e-bike z baterią 800 Wh w górach bez extendera?',
+        rcFaqA: 'W wyścigowym tempie maratonu (kolarz 80 kg + e-bike 21 kg) bateria 800 Wh wystarcza na ok. 55–68 km przy przewyższeniu 1400–1800 m, a w trybie turystycznym ECO/TOUR na 85–110 km.',
+        mdFaqQ: 'Który silnik e-MTB ma w 2027 roku najlepszy stosunek mocy do wagi?',
+        mdFaqA: 'Liderami są DJI Avinox M2S (150 Nm / 2,52 kg) oraz DJI Avinox M1 (120 Nm / 2,52 kg), a także Bosch CX Gen 5 (100 Nm / 2,80 kg) i Specialized 3.1 S-Works (111 Nm).',
+        tsFaqQ: 'Jakie ciśnienie opon wybrać na maraton e-MTB (29" vs. Mullet)?',
+        tsFaqA: 'Dla kolarza 80 kg na e-MTB 21 kg z oponami 2,4" tubeless zalecane ciśnienie to ok. 1,50–1,60 bar z przodu i 1,70–1,85 bar z tyłu (dla tylnego koła 27,5" ok. +0,08 bar).'
+      },
+      de: {
+        secHeading: 'Tech-Tools, Rechner & Guides 2027',
+        rcTitle: 'e-MTB Marathon Reichweitenrechner (ohne Range Extender) 2027',
+        rcDesc: 'Berechne die reale e-Bike Reichweite in den Bergen ohne Extender. Unterstützt 400–900 Wh Akkus, eigene GPX-Tracks, Wetterdaten sowie Race- und Tour-Modus.',
+        rcCta: 'Reichweitenrechner starten →',
+        mdTitle: 'Motoren-Duell 2027: DJI Avinox M2S vs. Bosch CX Gen 5 vs. Shimano EP801',
+        mdDesc: 'Großer Vergleich von 32 e-MTB-Antrieben 2027: Drehmoment (Nm), Spitzenleistung (W), Gewicht, Widerstand über 25 km/h und Marathon-Effizienz.',
+        mdCta: '32 Motoren 1 vs. 1 vergleichen →',
+        tsTitle: 'e-MTB Reifendruck- (29" / Mullet / 27,5") & Fahrwerks-SAG-Rechner',
+        tsDesc: 'In 15 Sekunden den optimalen Tubeless-Reifendruck (bar / PSI) sowie Gabel- und Dämpfer-SAG für dein e-MTB berechnen.',
+        tsCta: 'Reifendruck & SAG berechnen →',
+        raTitle: 'ROUVY Einsteiger-Akademie, FINISHER 2027 Badge & Firmen-Cup',
+        raDesc: 'In 3 Minuten zum ersten virtuellen ROUVY-Rennen, FINISHER 2027 Abzeichen nach 3 Etappen und Business e-MTB Cup für Firmenteams (2–4 Kollegen).',
+        raCta: 'ROUVY Akademie & Firmen-Cup öffnen →',
+        rcFaqQ: 'Wie weit kommt ein e-MTB mit 800-Wh-Akku in den Bergen ohne Extender?',
+        rcFaqA: 'Im Race-Marathon-Tempo (80 kg Fahrer + 21 kg e-Bike) schafft ein 800-Wh-Akku ca. 55–68 km bei 1.400–1.800 Hm; im Touren-Modus ECO/TOUR rund 85–110 km.',
+        mdFaqQ: 'Welcher e-MTB-Motor hat 2027 das beste Leistungsgewicht?',
+        mdFaqA: 'An der Spitze liegen DJI Avinox M2S (150 Nm / 2,52 kg) und DJI Avinox M1 (120 Nm / 2,52 kg), gefolgt von Bosch Performance Line CX Gen 5 (100 Nm / 2,80 kg) und Specialized 3.1 S-Works (111 Nm).',
+        tsFaqQ: 'Welcher Reifendruck ist optimal für e-MTB Marathons (29" vs. Mullet)?',
+        tsFaqA: 'Für 80 kg Fahrer auf 21 kg e-MTB mit 2,4"-Tubeless-Reifen liegen die Idealwerte bei ca. 1,50–1,60 bar vorne und 1,70–1,85 bar hinten (+0,08 bar bei 27,5" Hinterrad).'
+      },
+      en: {
+        secHeading: 'Pro Racing Tools, Calculators & Guides 2027',
+        rcTitle: 'e-MTB Marathon Range Calculator (No Extender) 2027',
+        rcDesc: 'Calculate real mountain e-bike battery range without range extenders. Supports 400–900 Wh batteries, custom GPX tracks, live weather and Race vs. Touring pacing.',
+        rcCta: 'Open Range Calculator →',
+        mdTitle: 'Motor Duel 2027: DJI Avinox M2S vs. Bosch CX Gen 5 vs. Shimano EP801',
+        mdDesc: 'Complete head-to-head comparison of 32 real 2027 e-MTB motors: peak torque (Nm), peak watts, weight, power-to-weight ratio, >25 km/h drag and marathon efficiency.',
+        mdCta: 'Compare 32 Motors 1 vs. 1 →',
+        tsTitle: 'e-MTB Tire Pressure (29" / Mullet / 27.5") & Suspension SAG Calculator',
+        tsDesc: 'Dial in your exact tubeless tire pressure (bar / PSI) and fork/shock SAG in 15 seconds for dry gravel, wet roots or alpine rocky marathons.',
+        tsCta: 'Calculate Tire Pressure & SAG →',
+        raTitle: 'ROUVY Rookie Academy, FINISHER 2027 Badge & Business e-MTB Cup',
+        raDesc: '3-minute beginner guide to your first ROUVY race, unlock the digital FINISHER 2027 badge after 3 stages, and register corporate teams (2–4 colleagues).',
+        raCta: 'Open ROUVY Academy & Business Cup →',
+        rcFaqQ: 'How far can an 800 Wh e-MTB go in mountain marathons without an extender?',
+        rcFaqA: 'At marathon race pace (80 kg rider + 21 kg e-MTB), an 800 Wh battery covers roughly 55–68 km with 1,400–1,800 m of climbing, or 85–110 km at touring ECO/TOUR pace.',
+        mdFaqQ: 'Which 2027 e-MTB motor has the best torque-to-weight ratio?',
+        mdFaqA: 'DJI Avinox M2S (150 Nm / 2.52 kg) and DJI Avinox M1 (120 Nm / 2.52 kg) lead the field, followed by Bosch Performance Line CX Gen 5 (100 Nm / 2.80 kg) and Specialized 3.1 S-Works (111 Nm).',
+        tsFaqQ: 'What tire pressure should I run for an e-MTB marathon (29" vs. Mullet)?',
+        tsFaqA: 'For an 80 kg rider on a 21 kg e-MTB with 2.4" tubeless tires, start around 1.50–1.60 bar (22–23 PSI) front and 1.70–1.85 bar (25–27 PSI) rear (+0.08 bar for a 27.5" rear wheel).'
+      }
+    };
+
+    const TOP_MOTORS_TABLE = [
+      { name: 'DJI Avinox M2S (Race)', nm: 150, w: 1200, kg: '2.52', over25: '9.4/10', eff: '9.1/10' },
+      { name: 'DJI Avinox M1 (Boost)', nm: 120, w: 1000, kg: '2.52', over25: '9.2/10', eff: '9.2/10' },
+      { name: 'Specialized 3.1 S-Works', nm: 111, w: 720, kg: '2.88', over25: '8.9/10', eff: '8.9/10' },
+      { name: 'Bosch CX-R Race Gen 5', nm: 100, w: 750, kg: '2.70', over25: '8.8/10', eff: '9.0/10' },
+      { name: 'Bosch Performance CX Gen 5', nm: 100, w: 750, kg: '2.80', over25: '8.7/10', eff: '9.4/10' },
+      { name: 'Brose Drive S Mag / 3 Peak', nm: 95, w: 660, kg: '2.90', over25: '9.0/10', eff: '8.6/10' },
+      { name: 'Shimano EP801', nm: 85, w: 600, kg: '2.70', over25: '8.6/10', eff: '8.8/10' },
+      { name: 'Yamaha PW-X3 / SyncDrive Pro 2', nm: 85, w: 600, kg: '2.75', over25: '8.3/10', eff: '8.7/10' },
+      { name: 'Pinion MGU E1.12 (Motor+Gearbox)', nm: 85, w: 600, kg: '4.10', over25: '8.4/10', eff: '8.5/10' },
+      { name: 'TQ-HPR60 (Light e-MTB)', nm: 60, w: 350, kg: '1.92', over25: '9.7/10', eff: '9.5/10' },
+      { name: 'Bosch Performance Line SX', nm: 60, w: 600, kg: '2.00', over25: '9.3/10', eff: '9.3/10' },
+      { name: 'Fazua Ride 60', nm: 60, w: 450, kg: '1.96', over25: '9.5/10', eff: '9.2/10' }
+    ];
+
+    const TL = TOOLS_SEO[lang];
+
+    // Re-write hub with internal links to the 4 new SEO tool/guide landing pages
+    const toolsHubSection = `
+    <h2>${escapeHtml(TL.secHeading)}</h2>
+    <div class="grid grid-2" style="margin-bottom:10px">
+      <a class="card" href="tools/range-calculator.html">
+        <span class="eyebrow green" style="margin-bottom:2px">Battery Lab • No Extender</span>
+        <strong style="font-size:16px">${escapeHtml(TL.rcTitle)}</strong>
+        <span style="font-size:12px;color:var(--muted)">${escapeHtml(TL.rcDesc)}</span>
+      </a>
+      <a class="card" href="tools/motor-duel-2027.html">
+        <span class="eyebrow" style="margin-bottom:2px">32 Motors • 1 vs. 1</span>
+        <strong style="font-size:16px">${escapeHtml(TL.mdTitle)}</strong>
+        <span style="font-size:12px;color:var(--muted)">${escapeHtml(TL.mdDesc)}</span>
+      </a>
+      <a class="card" href="tools/tire-pressure-sag.html">
+        <span class="eyebrow cyan" style="margin-bottom:2px">29" / Mullet / 27.5" • 15 sec</span>
+        <strong style="font-size:16px">${escapeHtml(TL.tsTitle)}</strong>
+        <span style="font-size:12px;color:var(--muted)">${escapeHtml(TL.tsDesc)}</span>
+      </a>
+      <a class="card" href="rouvy-academy-business-cup.html">
+        <span class="eyebrow cyan" style="margin-bottom:2px">ROUVY + B2B Cup 2027</span>
+        <strong style="font-size:16px">${escapeHtml(TL.raTitle)}</strong>
+        <span style="font-size:12px;color:var(--muted)">${escapeHtml(TL.raDesc)}</span>
+      </a>
+    </div>`;
+
+    writeFileEnsureDir(
+      path.join(seoRoot, lang, 'index.html'),
+      renderPageShell({
+        lang,
+        title: L.hubTitle,
+        description: L.hubDesc,
+        canonicalPath: `/seo/${lang}/index.html`,
+        pathSuffix: 'index.html',
+        depthToSeoDir: '../',
+        relToRoot: '../../',
+        jsonLdObjects: hubJsonLd,
+        bodyHtml: hubBody + toolsHubSection
+      })
+    );
+
+    // 4B) Tool Page 1: Marathon Range Calculator (seo/{lang}/tools/range-calculator.html)
+    const rcBody = `
+    <div class="breadcrumbs"><a href="../index.html">${escapeHtml(L.backToHub)}</a> / <span>Tools</span> / <span>Range Calculator</span></div>
+    <section class="hero">
+      <span class="eyebrow green">${escapeHtml(L.noExtenderBadge)}</span>
+      <h1>${escapeHtml(TL.rcTitle)}</h1>
+      <p class="lead">${escapeHtml(TL.rcDesc)}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../../', lang, '#/emtb'))}">${escapeHtml(TL.rcCta)}</a>
+        <a class="btn btn-ghost" href="../calendar-2027.html">${escapeHtml(L.calendarHeading)}</a>
+      </div>
+    </section>
+    <table>
+      <thead><tr><th>Battery (No Extender)</th><th>Race Mode (km / +m)</th><th>Touring ECO/TOUR (km / +m)</th><th>Category</th></tr></thead>
+      <tbody>
+        <tr><td><strong>400 Wh</strong></td><td>30 – 40 km / +950 m</td><td>50 – 68 km / +1 400 m</td><td>Light e-MTB</td></tr>
+        <tr><td><strong>600 Wh</strong></td><td>44 – 55 km / +1 350 m</td><td>68 – 90 km / +1 900 m</td><td>Light / Mid e-MTB</td></tr>
+        <tr><td><strong>750 Wh</strong></td><td>52 – 64 km / +1 600 m</td><td>80 – 105 km / +2 300 m</td><td>Full-Power e-MTB</td></tr>
+        <tr><td><strong>800 Wh</strong></td><td style="color:var(--yellow);font-weight:900">55 – 68 km / +1 750 m</td><td style="color:var(--green);font-weight:900">85 – 115 km / +2 500 m</td><td>Full-Power Race 2027</td></tr>
+        <tr><td><strong>900 Wh</strong></td><td>62 – 76 km / +2 000 m</td><td>95 – 128 km / +2 800 m</td><td>Endurance Full-Power</td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="margin-top:18px">
+      <h2 style="margin-top:0">${escapeHtml(TL.rcFaqQ)}</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px">${escapeHtml(TL.rcFaqA)}</p>
+    </div>`;
+    writeFileEnsureDir(
+      path.join(seoRoot, lang, 'tools', 'range-calculator.html'),
+      renderPageShell({
+        lang,
+        title: TL.rcTitle,
+        description: TL.rcDesc,
+        canonicalPath: `/seo/${lang}/tools/range-calculator.html`,
+        pathSuffix: 'tools/range-calculator.html',
+        depthToSeoDir: '../../',
+        relToRoot: '../../../',
+        jsonLdObjects: [{
+          '@context': 'https://schema.org', '@type': 'FAQPage',
+          mainEntity: [{ '@type': 'Question', name: TL.rcFaqQ, acceptedAnswer: { '@type': 'Answer', text: TL.rcFaqA } }]
+        }],
+        bodyHtml: rcBody
+      })
+    );
+    totalFiles++;
+
+    // 4C) Tool Page 2: Motor Duel 2027 (seo/{lang}/tools/motor-duel-2027.html)
+    const mdBody = `
+    <div class="breadcrumbs"><a href="../index.html">${escapeHtml(L.backToHub)}</a> / <span>Tools</span> / <span>Motor Duel 2027</span></div>
+    <section class="hero">
+      <span class="eyebrow">32 e-MTB Drive Units • Season 2027</span>
+      <h1>${escapeHtml(TL.mdTitle)}</h1>
+      <p class="lead">${escapeHtml(TL.mdDesc)}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../../', lang, '#/emtb/motors'))}">${escapeHtml(TL.mdCta)}</a>
+        <a class="btn btn-cyan" href="tire-pressure-sag.html">${escapeHtml(TL.tsCta)}</a>
+      </div>
+    </section>
+    <table>
+      <thead><tr><th>Motor 2027</th><th>Nm</th><th>Peak W</th><th>Weight</th><th>&gt;25 km/h</th><th>Efficiency</th></tr></thead>
+      <tbody>
+        ${TOP_MOTORS_TABLE.map(m => `<tr><td><strong>${escapeHtml(m.name)}</strong></td><td style="color:var(--yellow);font-weight:900">${m.nm} Nm</td><td>${m.w} W</td><td>${m.kg} kg</td><td style="color:var(--green)">${m.over25}</td><td>${m.eff}</td></tr>`).join('')}
+      </tbody>
+    </table>
+    <div class="card" style="margin-top:18px">
+      <h2 style="margin-top:0">${escapeHtml(TL.mdFaqQ)}</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px">${escapeHtml(TL.mdFaqA)}</p>
+    </div>`;
+    writeFileEnsureDir(
+      path.join(seoRoot, lang, 'tools', 'motor-duel-2027.html'),
+      renderPageShell({
+        lang,
+        title: TL.mdTitle,
+        description: TL.mdDesc,
+        canonicalPath: `/seo/${lang}/tools/motor-duel-2027.html`,
+        pathSuffix: 'tools/motor-duel-2027.html',
+        depthToSeoDir: '../../',
+        relToRoot: '../../../',
+        jsonLdObjects: [{
+          '@context': 'https://schema.org', '@type': 'FAQPage',
+          mainEntity: [{ '@type': 'Question', name: TL.mdFaqQ, acceptedAnswer: { '@type': 'Answer', text: TL.mdFaqA } }]
+        }],
+        bodyHtml: mdBody
+      })
+    );
+    totalFiles++;
+
+    // 4D) Tool Page 3: Tire Pressure & SAG Calculator (seo/{lang}/tools/tire-pressure-sag.html)
+    const tsBody = `
+    <div class="breadcrumbs"><a href="../index.html">${escapeHtml(L.backToHub)}</a> / <span>Tools</span> / <span>Tire Pressure &amp; SAG</span></div>
+    <section class="hero">
+      <span class="eyebrow cyan">29" / Mullet (29"/27.5") / 27.5"</span>
+      <h1>${escapeHtml(TL.tsTitle)}</h1>
+      <p class="lead">${escapeHtml(TL.tsDesc)}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../../', lang, '#/emtb/setup'))}">${escapeHtml(TL.tsCta)}</a>
+        <a class="btn btn-ghost" href="motor-duel-2027.html">${escapeHtml(TL.mdCta)}</a>
+      </div>
+    </section>
+    <table>
+      <thead><tr><th>Rider Weight (21 kg e-MTB, 2.4" Tubeless)</th><th>Front (29")</th><th>Rear (29")</th><th>Rear Mullet (27.5")</th><th>Fork / Shock SAG</th></tr></thead>
+      <tbody>
+        <tr><td><strong>65 kg</strong></td><td>1.35 bar (20 PSI)</td><td>1.55 bar (22 PSI)</td><td>1.63 bar (24 PSI)</td><td>20% / 25%</td></tr>
+        <tr><td><strong>75 kg</strong></td><td>1.45 bar (21 PSI)</td><td>1.68 bar (24 PSI)</td><td>1.76 bar (26 PSI)</td><td>20% / 25%</td></tr>
+        <tr><td><strong>85 kg</strong></td><td style="color:var(--yellow);font-weight:900">1.58 bar (23 PSI)</td><td style="color:var(--yellow);font-weight:900">1.82 bar (26 PSI)</td><td>1.90 bar (28 PSI)</td><td>20% / 25%</td></tr>
+        <tr><td><strong>95 kg</strong></td><td>1.70 bar (25 PSI)</td><td>1.95 bar (28 PSI)</td><td>2.03 bar (29 PSI)</td><td>20% / 25%</td></tr>
+        <tr><td><strong>105 kg</strong></td><td>1.80 bar (26 PSI)</td><td>2.08 bar (30 PSI)</td><td>2.16 bar (31 PSI)</td><td>20% / 25%</td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="margin-top:18px">
+      <h2 style="margin-top:0">${escapeHtml(TL.tsFaqQ)}</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px">${escapeHtml(TL.tsFaqA)}</p>
+    </div>`;
+    writeFileEnsureDir(
+      path.join(seoRoot, lang, 'tools', 'tire-pressure-sag.html'),
+      renderPageShell({
+        lang,
+        title: TL.tsTitle,
+        description: TL.tsDesc,
+        canonicalPath: `/seo/${lang}/tools/tire-pressure-sag.html`,
+        pathSuffix: 'tools/tire-pressure-sag.html',
+        depthToSeoDir: '../../',
+        relToRoot: '../../../',
+        jsonLdObjects: [{
+          '@context': 'https://schema.org', '@type': 'FAQPage',
+          mainEntity: [{ '@type': 'Question', name: TL.tsFaqQ, acceptedAnswer: { '@type': 'Answer', text: TL.tsFaqA } }]
+        }],
+        bodyHtml: tsBody
+      })
+    );
+    totalFiles++;
+
+    // 4E) Guide Page 4: ROUVY Academy + FINISHER 2027 + Business Cup (seo/{lang}/rouvy-academy-business-cup.html)
+    const raBody = `
+    <div class="breadcrumbs"><a href="index.html">${escapeHtml(L.backToHub)}</a> / <span>ROUVY &amp; Business Cup 2027</span></div>
+    <section class="hero">
+      <span class="eyebrow cyan">ROUVY Virtual + Business e-MTB Cup 2027</span>
+      <h1>${escapeHtml(TL.raTitle)}</h1>
+      <p class="lead">${escapeHtml(TL.raDesc)}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../', lang, '#/virtual'))}">${escapeHtml(TL.raCta)}</a>
+        <a class="btn btn-cyan" href="${escapeHtml(buildAppHref('../../', lang, '#/teams'))}">Business e-MTB Cup 2027 →</a>
+        <a class="btn btn-ghost" href="calendar-2027.html">${escapeHtml(L.calendarHeading)}</a>
+      </div>
+    </section>
+    <div class="grid grid-2">
+      <div class="card">
+        <span class="eyebrow cyan" style="margin-bottom:4px">FINISHER 2027 Challenge</span>
+        <h2 style="margin:0 0 8px">ROUVY Rookie Academy</h2>
+        <ul class="clean">
+          <li>1. Smart Trainer (Wahoo, Tacx, Elite, Zwift Hub) + ROUVY App</li>
+          <li>2. Quick spindown calibration &amp; accurate weight for fair racing</li>
+          <li>3. Join Central Europe e-MTB Tour 2027 stage 10 min before start</li>
+          <li>4. Finish 3+ stages to unlock digital FINISHER 2027 badge + 9:16 IG diploma</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="eyebrow" style="margin-bottom:4px">Corporate Teams (2–4 Colleagues)</span>
+        <h2 style="margin:0 0 8px">Business e-MTB Cup 2027</h2>
+        <ul class="clean">
+          <li>Combined leaderboard scoring from summer Tours + winter ROUVY stages</li>
+          <li>Company logo featured in official standings across CZ, SK, PL, DE &amp; EN</li>
+          <li>Simple B2B invoice registration for HR, teambuilding &amp; brand visibility</li>
+          <li>Contact: info@ceemtbtour.eu</li>
+        </ul>
+      </div>
+    </div>`;
+    writeFileEnsureDir(
+      path.join(seoRoot, lang, 'rouvy-academy-business-cup.html'),
+      renderPageShell({
+        lang,
+        title: TL.raTitle,
+        description: TL.raDesc,
+        canonicalPath: `/seo/${lang}/rouvy-academy-business-cup.html`,
+        pathSuffix: 'rouvy-academy-business-cup.html',
+        depthToSeoDir: '../',
+        relToRoot: '../../',
+        jsonLdObjects: [{
+          '@context': 'https://schema.org', '@type': 'SportsEvent',
+          name: TL.raTitle, description: TL.raDesc,
+          organizer: { '@type': 'SportsOrganization', name: L.brand, url: `${SITE_URL}/` }
+        }],
+        bodyHtml: raBody
+      })
+    );
+    totalFiles++;
   }
 
   // 5) Generate root sitemap.xml with xmlns:xhtml hreflang cross-links
@@ -982,6 +1337,10 @@ function generateAll() {
 
   pushMultilingualSet('index.html', '0.9', 'weekly');
   pushMultilingualSet('calendar-2027.html', '0.9', 'weekly');
+  pushMultilingualSet('tools/range-calculator.html', '0.9', 'monthly');
+  pushMultilingualSet('tools/motor-duel-2027.html', '0.9', 'monthly');
+  pushMultilingualSet('tools/tire-pressure-sag.html', '0.9', 'monthly');
+  pushMultilingualSet('rouvy-academy-business-cup.html', '0.8', 'monthly');
   for (const bike of bikes) {
     pushMultilingualSet(`emtb/${bike.slug}.html`, '0.8', 'weekly');
   }

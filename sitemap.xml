@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ceemtbtour.eu/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/index.html" />
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/index.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/index.html" />
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/index.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/index.html" />
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/index.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/index.html" />
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/index.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/index.html" />
@@ -63,7 +63,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/index.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/index.html" />
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/calendar-2027.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/calendar-2027.html" />
@@ -87,7 +87,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/calendar-2027.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/calendar-2027.html" />
@@ -99,7 +99,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/calendar-2027.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/calendar-2027.html" />
@@ -111,7 +111,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/calendar-2027.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/calendar-2027.html" />
@@ -123,7 +123,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/calendar-2027.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/calendar-2027.html" />
@@ -134,8 +134,248 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/calendar-2027.html" />
   </url>
   <url>
+    <loc>https://ceemtbtour.eu/seo/cs/tools/range-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/range-calculator.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/sk/tools/range-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/range-calculator.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/pl/tools/range-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/range-calculator.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/de/tools/range-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/range-calculator.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/en/tools/range-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/range-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/range-calculator.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/cs/tools/motor-duel-2027.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/sk/tools/motor-duel-2027.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/pl/tools/motor-duel-2027.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/de/tools/motor-duel-2027.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/motor-duel-2027.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/cs/tools/tire-pressure-sag.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/sk/tools/tire-pressure-sag.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/pl/tools/tire-pressure-sag.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/de/tools/tire-pressure-sag.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/tools/tire-pressure-sag.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/cs/rouvy-academy-business-cup.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/sk/rouvy-academy-business-cup.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/pl/rouvy-academy-business-cup.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/de/rouvy-academy-business-cup.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html" />
+  </url>
+  <url>
+    <loc>https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://ceemtbtour.eu/seo/sk/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ceemtbtour.eu/seo/pl/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://ceemtbtour.eu/seo/de/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceemtbtour.eu/seo/en/rouvy-academy-business-cup.html" />
+  </url>
+  <url>
     <loc>https://ceemtbtour.eu/seo/cs/emtb/amflow-pl-carbon-pro.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/amflow-pl-carbon-pro.html" />
@@ -147,7 +387,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/emtb/amflow-pl-carbon-pro.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/amflow-pl-carbon-pro.html" />
@@ -159,7 +399,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/emtb/amflow-pl-carbon-pro.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/amflow-pl-carbon-pro.html" />
@@ -171,7 +411,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/emtb/amflow-pl-carbon-pro.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/amflow-pl-carbon-pro.html" />
@@ -183,7 +423,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/emtb/amflow-pl-carbon-pro.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/amflow-pl-carbon-pro.html" />
@@ -195,7 +435,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/emtb/orbea-rise-lt-m-team.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/orbea-rise-lt-m-team.html" />
@@ -207,7 +447,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/emtb/orbea-rise-lt-m-team.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/orbea-rise-lt-m-team.html" />
@@ -219,7 +459,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/emtb/orbea-rise-lt-m-team.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/orbea-rise-lt-m-team.html" />
@@ -231,7 +471,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/emtb/orbea-rise-lt-m-team.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/orbea-rise-lt-m-team.html" />
@@ -243,7 +483,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/emtb/orbea-rise-lt-m-team.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/orbea-rise-lt-m-team.html" />
@@ -255,7 +495,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/emtb/scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/scott-lumen-eride-900-sl.html" />
@@ -267,7 +507,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/emtb/scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/scott-lumen-eride-900-sl.html" />
@@ -279,7 +519,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/emtb/scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/scott-lumen-eride-900-sl.html" />
@@ -291,7 +531,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/emtb/scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/scott-lumen-eride-900-sl.html" />
@@ -303,7 +543,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/emtb/scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/scott-lumen-eride-900-sl.html" />
@@ -315,7 +555,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/emtb/cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/cube-ams-hybrid-one44-c68x-slt.html" />
@@ -327,7 +567,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/emtb/cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/cube-ams-hybrid-one44-c68x-slt.html" />
@@ -339,7 +579,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/emtb/cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/cube-ams-hybrid-one44-c68x-slt.html" />
@@ -351,7 +591,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/emtb/cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/cube-ams-hybrid-one44-c68x-slt.html" />
@@ -363,7 +603,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/emtb/cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/emtb/cube-ams-hybrid-one44-c68x-slt.html" />
@@ -375,7 +615,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-orbea-rise-lt-m-team.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-orbea-rise-lt-m-team.html" />
@@ -387,7 +627,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/compare/amflow-pl-carbon-pro-vs-orbea-rise-lt-m-team.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-orbea-rise-lt-m-team.html" />
@@ -399,7 +639,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/compare/amflow-pl-carbon-pro-vs-orbea-rise-lt-m-team.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-orbea-rise-lt-m-team.html" />
@@ -411,7 +651,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/compare/amflow-pl-carbon-pro-vs-orbea-rise-lt-m-team.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-orbea-rise-lt-m-team.html" />
@@ -423,7 +663,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/compare/amflow-pl-carbon-pro-vs-orbea-rise-lt-m-team.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-orbea-rise-lt-m-team.html" />
@@ -435,7 +675,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-scott-lumen-eride-900-sl.html" />
@@ -447,7 +687,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/compare/amflow-pl-carbon-pro-vs-scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-scott-lumen-eride-900-sl.html" />
@@ -459,7 +699,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/compare/amflow-pl-carbon-pro-vs-scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-scott-lumen-eride-900-sl.html" />
@@ -471,7 +711,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/compare/amflow-pl-carbon-pro-vs-scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-scott-lumen-eride-900-sl.html" />
@@ -483,7 +723,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/compare/amflow-pl-carbon-pro-vs-scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-scott-lumen-eride-900-sl.html" />
@@ -495,7 +735,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -507,7 +747,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/compare/amflow-pl-carbon-pro-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -519,7 +759,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/compare/amflow-pl-carbon-pro-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -531,7 +771,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/compare/amflow-pl-carbon-pro-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -543,7 +783,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/compare/amflow-pl-carbon-pro-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/amflow-pl-carbon-pro-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -555,7 +795,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-scott-lumen-eride-900-sl.html" />
@@ -567,7 +807,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/compare/orbea-rise-lt-m-team-vs-scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-scott-lumen-eride-900-sl.html" />
@@ -579,7 +819,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/compare/orbea-rise-lt-m-team-vs-scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-scott-lumen-eride-900-sl.html" />
@@ -591,7 +831,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/compare/orbea-rise-lt-m-team-vs-scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-scott-lumen-eride-900-sl.html" />
@@ -603,7 +843,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/compare/orbea-rise-lt-m-team-vs-scott-lumen-eride-900-sl.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-scott-lumen-eride-900-sl.html" />
@@ -615,7 +855,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -627,7 +867,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/compare/orbea-rise-lt-m-team-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -639,7 +879,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/compare/orbea-rise-lt-m-team-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -651,7 +891,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/compare/orbea-rise-lt-m-team-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -663,7 +903,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/compare/orbea-rise-lt-m-team-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/orbea-rise-lt-m-team-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -675,7 +915,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/cs/compare/scott-lumen-eride-900-sl-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/scott-lumen-eride-900-sl-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -687,7 +927,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/sk/compare/scott-lumen-eride-900-sl-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/scott-lumen-eride-900-sl-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -699,7 +939,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/pl/compare/scott-lumen-eride-900-sl-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/scott-lumen-eride-900-sl-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -711,7 +951,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/de/compare/scott-lumen-eride-900-sl-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/scott-lumen-eride-900-sl-vs-cube-ams-hybrid-one44-c68x-slt.html" />
@@ -723,7 +963,7 @@
   </url>
   <url>
     <loc>https://ceemtbtour.eu/seo/en/compare/scott-lumen-eride-900-sl-vs-cube-ams-hybrid-one44-c68x-slt.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="cs" href="https://ceemtbtour.eu/seo/cs/compare/scott-lumen-eride-900-sl-vs-cube-ams-hybrid-one44-c68x-slt.html" />

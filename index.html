@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="cs">
-<!-- Build: 2026-12-24-v3.1 (osm-calendar-map) -->
+<!-- Build: 2026-12-24-v4 (seo-og-cover + 81-urls) -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,13 +30,17 @@
     <meta property="og:locale" content="cs_CZ">
     <meta property="og:site_name" content="Central Europe e-MTB Tour 2027">
     <meta property="og:title" content="Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol">
-    <meta property="og:description" content="Oficiální portál Central Europe e-MTB Tour 2027 a virtuální série ROUVY. Novinky, žebříčky, výsledky, kalendář 2027 a profily e-bikerů.">
-    <meta property="og:url" content="">
-    <meta property="og:image" content="">
+    <meta property="og:description" content="Oficiální portál Central Europe e-MTB Tour 2027 a virtuální série ROUVY. Novinky, žebříčky, výsledky, kalendář 2027, recenze e-MTB bez extenderu a kalkulačky.">
+    <meta property="og:url" content="https://ceemtbtour.eu/">
+    <meta property="og:image" content="https://ceemtbtour.eu/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Central Europe e-MTB Tour 2027 – Mezinárodní šampionát elektrokol a ROUVY Virtual">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Central Europe e-MTB Tour 2027 – Oficiální šampionát elektrokol">
-    <meta name="twitter:description" content="Oficiální portál Central Europe e-MTB Tour 2027 a virtuální série ROUVY. Novinky, žebříčky, kalendář 2027 a profily e-bikerů.">
-    <script type="application/ld+json" id="seo-jsonld-script">{"@context":"https://schema.org","@type":"SportsOrganization","name":"Central Europe e-MTB Tour 2027","sport":"e-MTB"}</script>
+    <meta name="twitter:description" content="Oficiální portál Central Europe e-MTB Tour 2027 a virtuální série ROUVY. Novinky, žebříčky, kalendář 2027, testy e-biků bez extenderu a kalkulačka dojezdu.">
+    <meta name="twitter:image" content="https://ceemtbtour.eu/og-cover.jpg">
+    <script type="application/ld+json" id="seo-jsonld-script">{"@context":"https://schema.org","@graph":[{"@type":"SportsOrganization","@id":"https://ceemtbtour.eu/#organization","name":"Central Europe e-MTB Tour 2027","url":"https://ceemtbtour.eu/","logo":"https://ceemtbtour.eu/og-cover.jpg","image":"https://ceemtbtour.eu/og-cover.jpg","sport":"e-MTB Marathon Cycling","email":"info@ceemtbtour.eu","areaServed":["CZ","SK","PL","DE","AT","HU"],"description":"Oficiální mezinárodní závodní série e-MTB maratonů ve střední Evropě a zimní virtuální liga na ROUVY."},{"@type":"WebSite","@id":"https://ceemtbtour.eu/#website","url":"https://ceemtbtour.eu/","name":"Central Europe e-MTB Tour 2027","inLanguage":["cs","sk","pl","de","en"],"publisher":{"@id":"https://ceemtbtour.eu/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Jsou na závodech Central Europe e-MTB Tour 2027 povoleny bateriové extendery?","acceptedAnswer":{"@type":"Answer","text":"Ne. Na všech závodech série Central Europe e-MTB Tour 2027 jsou přídavné bateriové extendery zakázány. Všechna hodnocení e-biků i kalkulačka dojezdu na portálu počítají výhradně s interní baterií kola."}},{"@type":"Question","name":"Jak se zapojit do zimní virtuální série ROUVY?","acceptedAnswer":{"@type":"Answer","text":"Stačí chytrý trenažér, aplikace ROUVY a registrace na webu ceemtbtour.eu. Kdo dokončí alespoň 3 etapy, automaticky získává digitální odznak FINISHER 2027 a diplom."}},{"@type":"Question","name":"Který motor e-MTB je nejlepší na horské maratony v roce 2027?","acceptedAnswer":{"@type":"Answer","text":"Na portálu najdete interaktivní Souboj motorů 2027 porovnávající 32 reálných pohonů (včetně DJI Avinox M2S 150 Nm, Bosch Performance Line CX Gen 5, Shimano EP801, Specialized 3.1 či Brose) podle krouticího momentu, hmotnosti, spotřeby a odporu nad 25 km/h."}},{"@type":"Question","name":"Jak spočítat dojezd e-biku na maraton a nastavit tlak plášťů nebo SAG?","acceptedAnswer":{"@type":"Answer","text":"V sekci e-MTB Speciály a v Kalendáři 2027 jsou zdarma dostupné dvě kalkulačky: Kalkulačka dojezdu na maraton (podporující vlastní GPX i etapy kalendáře) a 15sekundová Kalkulačka tlaku plášťů (29\", Mullet i 27,5\") a SAG odpružení."}}]}]}</script>
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27178,11 +27182,10 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             upsertHeadMeta('property', 'og:title', cfg.siteTitle || 'Central Europe e-MTB Tour 2027');
             upsertHeadMeta('property', 'og:description', cfg.metaDescription || '');
             upsertHeadMeta('property', 'og:url', cfg._canonicalUrl);
-            if (cfg.ogImageUrl) {
-                upsertHeadMeta('property', 'og:image', cfg.ogImageUrl);
-                upsertHeadMeta('name', 'twitter:image', cfg.ogImageUrl);
-            }
-            upsertHeadMeta('name', 'twitter:card', cfg.ogImageUrl ? 'summary_large_image' : 'summary');
+            const effectiveOgImage = cfg.ogImageUrl || `${String(cfg._canonicalUrl || 'https://ceemtbtour.eu/').replace(/\/+$/, '')}/og-cover.jpg`;
+            upsertHeadMeta('property', 'og:image', effectiveOgImage);
+            upsertHeadMeta('name', 'twitter:image', effectiveOgImage);
+            upsertHeadMeta('name', 'twitter:card', 'summary_large_image');
             upsertHeadMeta('name', 'twitter:title', cfg.siteTitle || 'Central Europe e-MTB Tour 2027');
             upsertHeadMeta('name', 'twitter:description', cfg.metaDescription || '');
 
