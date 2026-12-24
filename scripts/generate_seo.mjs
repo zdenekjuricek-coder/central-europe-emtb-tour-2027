@@ -557,6 +557,11 @@ function renderPageShell({ lang, title, description, canonicalPath, pathSuffix, 
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="${escapeHtml(`${SITE_URL}/favicon-96x96.png`)}">
+  <link rel="icon" type="image/png" sizes="48x48" href="${escapeHtml(`${SITE_URL}/favicon-48x48.png`)}">
+  <link rel="icon" type="image/svg+xml" href="${escapeHtml(`${SITE_URL}/favicon.svg`)}">
+  <link rel="apple-touch-icon" sizes="180x180" href="${escapeHtml(`${SITE_URL}/apple-touch-icon.png`)}">
 ${buildHreflangTags(pathSuffix)}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${escapeHtml(L.brand)}">
