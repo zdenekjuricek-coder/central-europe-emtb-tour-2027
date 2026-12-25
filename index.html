@@ -56,7 +56,7 @@
     <link rel="dns-prefetch" href="https://api.open-meteo.com">
     <link rel="preload" as="image" href="hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" href="hero-bg.webp" media="(min-width: 768px)" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=20261225b">
+    <link rel="stylesheet" href="styles.css?v=20261225c">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" media="print" onload="this.media='all'">
@@ -214,8 +214,16 @@
             overflow: hidden;
             position: relative;
             width: 100%;
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40px, #000 calc(100% - 40px), transparent 100%);
-            mask-image: linear-gradient(to right, transparent 0%, #000 40px, #000 calc(100% - 40px), transparent 100%);
+            display: flex;
+            align-items: center;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 20px, #000 calc(100% - 20px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 20px, #000 calc(100% - 20px), transparent 100%);
+        }
+        @media (min-width: 640px) {
+            .partner-marquee-viewport {
+                -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40px, #000 calc(100% - 40px), transparent 100%);
+                mask-image: linear-gradient(to right, transparent 0%, #000 40px, #000 calc(100% - 40px), transparent 100%);
+            }
         }
         .partner-marquee-track {
             display: flex;
@@ -263,11 +271,13 @@
         }
         .partner-uniform-img {
             --logo-scale: 0.80;
+            display: block;
             width: calc(var(--logo-w, 152px) * var(--logo-scale));
             height: calc(var(--logo-h, 34px) * var(--logo-scale));
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
+            object-position: center center;
         }
         @media (min-width: 640px) {
             .partner-uniform-img {
@@ -592,7 +602,7 @@
             </a>
 
             <!-- Center: Desktop Primary Navigation (>= 1024px) -->
-            <nav aria-label="Hlavní navigace" class="hidden lg:flex items-center gap-0.5 xl:gap-1 h-full shrink-0">
+            <nav aria-label="Hlavní navigace" data-i18n-aria="nav_main_aria" class="hidden lg:flex items-center gap-0.5 xl:gap-1 h-full shrink-0">
                 <button type="button" id="nav-link-news" onclick="navigateProSection('news')" class="nav-link-pro is-active h-full px-2 xl:px-2.5 2xl:px-3 text-xs xl:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5">
                     <span data-i18n="sub_news">News</span>
                 </button>
@@ -684,7 +694,7 @@
 
                 <!-- Desktop More / Admin / Custom Links Popover (>= 1024px) -->
                 <div class="relative hidden lg:block shrink-0">
-                    <button type="button" onclick="toggleMainMenuDropdown()" id="main-menu-dropdown-btn" aria-haspopup="true" aria-expanded="false" title="Další možnosti &amp; Administrace" class="h-9 w-9 rounded-lg bg-[#12161F] hover:bg-[#171C28] text-slate-300 hover:text-[#FACC15] border border-white/10 hover:border-white/20 flex items-center justify-center transition">
+                    <button type="button" onclick="toggleMainMenuDropdown()" id="main-menu-dropdown-btn" aria-haspopup="true" aria-expanded="false" title="Další možnosti &amp; Administrace" data-i18n-title="nav_more_admin_title" class="h-9 w-9 rounded-lg bg-[#12161F] hover:bg-[#171C28] text-slate-300 hover:text-[#FACC15] border border-white/10 hover:border-white/20 flex items-center justify-center transition">
                         <i class="fa-solid fa-ellipsis-vertical text-sm"></i>
                     </button>
                     <div id="main-menu-dropdown-menu" class="hidden absolute right-0 mt-2 w-64 bg-[#12161F] border border-white/10 rounded-xl shadow-2xl shadow-black/75 z-50 overflow-hidden py-1.5">
@@ -693,7 +703,7 @@
                 </div>
 
                 <!-- Mobile/Tablet Hamburger Button (< 1024px) -->
-                <button type="button" id="mobile-menu-open-btn" onclick="openMobileNavDrawer()" aria-label="Otevřít menu" aria-expanded="false" class="lg:hidden h-9 w-9 rounded-lg bg-[#12161F] hover:bg-[#171C28] text-white border border-white/10 flex items-center justify-center transition shrink-0">
+                <button type="button" id="mobile-menu-open-btn" onclick="openMobileNavDrawer()" aria-label="Otevřít menu" data-i18n-aria="nav_open_menu" aria-expanded="false" class="lg:hidden h-9 w-9 rounded-lg bg-[#12161F] hover:bg-[#171C28] text-white border border-white/10 flex items-center justify-center transition shrink-0">
                     <i class="fa-solid fa-bars text-sm text-[#FACC15]"></i>
                 </button>
             </div>
@@ -702,13 +712,13 @@
 
     <!-- Mobile & Tablet Right Slide-Over Navigation Drawer (< 1024px) -->
     <div id="mobile-nav-backdrop" onclick="closeMobileNavDrawer()" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm lg:hidden"></div>
-    <aside id="mobile-nav-drawer" aria-label="Mobilní navigace" class="fixed top-0 right-0 bottom-0 z-[65] w-[300px] max-w-[86vw] bg-[#12161F] border-l border-white/10 shadow-2xl flex flex-col lg:hidden">
+    <aside id="mobile-nav-drawer" aria-label="Mobilní navigace" data-i18n-aria="nav_main_aria" class="fixed top-0 right-0 bottom-0 z-[65] w-[300px] max-w-[86vw] bg-[#12161F] border-l border-white/10 shadow-2xl flex flex-col lg:hidden">
         <div class="h-16 px-4 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
                 <span class="w-7 h-7 rounded-lg bg-[#FACC15] text-[#090C10] flex items-center justify-center font-black text-xs shrink-0"><i class="fa-solid fa-bolt"></i></span>
                 <span class="font-racing text-base font-black uppercase tracking-wider text-white truncate">e-MTB Tour <span class="text-[#FACC15]">2027</span></span>
             </div>
-            <button type="button" onclick="closeMobileNavDrawer()" aria-label="Zavřít menu" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition">
+            <button type="button" onclick="closeMobileNavDrawer()" aria-label="Zavřít menu" data-i18n-aria="nav_close_menu" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white flex items-center justify-center transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
@@ -1019,7 +1029,7 @@
                                 <div id="pub-reg-step-3" class="text-xs font-bold text-white leading-snug truncate">3. Odešlete na info@ceemtbtour.eu</div>
                             </div>
                         </div>
-                        <button type="button" onclick="copyRegistrationTargetEmail()" class="px-2.5 py-1.5 bg-white/[0.05] hover:bg-white/10 text-slate-200 border border-white/10 rounded-lg text-[11px] font-bold transition whitespace-nowrap shrink-0 inline-flex items-center gap-1" title="Kopírovat e-mail">
+                        <button type="button" onclick="copyRegistrationTargetEmail()" class="px-2.5 py-1.5 bg-white/[0.05] hover:bg-white/10 text-slate-200 border border-white/10 rounded-lg text-[11px] font-bold transition whitespace-nowrap shrink-0 inline-flex items-center gap-1" title="Kopírovat e-mail" data-i18n-title="reg_copy_email_title">
                             <i class="fa-regular fa-copy text-[#38BDF8]"></i>
                             <span id="pub-reg-btn-copy-email-text" class="hidden sm:inline">Kopírovat</span>
                         </button>
@@ -1057,7 +1067,7 @@
                                         <div id="pub-reg-email-label" class="text-[10px] uppercase font-bold tracking-wider text-[#64748B]">Registrační e-mail</div>
                                         <a id="pub-reg-email-link" href="mailto:info@ceemtbtour.eu" class="text-xs font-bold text-[#38BDF8] hover:underline truncate block">info@ceemtbtour.eu</a>
                                     </div>
-                                    <button type="button" onclick="copyRegistrationTargetEmail()" class="w-7 h-7 rounded-md bg-white/[0.05] hover:bg-white/10 text-[#38BDF8] flex items-center justify-center shrink-0 transition" title="Kopírovat e-mail">
+                                    <button type="button" onclick="copyRegistrationTargetEmail()" class="w-7 h-7 rounded-md bg-white/[0.05] hover:bg-white/10 text-[#38BDF8] flex items-center justify-center shrink-0 transition" title="Kopírovat e-mail" data-i18n-title="reg_copy_email_title">
                                         <i class="fa-regular fa-copy text-xs"></i>
                                     </button>
                                 </div>
@@ -1397,7 +1407,7 @@
         <!-- VIEW: PUBLIC -->
         <section id="view-public" class="space-y-5">
             <!-- Public Top Running Website Partners Logo Slider (Optional Admin Toggle) -->
-            <div id="public-web-partners-top-section" class="hidden pro-panel p-4 overflow-hidden">
+            <div id="public-web-partners-top-section" class="hidden pro-panel px-4 sm:px-6 py-3 sm:py-4 overflow-hidden min-h-[82px] sm:min-h-[96px] flex flex-col justify-center">
                 <div class="partner-slider-caption flex items-center justify-between gap-3 flex-wrap">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-award text-[#FACC15] text-xs"></i>
@@ -1551,7 +1561,7 @@
                             </div>
                             <div class="relative flex-1 sm:w-56">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B] text-xs pointer-events-none"></i>
-                                <input type="text" id="lb-rider-search" oninput="renderPublicLeaderboards()" class="pro-input w-full rounded-lg pl-8 pr-3 py-2 text-xs font-semibold" placeholder="Hledat jezdce, tým, e-bike…">
+                                <input type="text" id="lb-rider-search" oninput="renderPublicLeaderboards()" class="pro-input w-full rounded-lg pl-8 pr-3 py-2 text-xs font-semibold" placeholder="Hledat jezdce, tým, e-bike…" data-i18n-placeholder="lb_search_placeholder">
                             </div>
                         </div>
 
@@ -1706,7 +1716,7 @@
                             </div>
                             <div class="relative flex-1 sm:w-56">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B] text-xs pointer-events-none"></i>
-                                <input type="text" id="virtual-lb-rider-search" oninput="renderPublicVirtualLeaderboards()" class="pro-input w-full rounded-lg pl-8 pr-3 py-2 text-xs font-semibold focus:border-[#38BDF8]" placeholder="Hledat jezdce, ROUVY, tým…">
+                                <input type="text" id="virtual-lb-rider-search" oninput="renderPublicVirtualLeaderboards()" class="pro-input w-full rounded-lg pl-8 pr-3 py-2 text-xs font-semibold focus:border-[#38BDF8]" placeholder="Hledat jezdce, ROUVY, tým…" data-i18n-placeholder="virtual_lb_search_placeholder">
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-hide pb-0.5">
@@ -1824,7 +1834,7 @@
                         </div>
                         <div class="relative w-full lg:w-64 shrink-0">
                             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B] text-xs pointer-events-none"></i>
-                            <input type="text" id="lb2026-search" oninput="renderPublicLeaderboard2026()" class="pro-input w-full rounded-lg pl-8 pr-3 py-2 text-xs font-semibold" placeholder="Hledat e-bikera, tým, kolo…">
+                            <input type="text" id="lb2026-search" oninput="renderPublicLeaderboard2026()" class="pro-input w-full rounded-lg pl-8 pr-3 py-2 text-xs font-semibold" placeholder="Hledat e-bikera, tým, kolo…" data-i18n-placeholder="lb2026_search_placeholder">
                         </div>
                     </div>
 
@@ -1985,7 +1995,7 @@
                                 <button type="button" onclick="downloadSeasonCalendarIcs()" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-white/[0.04] hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 transition inline-flex items-center gap-1.5 whitespace-nowrap" data-i18n-title="cal_ics_season_title" title="Stáhnout všechny závody sezóny 2027 do kalendáře (Apple / Google / Outlook)">
                                     <i class="fa-regular fa-calendar-plus"></i> <span data-i18n="cal_ics_season_btn">Celá sezóna (.ics)</span>
                                 </button>
-                                <a href="https://www.strava.com/clubs/ceemtbtour" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-orange-500/15 hover:bg-orange-500 text-orange-300 hover:text-white border border-orange-500/40 transition inline-flex items-center gap-1.5 whitespace-nowrap" title="Přidej se do oficiálního Strava Clubu Central Europe e-MTB Tour 2027">
+                                <a href="https://www.strava.com/clubs/ceemtbtour" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-orange-500/15 hover:bg-orange-500 text-orange-300 hover:text-white border border-orange-500/40 transition inline-flex items-center gap-1.5 whitespace-nowrap" title="Oficiální Strava Club Central Europe e-MTB Tour 2027" data-i18n-title="strava_club_title">
                                     <i class="fa-brands fa-strava"></i> <span>Strava Club</span>
                                 </a>
                             </div>
@@ -2206,10 +2216,10 @@
                                     <button type="button" id="hero-next-race-detail-btn" onclick="navigateProSection('calendar')" class="min-w-0 sm:flex-1 py-2.5 px-2.5 sm:px-3 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-white border border-white/15 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                                         <i class="fa-solid fa-route text-[11px] text-[#94A3B8]"></i> <span data-i18n="hero_btn_track_detail">Detail trati</span>
                                     </button>
-                                    <button type="button" id="hero-next-race-ics-btn" onclick="downloadHeroNextRaceIcs()" title="Přidat nejbližší závod do kalendáře s připomínkou (.ics)" aria-label="Přidat nejbližší závod do kalendáře s připomínkou (.ics)" class="min-w-0 py-2.5 px-2.5 sm:px-3 rounded-lg bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
-                                        <i class="fa-regular fa-calendar-plus text-sm"></i><span class="sm:hidden">Kalendář (.ics)</span>
+                                    <button type="button" id="hero-next-race-ics-btn" onclick="downloadHeroNextRaceIcs()" title="Přidat nejbližší závod do kalendáře s připomínkou (.ics)" aria-label="Přidat nejbližší závod do kalendáře s připomínkou (.ics)" data-i18n-title="hero_ics_btn_title" class="min-w-0 py-2.5 px-2.5 sm:px-3 rounded-lg bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+                                        <i class="fa-regular fa-calendar-plus text-sm"></i><span class="sm:hidden" data-i18n="hero_ics_btn_short">Kalendář (.ics)</span>
                                     </button>
-                                    <a href="https://www.strava.com/clubs/ceemtbtour" target="_blank" rel="noopener noreferrer" title="Oficiální Strava Club Central Europe e-MTB Tour 2027" aria-label="Oficiální Strava Club Central Europe e-MTB Tour 2027" class="min-w-0 py-2.5 px-2.5 sm:px-3 rounded-lg bg-orange-500/15 hover:bg-orange-500 text-orange-400 hover:text-white border border-orange-500/35 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+                                    <a href="https://www.strava.com/clubs/ceemtbtour" target="_blank" rel="noopener noreferrer" title="Oficiální Strava Club Central Europe e-MTB Tour 2027" aria-label="Oficiální Strava Club Central Europe e-MTB Tour 2027" data-i18n-title="strava_club_title" class="min-w-0 py-2.5 px-2.5 sm:px-3 rounded-lg bg-orange-500/15 hover:bg-orange-500 text-orange-400 hover:text-white border border-orange-500/35 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
                                         <i class="fa-brands fa-strava text-sm"></i><span class="sm:hidden">Strava Club</span>
                                     </a>
                                 </div>
@@ -7361,7 +7371,7 @@
         </section>
 
         <!-- Unified Partner Bar (Monochrome White opacity-50 hover:opacity-100, visible across all public views) -->
-        <section id="public-web-partners-section" aria-label="Partneři seriálu" class="pro-panel px-4 sm:px-6 py-4 sm:py-5 mt-8 overflow-hidden min-h-[112px]">
+        <section id="public-web-partners-section" aria-label="Partneři seriálu" class="pro-panel px-4 sm:px-6 py-3 sm:py-4 mt-8 overflow-hidden min-h-[82px] sm:min-h-[96px] flex flex-col justify-center">
             <div class="partner-slider-caption flex items-center justify-between gap-3 flex-wrap">
                 <div class="flex items-center gap-2">
                     <span class="w-1.5 h-4 rounded-full bg-[#FACC15]"></span>
@@ -7408,17 +7418,17 @@
             </div>
             <nav id="site-footer-seo-links" aria-label="SEO Guides & Multilingual Directory" class="mt-4 pt-3 border-t border-white/5 flex flex-wrap justify-center xl:justify-between items-center gap-x-4 gap-y-1.5 text-[11px] text-[#64748B]">
                 <div class="flex flex-wrap justify-center items-center gap-x-3.5 gap-y-1">
-                    <a href="seo/cs/index.html" class="hover:text-[#FACC15] transition py-1">Katalog e-MTB 2027</a>
-                    <a href="seo/cs/best-emtb-2027.html" class="hover:text-[#FACC15] transition py-1">TOP 15 e-MTB</a>
-                    <a href="seo/cs/motors/dji-avinox-m2s-ebikes-2027.html" class="hover:text-[#FACC15] transition py-1">DJI Avinox M2S</a>
-                    <a href="seo/cs/calendar-2027.html" class="hover:text-[#FACC15] transition py-1">Kalendář 2027</a>
-                    <a href="seo/cs/races-cz-2027.html" class="hover:text-[#FACC15] transition py-1">Závody CZ</a>
-                    <a href="seo/cs/races-sk-2027.html" class="hover:text-[#FACC15] transition py-1">SK</a>
-                    <a href="seo/cs/races-pl-2027.html" class="hover:text-[#FACC15] transition py-1">PL</a>
-                    <a href="seo/cs/rouvy-academy-business-cup.html" class="hover:text-[#38BDF8] transition py-1">ROUVY Akademie</a>
-                    <a href="seo/cs/tools/range-calculator.html" class="hover:text-[#FACC15] transition py-1">Kalkulačka dojezdu</a>
-                    <a href="seo/cs/tools/motor-duel-2027.html" class="hover:text-[#FACC15] transition py-1">Souboj motorů</a>
-                    <a href="seo/cs/tools/tire-pressure-sag.html" class="hover:text-[#FACC15] transition py-1">Tlak &amp; SAG</a>
+                    <a href="seo/cs/index.html" data-seo-rel="index.html" data-i18n="seo_link_catalog" class="hover:text-[#FACC15] transition py-1">Katalog e-MTB 2027</a>
+                    <a href="seo/cs/best-emtb-2027.html" data-seo-rel="best-emtb-2027.html" data-i18n="seo_link_top15" class="hover:text-[#FACC15] transition py-1">TOP 15 e-MTB</a>
+                    <a href="seo/cs/motors/dji-avinox-m2s-ebikes-2027.html" data-seo-rel="motors/dji-avinox-m2s-ebikes-2027.html" data-i18n="seo_link_dji" class="hover:text-[#FACC15] transition py-1">DJI Avinox M2S</a>
+                    <a href="seo/cs/calendar-2027.html" data-seo-rel="calendar-2027.html" data-i18n="seo_link_calendar" class="hover:text-[#FACC15] transition py-1">Kalendář 2027</a>
+                    <a href="seo/cs/races-cz-2027.html" data-seo-rel="races-cz-2027.html" data-i18n="seo_link_races_cz" class="hover:text-[#FACC15] transition py-1">Závody CZ</a>
+                    <a href="seo/cs/races-sk-2027.html" data-seo-rel="races-sk-2027.html" data-i18n="seo_link_races_sk" class="hover:text-[#FACC15] transition py-1">SK</a>
+                    <a href="seo/cs/races-pl-2027.html" data-seo-rel="races-pl-2027.html" data-i18n="seo_link_races_pl" class="hover:text-[#FACC15] transition py-1">PL</a>
+                    <a href="seo/cs/rouvy-academy-business-cup.html" data-seo-rel="rouvy-academy-business-cup.html" data-i18n="seo_link_rouvy_academy" class="hover:text-[#38BDF8] transition py-1">ROUVY Akademie</a>
+                    <a href="seo/cs/tools/range-calculator.html" data-seo-rel="tools/range-calculator.html" data-i18n="seo_link_range_calc" class="hover:text-[#FACC15] transition py-1">Kalkulačka dojezdu</a>
+                    <a href="seo/cs/tools/motor-duel-2027.html" data-seo-rel="tools/motor-duel-2027.html" data-i18n="seo_link_motor_duel" class="hover:text-[#FACC15] transition py-1">Souboj motorů</a>
+                    <a href="seo/cs/tools/tire-pressure-sag.html" data-seo-rel="tools/tire-pressure-sag.html" data-i18n="seo_link_tire_sag" class="hover:text-[#FACC15] transition py-1">Tlak &amp; SAG</a>
                     <a href="https://www.youtube.com/channel/UCRc7XGw_Ud5-9lDuabAEXrA" target="_blank" rel="noopener noreferrer me" class="hover:text-red-400 transition py-1 inline-flex items-center gap-1"><i class="fa-brands fa-youtube text-red-500"></i> YouTube</a>
                     <a href="https://www.strava.com/clubs/ceemtbtour" target="_blank" rel="noopener noreferrer me" class="hover:text-orange-400 transition py-1 inline-flex items-center gap-1"><i class="fa-brands fa-strava text-orange-500"></i> Strava Club</a>
                 </div>
@@ -7972,12 +7982,12 @@
                 </div>
                 <div class="flex items-center gap-2 flex-wrap shrink-0">
                     <div id="emtb-compare-mode-switch" class="inline-flex items-center gap-1 p-1 rounded-lg bg-[#090C10] border border-white/10">
-                        <button type="button" id="emtb-cmp-btn-stock" onclick="switchEmtbCompareModalSpecMode('stock')" class="px-2.5 py-1 rounded text-[11px] font-extrabold transition">Sériový</button>
-                        <button type="button" id="emtb-cmp-btn-tuned" onclick="switchEmtbCompareModalSpecMode('tuned')" class="px-2.5 py-1 rounded text-[11px] font-extrabold transition">Závodní tuning</button>
+                        <button type="button" id="emtb-cmp-btn-stock" onclick="switchEmtbCompareModalSpecMode('stock')" data-i18n="emtb_cmp_mode_stock" class="px-2.5 py-1 rounded text-[11px] font-extrabold transition">Sériový</button>
+                        <button type="button" id="emtb-cmp-btn-tuned" onclick="switchEmtbCompareModalSpecMode('tuned')" data-i18n="emtb_cmp_mode_tuned" class="px-2.5 py-1 rounded text-[11px] font-extrabold transition">Závodní tuning</button>
                     </div>
                     <span id="emtb-compare-mode-pill" class="hidden"></span>
                     <button type="button" id="emtb-compare-share-btn" onclick="copyCurrentEmtbCompareShareUrl(this)" class="px-3 py-2 bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 text-[#38BDF8] border border-[#38BDF8]/45 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
-                        <i class="fa-solid fa-link"></i> <span id="emtb-compare-share-label">Zkopírovat odkaz</span>
+                        <i class="fa-solid fa-link"></i> <span id="emtb-compare-share-label" data-i18n="emtb_cmp_copy_link">Zkopírovat odkaz</span>
                     </button>
                     <button type="button" onclick="closeEmtbCompareModal()" class="px-3 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-lg text-xs font-black transition">
                         <i class="fa-solid fa-xmark"></i>
@@ -8082,6 +8092,6 @@
     </div>
 
     <!-- JavaScript Application Logic -->
-    <script defer src="app.min.js?v=20261225b"></script>
+    <script defer src="app.min.js?v=20261225c"></script>
 </body>
 </html>

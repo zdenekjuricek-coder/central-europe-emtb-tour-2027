@@ -2170,7 +2170,54 @@
                     home_top5_empty: 'Zatím bez bodovaných jezdců v této sérii.',
                     emtb_filter_all_brands: 'Všechny značky',
                     emtb_filter_all_motors: 'Všechny motory',
-                    cal_filter_all: 'Vše'
+                    cal_filter_all: 'Vše',
+                    seo_link_catalog: 'Katalog e-MTB 2027',
+                    seo_link_top15: 'TOP 15 e-MTB',
+                    seo_link_dji: 'DJI Avinox M2S',
+                    seo_link_calendar: 'Kalendář 2027',
+                    seo_link_races_cz: 'Závody CZ',
+                    seo_link_races_sk: 'SK',
+                    seo_link_races_pl: 'PL',
+                    seo_link_rouvy_academy: 'ROUVY Akademie',
+                    seo_link_range_calc: 'Kalkulačka dojezdu',
+                    seo_link_motor_duel: 'Souboj motorů',
+                    seo_link_tire_sag: 'Tlak & SAG',
+                    hero_ics_btn_short: 'Kalendář (.ics)',
+                    hero_ics_btn_title: 'Přidat nejbližší závod do kalendáře s připomínkou (.ics)',
+                    strava_club_title: 'Oficiální Strava Club Central Europe e-MTB Tour 2027',
+                    cal_ics_btn_title: 'Přidat závod do kalendáře (.ics)',
+                    lb_search_placeholder: 'Hledat jezdce, tým, e-bike…',
+                    virtual_lb_search_placeholder: 'Hledat jezdce, ROUVY, tým…',
+                    lb2026_search_placeholder: 'Hledat e-bikera, tým, kolo…',
+                    nav_more_admin_title: 'Další možnosti & Administrace',
+                    nav_open_menu: 'Otevřít menu',
+                    nav_close_menu: 'Zavřít menu',
+                    nav_main_aria: 'Hlavní navigace',
+                    reg_copy_email_title: 'Kopírovat e-mail',
+                    route_gpx_exact: 'GPX přesná metrika',
+                    route_elev_est: 'Odhad převýšení',
+                    route_descent: 'Klesání',
+                    rider_no_tours_chart: 'Zatím nejsou zapsány žádné výsledky závodů Tours pro vykreslení křivky bodů.',
+                    emtb_cmp_mode_stock: 'Sériový',
+                    emtb_cmp_mode_tuned: 'Závodní tuning',
+                    emtb_cmp_copy_link: 'Zkopírovat odkaz',
+                    bc_modal_benefits_pill: 'Logo firmy + Faktura HR',
+                    bc_modal_fee_default: '9 900 Kč / 390 € / sezóna (2–4 jezdci na fakturu)',
+                    bc_lbl_company: 'Název firmy *',
+                    bc_lbl_ico: 'IČO / DIČ (pro fakturu)',
+                    bc_lbl_industry: 'Obor podnikání',
+                    bc_lbl_contact: 'Kontaktní osoba & e-mail *',
+                    bc_lbl_series: 'Účast firmy v sérii',
+                    bc_lbl_web: 'Web firmy (pro odkaz v žebříčku)',
+                    bc_lbl_riders: 'Jména jezdců / kolegů v týmu (2–4 osoby)',
+                    bc_ph_company: 'např. AutoTech Bohemia s.r.o.',
+                    bc_ph_ico: 'např. 12345678',
+                    bc_ph_industry: 'IT / Stavebnictví / Energetika / Auto...',
+                    bc_ph_contact: 'Jana Nováková, hr@firma.cz',
+                    bc_ph_riders: '1. Jan Novák (Orbea Rise), 2. Petr Svoboda (Cube), 3. Eva Dvořáková (ROUVY)...',
+                    bc_opt_both: 'Tours + ROUVY Virtual (kombinovaně)',
+                    bc_opt_tours: 'Tours (Reálné e-MTB maratony)',
+                    bc_opt_virtual: 'ROUVY Virtual (Zimní trenažérová liga)'
                 },
                 sk: {
                     nav_leaderboards_group: 'Rebríčky',
@@ -2188,7 +2235,54 @@
                     home_top5_empty: 'Zatiaľ bez bodovaných jazdcov v tejto sérii.',
                     emtb_filter_all_brands: 'Všetky značky',
                     emtb_filter_all_motors: 'Všetky motory',
-                    cal_filter_all: 'Všetko'
+                    cal_filter_all: 'Všetko',
+                    seo_link_catalog: 'Katalóg e-MTB 2027',
+                    seo_link_top15: 'TOP 15 e-MTB',
+                    seo_link_dji: 'DJI Avinox M2S',
+                    seo_link_calendar: 'Kalendár 2027',
+                    seo_link_races_cz: 'Preteky CZ',
+                    seo_link_races_sk: 'SK',
+                    seo_link_races_pl: 'PL',
+                    seo_link_rouvy_academy: 'ROUVY Akadémia',
+                    seo_link_range_calc: 'Kalkulačka dojazdu',
+                    seo_link_motor_duel: 'Súboj motorov',
+                    seo_link_tire_sag: 'Tlak & SAG',
+                    hero_ics_btn_short: 'Kalendár (.ics)',
+                    hero_ics_btn_title: 'Pridať najbližšie preteky do kalendára s pripomienkou (.ics)',
+                    strava_club_title: 'Oficiálny Strava Club Central Europe e-MTB Tour 2027',
+                    cal_ics_btn_title: 'Pridať preteky do kalendára (.ics)',
+                    lb_search_placeholder: 'Hľadať jazdca, tím, e-bike…',
+                    virtual_lb_search_placeholder: 'Hľadať jazdca, ROUVY, tím…',
+                    lb2026_search_placeholder: 'Hľadať e-bikera, tím, bicykel…',
+                    nav_more_admin_title: 'Ďalšie možnosti & Administrácia',
+                    nav_open_menu: 'Otvoriť menu',
+                    nav_close_menu: 'Zavrieť menu',
+                    nav_main_aria: 'Hlavná navigácia',
+                    reg_copy_email_title: 'Kopírovať e-mail',
+                    route_gpx_exact: 'GPX presná metrika',
+                    route_elev_est: 'Odhad prevýšenia',
+                    route_descent: 'Klesanie',
+                    rider_no_tours_chart: 'Zatiaľ nie sú zapísané žiadne výsledky pretekov Tours na vykreslenie krivky bodov.',
+                    emtb_cmp_mode_stock: 'Sériový',
+                    emtb_cmp_mode_tuned: 'Pretekársky tuning',
+                    emtb_cmp_copy_link: 'Skopírovať odkaz',
+                    bc_modal_benefits_pill: 'Logo firmy + Faktúra HR',
+                    bc_modal_fee_default: '390 € / 9 900 Kč / sezóna (2–4 jazdci na faktúru)',
+                    bc_lbl_company: 'Názov firmy *',
+                    bc_lbl_ico: 'IČO / DIČ (pre faktúru)',
+                    bc_lbl_industry: 'Odbor podnikania',
+                    bc_lbl_contact: 'Kontaktná osoba & e-mail *',
+                    bc_lbl_series: 'Účasť firmy v sérii',
+                    bc_lbl_web: 'Web firmy (pre odkaz v rebríčku)',
+                    bc_lbl_riders: 'Mená jazdcov / kolegov v tíme (2–4 osoby)',
+                    bc_ph_company: 'napr. AutoTech Slovakia s.r.o.',
+                    bc_ph_ico: 'napr. 12345678',
+                    bc_ph_industry: 'IT / Stavebníctvo / Energetika / Auto...',
+                    bc_ph_contact: 'Jana Nováková, hr@firma.sk',
+                    bc_ph_riders: '1. Ján Novák (Orbea Rise), 2. Peter Svoboda (Cube), 3. Eva Kováčová (ROUVY)...',
+                    bc_opt_both: 'Tours + ROUVY Virtual (kombinovane)',
+                    bc_opt_tours: 'Tours (Reálne e-MTB maratóny)',
+                    bc_opt_virtual: 'ROUVY Virtual (Zimná trenažérová liga)'
                 },
                 pl: {
                     nav_leaderboards_group: 'Rankingi',
@@ -2206,7 +2300,54 @@
                     home_top5_empty: 'Brak punktujących zawodników w tej serii.',
                     emtb_filter_all_brands: 'Wszystkie marki',
                     emtb_filter_all_motors: 'Wszystkie silniki',
-                    cal_filter_all: 'Wszystkie'
+                    cal_filter_all: 'Wszystkie',
+                    seo_link_catalog: 'Katalog e-MTB 2027',
+                    seo_link_top15: 'TOP 15 e-MTB',
+                    seo_link_dji: 'DJI Avinox M2S',
+                    seo_link_calendar: 'Kalendarz 2027',
+                    seo_link_races_cz: 'Wyścigi CZ',
+                    seo_link_races_sk: 'SK',
+                    seo_link_races_pl: 'PL',
+                    seo_link_rouvy_academy: 'Akademia ROUVY',
+                    seo_link_range_calc: 'Kalkulator zasięgu',
+                    seo_link_motor_duel: 'Pojedynek silników',
+                    seo_link_tire_sag: 'Ciśnienie & SAG',
+                    hero_ics_btn_short: 'Kalendarz (.ics)',
+                    hero_ics_btn_title: 'Dodaj najbliższy wyścig do kalendarza z przypomnieniem (.ics)',
+                    strava_club_title: 'Oficjalny klub Strava Central Europe e-MTB Tour 2027',
+                    cal_ics_btn_title: 'Dodaj wyścig do kalendarza (.ics)',
+                    lb_search_placeholder: 'Szukaj zawodnika, zespołu, e-bike…',
+                    virtual_lb_search_placeholder: 'Szukaj zawodnika, ROUVY, zespołu…',
+                    lb2026_search_placeholder: 'Szukaj e-bikera, zespołu, roweru…',
+                    nav_more_admin_title: 'Więcej opcji & Administracja',
+                    nav_open_menu: 'Otwórz menu',
+                    nav_close_menu: 'Zamknij menu',
+                    nav_main_aria: 'Nawigacja główna',
+                    reg_copy_email_title: 'Kopiuj e-mail',
+                    route_gpx_exact: 'Dokładna metryka GPX',
+                    route_elev_est: 'Szacowane przewyższenie',
+                    route_descent: 'Zjazd',
+                    rider_no_tours_chart: 'Brak zapisanych wyników Tours do wygenerowania wykresu punktów.',
+                    emtb_cmp_mode_stock: 'Seryjny',
+                    emtb_cmp_mode_tuned: 'Tuning wyścigowy',
+                    emtb_cmp_copy_link: 'Kopiuj link',
+                    bc_modal_benefits_pill: 'Logo firmy + Faktura VAT',
+                    bc_modal_fee_default: '390 € / sezon (2–4 zawodników na fakturę)',
+                    bc_lbl_company: 'Nazwa firmy *',
+                    bc_lbl_ico: 'NIP / VAT ID (do faktury)',
+                    bc_lbl_industry: 'Branża',
+                    bc_lbl_contact: 'Osoba kontaktowa & e-mail *',
+                    bc_lbl_series: 'Udział firmy w serii',
+                    bc_lbl_web: 'Strona WWW firmy (link w rankingu)',
+                    bc_lbl_riders: 'Imiona i nazwiska zawodników w zespole (2–4 osoby)',
+                    bc_ph_company: 'np. AutoTech Polska Sp. z o.o.',
+                    bc_ph_ico: 'np. PL1234567890',
+                    bc_ph_industry: 'IT / Budownictwo / Energetyka / Moto...',
+                    bc_ph_contact: 'Anna Kowalska, hr@firma.pl',
+                    bc_ph_riders: '1. Jan Kowalski (Orbea Rise), 2. Piotr Nowak (Cube), 3. Ewa Wiśniewska (ROUVY)...',
+                    bc_opt_both: 'Tours + ROUVY Virtual (łącznie)',
+                    bc_opt_tours: 'Tours (Realne maratony e-MTB)',
+                    bc_opt_virtual: 'ROUVY Virtual (Zimowa liga trenażerowa)'
                 },
                 de: {
                     nav_leaderboards_group: 'Wertungen',
@@ -2224,7 +2365,54 @@
                     home_top5_empty: 'Noch keine Punkte in dieser Serie.',
                     emtb_filter_all_brands: 'Alle Marken',
                     emtb_filter_all_motors: 'Alle Motoren',
-                    cal_filter_all: 'Alle'
+                    cal_filter_all: 'Alle',
+                    seo_link_catalog: 'e-MTB Katalog 2027',
+                    seo_link_top15: 'TOP 15 e-MTB',
+                    seo_link_dji: 'DJI Avinox M2S',
+                    seo_link_calendar: 'Kalender 2027',
+                    seo_link_races_cz: 'Rennen CZ',
+                    seo_link_races_sk: 'SK',
+                    seo_link_races_pl: 'PL',
+                    seo_link_rouvy_academy: 'ROUVY Akademie',
+                    seo_link_range_calc: 'Reichweitenrechner',
+                    seo_link_motor_duel: 'Motoren-Duell',
+                    seo_link_tire_sag: 'Reifendruck & SAG',
+                    hero_ics_btn_short: 'Kalender (.ics)',
+                    hero_ics_btn_title: 'Nächstes Rennen mit Erinnerung zum Kalender hinzufügen (.ics)',
+                    strava_club_title: 'Offizieller Strava Club Central Europe e-MTB Tour 2027',
+                    cal_ics_btn_title: 'Rennen zum Kalender hinzufügen (.ics)',
+                    lb_search_placeholder: 'Fahrer, Team oder e-Bike suchen…',
+                    virtual_lb_search_placeholder: 'Fahrer, ROUVY oder Team suchen…',
+                    lb2026_search_placeholder: 'E-Biker, Team oder Bike suchen…',
+                    nav_more_admin_title: 'Weitere Optionen & Administration',
+                    nav_open_menu: 'Menü öffnen',
+                    nav_close_menu: 'Menü schließen',
+                    nav_main_aria: 'Hauptnavigation',
+                    reg_copy_email_title: 'E-Mail kopieren',
+                    route_gpx_exact: 'Exakte GPX-Metrik',
+                    route_elev_est: 'Geschätzte Höhenmeter',
+                    route_descent: 'Abfahrt',
+                    rider_no_tours_chart: 'Noch keine Tours-Rennergebnisse für die Punktekurve vorhanden.',
+                    emtb_cmp_mode_stock: 'Serie',
+                    emtb_cmp_mode_tuned: 'Race-Tuning',
+                    emtb_cmp_copy_link: 'Link kopieren',
+                    bc_modal_benefits_pill: 'Firmenlogo + HR-Rechnung',
+                    bc_modal_fee_default: '390 € / Saison (2–4 Fahrer auf Rechnung)',
+                    bc_lbl_company: 'Firmenname *',
+                    bc_lbl_ico: 'USt-IdNr. / Steuernr. (für Rechnung)',
+                    bc_lbl_industry: 'Branche',
+                    bc_lbl_contact: 'Ansprechpartner & E-Mail *',
+                    bc_lbl_series: 'Teilnahme an der Serie',
+                    bc_lbl_web: 'Firmenwebsite (Link in der Wertung)',
+                    bc_lbl_riders: 'Namen der Fahrer / Kollegen im Team (2–4 Personen)',
+                    bc_ph_company: 'z. B. AutoTech GmbH',
+                    bc_ph_ico: 'z. B. DE123456789',
+                    bc_ph_industry: 'IT / Bau / Energie / Automotive...',
+                    bc_ph_contact: 'Anna Weber, hr@firma.de',
+                    bc_ph_riders: '1. Max Müller (Orbea Rise), 2. Lukas Weber (Cube), 3. Lisa Koch (ROUVY)...',
+                    bc_opt_both: 'Tours + ROUVY Virtual (kombiniert)',
+                    bc_opt_tours: 'Tours (Reale e-MTB Marathons)',
+                    bc_opt_virtual: 'ROUVY Virtual (Winter-Indoor-Liga)'
                 },
                 en: {
                     nav_leaderboards_group: 'Standings',
@@ -2242,7 +2430,54 @@
                     home_top5_empty: 'No scored riders in this series yet.',
                     emtb_filter_all_brands: 'All brands',
                     emtb_filter_all_motors: 'All motors',
-                    cal_filter_all: 'All'
+                    cal_filter_all: 'All',
+                    seo_link_catalog: 'e-MTB Catalog 2027',
+                    seo_link_top15: 'TOP 15 e-MTB',
+                    seo_link_dji: 'DJI Avinox M2S',
+                    seo_link_calendar: 'Calendar 2027',
+                    seo_link_races_cz: 'CZ Races',
+                    seo_link_races_sk: 'SK',
+                    seo_link_races_pl: 'PL',
+                    seo_link_rouvy_academy: 'ROUVY Academy',
+                    seo_link_range_calc: 'Range Calculator',
+                    seo_link_motor_duel: 'Motor Duel',
+                    seo_link_tire_sag: 'Tire Pressure & SAG',
+                    hero_ics_btn_short: 'Calendar (.ics)',
+                    hero_ics_btn_title: 'Add next race to calendar with reminder (.ics)',
+                    strava_club_title: 'Official Strava Club Central Europe e-MTB Tour 2027',
+                    cal_ics_btn_title: 'Add race to calendar (.ics)',
+                    lb_search_placeholder: 'Search rider, team, e-bike…',
+                    virtual_lb_search_placeholder: 'Search rider, ROUVY, team…',
+                    lb2026_search_placeholder: 'Search e-biker, team, bike…',
+                    nav_more_admin_title: 'More options & Admin',
+                    nav_open_menu: 'Open menu',
+                    nav_close_menu: 'Close menu',
+                    nav_main_aria: 'Main navigation',
+                    reg_copy_email_title: 'Copy e-mail',
+                    route_gpx_exact: 'Exact GPX metric',
+                    route_elev_est: 'Estimated elevation',
+                    route_descent: 'Descent',
+                    rider_no_tours_chart: 'No Tours race results recorded yet to plot the points curve.',
+                    emtb_cmp_mode_stock: 'Stock',
+                    emtb_cmp_mode_tuned: 'Race Tuning',
+                    emtb_cmp_copy_link: 'Copy link',
+                    bc_modal_benefits_pill: 'Company Logo + HR Invoice',
+                    bc_modal_fee_default: '€390 / season (2–4 riders on invoice)',
+                    bc_lbl_company: 'Company name *',
+                    bc_lbl_ico: 'Company / VAT ID (for invoice)',
+                    bc_lbl_industry: 'Industry',
+                    bc_lbl_contact: 'Contact person & e-mail *',
+                    bc_lbl_series: 'Series participation',
+                    bc_lbl_web: 'Company website (link in standings)',
+                    bc_lbl_riders: 'Rider / colleague names in team (2–4 people)',
+                    bc_ph_company: 'e.g. AutoTech Europe Ltd.',
+                    bc_ph_ico: 'e.g. CZ12345678',
+                    bc_ph_industry: 'IT / Construction / Energy / Automotive...',
+                    bc_ph_contact: 'Jane Doe, hr@company.com',
+                    bc_ph_riders: '1. John Smith (Orbea Rise), 2. Peter Novotny (Cube), 3. Eva Novak (ROUVY)...',
+                    bc_opt_both: 'Tours + ROUVY Virtual (combined)',
+                    bc_opt_tours: 'Tours (Real e-MTB marathons)',
+                    bc_opt_virtual: 'ROUVY Virtual (Winter indoor league)'
                 }
             };
             if (typeof translations === 'object' && translations) {
@@ -3276,6 +3511,14 @@
                     if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', dict[key]);
                 }
             });
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+            });
+            document.querySelectorAll('#site-footer-seo-links a[data-seo-rel]').forEach(a => {
+                const rel = a.getAttribute('data-seo-rel');
+                if (rel) a.setAttribute('href', `seo/${safeLang}/${rel}`);
+            });
 
             const collapseLabel = document.getElementById('video-collapse-label');
             if (collapseLabel) {
@@ -3352,9 +3595,14 @@
                 renderAllGrowthModulesUI();
             }
             const vscModal = document.getElementById('viral-story-card-modal');
-            if (vscModal && !vscModal.classList.contains('hidden') && typeof applyViralStoryModalTranslations === 'function') {
+            if (typeof applyViralStoryModalTranslations === 'function') {
                 applyViralStoryModalTranslations();
-                if (typeof renderViralStoryCanvas === 'function') renderViralStoryCanvas();
+                if (vscModal && !vscModal.classList.contains('hidden') && typeof renderViralStoryCanvas === 'function') {
+                    renderViralStoryCanvas();
+                }
+            }
+            if (typeof applyBusinessCupModalTranslations === 'function') {
+                applyBusinessCupModalTranslations();
             }
         }
 
@@ -6965,7 +7213,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             <button type="button" onclick="openViralStoryCardModal({ raceId: '${escapeHtml(c.id)}' })" title="${escapeHtml(typeof getViralStoryBtnTitle === 'function' ? getViralStoryBtnTitle() : 'Stáhnout kartu na Instagram Stories / Facebook (9:16)')}" class="px-2.5 py-1.5 bg-gradient-to-r from-[#FACC15]/15 to-pink-500/15 hover:from-[#FACC15]/25 hover:to-pink-500/25 text-[#FACC15] border border-[#FACC15]/40 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1 whitespace-nowrap">
                                 <i class="fa-brands fa-instagram text-[12px]"></i><span>${escapeHtml(typeof getViralStoryShortLabel === 'function' ? getViralStoryShortLabel() : 'IG Story')}</span>
                             </button>
-                            <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(c.id)}')" title="Přidat závod do kalendáře (.ics)" aria-label="Přidat závod do kalendáře (.ics)" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-[#FACC15]/15 text-[#FACC15] border border-white/15 hover:border-[#FACC15]/45 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 whitespace-nowrap">
+                            <button type="button" onclick="downloadSingleRaceIcs('${escapeHtml(c.id)}')" title="${escapeHtml(t('cal_ics_btn_title'))}" aria-label="${escapeHtml(t('cal_ics_btn_title'))}" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-[#FACC15]/15 text-[#FACC15] border border-white/15 hover:border-[#FACC15]/45 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 whitespace-nowrap">
                                 <i class="fa-regular fa-calendar-plus text-[11px]"></i><span class="lg:hidden xl:inline">.ics</span>
                             </button>
                             <button type="button" onclick="sharePortalUrl('#/calendar/${encodeURIComponent(c.id)}', '${escapeHtml(c.name)}')" title="${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}" aria-label="${escapeHtml(typeof getPortalShareLabel === 'function' ? getPortalShareLabel() : 'Sdílet odkaz')}" class="px-2.5 py-1.5 bg-white/[0.03] hover:bg-[#38BDF8]/15 text-[#94A3B8] hover:text-[#38BDF8] border border-white/15 hover:border-[#38BDF8]/40 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 whitespace-nowrap">
@@ -13846,8 +14094,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 homeLink.classList.toggle('hover:opacity-95', logoHomeEnabled);
                 if (logoHomeEnabled) {
                     homeLink.setAttribute('href', '#home');
-                    homeLink.setAttribute('title', 'Přejít na hlavní stránku webu');
-                    homeLink.setAttribute('aria-label', 'Hlavní stránka webu');
+                    const homeTitle = t('home_link_title');
+                    homeLink.setAttribute('title', homeTitle);
+                    homeLink.setAttribute('aria-label', homeTitle);
                 } else {
                     homeLink.removeAttribute('href');
                     homeLink.removeAttribute('title');
@@ -27988,17 +28237,17 @@ Pravidla:
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
                         <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B]">${escapeHtml(getRouteUiText('stat_dist'))}</div>
                         <div class="font-racing text-2xl font-black text-white tabular-nums mt-0.5">${(Math.round(kmNum * 10) / 10).toLocaleString(locale)} km</div>
-                        <div class="text-[10px] text-[#94A3B8] mt-0.5">${hasGpx ? 'GPX přesná metrika' : escapeHtml(race.params || '—')}</div>
+                        <div class="text-[10px] text-[#94A3B8] mt-0.5">${hasGpx ? escapeHtml(t('route_gpx_exact')) : escapeHtml(localizeRaceParamsText(race.params) || '—')}</div>
                     </div>
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
                         <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B]">${escapeHtml(getRouteUiText('stat_elev'))}</div>
                         <div class="font-racing text-2xl font-black text-[#FACC15] tabular-nums mt-0.5">+${Math.round(elevNum).toLocaleString(locale)} m</div>
-                        <div class="text-[10px] text-[#94A3B8] mt-0.5">${hasGpx ? `${rd.minEleM || 0}–${rd.maxEleM || 0} m n. m.` : 'Odhad převýšení'}</div>
+                        <div class="text-[10px] text-[#94A3B8] mt-0.5">${hasGpx ? `${rd.minEleM || 0}–${rd.maxEleM || 0} m` : escapeHtml(t('route_elev_est'))}</div>
                     </div>
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
                         <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B]">${escapeHtml(getRouteUiText('stat_grade'))}</div>
                         <div class="font-racing text-2xl font-black text-orange-400 tabular-nums mt-0.5">${hasGpx && rd.maxGradePct ? `${rd.maxGradePct} %` : (isVirtual ? 'ROUVY' : 'MTB Marathon')}</div>
-                        <div class="text-[10px] text-[#94A3B8] mt-0.5">${rd.sprintKm ? `⚡ ${rd.sprintKm} km` : ''}${rd.sprintKm && rd.komKm ? ' • ' : ''}${rd.komKm ? `⛰ ${rd.komKm} km` : (!rd.sprintKm && !rd.komKm ? (hasGpx ? `Klesání -${rd.elevLossM || 0} m` : 'Pro Racing Series') : '')}</div>
+                        <div class="text-[10px] text-[#94A3B8] mt-0.5">${rd.sprintKm ? `⚡ ${rd.sprintKm} km` : ''}${rd.sprintKm && rd.komKm ? ' • ' : ''}${rd.komKm ? `⛰ ${rd.komKm} km` : (!rd.sprintKm && !rd.komKm ? (hasGpx ? `${escapeHtml(t('route_descent'))} -${rd.elevLossM || 0} m` : 'Pro Racing Series') : '')}</div>
                     </div>
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3">
                         <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B]">${escapeHtml(getRouteUiText('stat_battery'))}</div>
@@ -29591,7 +29840,7 @@ Pravidla:
                 const prefix = r.isVirtual ? `ROUVY Stage ${sNum}` : `TOURS Stage ${sNum}`;
                 const hasGpx = hasRaceGpxRoute(r.routeData);
                 const gpxTag = hasGpx ? ' [GPX]' : '';
-                return `<option value="${escapeHtml(r.id)}" ${emtbRangeCalcState.selectedRaceId === r.id ? 'selected' : ''}>${escapeHtml(prefix)}: ${escapeHtml(r.name)} (${escapeHtml(r.params || '—')})${gpxTag}</option>`;
+                return `<option value="${escapeHtml(r.id)}" ${emtbRangeCalcState.selectedRaceId === r.id ? 'selected' : ''}>${escapeHtml(prefix)}: ${escapeHtml(r.name)} (${escapeHtml(localizeRaceParamsText(r.params) || '—')})${gpxTag}</option>`;
             }).join('');
 
             const allMotors = getRangeCalcMotorCatalog();
@@ -29933,7 +30182,7 @@ Pravidla:
 
         function buildRiderPointsProgressionSvg(history) {
             if (!history || history.length === 0) {
-                return '<div class="text-xs text-[#64748B] italic py-4 text-center">Zatím nejsou zapsány žádné výsledky závodů Tours pro vykreslení křivky bodů.</div>';
+                return `<div class="text-xs text-[#64748B] italic py-4 text-center">${escapeHtml(t('rider_no_tours_chart'))}</div>`;
             }
             const maxVal = Math.max(100, ...history.map(h => h.cumYellow || h.yellow || 0));
             const w = 440, h = 115, padX = 28, padY = 16;
@@ -38154,17 +38403,42 @@ Pravidla:
             `;
         }
 
+        function applyBusinessCupModalTranslations() {
+            const cfg = getNormalizedGrowthModulesConfig();
+            const L = getGrowthLangObj();
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.textContent = v; };
+            const setPh = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.setAttribute('placeholder', v); };
+            setTxt('bc-modal-title', L.bcModalTitle);
+            setTxt('bc-modal-sub', L.bcModalSub);
+            const rawFee = cfg.businessCupEntryFeeText || defaultGrowthModulesConfig.businessCupEntryFeeText;
+            setTxt('bc-modal-fee-badge', rawFee === defaultGrowthModulesConfig.businessCupEntryFeeText ? t('bc_modal_fee_default') : rawFee);
+            setTxt('bc-modal-benefits-pill', t('bc_modal_benefits_pill'));
+            setTxt('bc-lbl-company', t('bc_lbl_company'));
+            setTxt('bc-lbl-ico', t('bc_lbl_ico'));
+            setTxt('bc-lbl-industry', t('bc_lbl_industry'));
+            setTxt('bc-lbl-contact', t('bc_lbl_contact'));
+            setTxt('bc-lbl-series', t('bc_lbl_series'));
+            setTxt('bc-lbl-web', t('bc_lbl_web'));
+            setTxt('bc-lbl-riders', t('bc_lbl_riders'));
+            setPh('bc-form-company', t('bc_ph_company'));
+            setPh('bc-form-ico', t('bc_ph_ico'));
+            setPh('bc-form-industry', t('bc_ph_industry'));
+            setPh('bc-form-contact', t('bc_ph_contact'));
+            setPh('bc-form-riders', t('bc_ph_riders'));
+            const seriesSel = document.getElementById('bc-form-series');
+            if (seriesSel && seriesSel.options && seriesSel.options.length >= 3) {
+                seriesSel.options[0].textContent = t('bc_opt_both');
+                seriesSel.options[1].textContent = t('bc_opt_tours');
+                seriesSel.options[2].textContent = t('bc_opt_virtual');
+            }
+            setTxt('bc-btn-send', L.bcBtnSend);
+            setTxt('bc-btn-copy', L.bcBtnCopy);
+        }
+
         function openBusinessCupModal() {
             const modal = document.getElementById('business-cup-register-modal');
             if (!modal) return;
-            const cfg = getNormalizedGrowthModulesConfig();
-            const L = getGrowthLangObj();
-            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-            setTxt('bc-modal-title', L.bcModalTitle);
-            setTxt('bc-modal-sub', L.bcModalSub);
-            setTxt('bc-modal-fee-badge', cfg.businessCupEntryFeeText || defaultGrowthModulesConfig.businessCupEntryFeeText);
-            setTxt('bc-btn-send', L.bcBtnSend);
-            setTxt('bc-btn-copy', L.bcBtnCopy);
+            applyBusinessCupModalTranslations();
             modal.classList.remove('hidden');
         }
 
