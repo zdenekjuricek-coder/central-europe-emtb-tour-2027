@@ -694,6 +694,189 @@ const TOOLS_SEO = {
   }
 };
 
+const COLLECTIONS_SEO = {
+  cs: {
+    secHeading: 'TOP výběry e-MTB 2027 & Regionální kalendáře (CZ • SK • PL)',
+    bestTitle: 'TOP 15 závodních e-MTB kol 2027 (bez extenderu) – Velký žebříček & Srovnání',
+    bestDesc: 'Kompletní žebříček 15 nejlepších e-MTB kol sezóny 2027 pro horské maratony bez přídavného extenderu. Srovnání motorů, 700–936 Wh baterií, sériové vs. závodní hmotnosti a cen.',
+    bestShort: 'TOP 15 e-MTB 2027',
+    bestFaqQ: 'Jaké je nejlepší závodní e-MTB kolo pro sezónu 2027 bez extenderu?',
+    bestFaqA: 'Na špici žebříčku 2027 bez extenderu dominují karbonové modely s 800 Wh baterií a pohonem DJI Avinox M2S (Megamo Reason CRB 01, Whyte Karve RSX, Canyon Spectral:ON CF LTD, Amflow PX Carbon Pro, CRUSSIS e-Full 12.12-PRO X2) a vytrvalostní Kellys THEOS RS90 s 936 Wh baterií.',
+    avinoxTitle: 'Všechny e-biky s motorem DJI Avinox M2S (130–150 Nm) 2027 – Přehled & Testy',
+    avinoxDesc: 'Kompletní přehled a srovnání e-MTB kol sezóny 2027 s motorem DJI Avinox M2S (až 150 Nm / 1300 W): Megamo, Whyte, Canyon, Amflow, CRUSSIS, Cube, Raymon, Rotwild, Kellys a CTM.',
+    avinoxShort: 'e-Biky DJI Avinox M2S 2027',
+    avinoxFaqQ: 'Která elektrokola mají v roce 2027 motor DJI Avinox M2S (150 Nm)?',
+    avinoxFaqA: 'V našem katalogu pro sezónu 2027 najdete 10 reálných modelů s pohonem DJI Avinox M2S: Megamo Reason CRB 01, Whyte Karve RSX, Canyon Spectral:ON CF LTD, Amflow PX Carbon Pro, CRUSSIS e-Full 12.12-PRO X2, Cube Stereo Hybrid ONE44, Raymon Tarok Ultimate, Rotwild R.XX, Kellys THEOS AX90 a CTM SWITCH MX Pro.',
+    altTitle: 'e-MTB 2027 bez DJI: Bosch CX Gen 5 (120 Nm), Panasonic 936 Wh, Dyname & Gobao',
+    altDesc: 'Srovnání nejlepších alternativ k DJI Avinox pro sezónu 2027: Bosch Performance Line CX Gen 5 (Trek Rail+, Focus JAM 9), Panasonic 936 Wh (Kellys THEOS RS90), Dyname S4 Pro (Rocky Mountain) a Gobao X1P eCVT.',
+    altShort: 'Bosch Gen 5 & Panasonic 936 Wh',
+    altFaqQ: 'Který e-bike má v roce 2027 největší interní baterii bez extenderu?',
+    altFaqA: 'Rekordmanem v katalogu je Kellys THEOS RS90 P s integrovanou baterií 936 Wh a motorem Panasonic GXM AMXXPRO (120 Nm), následovaný modely s 800 Wh baterií a pohonem Bosch CX Gen 5 (Trek Rail+ 9.8, Focus JAM 9).',
+    czTitle: 'Kalendář e-MTB závodů Česko 2027 – Maratony elektrokol & ROUVY CZ',
+    czDesc: 'Přehled e-bike závodů a maratonů v České republice pro sezónu 2027 (Bikemaraton Drásal, Harrachov–Jakuszyce, ROUVY Pálava a CzechTour Liberec). Termíny, GPX profily a pravidla bez extenderu.',
+    czShort: '🇨🇿 Závody Česko 2027',
+    czFaqQ: 'Kde se v roce 2027 v Česku jezdí závody e-MTB maratonů?',
+    czFaqA: 'Českou část Central Europe e-MTB Tour 2027 tvoří klasiky Bike Maraton Harrachov – Jakuszyce a Bikemaraton Drásal (Holešov), doplněné o české virtuální etapy na ROUVY (Road Classics Pálava a CzechTour Liberec).',
+    skTitle: 'Kalendář e-MTB závodů Slovensko 2027 – ŠKODA MTB maratóny & Garmin Bratislava',
+    skDesc: 'Kompletní kalendář e-bike maratonů na Slovensku pro rok 2027: Svätojurský, Rajecké Teplice, Slovenský raj, Topoľčianky, Horal Vysoké Tatry, Hlohovec Poniklec a Garmin Bratislavský maratón.',
+    skShort: '🇸🇰 Závody Slovensko 2027',
+    skFaqQ: 'Které slovenské MTB maratony mají v roce 2027 bodovanou kategorii e-MTB?',
+    skFaqA: 'Do seriálu Central Europe e-MTB Tour 2027 patří 7 špičkových slovenských maratonů: ŠKODA Svätojurský, Rajecké Teplice, Slovenský raj, Topoľčianky, Horal (Svit – Vysoké Tatry), Bike4you Hlohovec – Poniklec a GARMIN Bratislavský MTB maratón.',
+    plTitle: 'Kalendář e-MTB závodů Polsko 2027 – Bike Maraton Bielawa, Wisła & Jakuszyce',
+    plDesc: 'Přehled polských e-MTB maratonů v seriálu Central Europe e-MTB Tour 2027: Bike Maraton Harrachov–Jakuszyce, Bike Maraton Bielawa (Soví hory) a Silesia Bike Marathon Wisła (Slezské Beskydy).',
+    plShort: '🇵🇱 Závody Polsko 2027',
+    plFaqQ: 'Které polské e-bike maratony se jedou v roce 2027 v rámci Central Europe Tour?',
+    plFaqA: 'Polské etapy sezóny 2027 zahrnují přeshraniční Bike Maraton Harrachov – Jakuszyce, horský Bike Maraton Bielawa v Sovích horách a Silesia Bike Marathon Wisła ve Slezských Beskydech.',
+    rankCol: '#',
+    bikeCol: 'Model e-MTB',
+    allRacesBtn: 'Kompletní kalendář 2027'
+  },
+  sk: {
+    secHeading: 'TOP výbery e-MTB 2027 & Regionálne kalendáre (CZ • SK • PL)',
+    bestTitle: 'TOP 15 závodných e-MTB bicyklov 2027 (bez extendera) – Rebríček & Porovnanie',
+    bestDesc: 'Kompletný rebríček 15 najlepších e-MTB bicyklov sezóny 2027 pre horské maratóny bez prídavného extendera. Porovnanie motorov, 700–936 Wh batérií, sériovej vs. závodnej hmotnosti a cien.',
+    bestShort: 'TOP 15 e-MTB 2027',
+    bestFaqQ: 'Aký je najlepší závodný e-MTB bicykel pre sezónu 2027 bez extendera?',
+    bestFaqA: 'Na čele rebríčka 2027 bez extendera dominujú karbónové modely s 800 Wh batériou a pohonom DJI Avinox M2S (Megamo Reason CRB 01, Whyte Karve RSX, Canyon Spectral:ON CF LTD, Amflow PX, CRUSSIS e-Full) a vytrvalostný Kellys THEOS RS90 s 936 Wh batériou.',
+    avinoxTitle: 'Všetky e-biky s motorom DJI Avinox M2S (130–150 Nm) 2027 – Prehľad & Testy',
+    avinoxDesc: 'Kompletný prehľad a porovnanie e-MTB bicyklov sezóny 2027 s motorom DJI Avinox M2S (až 150 Nm / 1300 W): Megamo, Whyte, Canyon, Amflow, CRUSSIS, Cube, Raymon, Rotwild, Kellys a CTM.',
+    avinoxShort: 'e-Biky DJI Avinox M2S 2027',
+    avinoxFaqQ: 'Ktoré elektrobicykle majú v roku 2027 motor DJI Avinox M2S (150 Nm)?',
+    avinoxFaqA: 'V katalógu 2027 nájdete 10 reálnych modelov s pohonom DJI Avinox M2S vrátane Megamo Reason CRB 01, Whyte Karve RSX, Canyon Spectral:ON CF LTD, Amflow PX Carbon Pro, CRUSSIS e-Full, Cube, Raymon, Rotwild, Kellys AX90 a CTM SWITCH MX Pro.',
+    altTitle: 'e-MTB 2027 bez DJI: Bosch CX Gen 5 (120 Nm), Panasonic 936 Wh, Dyname & Gobao',
+    altDesc: 'Porovnanie najlepších alternatív k DJI Avinox pre sezónu 2027: Bosch CX Gen 5 (Trek Rail+, Focus JAM 9), Panasonic 936 Wh (Kellys THEOS RS90), Dyname S4 Pro a Gobao X1P.',
+    altShort: 'Bosch Gen 5 & Panasonic 936 Wh',
+    altFaqQ: 'Ktorý e-bike má v roku 2027 najväčšiu internú batériu bez extendera?',
+    altFaqA: 'Najväčšiu internú batériu má slovenský Kellys THEOS RS90 P s kapacitou 936 Wh a motorom Panasonic GXM AMXXPRO (120 Nm), nasledujú 800 Wh modely s pohonom Bosch CX Gen 5.',
+    czTitle: 'Kalendár e-MTB pretekov Česko 2027 – Maratóny elektrobicyklov & ROUVY CZ',
+    czDesc: 'Prehľad e-bike pretekov v Českej republike pre sezónu 2027 (Bikemaraton Drásal, Harrachov–Jakuszyce, ROUVY Pálava a CzechTour Liberec).',
+    czShort: '🇨🇿 Preteky Česko 2027',
+    czFaqQ: 'Kde sa v roku 2027 v Česku jazdia e-MTB maratóny?',
+    czFaqA: 'Českú časť seriálu tvoria Bike Maraton Harrachov – Jakuszyce a Bikemaraton Drásal (Holešov), plus české ROUVY etapy Pálava a Liberec.',
+    skTitle: 'Kalendár e-MTB pretekov Slovensko 2027 – ŠKODA MTB maratóny & Garmin Bratislava',
+    skDesc: 'Kompletný kalendár e-bike maratónov na Slovensku 2027: Svätojurský, Rajecké Teplice, Slovenský raj, Topoľčianky, Horal Vysoké Tatry, Hlohovec Poniklec a Garmin Bratislavský maratón.',
+    skShort: '🇸🇰 Preteky Slovensko 2027',
+    skFaqQ: 'Ktoré slovenské MTB maratóny patria do série Central Europe e-MTB Tour 2027?',
+    skFaqA: 'V roku 2027 sa na Slovensku ide 7 bodovaných etáp: Svätojurský, Rajecké Teplice, Slovenský raj, Topoľčianky, Horal (Svit – Vysoké Tatry), Bike4you Hlohovec – Poniklec a GARMIN Bratislavský MTB maratón.',
+    plTitle: 'Kalendár e-MTB pretekov Poľsko 2027 – Bike Maraton Bielawa, Wisła & Jakuszyce',
+    plDesc: 'Prehľad poľských e-MTB maratónov v sérii Central Europe e-MTB Tour 2027: Harrachov–Jakuszyce, Bike Maraton Bielawa a Silesia Bike Marathon Wisła.',
+    plShort: '🇵🇱 Preteky Poľsko 2027',
+    plFaqQ: 'Ktoré poľské e-bike maratóny sú v kalendári 2027?',
+    plFaqA: 'Poľskú časť tvoria Bike Maraton Harrachov – Jakuszyce, Bike Maraton Bielawa a Silesia Bike Marathon Wisła.',
+    rankCol: '#',
+    bikeCol: 'Model e-MTB',
+    allRacesBtn: 'Kompletný kalendár 2027'
+  },
+  pl: {
+    secHeading: 'TOP rankingi e-MTB 2027 i Kalendarze regionalne (CZ • SK • PL)',
+    bestTitle: 'TOP 15 wyścigowych rowerów e-MTB 2027 (bez extendera) – Ranking i Porównanie',
+    bestDesc: 'Pełny ranking 15 najlepszych rowerów elektrycznych e-MTB 2027 na maratony górskie bez range extendera. Porównanie silników, baterii 700–936 Wh, wagi seryjnej i wyścigowej oraz cen.',
+    bestShort: 'TOP 15 e-MTB 2027',
+    bestFaqQ: 'Jaki jest najlepszy wyścigowy e-MTB na sezon 2027 bez range extendera?',
+    bestFaqA: 'W rankingu 2027 prowadzą karbonowe e-MTB z baterią 800 Wh i silnikiem DJI Avinox M2S (Megamo Reason CRB 01, Whyte Karve RSX, Canyon Spectral:ON CF LTD, Amflow PX, CRUSSIS e-Full) oraz długodystansowy Kellys THEOS RS90 936 Wh.',
+    avinoxTitle: 'Wszystkie rowery e-MTB z silnikiem DJI Avinox M2S (130–150 Nm) 2027',
+    avinoxDesc: 'Kompletny przegląd i porównanie 10 rowerów elektrycznych 2027 z napędem DJI Avinox M2S (do 150 Nm / 1300 W): Megamo, Whyte, Canyon, Amflow, CRUSSIS, Cube, Raymon, Rotwild, Kellys i CTM.',
+    avinoxShort: 'e-MTB DJI Avinox M2S 2027',
+    avinoxFaqQ: 'Które rowery elektryczne 2027 mają silnik DJI Avinox M2S (150 Nm)?',
+    avinoxFaqA: 'W naszym katalogu 2027 znajduje się 10 modeli z napędem DJI Avinox M2S: Megamo Reason CRB 01, Whyte Karve RSX, Canyon Spectral:ON CF LTD, Amflow PX Carbon Pro, CRUSSIS e-Full 12.12-PRO X2, Cube Stereo Hybrid ONE44, Raymon Tarok, Rotwild R.XX, Kellys AX90 i CTM SWITCH MX Pro.',
+    altTitle: 'e-MTB 2027 bez DJI: Bosch CX Gen 5 (120 Nm), Panasonic 936 Wh, Dyname & Gobao',
+    altDesc: 'Najlepsze alternatywy dla DJI Avinox w 2027 roku: Bosch Performance Line CX Gen 5 (Trek Rail+, Focus JAM 9), Panasonic 936 Wh (Kellys THEOS RS90), Dyname S4 Pro i Gobao X1P.',
+    altShort: 'Bosch Gen 5 i Panasonic 936 Wh',
+    altFaqQ: 'Który e-bike 2027 ma największą baterię bez range extendera?',
+    altFaqA: 'Liderem pojemności jest Kellys THEOS RS90 P z baterią 936 Wh i silnikiem Panasonic GXM AMXXPRO (120 Nm), a tuż za nim 800 Wh modele na Bosch CX Gen 5.',
+    czTitle: 'Kalendarz wyścigów e-MTB Czechy 2027 – Maratony e-bike i ROUVY CZ',
+    czDesc: 'Zestawienie czeskich maratonów e-MTB 2027 (Bikemaraton Drásal, Harrachov–Jakuszyce) oraz wirtualnych etapów ROUVY Pálava i CzechTour Liberec.',
+    czShort: '🇨🇿 Wyścigi Czechy 2027',
+    czFaqQ: 'Jakie wyścigi e-MTB odbywają się w Czechach w 2027 roku?',
+    czFaqA: 'Czeska część Central Europe e-MTB Tour 2027 obejmuje Bike Maraton Harrachov – Jakuszyce i Bikemaraton Drásal oraz etapy ROUVY w Czechach.',
+    skTitle: 'Kalendarz wyścigów e-MTB Słowacja 2027 – ŠKODA MTB i Garmin Bratysława',
+    skDesc: 'Pełny kalendarz maratonów e-MTB na Słowacji 2027: Svätojurský, Rajecké Teplice, Slovenský raj, Topoľčianky, Horal Wysokie Tatry, Hlohovec i Garmin Bratysława.',
+    skShort: '🇸🇰 Wyścigi Słowacja 2027',
+    skFaqQ: 'Ile maratonów e-MTB odbywa się na Słowacji w sezonie 2027?',
+    skFaqA: 'W sezonie 2027 na Słowacji zaplanowano 7 punktowanych maratonów e-MTB, w tym kultowy ŠKODA Horal w Tatrach Wysokich i Slovenský raj.',
+    plTitle: 'Kalendarz wyścigów e-MTB Polska 2027 – Bike Maraton Bielawa, Wisła i Jakuszyce',
+    plDesc: 'Oficjalne polskie etapy maratonów e-MTB 2027 w serii Central Europe e-MTB Tour: Bike Maraton Harrachov–Jakuszyce, Bike Maraton Bielawa (Góry Sowie) oraz Silesia Bike Marathon Wisła (Beskid Śląski).',
+    plShort: '🇵🇱 Wyścigi Polska 2027',
+    plFaqQ: 'Gdzie odbywają się polskie wyścigi e-MTB w 2027 roku?',
+    plFaqA: 'W Polsce w ramach Central Europe e-MTB Tour 2027 rozegrane zostaną 3 górskie maratony: Bike Maraton Harrachov – Jakuszyce, Bike Maraton Bielawa w Górach Sowich oraz Silesia Bike Marathon Wisła w Beskidzie Śląskim.',
+    rankCol: '#',
+    bikeCol: 'Model e-MTB',
+    allRacesBtn: 'Pełny kalendarz 2027'
+  },
+  de: {
+    secHeading: 'TOP e-MTB Bestenlisten 2027 & Regionale Rennkalender (CZ • SK • PL)',
+    bestTitle: 'TOP 15 Race e-MTB 2027 (ohne Range Extender) – Ranking & Vergleich',
+    bestDesc: 'Komplettes Ranking der 15 besten Marathon-e-MTBs 2027 ohne Range Extender. Vergleich von Motor, 700–936 Wh Akku, Serien- vs. Race-Gewicht und Preis.',
+    bestShort: 'TOP 15 e-MTB 2027',
+    bestFaqQ: 'Welches ist das beste Race e-MTB 2027 ohne Range Extender?',
+    bestFaqA: 'An der Spitze stehen 2027 leichte Carbon-e-MTBs mit 800-Wh-Akku und DJI Avinox M2S Motor (Megamo Reason CRB 01, Whyte Karve RSX, Canyon Spectral:ON CF LTD, Amflow PX, CRUSSIS) sowie das Kellys THEOS RS90 mit 936 Wh.',
+    avinoxTitle: 'Alle e-Bikes mit DJI Avinox M2S Motor (130–150 Nm) 2027 – Übersicht & Tests',
+    avinoxDesc: 'Komplette Übersicht und Vergleich von 10 realen e-MTB Modellen 2027 mit DJI Avinox M2S Antrieb (bis 150 Nm / 1300 W): Megamo, Whyte, Canyon, Amflow, CRUSSIS, Cube, Raymon, Rotwild, Kellys & CTM.',
+    avinoxShort: 'e-Bikes DJI Avinox M2S 2027',
+    avinoxFaqQ: 'Welche e-MTBs haben 2027 den DJI Avinox M2S Motor (150 Nm)?',
+    avinoxFaqA: 'Unser Katalog 2027 listet 10 reale DJI Avinox M2S Modelle: Megamo Reason CRB 01, Whyte Karve RSX, Canyon Spectral:ON CF LTD, Amflow PX Carbon Pro, CRUSSIS e-Full, Cube Stereo Hybrid ONE44, Raymon Tarok Ultimate, Rotwild R.XX, Kellys AX90 und CTM SWITCH MX Pro.',
+    altTitle: 'e-MTB 2027 ohne DJI: Bosch CX Gen 5 (120 Nm), Panasonic 936 Wh, Dyname & Gobao',
+    altDesc: 'Die stärksten Alternativen zum DJI Avinox 2027: Bosch Performance Line CX Gen 5 (Trek Rail+, Focus JAM 9), Panasonic 936 Wh (Kellys THEOS RS90), Dyname S4 Pro & Gobao X1P.',
+    altShort: 'Bosch Gen 5 & Panasonic 936 Wh',
+    altFaqQ: 'Welches e-MTB bietet 2027 den größten internen Akku ohne Extender?',
+    altFaqA: 'Das Kellys THEOS RS90 P führt mit 936 Wh internem Akku und Panasonic GXM AMXXPRO Motor (120 Nm), gefolgt von 800-Wh-Modellen mit Bosch CX Gen 5.',
+    czTitle: 'e-MTB Rennkalender Tschechien 2027 – Marathons & ROUVY CZ',
+    czDesc: 'Alle e-MTB Marathons 2027 in Tschechien (Bikemaraton Drásal, Harrachov–Jakuszyce) sowie ROUVY Etappen Pálava und CzechTour Liberec.',
+    czShort: '🇨🇿 Rennen Tschechien 2027',
+    czFaqQ: 'Welche e-MTB Marathons finden 2027 in Tschechien statt?',
+    czFaqA: 'Zur tschechischen Wertung gehören Bike Maraton Harrachov–Jakuszyce, Bikemaraton Drásal sowie die virtuellen ROUVY-Etappen Pálava und Liberec.',
+    skTitle: 'e-MTB Rennkalender Slowakei 2027 – ŠKODA MTB Marathons & Bratislava',
+    skDesc: 'Alle 7 slowakischen e-MTB Marathons 2027: Svätý Jur, Rajecké Teplice, Slovenský raj, Topoľčianky, Horal Hohe Tatra, Hlohovec und Garmin Bratislava.',
+    skShort: '🇸🇰 Rennen Slowakei 2027',
+    skFaqQ: 'Wie viele e-MTB Marathons gehören 2027 zur Slowakei-Serie?',
+    skFaqA: 'Insgesamt 7 hochklassige Etappen in der Slowakei zählen zur Central Europe e-MTB Tour 2027, darunter der legendäre ŠKODA Horal in der Hohen Tatra.',
+    plTitle: 'e-MTB Rennkalender Polen 2027 – Bike Maraton Bielawa, Wisła & Jakuszyce',
+    plDesc: 'Polnische e-MTB Marathon-Etappen 2027 der Central Europe Tour: Harrachov–Jakuszyce, Bike Maraton Bielawa (Eulengebirge) und Silesia Bike Marathon Wisła.',
+    plShort: '🇵🇱 Rennen Polen 2027',
+    plFaqQ: 'Welche polnischen e-MTB Rennen sind Teil der Tour 2027?',
+    plFaqA: 'In Polen finden 2027 Bike Maraton Harrachov–Jakuszyce, Bike Maraton Bielawa und Silesia Bike Marathon Wisła statt.',
+    rankCol: '#',
+    bikeCol: 'e-MTB Model',
+    allRacesBtn: 'Kompletter Kalender 2027'
+  },
+  en: {
+    secHeading: 'TOP 2027 e-MTB Rankings & Regional Race Calendars (CZ • SK • PL)',
+    bestTitle: 'TOP 15 Race e-MTB Bikes 2027 (No Range Extender) – Full Ranking & Specs',
+    bestDesc: 'Complete ranking of the 15 best 2027 marathon e-MTBs rated without range extenders. Compare motors, 700–936 Wh batteries, stock vs. race-tuned weight and prices.',
+    bestShort: 'TOP 15 e-MTB 2027',
+    bestFaqQ: 'What is the best 2027 marathon e-MTB without a range extender?',
+    bestFaqA: 'Carbon 800 Wh DJI Avinox M2S models lead the 2027 rankings (Megamo Reason CRB 01, Whyte Karve RSX, Canyon Spectral:ON CF LTD, Amflow PX Carbon Pro, CRUSSIS e-Full) alongside the ultra-endurance 936 Wh Kellys THEOS RS90.',
+    avinoxTitle: 'All 2027 e-MTBs with DJI Avinox M2S Motor (130–150 Nm) – Full List & Tests',
+    avinoxDesc: 'Complete roundup and comparison of all 10 real 2027 e-MTBs powered by DJI Avinox M2S (up to 150 Nm / 1300 W): Megamo, Whyte, Canyon, Amflow, CRUSSIS, Cube, Raymon, Rotwild, Kellys & CTM.',
+    avinoxShort: 'DJI Avinox M2S e-Bikes 2027',
+    avinoxFaqQ: 'Which 2027 e-MTBs feature the DJI Avinox M2S (150 Nm) motor?',
+    avinoxFaqA: 'Our 2027 catalog features 10 real DJI Avinox M2S bikes: Megamo Reason CRB 01, Whyte Karve RSX, Canyon Spectral:ON CF LTD, Amflow PX Carbon Pro, CRUSSIS e-Full 12.12-PRO X2, Cube Stereo Hybrid ONE44, Raymon Tarok Ultimate, Rotwild R.XX, Kellys THEOS AX90 and CTM SWITCH MX Pro.',
+    altTitle: '2027 e-MTBs Beyond DJI: Bosch CX Gen 5 (120 Nm), Panasonic 936 Wh, Dyname & Gobao',
+    altDesc: 'Top non-DJI 2027 e-MTB marathon contenders: Bosch Performance Line CX Gen 5 (Trek Rail+, Focus JAM 9), Panasonic 936 Wh (Kellys THEOS RS90), Dyname S4 Pro & Gobao X1P.',
+    altShort: 'Bosch Gen 5 & Panasonic 936 Wh',
+    altFaqQ: 'Which 2027 e-MTB has the largest internal battery without an extender?',
+    altFaqA: 'The Kellys THEOS RS90 P leads with a massive 936 Wh internal battery and Panasonic GXM AMXXPRO (120 Nm) drive unit, followed by 800 Wh Bosch CX Gen 5 race builds.',
+    czTitle: 'Czech Republic e-MTB Race Calendar 2027 – Marathons & ROUVY CZ',
+    czDesc: '2027 e-MTB marathons in Czechia (Bikemaraton Drásal, Harrachov–Jakuszyce) plus ROUVY Czech stages Pálava and CzechTour Liberec.',
+    czShort: '🇨🇿 Races Czechia 2027',
+    czFaqQ: 'Which e-MTB races take place in the Czech Republic in 2027?',
+    czFaqA: 'Czech rounds include Bike Maraton Harrachov–Jakuszyce and Bikemaraton Drásal (Holešov), plus ROUVY virtual stages on Pálava and CzechTour Liberec.',
+    skTitle: 'Slovakia e-MTB Race Calendar 2027 – ŠKODA MTB Marathons & Bratislava',
+    skDesc: 'All 7 Slovak e-MTB marathon stages in 2027: Svätý Jur, Rajecké Teplice, Slovenský raj, Topoľčianky, Horal High Tatras, Hlohovec and Garmin Bratislava.',
+    skShort: '🇸🇰 Races Slovakia 2027',
+    skFaqQ: 'How many Slovak marathons are part of Central Europe e-MTB Tour 2027?',
+    skFaqA: 'Seven premier Slovak mountain bike marathons score points in the 2027 series, highlighted by ŠKODA Horal in the High Tatras and Slovenský raj.',
+    plTitle: 'Poland e-MTB Race Calendar 2027 – Bike Maraton Bielawa, Wisła & Jakuszyce',
+    plDesc: 'Polish e-MTB marathon stages of Central Europe e-MTB Tour 2027: Harrachov–Jakuszyce, Bike Maraton Bielawa (Owl Mountains) and Silesia Bike Marathon Wisła.',
+    plShort: '🇵🇱 Races Poland 2027',
+    plFaqQ: 'Which Polish e-MTB marathons are in the 2027 calendar?',
+    plFaqA: 'Poland hosts 3 mountain marathon stages in 2027: Bike Maraton Harrachov–Jakuszyce, Bike Maraton Bielawa and Silesia Bike Marathon Wisła.',
+    rankCol: '#',
+    bikeCol: 'e-MTB Model',
+    allRacesBtn: 'Full 2027 Calendar'
+  }
+};
+
 const TOP_MOTORS_TABLE = [
   { name: 'DJI Avinox M2S (Race)', nm: 150, w: 1300, kg: '2.52', over25: '9.4/10', eff: '9.1/10' },
   { name: 'Gobao X1P (eCVT Gearbox)', nm: 150, w: 1000, kg: '3.80', over25: '8.7/10', eff: '8.8/10' },
@@ -1242,6 +1425,7 @@ function generateAll() {
   for (const lang of LANGS) {
     const L = I18N[lang];
     const TL = TOOLS_SEO[lang];
+    const CL = COLLECTIONS_SEO[lang];
     const hubUrl = `${SITE_URL}/seo/${lang}/index.html`;
     const calUrl = `${SITE_URL}/seo/${lang}/calendar-2027.html`;
 
@@ -1271,9 +1455,41 @@ function generateAll() {
         <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../', lang, '#/news'))}">${escapeHtml(L.openApp)} →</a>
         <a class="btn btn-cyan" href="rouvy-academy-business-cup.html">${escapeHtml(TL.raCta)}</a>
         <a class="btn btn-ghost" href="calendar-2027.html">${escapeHtml(L.calendarHeading)} (${cal.all.length})</a>
-        <a class="btn btn-ghost" href="${escapeHtml(buildAppHref('../../', lang, '#/emtb/quiz'))}">${escapeHtml(L.openQuiz)}</a>
+        <a class="btn btn-ghost" href="best-emtb-2027.html">${escapeHtml(CL.bestShort)}</a>
+        <a class="btn btn-ghost" href="motors/dji-avinox-m2s-ebikes-2027.html">${escapeHtml(CL.avinoxShort)}</a>
       </div>
     </section>
+
+    <h2>${escapeHtml(CL.secHeading)}</h2>
+    <div class="grid grid-3" style="margin-bottom:10px">
+      <a class="card card-tour" href="best-emtb-2027.html">
+        <span class="eyebrow" style="margin-bottom:2px">TOP ${bikes.length} • No Extender</span>
+        <strong style="font-size:15px">${escapeHtml(CL.bestShort)}</strong>
+        <span style="font-size:12px;color:var(--muted)">${escapeHtml(CL.bestDesc)}</span>
+      </a>
+      <a class="card card-tour" href="motors/dji-avinox-m2s-ebikes-2027.html">
+        <span class="eyebrow green" style="margin-bottom:2px">130–150 Nm • 1300 W</span>
+        <strong style="font-size:15px">${escapeHtml(CL.avinoxShort)}</strong>
+        <span style="font-size:12px;color:var(--muted)">${escapeHtml(CL.avinoxDesc)}</span>
+      </a>
+      <a class="card card-virtual" href="motors/bosch-panasonic-ebikes-2027.html">
+        <span class="eyebrow cyan" style="margin-bottom:2px">Bosch Gen 5 • 936 Wh</span>
+        <strong style="font-size:15px">${escapeHtml(CL.altShort)}</strong>
+        <span style="font-size:12px;color:var(--muted)">${escapeHtml(CL.altDesc)}</span>
+      </a>
+      <a class="card" href="races-cz-2027.html">
+        <strong style="font-size:15px">${escapeHtml(CL.czShort)}</strong>
+        <span style="font-size:12px;color:var(--muted)">${escapeHtml(CL.czDesc)}</span>
+      </a>
+      <a class="card" href="races-sk-2027.html">
+        <strong style="font-size:15px">${escapeHtml(CL.skShort)}</strong>
+        <span style="font-size:12px;color:var(--muted)">${escapeHtml(CL.skDesc)}</span>
+      </a>
+      <a class="card" href="races-pl-2027.html">
+        <strong style="font-size:15px">${escapeHtml(CL.plShort)}</strong>
+        <span style="font-size:12px;color:var(--muted)">${escapeHtml(CL.plDesc)}</span>
+      </a>
+    </div>
 
     <h2>${escapeHtml(TL.secHeading)}</h2>
     <div class="grid grid-2" style="margin-bottom:10px">
@@ -1426,6 +1642,9 @@ function generateAll() {
       <div class="cta-row">
         <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../', lang, '#/calendar'))}">${escapeHtml(L.openApp)} →</a>
         <a class="btn btn-cyan" href="rouvy-academy-business-cup.html">${escapeHtml(TL.raCta)}</a>
+        <a class="btn btn-ghost" href="races-cz-2027.html">${escapeHtml(CL.czShort)}</a>
+        <a class="btn btn-ghost" href="races-sk-2027.html">${escapeHtml(CL.skShort)}</a>
+        <a class="btn btn-ghost" href="races-pl-2027.html">${escapeHtml(CL.plShort)}</a>
         <a class="btn btn-ghost" href="tools/range-calculator.html">${escapeHtml(L.openCalc)}</a>
       </div>
     </section>
@@ -2115,6 +2334,291 @@ function generateAll() {
       })
     );
     totalFiles++;
+
+    // -------------------------------------------------------------------------
+    // 6B) Collection Pages: TOP 15 e-MTB, DJI Avinox M2S 2027, Non-DJI Alternatives
+    // -------------------------------------------------------------------------
+    const renderBikeRankingTable = (list, bikePrefix) => `
+    <div class="table-wrap" style="margin-bottom:20px">
+      <table>
+        <thead>
+          <tr>
+            <th>${escapeHtml(CL.rankCol)}</th>
+            <th>${escapeHtml(CL.bikeCol)}</th>
+            <th>${escapeHtml(L.motor)}</th>
+            <th>Wh</th>
+            <th>${escapeHtml(L.weightStock)}</th>
+            <th>${escapeHtml(L.weightTuned)}</th>
+            <th>${escapeHtml(L.price)}</th>
+            <th>${escapeHtml(L.overallRating)}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map((b, idx) => `
+          <tr>
+            <td style="font-weight:900;color:var(--yellow)">#${idx + 1}</td>
+            <td><a href="${bikePrefix}${escapeHtml(b.slug)}.html" style="font-weight:800;color:#fff;text-decoration:underline">${escapeHtml(b.fullName)}</a></td>
+            <td>${escapeHtml(b.motorName || '')} (${b.motorNm || '—'} Nm)</td>
+            <td><strong>${b.batteryWh || '—'} Wh</strong></td>
+            <td>${b.weightKg || '—'} kg</td>
+            <td style="color:var(--green)">${b.raceTargetWeightKg ? `${b.raceTargetWeightKg} kg` : '—'}</td>
+            <td>${escapeHtml(formatPrice(b, lang))}</td>
+            <td style="color:var(--yellow);font-weight:900">${escapeHtml(b.scoreOverallStr)}/10</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+
+    const renderBikeCardsGrid = (list, bikePrefix, imgPrefix) => `
+    <div class="grid grid-3" style="margin-bottom:20px">
+      ${list.map(b => `
+      <article class="card">
+        ${b.publicImgFile ? `<a href="${bikePrefix}${escapeHtml(b.slug)}.html"><img class="bike-thumb" src="${imgPrefix}${escapeHtml(b.publicImgFile)}" alt="${escapeHtml(b.fullName)} 2027" loading="lazy"></a>` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <div>
+            <h3 style="margin:0 0 2px;font-size:15px;font-weight:900"><a href="${bikePrefix}${escapeHtml(b.slug)}.html">${escapeHtml(b.fullName)}</a></h3>
+            <div style="font-size:12px;color:var(--muted)">${escapeHtml(b.motorName || '')} • ${b.motorNm || '—'} Nm</div>
+          </div>
+          <span class="score-pill">${escapeHtml(b.scoreOverallStr)}</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted)">${b.batteryWh || '—'} Wh • ${b.weightKg || '—'} kg${b.raceTargetWeightKg ? ` → <span style="color:var(--green)">${b.raceTargetWeightKg} kg</span>` : ''}</div>
+        <a class="btn btn-ghost" style="margin-top:auto;justify-content:center" href="${bikePrefix}${escapeHtml(b.slug)}.html">${escapeHtml(L.openReview)} →</a>
+      </article>`).join('')}
+    </div>`;
+
+    const buildBikeItemListLd = (name, list) => ({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name,
+      itemListElement: list.map((b, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${SITE_URL}/seo/${lang}/emtb/${b.slug}.html`,
+        name: b.fullName
+      }))
+    });
+
+    // Collection 1: TOP 15 e-MTB 2027 (seo/{lang}/best-emtb-2027.html)
+    const bestUrl = `${SITE_URL}/seo/${lang}/best-emtb-2027.html`;
+    const bestBody = `
+    <div class="breadcrumbs"><a href="index.html">${escapeHtml(L.backToHub)}</a> / <span>${escapeHtml(CL.bestShort)}</span></div>
+    <section class="hero">
+      <span class="eyebrow">TOP ${bikes.length} Ranking • Season 2027</span>
+      <span class="eyebrow green" style="margin-left:6px">${escapeHtml(L.noExtenderBadge)}</span>
+      <h1>${escapeHtml(CL.bestTitle)}</h1>
+      <p class="lead">${escapeHtml(CL.bestDesc)}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../', lang, '#/emtb'))}">${escapeHtml(L.openApp)} →</a>
+        <a class="btn btn-cyan" href="motors/dji-avinox-m2s-ebikes-2027.html">${escapeHtml(CL.avinoxShort)}</a>
+        <a class="btn btn-ghost" href="motors/bosch-panasonic-ebikes-2027.html">${escapeHtml(CL.altShort)}</a>
+        <a class="btn btn-ghost" href="tools/range-calculator.html">${escapeHtml(L.openCalc)}</a>
+      </div>
+    </section>
+    ${renderBikeRankingTable(bikes, 'emtb/')}
+    ${renderBikeCardsGrid(bikes, 'emtb/', '../img/')}
+    <div class="card">
+      <h2 style="margin-top:0">${escapeHtml(CL.bestFaqQ)}</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px">${escapeHtml(CL.bestFaqA)}</p>
+    </div>`;
+    writeFileEnsureDir(
+      path.join(seoRoot, lang, 'best-emtb-2027.html'),
+      renderPageShell({
+        lang,
+        title: CL.bestTitle,
+        description: CL.bestDesc,
+        canonicalPath: `/seo/${lang}/best-emtb-2027.html`,
+        pathSuffix: 'best-emtb-2027.html',
+        depthToSeoDir: '../',
+        relToRoot: '../../',
+        jsonLdObjects: [
+          makeBreadcrumbLd([{ name: L.backToHub, url: hubUrl }, { name: CL.bestShort, url: bestUrl }]),
+          buildBikeItemListLd(CL.bestTitle, bikes),
+          { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: CL.bestFaqQ, acceptedAnswer: { '@type': 'Answer', text: CL.bestFaqA } }] }
+        ],
+        bodyHtml: bestBody
+      })
+    );
+    totalFiles++;
+
+    // Collection 2: DJI Avinox M2S 2027 e-Bikes (seo/{lang}/motors/dji-avinox-m2s-ebikes-2027.html)
+    const avinoxBikes = bikes.filter(b => /avinox/i.test(String(b.motorName || '')));
+    const avinoxUrl = `${SITE_URL}/seo/${lang}/motors/dji-avinox-m2s-ebikes-2027.html`;
+    const avinoxBody = `
+    <div class="breadcrumbs"><a href="../index.html">${escapeHtml(L.backToHub)}</a> / <a href="../best-emtb-2027.html">${escapeHtml(CL.bestShort)}</a> / <span>DJI Avinox M2S</span></div>
+    <section class="hero">
+      <span class="eyebrow green">DJI Avinox M2S • 130–150 Nm • ${avinoxBikes.length} Models</span>
+      <h1>${escapeHtml(CL.avinoxTitle)}</h1>
+      <p class="lead">${escapeHtml(CL.avinoxDesc)}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../../', lang, '#/emtb/motors'))}">${escapeHtml(TL.mdCta)}</a>
+        <a class="btn btn-cyan" href="bosch-panasonic-ebikes-2027.html">${escapeHtml(CL.altShort)}</a>
+        <a class="btn btn-ghost" href="../best-emtb-2027.html">${escapeHtml(CL.bestShort)}</a>
+      </div>
+    </section>
+    ${renderBikeRankingTable(avinoxBikes, '../emtb/')}
+    ${renderBikeCardsGrid(avinoxBikes, '../emtb/', '../../img/')}
+    <div class="card">
+      <h2 style="margin-top:0">${escapeHtml(CL.avinoxFaqQ)}</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px">${escapeHtml(CL.avinoxFaqA)}</p>
+    </div>`;
+    writeFileEnsureDir(
+      path.join(seoRoot, lang, 'motors', 'dji-avinox-m2s-ebikes-2027.html'),
+      renderPageShell({
+        lang,
+        title: CL.avinoxTitle,
+        description: CL.avinoxDesc,
+        canonicalPath: `/seo/${lang}/motors/dji-avinox-m2s-ebikes-2027.html`,
+        pathSuffix: 'motors/dji-avinox-m2s-ebikes-2027.html',
+        depthToSeoDir: '../../',
+        relToRoot: '../../../',
+        jsonLdObjects: [
+          makeBreadcrumbLd([{ name: L.backToHub, url: hubUrl }, { name: CL.bestShort, url: bestUrl }, { name: 'DJI Avinox M2S', url: avinoxUrl }]),
+          buildBikeItemListLd(CL.avinoxTitle, avinoxBikes),
+          { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: CL.avinoxFaqQ, acceptedAnswer: { '@type': 'Answer', text: CL.avinoxFaqA } }] }
+        ],
+        bodyHtml: avinoxBody
+      })
+    );
+    totalFiles++;
+
+    // Collection 3: Non-DJI Alternatives (Bosch CX Gen 5, Panasonic 936 Wh, Dyname, Gobao)
+    const altBikes = bikes.filter(b => !/avinox/i.test(String(b.motorName || '')));
+    const altUrl = `${SITE_URL}/seo/${lang}/motors/bosch-panasonic-ebikes-2027.html`;
+    const altBody = `
+    <div class="breadcrumbs"><a href="../index.html">${escapeHtml(L.backToHub)}</a> / <a href="../best-emtb-2027.html">${escapeHtml(CL.bestShort)}</a> / <span>Bosch Gen 5 &amp; Panasonic</span></div>
+    <section class="hero hero-virtual">
+      <span class="eyebrow cyan">Bosch CX Gen 5 • Panasonic 936 Wh • Dyname • Gobao</span>
+      <h1>${escapeHtml(CL.altTitle)}</h1>
+      <p class="lead">${escapeHtml(CL.altDesc)}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../../', lang, '#/emtb/motors'))}">${escapeHtml(TL.mdCta)}</a>
+        <a class="btn btn-cyan" href="dji-avinox-m2s-ebikes-2027.html">${escapeHtml(CL.avinoxShort)}</a>
+        <a class="btn btn-ghost" href="../best-emtb-2027.html">${escapeHtml(CL.bestShort)}</a>
+      </div>
+    </section>
+    ${renderBikeRankingTable(altBikes, '../emtb/')}
+    ${renderBikeCardsGrid(altBikes, '../emtb/', '../../img/')}
+    <div class="card">
+      <h2 style="margin-top:0">${escapeHtml(CL.altFaqQ)}</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px">${escapeHtml(CL.altFaqA)}</p>
+    </div>`;
+    writeFileEnsureDir(
+      path.join(seoRoot, lang, 'motors', 'bosch-panasonic-ebikes-2027.html'),
+      renderPageShell({
+        lang,
+        title: CL.altTitle,
+        description: CL.altDesc,
+        canonicalPath: `/seo/${lang}/motors/bosch-panasonic-ebikes-2027.html`,
+        pathSuffix: 'motors/bosch-panasonic-ebikes-2027.html',
+        depthToSeoDir: '../../',
+        relToRoot: '../../../',
+        jsonLdObjects: [
+          makeBreadcrumbLd([{ name: L.backToHub, url: hubUrl }, { name: CL.bestShort, url: bestUrl }, { name: CL.altShort, url: altUrl }]),
+          buildBikeItemListLd(CL.altTitle, altBikes),
+          { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: CL.altFaqQ, acceptedAnswer: { '@type': 'Answer', text: CL.altFaqA } }] }
+        ],
+        bodyHtml: altBody
+      })
+    );
+    totalFiles++;
+
+    // -------------------------------------------------------------------------
+    // 6C) Regional Race Calendars: CZ, SK, PL (seo/{lang}/races-{cz|sk|pl}-2027.html)
+    // -------------------------------------------------------------------------
+    const regionalDefs = [
+      {
+        code: 'cz',
+        slug: 'races-cz-2027.html',
+        title: CL.czTitle,
+        desc: CL.czDesc,
+        short: CL.czShort,
+        faqQ: CL.czFaqQ,
+        faqA: CL.czFaqA,
+        match: (r) => /\bCZ\b|česk|drásal|holešov|harrachov|pálava|liberec/i.test(`${r.location || ''} ${r.name || ''}`)
+      },
+      {
+        code: 'sk',
+        slug: 'races-sk-2027.html',
+        title: CL.skTitle,
+        desc: CL.skDesc,
+        short: CL.skShort,
+        faqQ: CL.skFaqQ,
+        faqA: CL.skFaqA,
+        match: (r) => /\bSK\b|slovens|svätý jur|rajeck|topoľčianky|tatry|svit|hlohovec|bratislav/i.test(`${r.location || ''} ${r.name || ''}`)
+      },
+      {
+        code: 'pl',
+        slug: 'races-pl-2027.html',
+        title: CL.plTitle,
+        desc: CL.plDesc,
+        short: CL.plShort,
+        faqQ: CL.plFaqQ,
+        faqA: CL.plFaqA,
+        match: (r) => /\bPL\b|polsk|jakuszyce|bielawa|soví|wisła|wisla|beskyd/i.test(`${r.location || ''} ${r.name || ''}`)
+      }
+    ];
+
+    for (const reg of regionalDefs) {
+      const regRaces = cal.all.filter(reg.match);
+      const regUrl = `${SITE_URL}/seo/${lang}/${reg.slug}`;
+      const otherRegions = regionalDefs.filter(x => x.code !== reg.code);
+      const regBody = `
+      <div class="breadcrumbs"><a href="index.html">${escapeHtml(L.backToHub)}</a> / <a href="calendar-2027.html">${escapeHtml(L.calendarHeading)}</a> / <span>${escapeHtml(reg.short)}</span></div>
+      <section class="hero">
+        <span class="eyebrow">${reg.code.toUpperCase()} • ${regRaces.length} Stages • Season 2027</span>
+        <h1>${escapeHtml(reg.title)}</h1>
+        <p class="lead">${escapeHtml(reg.desc)}</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../', lang, '#/calendar'))}">${escapeHtml(L.openApp)} →</a>
+          <a class="btn btn-ghost" href="calendar-2027.html">${escapeHtml(CL.allRacesBtn)} (${cal.all.length})</a>
+          ${otherRegions.map(o => `<a class="btn btn-ghost" href="${o.slug}">${escapeHtml(o.short)}</a>`).join('')}
+        </div>
+      </section>
+      <div class="grid" style="margin-bottom:20px">
+        ${renderRaceCards(regRaces, false)}
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">${escapeHtml(reg.faqQ)}</h2>
+        <p style="margin:0;color:var(--muted);font-size:14px">${escapeHtml(reg.faqA)}</p>
+      </div>`;
+
+      writeFileEnsureDir(
+        path.join(seoRoot, lang, reg.slug),
+        renderPageShell({
+          lang,
+          title: reg.title,
+          description: reg.desc,
+          canonicalPath: `/seo/${lang}/${reg.slug}`,
+          pathSuffix: reg.slug,
+          depthToSeoDir: '../',
+          relToRoot: '../../',
+          jsonLdObjects: [
+            makeBreadcrumbLd([{ name: L.backToHub, url: hubUrl }, { name: L.calendarHeading, url: calUrl }, { name: reg.short, url: regUrl }]),
+            {
+              '@context': 'https://schema.org',
+              '@type': 'ItemList',
+              name: reg.title,
+              itemListElement: regRaces.map((r, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                item: {
+                  '@type': 'SportsEvent',
+                  name: r.name,
+                  startDate: r.date,
+                  location: r.isVirtual
+                    ? { '@type': 'VirtualLocation', url: r.website || `${SITE_URL}/seo/${lang}/race/${r.slug}.html` }
+                    : { '@type': 'Place', name: r.location || reg.code.toUpperCase() },
+                  url: `${SITE_URL}/seo/${lang}/race/${r.slug}.html`
+                }
+              }))
+            },
+            { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: reg.faqQ, acceptedAnswer: { '@type': 'Answer', text: reg.faqA } }] }
+          ],
+          bodyHtml: regBody
+        })
+      );
+      totalFiles++;
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -2138,6 +2642,12 @@ function generateAll() {
 
   pushMultilingualSet('index.html', '0.9', 'weekly');
   pushMultilingualSet('calendar-2027.html', '0.9', 'weekly');
+  pushMultilingualSet('best-emtb-2027.html', '0.9', 'weekly');
+  pushMultilingualSet('motors/dji-avinox-m2s-ebikes-2027.html', '0.9', 'weekly');
+  pushMultilingualSet('motors/bosch-panasonic-ebikes-2027.html', '0.85', 'weekly');
+  pushMultilingualSet('races-cz-2027.html', '0.85', 'weekly');
+  pushMultilingualSet('races-sk-2027.html', '0.85', 'weekly');
+  pushMultilingualSet('races-pl-2027.html', '0.85', 'weekly');
   pushMultilingualSet('tools/range-calculator.html', '0.9', 'monthly');
   pushMultilingualSet('tools/motor-duel-2027.html', '0.9', 'monthly');
   pushMultilingualSet('tools/tire-pressure-sag.html', '0.9', 'monthly');
