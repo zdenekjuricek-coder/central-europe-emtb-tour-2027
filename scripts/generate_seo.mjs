@@ -999,11 +999,14 @@ function loadSourceData() {
       newsItems: Array.isArray(json.newsItems) ? json.newsItems : []
     };
   }
-  const html = fs.readFileSync(INDEX_PATH, 'utf8');
-  const emtbModels = extractJsArrayFromHtml(html, /const\s+defaultEmtbModels\s*=\s*\[/);
-  const calendar = extractJsArrayFromHtml(html, /let\s+defaultCalendar\s*=\s*\[/);
-  const newsItems = extractJsArrayFromHtml(html, /const\s+defaultNewsItems\s*=\s*\[/);
-  console.log(`[SEO] Extracted from index.html: ${emtbModels.length} e-MTB models, ${calendar.length} calendar races, ${newsItems.length} news items.`);
+  const appJsPath = path.join(REPO_ROOT, 'src', 'app.js');
+  const sourceText = fs.existsSync(appJsPath)
+    ? fs.readFileSync(appJsPath, 'utf8')
+    : fs.readFileSync(INDEX_PATH, 'utf8');
+  const emtbModels = extractJsArrayFromHtml(sourceText, /const\s+defaultEmtbModels\s*=\s*\[/);
+  const calendar = extractJsArrayFromHtml(sourceText, /let\s+defaultCalendar\s*=\s*\[/);
+  const newsItems = extractJsArrayFromHtml(sourceText, /const\s+defaultNewsItems\s*=\s*\[/);
+  console.log(`[SEO] Extracted default data: ${emtbModels.length} e-MTB models, ${calendar.length} calendar races, ${newsItems.length} news items.`);
   return { emtbModels, calendar, newsItems };
 }
 
