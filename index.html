@@ -56,7 +56,7 @@
     <link rel="dns-prefetch" href="https://api.open-meteo.com">
     <link rel="preload" as="image" href="hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" href="hero-bg.webp" media="(min-width: 768px)" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=20261225c">
+    <link rel="stylesheet" href="styles.css?v=20261225d">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" media="print" onload="this.media='all'">
@@ -7389,8 +7389,8 @@
 
         <!-- Universal Compact Pro Racing Footer present on every view and tab -->
         <footer id="site-footer" class="pro-panel px-5 sm:px-6 py-5 mt-4">
-            <div class="flex flex-col xl:flex-row justify-between items-center gap-4 text-center xl:text-left">
-                <div class="flex items-center gap-2.5 shrink-0">
+            <div class="grid grid-cols-1 xl:grid-cols-[1fr_auto_1fr] items-center gap-4 text-center xl:text-left">
+                <div class="flex items-center justify-center xl:justify-start gap-2.5 shrink-0 xl:justify-self-start">
                     <div class="w-8 h-8 rounded-lg bg-[#FACC15] text-[#090C10] font-black text-sm flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-bolt"></i>
                     </div>
@@ -7400,44 +7400,44 @@
                     </div>
                 </div>
 
-                <div id="site-footer-links" class="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 text-xs text-[#94A3B8] font-semibold">
+                <div id="site-footer-links" class="flex flex-wrap justify-center items-center gap-x-5 gap-y-1.5 text-xs text-[#94A3B8] font-semibold xl:justify-self-center">
                     <a href="#" onclick="switchMainTab('rules'); return false;" class="hover:text-[#FACC15] transition py-1">Pravidla bodování</a>
                     <a href="#" onclick="switchMainTab('public'); switchPublicSubTab('calendar'); return false;" class="hover:text-[#FACC15] transition py-1">Kalendář 2027</a>
                     <a href="#" onclick="switchMainTab('public'); switchPublicSubTab('teams'); return false;" class="hover:text-[#FACC15] transition py-1">Týmy a jezdci</a>
                     <a href="#" onclick="handleAdminNavClick(); return false;" class="hover:text-[#FACC15] transition py-1">Administrace</a>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-center xl:justify-end gap-3">
+                <div class="flex flex-col items-center xl:items-end justify-center gap-1.5 xl:justify-self-end">
                     <button type="button" id="footer-mediakit-btn" onclick="openMediaKitModal()" class="hidden px-3 py-1.5 rounded-lg bg-[#FACC15]/10 hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 text-[11px] font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-handshake"></i> <span data-i18n="footer_mediakit_btn">Pro partnery &amp; Media Kit 2027</span>
                     </button>
-                    <div id="site-footer-copyright" class="text-[11px] text-[#64748B] font-medium">
+                    <div id="site-footer-copyright" class="text-[11px] text-[#64748B] font-medium whitespace-nowrap">
                         &copy; 2027 Central Europe e-MTB Tour. Všechna práva vyhrazena.
                     </div>
                 </div>
             </div>
-            <nav id="site-footer-seo-links" aria-label="SEO Guides & Multilingual Directory" class="mt-4 pt-3 border-t border-white/5 flex flex-wrap justify-center xl:justify-between items-center gap-x-4 gap-y-1.5 text-[11px] text-[#64748B]">
-                <div class="flex flex-wrap justify-center items-center gap-x-3.5 gap-y-1">
-                    <a href="seo/cs/index.html" data-seo-rel="index.html" data-i18n="seo_link_catalog" class="hover:text-[#FACC15] transition py-1">Katalog e-MTB 2027</a>
-                    <a href="seo/cs/best-emtb-2027.html" data-seo-rel="best-emtb-2027.html" data-i18n="seo_link_top15" class="hover:text-[#FACC15] transition py-1">TOP 15 e-MTB</a>
-                    <a href="seo/cs/motors/dji-avinox-m2s-ebikes-2027.html" data-seo-rel="motors/dji-avinox-m2s-ebikes-2027.html" data-i18n="seo_link_dji" class="hover:text-[#FACC15] transition py-1">DJI Avinox M2S</a>
-                    <a href="seo/cs/calendar-2027.html" data-seo-rel="calendar-2027.html" data-i18n="seo_link_calendar" class="hover:text-[#FACC15] transition py-1">Kalendář 2027</a>
-                    <a href="seo/cs/races-cz-2027.html" data-seo-rel="races-cz-2027.html" data-i18n="seo_link_races_cz" class="hover:text-[#FACC15] transition py-1">Závody CZ</a>
-                    <a href="seo/cs/races-sk-2027.html" data-seo-rel="races-sk-2027.html" data-i18n="seo_link_races_sk" class="hover:text-[#FACC15] transition py-1">SK</a>
-                    <a href="seo/cs/races-pl-2027.html" data-seo-rel="races-pl-2027.html" data-i18n="seo_link_races_pl" class="hover:text-[#FACC15] transition py-1">PL</a>
-                    <a href="seo/cs/rouvy-academy-business-cup.html" data-seo-rel="rouvy-academy-business-cup.html" data-i18n="seo_link_rouvy_academy" class="hover:text-[#38BDF8] transition py-1">ROUVY Akademie</a>
-                    <a href="seo/cs/tools/range-calculator.html" data-seo-rel="tools/range-calculator.html" data-i18n="seo_link_range_calc" class="hover:text-[#FACC15] transition py-1">Kalkulačka dojezdu</a>
-                    <a href="seo/cs/tools/motor-duel-2027.html" data-seo-rel="tools/motor-duel-2027.html" data-i18n="seo_link_motor_duel" class="hover:text-[#FACC15] transition py-1">Souboj motorů</a>
-                    <a href="seo/cs/tools/tire-pressure-sag.html" data-seo-rel="tools/tire-pressure-sag.html" data-i18n="seo_link_tire_sag" class="hover:text-[#FACC15] transition py-1">Tlak &amp; SAG</a>
-                    <a href="https://www.youtube.com/channel/UCRc7XGw_Ud5-9lDuabAEXrA" target="_blank" rel="noopener noreferrer me" class="hover:text-red-400 transition py-1 inline-flex items-center gap-1"><i class="fa-brands fa-youtube text-red-500"></i> YouTube</a>
-                    <a href="https://www.strava.com/clubs/ceemtbtour" target="_blank" rel="noopener noreferrer me" class="hover:text-orange-400 transition py-1 inline-flex items-center gap-1"><i class="fa-brands fa-strava text-orange-500"></i> Strava Club</a>
+            <nav id="site-footer-seo-links" aria-label="SEO Guides & Multilingual Directory" class="mt-4 pt-3.5 border-t border-white/5 flex flex-col items-center gap-2 text-center text-[11px] text-[#64748B]">
+                <div class="flex flex-wrap justify-center items-center gap-x-3.5 gap-y-1.5">
+                    <a href="seo/cs/index.html" data-seo-rel="index.html" data-i18n="seo_link_catalog" class="hover:text-[#FACC15] transition py-0.5">Katalog e-MTB 2027</a>
+                    <a href="seo/cs/best-emtb-2027.html" data-seo-rel="best-emtb-2027.html" data-i18n="seo_link_top15" class="hover:text-[#FACC15] transition py-0.5">TOP 15 e-MTB</a>
+                    <a href="seo/cs/motors/dji-avinox-m2s-ebikes-2027.html" data-seo-rel="motors/dji-avinox-m2s-ebikes-2027.html" data-i18n="seo_link_dji" class="hover:text-[#FACC15] transition py-0.5">DJI Avinox M2S</a>
+                    <a href="seo/cs/calendar-2027.html" data-seo-rel="calendar-2027.html" data-i18n="seo_link_calendar" class="hover:text-[#FACC15] transition py-0.5">Kalendář 2027</a>
+                    <a href="seo/cs/races-cz-2027.html" data-seo-rel="races-cz-2027.html" data-i18n="seo_link_races_cz" class="hover:text-[#FACC15] transition py-0.5">Závody CZ</a>
+                    <a href="seo/cs/races-sk-2027.html" data-seo-rel="races-sk-2027.html" data-i18n="seo_link_races_sk" class="hover:text-[#FACC15] transition py-0.5">SK</a>
+                    <a href="seo/cs/races-pl-2027.html" data-seo-rel="races-pl-2027.html" data-i18n="seo_link_races_pl" class="hover:text-[#FACC15] transition py-0.5">PL</a>
+                    <a href="seo/cs/rouvy-academy-business-cup.html" data-seo-rel="rouvy-academy-business-cup.html" data-i18n="seo_link_rouvy_academy" class="hover:text-[#38BDF8] transition py-0.5">ROUVY Akademie</a>
+                    <a href="seo/cs/tools/range-calculator.html" data-seo-rel="tools/range-calculator.html" data-i18n="seo_link_range_calc" class="hover:text-[#FACC15] transition py-0.5">Kalkulačka dojezdu</a>
+                    <a href="seo/cs/tools/motor-duel-2027.html" data-seo-rel="tools/motor-duel-2027.html" data-i18n="seo_link_motor_duel" class="hover:text-[#FACC15] transition py-0.5">Souboj motorů</a>
+                    <a href="seo/cs/tools/tire-pressure-sag.html" data-seo-rel="tools/tire-pressure-sag.html" data-i18n="seo_link_tire_sag" class="hover:text-[#FACC15] transition py-0.5">Tlak &amp; SAG</a>
+                    <a href="https://www.youtube.com/channel/UCRc7XGw_Ud5-9lDuabAEXrA" target="_blank" rel="noopener noreferrer me" class="hover:text-red-400 transition py-0.5 inline-flex items-center gap-1"><i class="fa-brands fa-youtube text-red-500"></i> YouTube</a>
+                    <a href="https://www.strava.com/clubs/ceemtbtour" target="_blank" rel="noopener noreferrer me" class="hover:text-orange-400 transition py-0.5 inline-flex items-center gap-1"><i class="fa-brands fa-strava text-orange-500"></i> Strava Club</a>
                 </div>
-                <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
-                    <a href="seo/cs/index.html" hreflang="cs" class="hover:text-white transition px-1 py-1">CZ</a><span>·</span>
-                    <a href="seo/sk/index.html" hreflang="sk" class="hover:text-white transition px-1 py-1">SK</a><span>·</span>
-                    <a href="seo/pl/index.html" hreflang="pl" class="hover:text-white transition px-1 py-1">PL</a><span>·</span>
-                    <a href="seo/de/index.html" hreflang="de" class="hover:text-white transition px-1 py-1">DE</a><span>·</span>
-                    <a href="seo/en/index.html" hreflang="en" class="hover:text-white transition px-1 py-1">EN</a>
+                <div class="inline-flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-white/[0.03] border border-white/[0.06]">
+                    <a href="seo/cs/index.html" hreflang="cs" class="hover:text-white transition px-1 py-0.5">CZ</a><span>·</span>
+                    <a href="seo/sk/index.html" hreflang="sk" class="hover:text-white transition px-1 py-0.5">SK</a><span>·</span>
+                    <a href="seo/pl/index.html" hreflang="pl" class="hover:text-white transition px-1 py-0.5">PL</a><span>·</span>
+                    <a href="seo/de/index.html" hreflang="de" class="hover:text-white transition px-1 py-0.5">DE</a><span>·</span>
+                    <a href="seo/en/index.html" hreflang="en" class="hover:text-white transition px-1 py-0.5">EN</a>
                 </div>
             </nav>
         </footer>
