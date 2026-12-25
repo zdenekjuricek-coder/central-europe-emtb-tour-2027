@@ -3381,6 +3381,14 @@
             if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+            if (typeof window.gtag === 'function' && window._ga4ConfiguredId && target && target !== 'admin') {
+                try {
+                    window.gtag('event', 'page_view', {
+                        page_title: `${document.title} • ${target}`,
+                        page_path: `/#/${target}`
+                    });
+                } catch (e) { /* ignore analytics errors */ }
+            }
         }
 
         function updateActiveProNavUI() {
@@ -4034,7 +4042,7 @@
             faviconUrl: '',
             ogImageUrl: '',
             googleSiteVerification: '',
-            googleAnalyticsId: '',
+            googleAnalyticsId: 'G-XP3ZZ0KD2J',
             customDomain: '',
             preferWww: false,
             forceHttps: true,
@@ -19462,21 +19470,58 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 jsonLdEl.textContent = JSON.stringify(buildSeoJsonLdObject(cfg), null, 2);
             }
 
-            // Optional Google Analytics 4 (gtag.js) — respects visitor cookie consent when Cookie banner is enabled
+            // Optional Google Analytics 4 (gtag.js) with Google Consent Mode v2 (EU/GDPR compliant)
             const gaId = String(cfg.googleAnalyticsId || '').trim();
             const analyticsAllowed = cfg.cookiesEnabled === false || hasCookieConsentFor('analytics');
             if (/^G-[A-Z0-9]{4,}$/i.test(gaId)) {
-                window[`ga-disable-${gaId}`] = !analyticsAllowed;
-                if (analyticsAllowed && document.head && !document.getElementById('seo-ga4-script')) {
+                window[`ga-disable-${gaId}`] = false;
+                window.dataLayer = window.dataLayer || [];
+                if (typeof window.gtag !== 'function') {
+                    window.gtag = function() { window.dataLayer.push(arguments); };
+                }
+                const consentState = {
+                    analytics_storage: analyticsAllowed ? 'granted' : 'denied',
+                    ad_storage: 'denied',
+                    ad_user_data: 'denied',
+                    ad_personalization: 'denied'
+                };
+                if (!window._ga4ConsentInitialized) {
+                    window._ga4ConsentInitialized = true;
+                    window.gtag('consent', 'default', { ...consentState, wait_for_update: 500 });
+                } else {
+                    window.gtag('consent', 'update', consentState);
+                }
+
+                const bootGa4Tag = () => {
+                    if (!document.head || document.getElementById('seo-ga4-script')) return;
                     const s = document.createElement('script');
                     s.id = 'seo-ga4-script';
                     s.async = true;
                     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
                     if (typeof document.head.appendChild === 'function') document.head.appendChild(s);
-                    window.dataLayer = window.dataLayer || [];
-                    window.gtag = window.gtag || function() { window.dataLayer.push(arguments); };
                     window.gtag('js', new Date());
-                    window.gtag('config', gaId, { anonymize_ip: true });
+                    window.gtag('config', gaId, { anonymize_ip: true, send_page_view: true });
+                    window._ga4ConfiguredId = gaId;
+                };
+
+                if (analyticsAllowed) {
+                    const alreadyLoaded = !!document.getElementById('seo-ga4-script');
+                    bootGa4Tag();
+                    // If script was already loaded in cookieless mode before consent was granted, fire an explicit page_view now
+                    if (alreadyLoaded && !window._ga4GrantedPageviewSent) {
+                        window._ga4GrantedPageviewSent = true;
+                        window.gtag('event', 'page_view', {
+                            page_title: document.title,
+                            page_location: window.location.href,
+                            page_path: window.location.pathname + (window.location.hash || '')
+                        });
+                    } else if (!alreadyLoaded) {
+                        window._ga4GrantedPageviewSent = true;
+                    }
+                } else if (!document.getElementById('seo-ga4-script') && !window._ga4CookielessScheduled) {
+                    // Defer cookieless Consent Mode v2 ping slightly so initial PageSpeed FCP/LCP stay ultra-fast
+                    window._ga4CookielessScheduled = true;
+                    setTimeout(() => { bootGa4Tag(); }, 1800);
                 }
             }
 
