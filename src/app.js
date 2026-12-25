@@ -4518,24 +4518,30 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         const EXTERNAL_LIB_REGISTRY = {
             xlsx: {
                 check: () => typeof window !== 'undefined' && typeof window.XLSX !== 'undefined' && !!window.XLSX.utils,
-                js: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'
+                js: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+                jsIntegrity: 'sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT'
             },
             pdflib: {
                 check: () => typeof window !== 'undefined' && typeof window.PDFLib !== 'undefined' && !!window.PDFLib.PDFDocument,
-                js: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+                js: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+                jsIntegrity: 'sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI'
             },
             fontkit: {
                 check: () => typeof window !== 'undefined' && typeof window.fontkit !== 'undefined',
-                js: 'https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js'
+                js: 'https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js',
+                jsIntegrity: 'sha384-2p6U+1mmqF10USehFeRiyG2ESG9FwIqN+jxULn5w9jjQIihSn9Pt13dVCn/Hawjn'
             },
             pdfjs: {
                 check: () => typeof window !== 'undefined' && typeof window.pdfjsLib !== 'undefined' && typeof window.pdfjsLib.getDocument === 'function',
-                js: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
+                js: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+                jsIntegrity: 'sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e'
             },
             leaflet: {
                 check: () => typeof window !== 'undefined' && typeof window.L !== 'undefined' && typeof window.L.map === 'function',
                 css: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-                js: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
+                cssIntegrity: 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H',
+                js: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+                jsIntegrity: 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'
             }
         };
 
@@ -4554,14 +4560,18 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     const link = document.createElement('link');
                     link.rel = 'stylesheet';
                     link.href = def.css;
+                    if (def.cssIntegrity) link.integrity = def.cssIntegrity;
                     link.crossOrigin = 'anonymous';
+                    link.referrerPolicy = 'no-referrer';
                     link.setAttribute('data-lazy-lib', libKey);
                     document.head.appendChild(link);
                 }
                 const script = document.createElement('script');
                 script.src = def.js;
                 script.async = true;
+                if (def.jsIntegrity) script.integrity = def.jsIntegrity;
                 script.crossOrigin = 'anonymous';
+                script.referrerPolicy = 'no-referrer';
                 script.setAttribute('data-lazy-lib', libKey);
                 script.onload = () => {
                     if (def.check()) resolve(true);
