@@ -31,6 +31,7 @@
   <meta name="twitter:image" content="https://ceemtbtour.eu/og-cover.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Přehled série","item":"https://ceemtbtour.eu/seo/cs/index.html"},{"@type":"ListItem","position":2,"name":"Kalendář sezóny 2027","item":"https://ceemtbtour.eu/seo/cs/calendar-2027.html"},{"@type":"ListItem","position":3,"name":"ŠKODA Slovenský raj","item":"https://ceemtbtour.eu/seo/cs/race/skoda-slovensky-raj-2027.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"ŠKODA Slovenský raj","description":"ŠKODA Slovenský raj (Hrabušice – Podlesok, SK, 2027-06-05). Oficiální etapa Central Europe e-MTB Tour 2027 bez extenderu. Parametry: 54 km / 1 350 m (Monument).","startDate":"2027-06-05T09:30:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","image":"https://ceemtbtour.eu/og-cover.jpg","location":{"@type":"Place","name":"Hrabušice – Podlesok, SK"},"organizer":{"@type":"SportsOrganization","name":"Central Europe e-MTB Tour 2027","url":"https://ceemtbtour.eu/"},"url":"https://ceemtbtour.eu/seo/cs/race/skoda-slovensky-raj-2027.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"ŠKODA Slovenský raj – Promo Video | Central Europe e-MTB Tour 2027","description":"ŠKODA Slovenský raj (Hrabušice – Podlesok, SK, 2027-06-05). Oficiální etapa Central Europe e-MTB Tour 2027 bez extenderu. Parametry: 54 km / 1 350 m (Monument).","thumbnailUrl":["https://i.ytimg.com/vi/W8N6gqf-5uo/maxresdefault.jpg","https://i.ytimg.com/vi/W8N6gqf-5uo/hqdefault.jpg"],"uploadDate":"2026-12-25T12:00:00+01:00","contentUrl":"https://www.youtube.com/watch?v=W8N6gqf-5uo","embedUrl":"https://www.youtube-nocookie.com/embed/W8N6gqf-5uo","publisher":{"@type":"Organization","name":"Central Europe e-MTB Tour 2027","logo":{"@type":"ImageObject","url":"https://ceemtbtour.eu/favicon-192x192.png"}}}</script>
   <style>
 :root{--bg:#090C10;--card:#12161F;--border:rgba(255,255,255,.09);--yellow:#FACC15;--cyan:#38BDF8;--green:#22C55E;--text:#F8FAFC;--muted:#94A3B8;--dim:#64748B}
 *{box-sizing:border-box}
@@ -74,6 +75,8 @@ p.lead{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:74ch}
 .bike-thumb{width:100%;aspect-ratio:16/10;object-fit:contain;background:radial-gradient(circle at 50% 55%,rgba(250,204,21,.12),rgba(9,12,16,.95) 70%);border-radius:11px;border:1px solid var(--border);padding:8px}
 .bike-hero-img{width:100%;max-height:360px;object-fit:contain;background:radial-gradient(circle at 50% 55%,rgba(250,204,21,.14),rgba(9,12,16,.95) 72%);border-radius:14px;border:1px solid var(--border);padding:14px;margin:14px 0 6px}
 .video-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:700}
 .kpi-val{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}
 .kpi-val.yellow{color:var(--yellow)}
@@ -122,9 +125,16 @@ footer{border-top:1px solid var(--border);padding:24px 0 36px;color:var(--dim);f
         <p class="lead">ŠKODA Slovenský raj (Hrabušice – Podlesok, SK, 2027-06-05). Oficiální etapa Central Europe e-MTB Tour 2027 bez extenderu. Parametry: 54 km / 1 350 m (Monument).</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="../../../index.html#/calendar/rc4">Mapa, GPX profil &amp; počasí v aplikaci →</a>
-          <a class="btn btn-cyan" href="https://www.maratonslovenskyraj.sk" target="_blank" rel="noopener noreferrer">Oficiální web / Registrace ↗</a>
+          <a class="btn btn-cyan" href="https://www.maratonslovenskyraj.sk" target="_blank" rel="noopener noreferrer">Oficiální web / Registrace ↗</a><a class="btn btn-ghost" href="https://www.youtube.com/watch?v=W8N6gqf-5uo" target="_blank" rel="noopener noreferrer">▶ Přehrát video na YouTube ↗</a>
         </div>
       </section>
+
+      
+      <div class="card" style="margin-bottom:20px">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/W8N6gqf-5uo" title="ŠKODA Slovenský raj – YouTube Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
 
       <h2>Telemetrie trasy &amp; parametry etapy</h2>
       <div class="grid grid-4" style="margin-bottom:18px">
@@ -154,7 +164,7 @@ footer{border-top:1px solid var(--border);padding:24px 0 36px;color:var(--dim);f
   </main>
   <footer>
     <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <div>© 2027 Central Europe e-MTB Tour 2027 • info@ceemtbtour.eu</div>
+      <div>© 2027 Central Europe e-MTB Tour 2027 • info@ceemtbtour.eu • <a href="https://www.youtube.com/channel/UCRc7XGw_Ud5-9lDuabAEXrA" target="_blank" rel="noopener noreferrer me" style="color:var(--yellow);font-weight:700">YouTube</a></div>
       <div>Statická SEO verze pro vyhledávače • Interaktivní data, kalkulačka, GPX profily, počasí a žebříčky jsou dostupné v hlavní aplikaci.</div>
     </div>
   </footer>

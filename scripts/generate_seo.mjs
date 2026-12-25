@@ -994,6 +994,37 @@ function makeBreadcrumbLd(items) {
   };
 }
 
+const SAME_AS_URLS = [
+  'https://www.youtube.com/channel/UCRc7XGw_Ud5-9lDuabAEXrA',
+  'https://www.youtube.com/channel/UCtUrRfkMjJ7G-n_-SQPWbmw',
+  'https://www.strava.com/athletes/zjuek'
+];
+
+function makeVideoObjectLd({ name, description, ytId, date, today, brand }) {
+  const safeDate = (date && /^\d{4}-\d{2}-\d{2}$/.test(date) && date <= today) ? date : today;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name,
+    description,
+    thumbnailUrl: [
+      `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg`,
+      `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`
+    ],
+    uploadDate: `${safeDate}T12:00:00+01:00`,
+    contentUrl: `https://www.youtube.com/watch?v=${ytId}`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${ytId}`,
+    publisher: {
+      '@type': 'Organization',
+      name: brand,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/favicon-192x192.png`
+      }
+    }
+  };
+}
+
 /**
  * Curated high-intent 1 vs. 1 matchups:
  *  - Ensures top models battle each other
@@ -1098,6 +1129,8 @@ p.lead{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:74ch}
 .bike-thumb{width:100%;aspect-ratio:16/10;object-fit:contain;background:radial-gradient(circle at 50% 55%,rgba(250,204,21,.12),rgba(9,12,16,.95) 70%);border-radius:11px;border:1px solid var(--border);padding:8px}
 .bike-hero-img{width:100%;max-height:360px;object-fit:contain;background:radial-gradient(circle at 50% 55%,rgba(250,204,21,.14),rgba(9,12,16,.95) 72%);border-radius:14px;border:1px solid var(--border);padding:14px;margin:14px 0 6px}
 .video-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);font-weight:700}
 .kpi-val{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;color:#fff}
 .kpi-val.yellow{color:var(--yellow)}
@@ -1178,7 +1211,7 @@ ${bodyHtml}
   </main>
   <footer>
     <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <div>© 2027 ${escapeHtml(L.brand)} • info@ceemtbtour.eu</div>
+      <div>© 2027 ${escapeHtml(L.brand)} • info@ceemtbtour.eu • <a href="${SAME_AS_URLS[0]}" target="_blank" rel="noopener noreferrer me" style="color:var(--yellow);font-weight:700">YouTube</a></div>
       <div>${escapeHtml(L.footerNote)}</div>
     </div>
   </footer>
@@ -1224,7 +1257,8 @@ function generateAll() {
         logo: `${SITE_URL}/favicon-192x192.png`,
         sport: 'Mountain Biking / e-MTB Marathon & Virtual Cycling (ROUVY)',
         email: 'info@ceemtbtour.eu',
-        areaServed: ['CZ', 'SK', 'PL', 'DE']
+        areaServed: ['CZ', 'SK', 'PL', 'DE'],
+        sameAs: SAME_AS_URLS
       }
     ];
 
@@ -1428,6 +1462,22 @@ function generateAll() {
       const peers = (r.isVirtual ? cal.virtuals : cal.tours).filter(x => x.slug !== r.slug).slice(0, 4);
       const topRecommendedBikes = bikes.filter(b => b.batteryWh >= 700).slice(0, 3);
 
+      // Resolve YouTube promo/replay video (direct on race or matching virtual/classic video news on the exact race date)
+      let raceYtId = extractYoutubeId(r.youtubeUrl);
+      let raceYtUrl = r.youtubeUrl;
+      if (!raceYtId) {
+        const matchedVideoNews = news.find(n =>
+          n.youtubeId &&
+          n.date === r.date &&
+          ((r.isVirtual && /virtual|rouvy/i.test(`${n.category || ''} ${n.title || ''}`)) ||
+           (!r.isVirtual && /classic|tour/i.test(String(n.category || ''))))
+        );
+        if (matchedVideoNews) {
+          raceYtId = matchedVideoNews.youtubeId;
+          raceYtUrl = matchedVideoNews.youtubeUrl;
+        }
+      }
+
       const raceJsonLd = [
         makeBreadcrumbLd([
           { name: L.backToHub, url: hubUrl },
@@ -1456,6 +1506,16 @@ function generateAll() {
           url: raceUrl
         }
       ];
+      if (raceYtId) {
+        raceJsonLd.push(makeVideoObjectLd({
+          name: `${r.name} – Promo Video | ${L.brand}`,
+          description: raceDesc,
+          ytId: raceYtId,
+          date: r.date,
+          today,
+          brand: L.brand
+        }));
+      }
 
       const telemetryCards = [];
       telemetryCards.push(`<div class="card"><div class="kpi-label">${escapeHtml(L.dateLabel)}</div><div class="kpi-val ${r.isVirtual ? 'cyan' : 'yellow'}">${escapeHtml(r.date)}</div>${r.startTime ? `<div style="font-size:12px;color:var(--muted)">${escapeHtml(L.startTimeLabel)}: ${escapeHtml(r.startTime)}</div>` : ''}</div>`);
@@ -1469,6 +1529,7 @@ function generateAll() {
 
       const routeExternalBtns = [
         r.website ? `<a class="btn btn-cyan" href="${escapeHtml(r.website)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.isVirtual ? L.rouvyEventBtn : L.officialWebBtn)} ↗</a>` : '',
+        raceYtUrl ? `<a class="btn btn-ghost" href="${escapeHtml(raceYtUrl)}" target="_blank" rel="noopener noreferrer">▶ ${escapeHtml(L.newsWatchVideo)} ↗</a>` : '',
         rd && safeHttpUrl(rd.komootUrl) ? `<a class="btn btn-ghost" href="${escapeHtml(safeHttpUrl(rd.komootUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(L.komootBtn)} ↗</a>` : '',
         rd && safeHttpUrl(rd.stravaUrl) ? `<a class="btn btn-ghost" href="${escapeHtml(safeHttpUrl(rd.stravaUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(L.stravaBtn)} ↗</a>` : '',
         rd && safeHttpUrl(rd.mapyUrl) ? `<a class="btn btn-ghost" href="${escapeHtml(safeHttpUrl(rd.mapyUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(L.mapyBtn)} ↗</a>` : ''
@@ -1486,6 +1547,13 @@ function generateAll() {
           ${routeExternalBtns}
         </div>
       </section>
+
+      ${raceYtId ? `
+      <div class="card" style="margin-bottom:20px">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(raceYtId)}" title="${escapeHtml(r.name)} – YouTube Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>` : ''}
 
       <h2>${escapeHtml(L.raceTelemetryTitle)}</h2>
       <div class="grid grid-4" style="margin-bottom:18px">
@@ -1788,7 +1856,7 @@ function generateAll() {
           '@context': 'https://schema.org',
           '@type': 'NewsArticle',
           headline: item.title,
-          datePublished: item.date,
+          datePublished: item.date <= today ? item.date : today,
           image: [item.thumbUrl],
           author: { '@type': 'Organization', name: L.brand, url: `${SITE_URL}/` },
           publisher: {
@@ -1799,6 +1867,16 @@ function generateAll() {
           mainEntityOfPage: newsUrl
         }
       ];
+      if (item.youtubeId) {
+        newsJsonLd.push(makeVideoObjectLd({
+          name: item.title,
+          description: newsDesc,
+          ytId: item.youtubeId,
+          date: item.date,
+          today,
+          brand: L.brand
+        }));
+      }
 
       const newsBody = `
       <div class="breadcrumbs"><a href="../index.html">${escapeHtml(L.backToHub)}</a> / <span>News</span> / <span>${escapeHtml(item.title)}</span></div>
@@ -1807,13 +1885,13 @@ function generateAll() {
         <h1>${escapeHtml(item.title)}</h1>
         <div class="cta-row">
           <a class="btn btn-primary" href="${escapeHtml(buildAppHref('../../../', lang, `#/news/${encodeURIComponent(item.id)}`))}">${escapeHtml(L.newsOpenInApp)} →</a>
-          ${item.youtubeUrl ? `<a class="btn btn-cyan" href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(L.newsWatchVideo)} ↗</a>` : ''}
+          ${item.youtubeUrl ? `<a class="btn btn-cyan" href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer">▶ ${escapeHtml(L.newsWatchVideo)} ↗</a>` : ''}
           ${item.linkUrl ? `<a class="btn btn-ghost" href="${escapeHtml(item.linkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(L.newsOriginalLink)} ↗</a>` : ''}
         </div>
       </section>
 
       <article class="card" style="margin-bottom:20px">
-        ${item.youtubeId ? `<a href="${escapeHtml(item.youtubeUrl)}" target="_blank" rel="noopener noreferrer"><img class="video-thumb" src="${escapeHtml(item.thumbUrl)}" alt="${escapeHtml(item.title)}" loading="lazy"></a>` : ''}
+        ${item.youtubeId ? `<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${escapeHtml(item.youtubeId)}" title="${escapeHtml(item.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : ''}
         ${item.content ? item.content.split(/\n+/).filter(Boolean).map(p => `<p style="margin:0 0 10px;color:var(--muted);font-size:15px">${escapeHtml(p.trim())}</p>`).join('') : ''}
       </article>
 
