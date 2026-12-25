@@ -1,0 +1,69 @@
+name: Auto SEO Sync (Firebase → Static Pages & IndexNow)
+
+on:
+  schedule:
+    # Runs automatically every night at 02:00 UTC (03:00 CET / 04:00 CEST)
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      ping_indexnow:
+        description: 'Odeslat aktualizované URL přes IndexNow (Seznam.cz & Bing)?'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-seo-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-seo:
+    name: Sync live Firebase content to multilingual SEO pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch public Firebase data & regenerate SEO pages + sitemap.xml
+        run: node scripts/sync_seo_from_firebase.mjs --domain=https://ceemtbtour.eu
+
+      - name: Check for real SEO content changes & publish
+        id: publish
+        run: |
+          # Only commit when actual SEO pages or images changed (ignore date-only lastmod bumps in sitemap.xml)
+          if [ -z "$(git status --porcelain seo/)" ]; then
+            echo "No content changes in seo/ — reverting date-only sitemap.xml bump."
+            git checkout -- sitemap.xml
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A seo/ sitemap.xml
+          CHANGED_FILES=$(git diff --cached --name-only | wc -l | tr -d ' ')
+          echo "Detected ${CHANGED_FILES} changed SEO/sitemap files. Committing and pushing..."
+          git commit -m "chore(seo): auto-sync static multilingual SEO pages & sitemap from Firebase (${CHANGED_FILES} files)"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for GitHub Pages deployment & ping IndexNow (Seznam.cz + Bing)
+        if: steps.publish.outputs.changed == 'true' && (github.event_name != 'workflow_dispatch' || inputs.ping_indexnow != 'false')
+        run: |
+          echo "Waiting 45s for GitHub Pages to publish updated sitemap.xml..."
+          sleep 45
+          node scripts/ping_indexnow.mjs

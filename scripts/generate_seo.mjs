@@ -34,9 +34,11 @@ const INDEX_PATH = path.join(REPO_ROOT, 'index.html');
 const args = process.argv.slice(2);
 let SITE_URL = 'https://ceemtbtour.eu';
 let DATA_FILE = null;
+let GA_ID = 'G-XP3ZZ0KD2J';
 for (const a of args) {
   if (a.startsWith('--domain=')) SITE_URL = a.slice('--domain='.length).replace(/\/+$/, '');
   if (a.startsWith('--data=')) DATA_FILE = path.resolve(process.cwd(), a.slice('--data='.length));
+  if (a.startsWith('--ga-id=')) GA_ID = a.slice('--ga-id='.length).trim();
 }
 
 const LANGS = ['cs', 'sk', 'pl', 'de', 'en'];
@@ -1350,6 +1352,10 @@ function renderPageShell({ lang, title, description, canonicalPath, pathSuffix, 
     .map(obj => `  <script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`)
     .join('\n');
 
+  const gaSnippet = /^G-[A-Z0-9]{4,}$/i.test(GA_ID)
+    ? `  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var _gaG=false;try{var _cc=JSON.parse(localStorage.getItem('ce_emtb_cookie_consent_v1')||'null');_gaG=!!(_cc&&_cc.analytics);}catch(e){}gtag('consent','default',{analytics_storage:_gaG?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','${escapeHtml(GA_ID)}',{anonymize_ip:true});</script>\n  <script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}"></script>\n`
+    : '';
+
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -1378,7 +1384,7 @@ ${buildHreflangTags(pathSuffix)}
   <meta name="twitter:image" content="${escapeHtml(ogImg)}">
 ${jsonLdScripts}
   <style>${SHARED_CSS}</style>
-</head>
+${gaSnippet}</head>
 <body>
   <header>
     <div class="wrap nav">
