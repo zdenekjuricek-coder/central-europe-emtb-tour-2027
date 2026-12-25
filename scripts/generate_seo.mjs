@@ -997,7 +997,7 @@ function makeBreadcrumbLd(items) {
 const SAME_AS_URLS = [
   'https://www.youtube.com/channel/UCRc7XGw_Ud5-9lDuabAEXrA',
   'https://www.youtube.com/channel/UCtUrRfkMjJ7G-n_-SQPWbmw',
-  'https://www.strava.com/athletes/zjuek'
+  'https://www.strava.com/clubs/ceemtbtour'
 ];
 
 function makeVideoObjectLd({ name, description, ytId, date, today, brand }) {
@@ -1211,7 +1211,7 @@ ${bodyHtml}
   </main>
   <footer>
     <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <div>© 2027 ${escapeHtml(L.brand)} • info@ceemtbtour.eu • <a href="${SAME_AS_URLS[0]}" target="_blank" rel="noopener noreferrer me" style="color:var(--yellow);font-weight:700">YouTube</a></div>
+      <div>© 2027 ${escapeHtml(L.brand)} • info@ceemtbtour.eu • <a href="${SAME_AS_URLS[0]}" target="_blank" rel="noopener noreferrer me" style="color:var(--yellow);font-weight:700">YouTube</a> • <a href="${SAME_AS_URLS[2]}" target="_blank" rel="noopener noreferrer me" style="color:#fb923c;font-weight:700">Strava Club</a></div>
       <div>${escapeHtml(L.footerNote)}</div>
     </div>
   </footer>
