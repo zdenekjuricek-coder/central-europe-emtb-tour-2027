@@ -54,7 +54,9 @@
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://flagcdn.com">
     <link rel="dns-prefetch" href="https://api.open-meteo.com">
-    <link rel="stylesheet" href="styles.css?v=20261225">
+    <link rel="preload" as="image" href="hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="hero-bg.webp" media="(min-width: 768px)" fetchpriority="high">
+    <link rel="stylesheet" href="styles.css?v=20261225b">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" media="print" onload="this.media='all'">
@@ -2122,7 +2124,10 @@
             <div id="subview-news" class="space-y-6">
                 <!-- Full-Width Pro Racing Hero Banner (Only place where custom site artwork/fans background appears) -->
                 <div id="home-hero-section" class="relative rounded-2xl overflow-hidden border border-white/10 home-hero-backdrop min-h-[330px]">
-                    <div id="home-hero-bg-image" class="absolute inset-0 bg-cover bg-center opacity-35 transition-opacity duration-500"></div>
+                    <picture>
+                        <source id="home-hero-bg-source-mobile" media="(max-width: 767px)" srcset="hero-bg-mobile.webp" type="image/webp">
+                        <img id="home-hero-bg-image" src="hero-bg.webp" width="1200" height="675" alt="" aria-hidden="true" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top opacity-50 transition-opacity duration-300 pointer-events-none select-none">
+                    </picture>
                     <div class="absolute inset-0 bg-gradient-to-r from-[#090C10] via-[#090C10]/80 to-[#090C10]/65"></div>
                     <div class="absolute inset-0 bg-gradient-to-t from-[#090C10] via-transparent to-transparent"></div>
 
@@ -2134,22 +2139,22 @@
                         <div class="lg:col-span-7 space-y-4">
                             <div id="home-hero-eyebrow-wrap" class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FACC15]">
                                 <span class="w-5 h-0.5 bg-[#FACC15] shrink-0"></span>
-                                <span id="home-hero-eyebrow">Official Pro Series • CZ • SK • PL • DE • AT • HU</span>
+                                <span id="home-hero-eyebrow">Official Pro Series</span>
                             </div>
-                            <h1 id="home-hero-title" class="font-racing text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-wide text-white leading-[0.95]">
+                            <h1 id="home-hero-title" class="font-racing text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-wide text-white leading-[0.95] min-h-[70px] sm:min-h-[96px]">
                                 Central Europe <span class="text-[#FACC15]">e-MTB Tour</span> 2027
                             </h1>
                             <p id="home-hero-desc" class="text-sm sm:text-base text-[#94A3B8] max-w-xl leading-relaxed whitespace-pre-line" data-i18n="hero_series_desc">
                                 Středoevropský šampionát maratonských závodů na horských elektrokolech a zimní virtuální série ROUVY. Žebříčky, živé výsledky, profily jezdců a testy závodních speciálů.
                             </p>
-                            <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                                <button type="button" onclick="navigateProSection('calendar')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-xs sm:text-sm transition inline-flex items-center gap-2">
-                                    <i class="fa-solid fa-calendar-days text-[#FACC15]"></i>
-                                    <span id="home-hero-calendar-btn-label" data-i18n="sub_calendar">Kalendář 2027</span>
+                            <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
+                                <button type="button" onclick="navigateProSection('calendar')" class="px-2.5 sm:px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold text-xs sm:text-sm transition inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap min-w-0">
+                                    <i class="fa-solid fa-calendar-days text-[#FACC15] shrink-0"></i>
+                                    <span id="home-hero-calendar-btn-label" class="truncate" data-i18n="sub_calendar">Kalendář 2027</span>
                                 </button>
-                                <button type="button" id="home-hero-video-btn" onclick="openHeroVideoModal()" class="px-4 py-2.5 rounded-xl bg-[#090C10]/80 hover:bg-[#12161F] text-white border border-white/15 hover:border-[#FACC15]/50 font-bold text-xs sm:text-sm transition inline-flex items-center gap-2">
-                                    <i class="fa-solid fa-play text-[#FACC15] text-xs"></i>
-                                    <span id="home-hero-video-btn-label" data-i18n="menu_promo_video">Prezentační video</span>
+                                <button type="button" id="home-hero-video-btn" onclick="openHeroVideoModal()" class="px-2.5 sm:px-4 py-2.5 rounded-xl bg-[#090C10]/80 hover:bg-[#12161F] text-white border border-white/15 hover:border-[#FACC15]/50 font-bold text-xs sm:text-sm transition inline-flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap min-w-0">
+                                    <i class="fa-solid fa-play text-[#FACC15] text-xs shrink-0"></i>
+                                    <span id="home-hero-video-btn-label" class="truncate" data-i18n="menu_promo_video">Prezentační video</span>
                                 </button>
                             </div>
                         </div>
@@ -2157,7 +2162,7 @@
                         <!-- Right Hero Compact Next Race Telemetry & Live Countdown Card (or Side-by-Side Live Stream) -->
                         <div class="lg:col-span-5">
                             <div id="home-hero-live-side-slot" class="hidden"></div>
-                            <div id="home-hero-next-race-card" class="rounded-xl bg-[#12161F]/95 backdrop-blur-md border border-white/10 border-l-4 border-l-[#FACC15] p-4 sm:p-5 space-y-4 shadow-2xl min-h-[296px] sm:min-h-[268px]">
+                            <div id="home-hero-next-race-card" class="rounded-xl bg-[#12161F]/95 backdrop-blur-md border border-white/10 border-l-4 border-l-[#FACC15] p-4 sm:p-5 space-y-4 shadow-2xl min-h-[372px] sm:min-h-[318px]">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15] inline-flex items-center gap-1.5">
                                         <i class="fa-solid fa-stopwatch"></i> <span data-i18n="hero_next_race_label">Nejbližší závod</span>
@@ -2193,19 +2198,19 @@
                                 <!-- Track Telemetry (km / elevation) -->
                                 <div id="hero-next-race-params" class="flex items-center gap-2 flex-wrap text-xs font-bold text-slate-200 min-h-[26px]"></div>
 
-                                <!-- Actions -->
-                                <div class="flex items-center gap-2 pt-0.5">
-                                    <button type="button" onclick="navigateProSection('registration')" class="flex-1 py-2.5 px-3 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                <!-- Actions (2x2 clean grid on mobile, single sleek row on tablet/desktop — zero overflow!) -->
+                                <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 pt-0.5">
+                                    <button type="button" onclick="navigateProSection('registration')" class="min-w-0 sm:flex-1 py-2.5 px-2.5 sm:px-3 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                                         <i class="fa-solid fa-flag-checkered text-[11px]"></i> <span data-i18n="hero_btn_register">Registrovat se</span>
                                     </button>
-                                    <button type="button" id="hero-next-race-detail-btn" onclick="navigateProSection('calendar')" class="flex-1 py-2.5 px-3 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-white border border-white/15 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+                                    <button type="button" id="hero-next-race-detail-btn" onclick="navigateProSection('calendar')" class="min-w-0 sm:flex-1 py-2.5 px-2.5 sm:px-3 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-white border border-white/15 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
                                         <i class="fa-solid fa-route text-[11px] text-[#94A3B8]"></i> <span data-i18n="hero_btn_track_detail">Detail trati</span>
                                     </button>
-                                    <button type="button" id="hero-next-race-ics-btn" onclick="downloadHeroNextRaceIcs()" title="Přidat nejbližší závod do kalendáře s připomínkou (.ics)" aria-label="Přidat nejbližší závod do kalendáře s připomínkou (.ics)" class="py-2.5 px-3 rounded-lg bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 font-bold text-xs transition inline-flex items-center justify-center shrink-0">
-                                        <i class="fa-regular fa-calendar-plus text-sm"></i>
+                                    <button type="button" id="hero-next-race-ics-btn" onclick="downloadHeroNextRaceIcs()" title="Přidat nejbližší závod do kalendáře s připomínkou (.ics)" aria-label="Přidat nejbližší závod do kalendáře s připomínkou (.ics)" class="min-w-0 py-2.5 px-2.5 sm:px-3 rounded-lg bg-white/[0.04] hover:bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+                                        <i class="fa-regular fa-calendar-plus text-sm"></i><span class="sm:hidden">Kalendář (.ics)</span>
                                     </button>
-                                    <a href="https://www.strava.com/clubs/ceemtbtour" target="_blank" rel="noopener noreferrer" title="Oficiální Strava Club Central Europe e-MTB Tour 2027" aria-label="Oficiální Strava Club Central Europe e-MTB Tour 2027" class="py-2.5 px-3 rounded-lg bg-orange-500/15 hover:bg-orange-500 text-orange-400 hover:text-white border border-orange-500/35 font-bold text-xs transition inline-flex items-center justify-center shrink-0">
-                                        <i class="fa-brands fa-strava text-sm"></i>
+                                    <a href="https://www.strava.com/clubs/ceemtbtour" target="_blank" rel="noopener noreferrer" title="Oficiální Strava Club Central Europe e-MTB Tour 2027" aria-label="Oficiální Strava Club Central Europe e-MTB Tour 2027" class="min-w-0 py-2.5 px-2.5 sm:px-3 rounded-lg bg-orange-500/15 hover:bg-orange-500 text-orange-400 hover:text-white border border-orange-500/35 font-bold text-xs transition inline-flex items-center justify-center gap-1.5 shrink-0 whitespace-nowrap">
+                                        <i class="fa-brands fa-strava text-sm"></i><span class="sm:hidden">Strava Club</span>
                                     </a>
                                 </div>
                             </div>
@@ -2275,8 +2280,8 @@
                     </div>
 
                     <!-- Optional Running Info Ticker (Visible ONLY in News section, directly below search bar) -->
-                    <div id="public-news-ticker-bar" class="hidden rounded-xl border border-white/10 border-l-4 border-l-[#FACC15] bg-[#12161F] overflow-hidden">
-                        <div class="flex items-center">
+                    <div id="public-news-ticker-bar" class="min-h-[36px] rounded-xl border border-white/10 border-l-4 border-l-[#FACC15] bg-[#12161F] overflow-hidden">
+                        <div class="flex items-center min-h-[34px]">
                             <div id="public-news-ticker-badge" class="shrink-0 px-3 sm:px-3.5 py-2 bg-[#FACC15] text-[#090C10] font-extrabold text-[10px] sm:text-xs uppercase tracking-wider flex items-center gap-1.5 z-20">
                                 <i class="fa-solid fa-bullhorn"></i>
                                 <span id="public-news-ticker-badge-text">Nejbližší závod</span>
@@ -2284,7 +2289,7 @@
                             <div class="news-ticker-viewport flex-1 py-2 px-2">
                                 <div class="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-[#12161F] to-transparent z-10"></div>
                                 <div class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#12161F] to-transparent z-10"></div>
-                                <div id="public-news-ticker-track" class="news-ticker-track text-xs font-bold text-slate-100"></div>
+                                <div id="public-news-ticker-track" class="news-ticker-track text-xs font-bold text-slate-100"><span>Central Europe e-MTB Tour 2027 • Pro Series &amp; ROUVY Virtual</span></div>
                             </div>
                         </div>
                     </div>
@@ -8077,6 +8082,6 @@
     </div>
 
     <!-- JavaScript Application Logic -->
-    <script defer src="app.min.js?v=20261225"></script>
+    <script defer src="app.min.js?v=20261225b"></script>
 </body>
 </html>

@@ -3689,14 +3689,14 @@
         let newsHideCaptionUntilHover = false;
         let newsHideHeaderCompletely = false;
         const defaultNewsTickerConfig = {
-            enabled: false,
+            enabled: true,
             mode: 'auto', // 'auto' | 'both' | 'custom'
             customText: '',
-            speedSec: 26
+            speedSec: 38
         };
         let newsTickerConfig = JSON.parse(JSON.stringify(defaultNewsTickerConfig));
         const defaultHomeHeroConfig = {
-            eyebrow: 'Official Pro Series • CZ • SK • PL • DE • AT • HU',
+            eyebrow: 'Official Pro Series',
             titleMain: 'Central Europe',
             titleAccent: 'e-MTB Tour',
             titleYear: '2027',
@@ -4649,6 +4649,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             ...JSON.parse(JSON.stringify(defaultBackgroundConfig)),
                             ...data.backgroundConfig
                         };
+                        window._bgConfigSyncedFromDb = true;
                     }
                     if (Array.isArray(data.newsItems)) {
                         newsItems = data.newsItems;
@@ -14751,6 +14752,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             return `radial-gradient(ellipse at center, rgba(11, 15, 25, ${centerAlpha}) 0%, rgba(11, 15, 25, ${edgeAlpha}) 100%)`;
         }
 
+        const BUNDLED_HERO_BG_SIG = 'UklGRrSLAgBXRUJQVlA4IKiLAgCQGgmdASpABfQCPnk2l0gkoqIrp/LMWXAPCWNu';
+
         function renderSiteBackground(overrideCfg) {
             const cfg = normalizeBackgroundConfig(overrideCfg ? { ...backgroundConfig, ...overrideCfg } : backgroundConfig);
             const safeUrl = cfg.imageUrl;
@@ -14764,15 +14767,48 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
             // Apply custom action illustration/photo exclusively to the Homepage Hero banner
             if (heroBgEl) {
+                const isImgTag = heroBgEl.tagName === 'IMG';
                 if (isActive) {
-                    heroBgEl.style.backgroundImage = `url("${safeUrl}")`;
-                    heroBgEl.style.backgroundPosition = getBackgroundPositionCss(cfg.position);
-                    heroBgEl.style.filter = cfg.blur > 0 ? `blur(${Math.min(6, cfg.blur)}px)` : 'none';
-                    heroBgEl.style.opacity = '0.52';
-                } else {
-                    heroBgEl.style.backgroundImage = '';
-                    heroBgEl.style.filter = 'none';
-                    heroBgEl.style.opacity = '';
+                    const posCss = getBackgroundPositionCss(cfg.position);
+                    const filterCss = cfg.blur > 0 ? `blur(${Math.min(6, cfg.blur)}px)` : 'none';
+                    if (isImgTag) {
+                        const mobileSourceEl = document.getElementById('home-hero-bg-source-mobile');
+                        heroBgEl.classList.remove('hidden');
+                        const isBundledHero = safeUrl.includes(BUNDLED_HERO_BG_SIG);
+                        if (isBundledHero) {
+                            if (mobileSourceEl && mobileSourceEl.getAttribute('srcset') !== 'hero-bg-mobile.webp') {
+                                mobileSourceEl.setAttribute('srcset', 'hero-bg-mobile.webp');
+                            }
+                            if (heroBgEl.getAttribute('src') !== 'hero-bg.webp') {
+                                heroBgEl.setAttribute('src', 'hero-bg.webp');
+                            }
+                        } else {
+                            if (mobileSourceEl && mobileSourceEl.getAttribute('srcset') !== safeUrl) {
+                                mobileSourceEl.setAttribute('srcset', safeUrl);
+                            }
+                            if (heroBgEl.getAttribute('src') !== safeUrl) {
+                                heroBgEl.setAttribute('src', safeUrl);
+                            }
+                        }
+                        heroBgEl.style.objectPosition = posCss;
+                        heroBgEl.style.filter = filterCss;
+                        heroBgEl.style.opacity = '0.52';
+                    } else {
+                        heroBgEl.style.backgroundImage = `url("${safeUrl}")`;
+                        heroBgEl.style.backgroundPosition = posCss;
+                        heroBgEl.style.filter = filterCss;
+                        heroBgEl.style.opacity = '0.52';
+                    }
+                } else if (overrideCfg || window._bgConfigSyncedFromDb) {
+                    if (isImgTag) {
+                        heroBgEl.classList.add('hidden');
+                        heroBgEl.style.filter = 'none';
+                        heroBgEl.style.opacity = '';
+                    } else {
+                        heroBgEl.style.backgroundImage = '';
+                        heroBgEl.style.filter = 'none';
+                        heroBgEl.style.opacity = '';
+                    }
                 }
             }
         }
@@ -15065,6 +15101,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 imageUrl: safeUrl,
                 enabled: !currentlyLive
             });
+            window._bgConfigSyncedFromDb = true;
 
             renderSiteBackground();
             renderAdminBackgroundEditor();
@@ -15098,6 +15135,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 enabled: !!safeUrl,
                 imageUrl: safeUrl
             });
+            window._bgConfigSyncedFromDb = true;
 
             const estimatedBytes = JSON.stringify({ teams, riders, calendar, ageCategories, webPartners, headerConfig, footerConfig, backgroundConfig, raceResults }).length;
             if (estimatedBytes > 920000) {
@@ -15130,6 +15168,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 enabled: false,
                 imageUrl: ''
             };
+            window._bgConfigSyncedFromDb = true;
             const infoEl = document.getElementById('bg-edit-file-info');
             if (infoEl) infoEl.textContent = '';
             renderSiteBackground();
@@ -15149,6 +15188,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (!confirm("Opravdu chcete obnovit pozadí a styl prvků webu do výchozího nastavení?")) return;
             const prevCfg = JSON.parse(JSON.stringify(backgroundConfig));
             backgroundConfig = JSON.parse(JSON.stringify(defaultBackgroundConfig));
+            window._bgConfigSyncedFromDb = true;
             const infoEl = document.getElementById('bg-edit-file-info');
             if (infoEl) infoEl.textContent = '';
             renderSiteBackground();
@@ -16224,11 +16264,11 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const isBento = variant === 'bento';
             const hqThumbUrl = ytId ? `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg` : '';
             const mqThumbUrl = ytId ? `https://i.ytimg.com/vi/${encodeURIComponent(ytId)}/mqdefault.jpg` : '';
-            const thumbUrl = safeImg || (ytId ? (isBento ? hqThumbUrl : mqThumbUrl) : '');
+            const thumbUrl = safeImg || (ytId ? hqThumbUrl : '');
             const ytFallbackAttrs = (!safeImg && ytId)
-                ? ` onerror="this.onerror=null;this.src='${escapeHtml(hqThumbUrl)}';"`
+                ? ` onerror="this.onerror=null;this.src='${escapeHtml(mqThumbUrl)}';"`
                 : '';
-            const imgDimAttrs = isBento ? ' width="480" height="360"' : ' width="320" height="180"';
+            const imgDimAttrs = ' width="480" height="360"';
             const imgLoadAttrs = isBento ? ' loading="eager" fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"';
             const dateDisplay = formatNewsDateDisplay(item.date);
             const rawText = String(item.content || '').trim();
@@ -25724,6 +25764,7 @@ Pravidla:
                             ...JSON.parse(JSON.stringify(defaultBackgroundConfig)),
                             ...data.backgroundConfig
                         };
+                        window._bgConfigSyncedFromDb = true;
                     }
                     if (data.availableBrands && Array.isArray(data.availableBrands)) availableBrands = data.availableBrands;
                     if (data.brandFlags && typeof data.brandFlags === 'object') {
