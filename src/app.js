@@ -3619,6 +3619,9 @@
                     renderRiderCensusBarometer();
                 }
             }
+            if (typeof applyFutCardTranslations === 'function') {
+                applyFutCardTranslations();
+            }
         }
 
         window.addEventListener('click', function(e) {
@@ -5045,6 +5048,24 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             ...data.emtbPriceWatchConfig
                         };
                     }
+                    // Lazy-loaded Rider Avatar Shards (zero impact on Homepage LCP/PageSpeed)
+                    const avCount = Math.max(0, parseInt(data.riderAvatarsShardCount, 10) || 0);
+                    const avRev = Number(data.riderAvatarsShardRev) || 0;
+                    if (avCount > 0) {
+                        const needAvFetch = (
+                            (typeof riderAvatarsMeta === 'undefined' || riderAvatarsMeta.rev !== avRev || riderAvatarsMeta.shardCount !== avCount)
+                        );
+                        if (needAvFetch) {
+                            window._pendingAvatarShards = { count: avCount, rev: avRev };
+                            const curMainAv = (typeof currentMainTab !== 'undefined') ? currentMainTab : 'public';
+                            const curSubAv = (typeof currentPublicSubTab !== 'undefined') ? currentPublicSubTab : 'news';
+                            if (curMainAv === 'admin' || curSubAv === 'teams' || /^#\/?rider\b/i.test(window.location.hash || '')) {
+                                if (typeof ensureRiderAvatarsLoaded === 'function') ensureRiderAvatarsLoaded();
+                            }
+                        }
+                    } else if (typeof riderAvatarsMeta !== 'undefined') {
+                        riderAvatarsMeta = { shardCount: 0, rev: avRev };
+                    }
                 } else if (window.auth && window.auth.currentUser) {
                     saveData();
                 }
@@ -5448,6 +5469,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     emtbModelsShardCount: shardCount,
                     emtbModelsShardRev: nextRev,
                     emtbPriceWatchConfig,
+                    riderAvatarsShardCount: (typeof riderAvatarsMeta !== 'undefined' && riderAvatarsMeta.shardCount) ? riderAvatarsMeta.shardCount : 0,
+                    riderAvatarsShardRev: (typeof riderAvatarsMeta !== 'undefined' && riderAvatarsMeta.rev) ? riderAvatarsMeta.rev : 0,
                     availableBrands,
                     brandFlags,
                     availableMotors,
@@ -5459,6 +5482,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     footerConfig,
                     backgroundConfig
                 })));
+
+                if (typeof riderAvatarsDirty !== 'undefined' && riderAvatarsDirty && typeof saveRiderAvatarShardsToFirestore === 'function') {
+                    await saveRiderAvatarShardsToFirestore();
+                }
 
                 const inlineProbe = buildBasePayload(normalizedEmtb, 'inline', 0);
                 const inlineBytes = estimateJsonByteSize(inlineProbe);
@@ -5810,6 +5837,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             } else if (sub === 'teams') {
                 const target = document.getElementById('subview-teams');
                 if (target) target.classList.remove('hidden');
+                if (typeof ensureRiderAvatarsLoaded === 'function') ensureRiderAvatarsLoaded();
                 renderTeamsAndRidersView();
                 if (typeof renderBusinessCupTeamsBanner === 'function') renderBusinessCupTeamsBanner();
             } else if (sub === 'news') {
@@ -5950,11 +5978,18 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         function resetPublicRidersFilters() {
             const el = document.getElementById('public-riders-search');
             if (el) el.value = '';
+            if (typeof switchPublicRidersTierFilter === 'function') {
+                currentPublicRidersTierFilter = 'all';
+                switchPublicRidersTierFilter('all');
+            }
             switchPublicRidersTypeFilter('all');
         }
 
         function switchAdminSubTab(sub) {
             currentAdminSubTab = sub;
+            if ((sub === 'riders' || sub === 'skills' || sub === 'census') && typeof ensureRiderAvatarsLoaded === 'function') {
+                ensureRiderAvatarsLoaded();
+            }
             document.querySelectorAll('.admin-sub-content').forEach(el => el.classList.add('hidden'));
             ['results', 'virtual-lb', 'lb-2026', 'skills', 'riders', 'census', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news', 'seo', 'pdf', 'emtb'].forEach(s => {
                 const btn = document.getElementById(`admin-sub-btn-${s}`);
@@ -7843,21 +7878,89 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 }
             }
 
-            // Render Individual Riders Block (2-Column Pro Racing Stat Cards)
+            // Render Individual Riders Block (FIFA-Style PRO Shield Cards + Toggleable Compact List)
             if (ridersGrid) {
+                const viewMode = (typeof currentPublicRidersViewMode !== 'undefined' && currentPublicRidersViewMode === 'list') ? 'list' : 'pro';
+                const tierFilter = (typeof currentPublicRidersTierFilter !== 'undefined' && currentPublicRidersTierFilter) ? currentPublicRidersTierFilter : 'all';
+                const sortMode = (typeof currentPublicRidersSort !== 'undefined' && currentPublicRidersSort) ? currentPublicRidersSort : 'ovr';
+
+                // Compute live tier counts from filteredRiders (before tier slice)
+                const tierCounts = { all: filteredRiders.length, gold: 0, silver: 0, bronze: 0 };
+                filteredRiders.forEach(r => {
+                    const st = (typeof getRiderFutStats === 'function') ? getRiderFutStats(r) : { tier: 'silver', ovr: 80 };
+                    if (tierCounts[st.tier] !== undefined) tierCounts[st.tier]++;
+                });
+                ['all', 'gold', 'silver', 'bronze'].forEach(tk => {
+                    const cntEl = document.getElementById(`riders-tier-cnt-${tk}`);
+                    if (cntEl) cntEl.textContent = String(tierCounts[tk]);
+                });
+
+                // Apply tier filter + sorting
+                let displayRiders = filteredRiders.filter(r => {
+                    if (tierFilter === 'all') return true;
+                    const st = (typeof getRiderFutStats === 'function') ? getRiderFutStats(r) : { tier: 'silver' };
+                    return st.tier === tierFilter;
+                });
+
+                displayRiders.sort((a, b) => {
+                    const sa = (typeof getRiderFutStats === 'function') ? getRiderFutStats(a) : { ovr: 80 };
+                    const sb = (typeof getRiderFutStats === 'function') ? getRiderFutStats(b) : { ovr: 80 };
+                    if (sortMode === 'name') {
+                        return String(a.name || '').localeCompare(String(b.name || ''), 'cs');
+                    }
+                    if (sortMode === 'photo') {
+                        const pa = (typeof getRiderAvatarUrl === 'function' && getRiderAvatarUrl(a.id)) ? 1 : 0;
+                        const pb = (typeof getRiderAvatarUrl === 'function' && getRiderAvatarUrl(b.id)) ? 1 : 0;
+                        if (pb !== pa) return pb - pa;
+                    }
+                    if (sb.ovr !== sa.ovr) return sb.ovr - sa.ovr;
+                    return String(a.name || '').localeCompare(String(b.name || ''), 'cs');
+                });
+
+                // Update grid classes based on view mode
+                ridersGrid.className = viewMode === 'pro'
+                    ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5'
+                    : 'grid grid-cols-1 xl:grid-cols-2 gap-3.5';
+
+                const loadMoreWrap = document.getElementById('riders-profiles-loadmore-wrap');
+                const loadMoreLbl = document.getElementById('riders-profiles-loadmore-label');
+                const visibleLimit = (typeof publicRidersVisibleLimit === 'number' && publicRidersVisibleLimit > 0) ? publicRidersVisibleLimit : 32;
+
                 ridersGrid.innerHTML = '';
                 if (riders.length === 0) {
-                    ridersGrid.innerHTML = `<div class="xl:col-span-2 text-center text-[#64748B] italic p-8 text-sm">${escapeHtml(t('empty_riders'))}</div>`;
-                } else if (filteredRiders.length === 0) {
+                    if (loadMoreWrap) loadMoreWrap.classList.add('hidden');
+                    ridersGrid.innerHTML = `<div class="col-span-full text-center text-[#64748B] italic p-8 text-sm">${escapeHtml(t('empty_riders'))}</div>`;
+                } else if (displayRiders.length === 0) {
+                    if (loadMoreWrap) loadMoreWrap.classList.add('hidden');
                     ridersGrid.innerHTML = `
-                        <div class="xl:col-span-2 text-center text-[#94A3B8] p-8 space-y-3">
+                        <div class="col-span-full text-center text-[#94A3B8] p-8 space-y-3">
                             <div class="text-sm italic">${escapeHtml(t('empty_riders_search'))}</div>
                             <button type="button" onclick="resetPublicRidersFilters()" class="px-4 py-2 bg-[#FACC15]/15 hover:bg-[#FACC15]/25 text-[#FACC15] border border-[#FACC15]/30 rounded-lg text-xs font-extrabold transition">
                                 <i class="fa-solid fa-rotate-left mr-1.5"></i> ${escapeHtml(t('btn_show_all_teams_riders'))}
                             </button>
                         </div>
                     `;
+                } else if (viewMode === 'pro' && typeof renderRiderFutCardHtml === 'function') {
+                    const slice = displayRiders.slice(0, visibleLimit);
+                    ridersGrid.innerHTML = slice.map(r => renderRiderFutCardHtml(r, { size: 'grid' })).join('');
+                    const remaining = displayRiders.length - slice.length;
+                    if (loadMoreWrap) {
+                        loadMoreWrap.classList.toggle('hidden', remaining <= 0);
+                        if (loadMoreLbl && remaining > 0) {
+                            const Lf = (typeof getFutCardLangObj === 'function') ? getFutCardLangObj() : { loadMore: 'Zobrazit další jezdce' };
+                            loadMoreLbl.textContent = `${Lf.loadMore} (+${remaining})`;
+                        }
+                    }
                 } else {
+                    const slice = displayRiders.slice(0, visibleLimit);
+                    const remaining = displayRiders.length - slice.length;
+                    if (loadMoreWrap) {
+                        loadMoreWrap.classList.toggle('hidden', remaining <= 0);
+                        if (loadMoreLbl && remaining > 0) {
+                            const Lf = (typeof getFutCardLangObj === 'function') ? getFutCardLangObj() : { loadMore: 'Zobrazit další jezdce' };
+                            loadMoreLbl.textContent = `${Lf.loadMore} (+${remaining})`;
+                        }
+                    }
                     const renderSkillRow = (label, rawVal) => {
                         const val = Math.min(10, Math.max(0, Number(rawVal) || 0));
                         const grad = getRiderSkillBarGradient(val);
@@ -7871,8 +7974,10 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         </div>`;
                     };
 
-                    filteredRiders.forEach(r => {
+                    slice.forEach(r => {
                         let sk = r.skills || { cond: 8, tech: 8, battery: 8, sprint: 8, kom: 8 };
+                        const futSt = (typeof getRiderFutStats === 'function') ? getRiderFutStats(r) : { ovr: 80, tier: 'silver', tierEmoji: '🥈', tierBadgeClass: 'text-slate-200 bg-slate-400/15 border-slate-400/35' };
+                        const avatarUrl = (typeof getRiderAvatarUrl === 'function') ? getRiderAvatarUrl(r.id) : '';
                         const personalSponsorBadges = renderSponsorBadges(r.sponsors, { variant: 'rider', compact: false });
                         const riderTeamObj = r.team ? teams.find(tm => tm.name === r.team) : null;
                         const teamSponsorBadges = riderTeamObj ? renderSponsorBadges(riderTeamObj.sponsors, { variant: 'team', compact: true }) : '';
@@ -7895,15 +8000,17 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                 <!-- Left: Identity, Badges & E-Bike Specs -->
                                 <div class="md:col-span-6 min-w-0 space-y-3">
                                     <div class="flex items-start gap-3 min-w-0">
-                                        <span class="w-10 h-10 rounded-lg bg-[#090C10] border border-white/10 flex items-center justify-center shrink-0 [&>img]:!mr-0 mt-0.5">
-                                            ${riderFlagIcon}
-                                        </span>
+                                        ${avatarUrl
+                                            ? `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(r.name)}" loading="lazy" class="w-11 h-11 rounded-xl object-cover object-top border border-white/20 shrink-0 mt-0.5">`
+                                            : `<span class="w-10 h-10 rounded-lg bg-[#090C10] border border-white/10 flex items-center justify-center shrink-0 [&>img]:!mr-0 mt-0.5">${riderFlagIcon}</span>`}
                                         <div class="min-w-0 flex-1">
                                             <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                                 <button type="button" onclick="openRiderDetailModal('${escapeHtml(r.id)}')" class="font-racing font-bold text-white hover:text-[#FACC15] transition text-xl leading-tight tracking-wide uppercase text-left cursor-pointer break-words">${escapeHtml(r.name)}</button>
+                                                <span class="inline-flex items-center gap-1 text-[10px] font-black px-1.5 py-0.5 rounded border ${futSt.tierBadgeClass} tabular-nums">${futSt.tierEmoji} ${futSt.ovr}</span>
                                                 ${hasAnySponsors ? `<i class="fa-solid fa-handshake text-[11px] text-[#38BDF8]/80 shrink-0" title="${escapeHtml(t('tip_rider_has_sponsors'))}"></i>` : ''}
                                             </div>
                                             <div class="flex items-center gap-1.5 flex-wrap text-[11px] text-[#94A3B8] font-medium mt-0.5">
+                                                ${avatarUrl ? `<span class="inline-flex items-center">${riderFlagIcon}</span>` : ''}
                                                 <span class="text-[#F8FAFC] font-semibold truncate">${escapeHtml(r.team || t('lbl_individual_rider'))}</span>
                                                 <span class="text-[#64748B]">•</span>
                                                 <span class="text-[#FACC15] font-bold text-[10px] uppercase tracking-wider">${escapeHtml(getCategoryLabelById(r.category))}</span>
@@ -7945,6 +8052,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                             </div>
                             <!-- Clean Card Footer Actions (No overlap with rider name) -->
                             <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-end gap-2 flex-wrap">
+                                <button type="button" onclick="downloadRiderFutCardPng('${escapeHtml(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-[#FACC15]/15 hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/40 text-[11px] font-extrabold uppercase tracking-wider transition whitespace-nowrap inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-halved text-xs"></i><span>PRO Karta PNG</span>
+                                </button>
                                 <button type="button" onclick="openViralStoryCardModal({ riderId: '${escapeHtml(r.id)}' })" class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-[#FACC15]/15 to-pink-500/15 hover:from-[#FACC15]/25 hover:to-pink-500/25 text-[#FACC15] border border-[#FACC15]/40 text-[11px] font-extrabold uppercase tracking-wider transition whitespace-nowrap inline-flex items-center gap-1.5" title="${escapeHtml(typeof getViralStoryBtnTitle === 'function' ? getViralStoryBtnTitle() : 'Stáhnout kartu na Instagram Stories / Facebook (9:16)')}">
                                     <i class="fa-brands fa-instagram text-xs"></i><span>${escapeHtml(typeof getViralStoryShortLabel === 'function' ? getViralStoryShortLabel() : 'IG Story')} 9:16</span>
                                 </button>
@@ -9272,6 +9382,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 if (!proceed) return;
             }
 
+            const cardTierEl = document.getElementById('new-rider-card-tier');
+            const cardTierOverride = cardTierEl && ['gold', 'silver', 'bronze'].includes(cardTierEl.value) ? cardTierEl.value : '';
+
             if (editId) {
                 const existing = riders.find(r => r.id === editId);
                 if (existing) {
@@ -9286,10 +9399,15 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     existing.rouvyId = rouvyId;
                     existing.stravaId = stravaId;
                     existing.sponsors = sponsors;
+                    if (cardTierOverride) existing.cardTierOverride = cardTierOverride;
+                    else delete existing.cardTierOverride;
                     if (birthYear && !isNaN(birthYear)) {
                         existing.birthYear = birthYear;
                     } else {
                         delete existing.birthYear;
+                    }
+                    if (typeof applyStagedAdminRiderPhotoToId === 'function') {
+                        applyStagedAdminRiderPhotoToId(existing.id);
                     }
                 }
                 cancelEditRider();
@@ -9330,10 +9448,14 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 showInLeaderboard: true,
                 skills: { cond: 8, tech: 8, battery: 8, sprint: 8, kom: 8 }
             };
+            if (cardTierOverride) riderObj.cardTierOverride = cardTierOverride;
             if (birthYear && !isNaN(birthYear)) {
                 riderObj.birthYear = birthYear;
             }
             riders.push(riderObj);
+            if (typeof applyStagedAdminRiderPhotoToId === 'function') {
+                applyStagedAdminRiderPhotoToId(newId);
+            }
 
             if (nameEl) nameEl.value = '';
             if (birthYearEl) birthYearEl.value = '';
@@ -9344,6 +9466,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (stravaIdEl) stravaIdEl.value = '';
             if (sponsorsEl) sponsorsEl.value = '';
             if (sponsorsPreviewEl) sponsorsPreviewEl.innerHTML = '';
+            if (cardTierEl) cardTierEl.value = '';
+            if (typeof resetAdminRiderPhotoStage === 'function') resetAdminRiderPhotoStage();
             const dupAlertEl = document.getElementById('new-rider-duplicate-alert');
             if (dupAlertEl) { dupAlertEl.classList.add('hidden'); dupAlertEl.innerHTML = ''; }
             populateAdminSelects();
@@ -9410,6 +9534,11 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 sponsorsEl.value = r.sponsors || '';
                 previewSponsorBadgesLive(sponsorsEl.value, 'new-rider-sponsors-preview', 'rider');
             }
+            const cardTierEl = document.getElementById('new-rider-card-tier');
+            if (cardTierEl) cardTierEl.value = r.cardTierOverride || '';
+            if (typeof loadExistingAdminRiderPhotoPreview === 'function') {
+                loadExistingAdminRiderPhotoPreview(r.id);
+            }
 
             document.getElementById('btn-save-rider').textContent = 'Uložit změny jezdce';
             document.getElementById('btn-cancel-edit-rider').classList.remove('hidden');
@@ -9429,6 +9558,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const stravaIdEl = document.getElementById('new-rider-strava-id');
             const sponsorsEl = document.getElementById('new-rider-sponsors');
             const sponsorsPreviewEl = document.getElementById('new-rider-sponsors-preview');
+            const cardTierEl = document.getElementById('new-rider-card-tier');
             const btnSave = document.getElementById('btn-save-rider');
             const btnCancel = document.getElementById('btn-cancel-edit-rider');
             const badge = document.getElementById('rider-edit-badge');
@@ -9444,6 +9574,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (stravaIdEl) stravaIdEl.value = '';
             if (sponsorsEl) sponsorsEl.value = '';
             if (sponsorsPreviewEl) sponsorsPreviewEl.innerHTML = '';
+            if (cardTierEl) cardTierEl.value = '';
+            if (typeof resetAdminRiderPhotoStage === 'function') resetAdminRiderPhotoStage();
             if (btnSave) btnSave.textContent = 'Vytvořit a uložit jezdce';
             if (btnCancel) btnCancel.classList.add('hidden');
             if (badge) badge.classList.add('hidden');
@@ -30291,6 +30423,7 @@ Pravidla:
         function openRiderDetailModal(riderId, options = {}) {
             const stats = collectRiderDetailedStats(riderId);
             if (!stats) return;
+            if (typeof ensureRiderAvatarsLoaded === 'function') ensureRiderAvatarsLoaded();
             activeRiderDetailModalId = riderId;
             const modal = document.getElementById('rider-detail-modal');
             const headerEl = document.getElementById('rider-detail-header');
@@ -30384,8 +30517,12 @@ Pravidla:
                 { key: 'sprint', label: t('rider_skill_sprint') },
                 { key: 'kom', label: t('rider_skill_kom') }
             ];
+            const futCardShowcase = (typeof renderRiderDetailFutShowcaseHtml === 'function')
+                ? renderRiderDetailFutShowcaseHtml(st.rider)
+                : '';
 
             container.innerHTML = `
+                ${futCardShowcase}
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     <div class="rounded-xl bg-[#090C10] border border-white/[0.08] border-t-2 border-t-[#FACC15] p-3">
                         <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(t('rider_card_tours_yellow'))}</div>
@@ -39442,6 +39579,9 @@ Pravidla:
                 status: 'pending',
                 createdAt: Date.now()
             };
+            if (typeof riderCensusStagedPhoto === 'string' && riderCensusStagedPhoto.startsWith('data:image/') && riderCensusStagedPhoto.length <= 95000) {
+                payload.photoData = riderCensusStagedPhoto;
+            }
 
             const btn = document.getElementById('rc-submit-btn');
             const btnLbl = document.getElementById('rc-submit-btn-label');
@@ -39781,6 +39921,17 @@ Pravidla:
                         </div>
 
                         ${item.note ? `<div class="text-xs text-slate-300 bg-slate-900/70 border border-slate-800 rounded-lg px-3 py-2"><strong class="text-slate-400">Vzkaz jezdce:</strong> ${escapeHtml(item.note)}</div>` : ''}
+                        ${(item.photoData && String(item.photoData).startsWith('data:image/')) ? `
+                        <div class="flex flex-wrap items-center gap-3 bg-sky-500/10 border border-sky-500/30 rounded-xl p-2.5">
+                            <img src="${escapeHtml(item.photoData)}" alt="${escapeHtml(item.name || '')}" class="w-16 h-16 rounded-xl object-cover object-top border border-sky-400/50 shrink-0">
+                            <div class="flex-1 min-w-[160px] space-y-1">
+                                <div class="text-xs font-black text-sky-300"><i class="fa-solid fa-camera mr-1"></i> Přiložená fotka na PRO kartičku 2027</div>
+                                <label class="inline-flex items-center gap-2 text-[11px] font-bold text-slate-200 cursor-pointer select-none">
+                                    <input type="checkbox" id="ac-use-photo-${did}" checked class="w-3.5 h-3.5 rounded accent-emerald-400">
+                                    <span>Schválit a uložit fotku na PRO kartičku jezdce</span>
+                                </label>
+                            </div>
+                        </div>` : ''}
 
                         <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
                             ${!isApproved ? `
@@ -39837,7 +39988,9 @@ Pravidla:
                 target = riders.find(r => String(r && r.name || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === normName);
             }
 
+            let savedRiderId = '';
             if (target) {
+                savedRiderId = target.id;
                 target.name = name;
                 target.ebike = ebike;
                 target.ebikeModel = ebikeModel;
@@ -39868,6 +40021,15 @@ Pravidla:
                 };
                 if (birthYear) newRider.birthYear = birthYear;
                 riders.push(newRider);
+                savedRiderId = newRider.id;
+            }
+
+            // Save approved portrait photo into lazy-loaded Avatar Shards (never bloats main riders doc)
+            const usePhotoEl = document.getElementById(`ac-use-photo-${docId}`);
+            if (savedRiderId && item.photoData && String(item.photoData).startsWith('data:image/') && (!usePhotoEl || usePhotoEl.checked)) {
+                if (typeof setRiderAvatarUrl === 'function') {
+                    setRiderAvatarUrl(savedRiderId, item.photoData);
+                }
             }
 
             // Persist main database first
@@ -39938,6 +40100,1106 @@ Pravidla:
             } catch (err) {
                 showModal('Chyba', `Vyčištění selhalo (${err && err.message ? err.message : 'chyba'}).`);
             }
+        }
+
+        // =========================================================================
+        // FIFA-STYLE PRO e-MTB RIDER CARDS (Bronze / Silver / Gold 2027)
+        // + Lazy-Loaded Firestore Avatar Shards + HD 1080x1350 PNG Exporter
+        // =========================================================================
+        let currentPublicRidersViewMode = 'pro';
+        let currentPublicRidersTierFilter = 'all';
+        let currentPublicRidersSort = 'ovr';
+        let publicRidersVisibleLimit = 32;
+
+        let riderAvatarsMap = {};
+        let riderAvatarsMeta = { shardCount: 0, rev: 0 };
+        let riderAvatarsDirty = false;
+        let riderAvatarLoadSeq = 0;
+
+        let adminStagedRiderPhoto = undefined; // undefined=unchanged, ''=cleared, 'data:image/...'=new
+        let riderCensusStagedPhoto = '';
+
+        const FUT_CARD_I18N = {
+            cs: {
+                viewPro: 'PRO Kartičky',
+                viewList: 'Přehled',
+                tierAll: 'Všechny úrovně',
+                tierGold: 'Zlatá (87+)',
+                tierSilver: 'Stříbrná (75–86)',
+                tierBronze: 'Bronzová (<75)',
+                goldName: 'ZLATÁ PRO',
+                silverName: 'STŘÍBRNÁ',
+                bronzeName: 'BRONZOVÁ',
+                sortLabel: 'Řazení:',
+                sortOvr: 'Nejvyšší OVR rating',
+                sortPhoto: 'S fotkou & nejvyšší OVR',
+                sortName: 'Podle jména (A–Z)',
+                loadMore: 'Zobrazit další jezdce',
+                downloadPng: 'Stáhnout PRO kartu (PNG)',
+                downloadShort: 'PNG',
+                detailShort: 'Detail',
+                addPhotoCta: 'Nahrát moji fotku',
+                showcaseTitle: 'Oficiální PRO kartička jezdce 2027',
+                showcaseSub: 'Rating OVR a kovová úroveň karty (Bronz / Stříbro / Zlato) vychází z 5 jezdeckých dovedností. Stáhni si ji v HD rozlišení na Instagram, Facebook nebo Stravu!',
+                uploadPhotoBtn: 'Aktualizovat e-Bike / nahrát fotku',
+                statCond: 'KON', statTech: 'TEC', statBat: 'BAT', statSpr: 'SPR', statKom: 'KOM',
+                rcLblPhoto: 'Tvoje fotka na PRO kartičku 2027 (volitelné — ideálně v helmě / na kole)',
+                rcPhotoHint: 'Automaticky zmenšíme na ostrý portrét. Fotku před zveřejněním schvaluje admin.',
+                rcPhotoClear: 'Odebrat',
+                rcRewardFutBtn: 'Stáhnout PRO kartičku (PNG)',
+                toastPngDone: '✅ PRO kartička 2027 byla vygenerována a stažena (HD PNG)!'
+            },
+            sk: {
+                viewPro: 'PRO Kartičky',
+                viewList: 'Prehľad',
+                tierAll: 'Všetky úrovne',
+                tierGold: 'Zlatá (87+)',
+                tierSilver: 'Strieborná (75–86)',
+                tierBronze: 'Bronzová (<75)',
+                goldName: 'ZLATÁ PRO',
+                silverName: 'STRIEBORNÁ',
+                bronzeName: 'BRONZOVÁ',
+                sortLabel: 'Radenie:',
+                sortOvr: 'Najvyšší OVR rating',
+                sortPhoto: 'S fotkou & najvyšší OVR',
+                sortName: 'Podľa mena (A–Z)',
+                loadMore: 'Zobraziť ďalších jazdcov',
+                downloadPng: 'Stiahnuť PRO kartu (PNG)',
+                downloadShort: 'PNG',
+                detailShort: 'Detail',
+                addPhotoCta: 'Nahrať moju fotku',
+                showcaseTitle: 'Oficiálna PRO kartička jazdca 2027',
+                showcaseSub: 'Rating OVR a kovová úroveň karty (Bronz / Striebro / Zlato) vychádza z 5 jazdeckých zručností. Stiahni si ju v HD rozlíšení na IG, FB alebo Stravu!',
+                uploadPhotoBtn: 'Aktualizovať e-Bike / nahrať fotku',
+                statCond: 'KON', statTech: 'TEC', statBat: 'BAT', statSpr: 'SPR', statKom: 'KOM',
+                rcLblPhoto: 'Tvoja fotka na PRO kartičku 2027 (voliteľné — ideálne v prilbe / na biku)',
+                rcPhotoHint: 'Automaticky zmenšíme na ostrý portrét. Fotku pred zverejnením schvaľuje admin.',
+                rcPhotoClear: 'Odobrať',
+                rcRewardFutBtn: 'Stiahnuť PRO kartičku (PNG)',
+                toastPngDone: '✅ PRO kartička 2027 bola vygenerovaná a stiahnutá (HD PNG)!'
+            },
+            pl: {
+                viewPro: 'Karty PRO',
+                viewList: 'Lista',
+                tierAll: 'Wszystkie poziomy',
+                tierGold: 'Złota (87+)',
+                tierSilver: 'Srebrna (75–86)',
+                tierBronze: 'Brązowa (<75)',
+                goldName: 'ZŁOTA PRO',
+                silverName: 'SREBRNA',
+                bronzeName: 'BRĄZOWA',
+                sortLabel: 'Sortuj:',
+                sortOvr: 'Najwyższy OVR',
+                sortPhoto: 'Ze zdjęciem & OVR',
+                sortName: 'Alfabetycznie (A–Z)',
+                loadMore: 'Pokaż więcej zawodników',
+                downloadPng: 'Pobierz kartę PRO (PNG)',
+                downloadShort: 'PNG',
+                detailShort: 'Profil',
+                addPhotoCta: 'Dodaj swoje zdjęcie',
+                showcaseTitle: 'Oficjalna karta PRO zawodnika 2027',
+                showcaseSub: 'Ocena OVR i poziom karty (Brąz / Srebro / Złoto) bazują na 5 umiejętnościach zawodnika. Pobierz kartę HD na Instagram, Facebook lub Stravę!',
+                uploadPhotoBtn: 'Zaktualizuj e-Bike / dodaj zdjęcie',
+                statCond: 'KON', statTech: 'TEC', statBat: 'BAT', statSpr: 'SPR', statKom: 'KOM',
+                rcLblPhoto: 'Twoje zdjęcie na kartę PRO 2027 (opcjonalne — w kasku / na rowerze)',
+                rcPhotoHint: 'Automatycznie skompresujemy do ostrego portretu. Zdjęcie zatwierdza administrator.',
+                rcPhotoClear: 'Usuń',
+                rcRewardFutBtn: 'Pobierz kartę PRO (PNG)',
+                toastPngDone: '✅ Karta PRO 2027 została wygenerowana i pobrana (HD PNG)!'
+            },
+            de: {
+                viewPro: 'PRO-Karten',
+                viewList: 'Liste',
+                tierAll: 'Alle Stufen',
+                tierGold: 'Gold (87+)',
+                tierSilver: 'Silber (75–86)',
+                tierBronze: 'Bronze (<75)',
+                goldName: 'GOLD PRO',
+                silverName: 'SILBER',
+                bronzeName: 'BRONZE',
+                sortLabel: 'Sortierung:',
+                sortOvr: 'Höchstes OVR-Rating',
+                sortPhoto: 'Mit Foto & OVR',
+                sortName: 'Nach Name (A–Z)',
+                loadMore: 'Weitere Fahrer laden',
+                downloadPng: 'PRO-Karte laden (PNG)',
+                downloadShort: 'PNG',
+                detailShort: 'Profil',
+                addPhotoCta: 'Foto hochladen',
+                showcaseTitle: 'Offizielle Fahrer-PRO-Karte 2027',
+                showcaseSub: 'OVR-Rating und Kartenstufe (Bronze / Silber / Gold) basieren auf 5 Fahrer-Skills. Lade deine HD-Karte für Instagram, Facebook oder Strava herunter!',
+                uploadPhotoBtn: 'E-Bike aktualisieren / Foto laden',
+                statCond: 'AUS', statTech: 'TEC', statBat: 'BAT', statSpr: 'SPR', statKom: 'KOM',
+                rcLblPhoto: 'Dein Foto für die PRO-Karte 2027 (optional — ideal mit Helm / Bike)',
+                rcPhotoHint: 'Wird automatisch als scharfes Porträt komprimiert und vom Admin freigegeben.',
+                rcPhotoClear: 'Entfernen',
+                rcRewardFutBtn: 'PRO-Karte herunterladen (PNG)',
+                toastPngDone: '✅ PRO-Karte 2027 wurde erstellt und heruntergeladen (HD PNG)!'
+            },
+            en: {
+                viewPro: 'PRO Cards',
+                viewList: 'List View',
+                tierAll: 'All Tiers',
+                tierGold: 'Gold (87+)',
+                tierSilver: 'Silver (75–86)',
+                tierBronze: 'Bronze (<75)',
+                goldName: 'GOLD PRO',
+                silverName: 'SILVER',
+                bronzeName: 'BRONZE',
+                sortLabel: 'Sort:',
+                sortOvr: 'Highest OVR Rating',
+                sortPhoto: 'With Photo & OVR',
+                sortName: 'By Name (A–Z)',
+                loadMore: 'Show more riders',
+                downloadPng: 'Download PRO Card (PNG)',
+                downloadShort: 'PNG',
+                detailShort: 'Profile',
+                addPhotoCta: 'Add my photo',
+                showcaseTitle: 'Official 2027 Rider PRO Card',
+                showcaseSub: 'OVR rating and metallic tier (Bronze / Silver / Gold) reflect 5 core e-MTB skills. Download your HD card for Instagram, Facebook or Strava!',
+                uploadPhotoBtn: 'Update e-Bike / Upload Photo',
+                statCond: 'END', statTech: 'TEC', statBat: 'BAT', statSpr: 'SPR', statKom: 'KOM',
+                rcLblPhoto: 'Your photo for the 2027 PRO Card (optional — helmet / bike portrait)',
+                rcPhotoHint: 'Auto-cropped to a sharp portrait. Approved by admin before publishing.',
+                rcPhotoClear: 'Remove',
+                rcRewardFutBtn: 'Download PRO Card (PNG)',
+                toastPngDone: '✅ Your 2027 PRO Card has been generated and downloaded (HD PNG)!'
+            }
+        };
+
+        function getFutCardLangObj() {
+            const lang = (typeof currentLang !== 'undefined' && FUT_CARD_I18N[currentLang]) ? currentLang : 'cs';
+            return FUT_CARD_I18N[lang];
+        }
+
+        function applyFutCardTranslations() {
+            const L = getFutCardLangObj();
+            const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+            setTxt('riders-view-pro-label', L.viewPro);
+            setTxt('riders-view-list-label', L.viewList);
+            setTxt('riders-tier-lbl-all', L.tierAll);
+            setTxt('riders-tier-lbl-gold', L.tierGold);
+            setTxt('riders-tier-lbl-silver', L.tierSilver);
+            setTxt('riders-tier-lbl-bronze', L.tierBronze);
+            setTxt('riders-sort-label', L.sortLabel);
+            setTxt('riders-sort-opt-ovr', L.sortOvr);
+            setTxt('riders-sort-opt-photo', L.sortPhoto);
+            setTxt('riders-sort-opt-name', L.sortName);
+            setTxt('rc-photo-hint', L.rcPhotoHint);
+            setTxt('rc-photo-clear-label', L.rcPhotoClear);
+            setTxt('rc-reward-fut-btn', L.rcRewardFutBtn);
+            const rcPhotoLbl = document.getElementById('rc-lbl-photo');
+            if (rcPhotoLbl) rcPhotoLbl.innerHTML = `<i class="fa-solid fa-camera"></i> ${escapeHtml(L.rcLblPhoto)}`;
+        }
+
+        function getRiderFutStats(rider) {
+            const L = getFutCardLangObj();
+            const sk = (rider && rider.skills) ? rider.skills : { cond: 8, tech: 8, battery: 8, sprint: 8, kom: 8 };
+            const to99 = (v) => {
+                const n = Number(v);
+                const base = Number.isFinite(n) && n > 0 ? n : 8;
+                return Math.min(99, Math.max(50, Math.round(base * 10)));
+            };
+            const cond = to99(sk.cond);
+            const tech = to99(sk.tech);
+            const battery = to99(sk.battery);
+            const sprint = to99(sk.sprint);
+            const kom = to99(sk.kom);
+            const avgRaw = ((Number(sk.cond) || 8) + (Number(sk.tech) || 8) + (Number(sk.battery) || 8) + (Number(sk.sprint) || 8) + (Number(sk.kom) || 8)) / 5;
+            const ovr = Math.min(99, Math.max(50, Math.round(avgRaw * 10)));
+
+            const autoTier = ovr >= 87 ? 'gold' : (ovr >= 75 ? 'silver' : 'bronze');
+            const override = rider && ['gold', 'silver', 'bronze'].includes(rider.cardTierOverride) ? rider.cardTierOverride : '';
+            const tier = override || autoTier;
+
+            const rt = (typeof getRiderType === 'function') ? getRiderType(rider) : 'ebiker';
+            const catRaw = String((typeof getCategoryLabelById === 'function' ? getCategoryLabelById(rider && rider.category) : (rider && rider.category)) || '').toLowerCase();
+            let posCode = 'PRO';
+            if (rt === 'virtual') posCode = 'ROUVY';
+            else if (/žen|women|frau|kobiet/i.test(catRaw)) posCode = 'WMN';
+            else if (/grand|50\+|55\+|60\+/i.test(catRaw)) posCode = 'GMST';
+            else if (/master|40/i.test(catRaw)) posCode = 'MAST';
+            else if (/elite|18|open/i.test(catRaw)) posCode = 'ELITE';
+
+            const tierMeta = {
+                gold: {
+                    tierLabel: L.goldName,
+                    tierEmoji: '🥇',
+                    tierBadgeClass: 'text-amber-300 bg-amber-400/15 border-amber-400/45'
+                },
+                silver: {
+                    tierLabel: L.silverName,
+                    tierEmoji: '🥈',
+                    tierBadgeClass: 'text-slate-200 bg-slate-300/15 border-slate-300/40'
+                },
+                bronze: {
+                    tierLabel: L.bronzeName,
+                    tierEmoji: '🥉',
+                    tierBadgeClass: 'text-orange-300 bg-orange-500/15 border-orange-400/45'
+                }
+            }[tier];
+
+            return {
+                ovr,
+                tier,
+                autoTier,
+                posCode,
+                stats: { cond, tech, battery, sprint, kom },
+                ...tierMeta
+            };
+        }
+
+        function getRiderAvatarUrl(riderId) {
+            if (!riderId) return '';
+            const v = riderAvatarsMap && riderAvatarsMap[String(riderId)];
+            return (typeof v === 'string' && v.startsWith('data:image/')) ? v : '';
+        }
+
+        function setRiderAvatarUrl(riderId, dataUrl) {
+            if (!riderId) return;
+            const key = String(riderId);
+            if (dataUrl && typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
+                riderAvatarsMap[key] = dataUrl;
+            } else {
+                delete riderAvatarsMap[key];
+            }
+            riderAvatarsDirty = true;
+        }
+
+        function getAvatarShardDocId(shardIdx) {
+            const baseId = (typeof window !== 'undefined' && window.appId) ? window.appId : 'central-europe-emtb-tour-2027';
+            return `${baseId}__avatars_${shardIdx}`;
+        }
+
+        function packAvatarsIntoShards(mapObj, maxShardBytes = 430000) {
+            const entries = Object.entries(mapObj || {}).filter(([k, v]) => k && typeof v === 'string' && v.startsWith('data:image/'));
+            const shards = [];
+            let cur = {};
+            let curBytes = 96;
+            entries.forEach(([rid, dataUrl]) => {
+                const entryBytes = rid.length + dataUrl.length + 12;
+                if (Object.keys(cur).length > 0 && (curBytes + entryBytes) > maxShardBytes) {
+                    shards.push(cur);
+                    cur = { [rid]: dataUrl };
+                    curBytes = 96 + entryBytes;
+                } else {
+                    cur[rid] = dataUrl;
+                    curBytes += entryBytes;
+                }
+            });
+            if (Object.keys(cur).length > 0) shards.push(cur);
+            return shards;
+        }
+
+        async function loadRiderAvatarShardsFromFirestore(shardCount, expectedRev) {
+            if (!window.db || !window.firebaseModules || typeof window.firebaseModules.getDoc !== 'function') return;
+            if (!shardCount || shardCount <= 0) return;
+            const seq = ++riderAvatarLoadSeq;
+            const { doc, getDoc } = window.firebaseModules;
+            try {
+                const snaps = await Promise.all(
+                    Array.from({ length: shardCount }, (_, i) => getDoc(doc(window.db, 'artifacts', getAvatarShardDocId(i))).catch(() => null))
+                );
+                if (seq !== riderAvatarLoadSeq) return;
+                const merged = {};
+                snaps.forEach(s => {
+                    if (s && s.exists()) {
+                        const sd = s.data();
+                        if (sd && sd.avatars && typeof sd.avatars === 'object') {
+                            Object.entries(sd.avatars).forEach(([rid, url]) => {
+                                if (typeof url === 'string' && url.startsWith('data:image/')) {
+                                    merged[rid] = url;
+                                }
+                            });
+                        }
+                    }
+                });
+                riderAvatarsMap = { ...merged, ...(riderAvatarsDirty ? riderAvatarsMap : {}) };
+                riderAvatarsMeta = { shardCount, rev: expectedRev };
+                if (typeof renderTeamsAndRidersView === 'function') renderTeamsAndRidersView();
+                if (typeof activeRiderDetailModalId !== 'undefined' && activeRiderDetailModalId && typeof renderRiderProfilePanel === 'function') {
+                    renderRiderProfilePanel();
+                }
+            } catch (err) {
+                console.warn('[RiderAvatars] Lazy shard load skipped:', err && err.code ? err.code : err);
+            }
+        }
+
+        function ensureRiderAvatarsLoaded() {
+            if (window._pendingAvatarShards && window._pendingAvatarShards.count > 0) {
+                const p = window._pendingAvatarShards;
+                window._pendingAvatarShards = null;
+                loadRiderAvatarShardsFromFirestore(p.count, p.rev);
+            }
+        }
+
+        async function saveRiderAvatarShardsToFirestore() {
+            if (!window.db || !window.firebaseModules || typeof window.firebaseModules.setDoc !== 'function') return { ok: false };
+            const { doc, setDoc, deleteDoc } = window.firebaseModules;
+            const prevCount = (riderAvatarsMeta && riderAvatarsMeta.shardCount) || 0;
+            const shards = packAvatarsIntoShards(riderAvatarsMap, 430000);
+            const nextRev = Date.now();
+            try {
+                for (let i = 0; i < shards.length; i++) {
+                    await setDoc(doc(window.db, 'artifacts', getAvatarShardDocId(i)), {
+                        avatars: shards[i],
+                        shardIndex: i,
+                        rev: nextRev
+                    });
+                }
+                if (typeof deleteDoc === 'function' && prevCount > shards.length) {
+                    for (let j = shards.length; j < prevCount; j++) {
+                        await deleteDoc(doc(window.db, 'artifacts', getAvatarShardDocId(j))).catch(() => {});
+                    }
+                }
+                riderAvatarsMeta = { shardCount: shards.length, rev: nextRev };
+                riderAvatarsDirty = false;
+                return { ok: true, shardCount: shards.length };
+            } catch (err) {
+                console.warn('[RiderAvatars] Shard save error:', err);
+                if (err && err.code === 'permission-denied' && typeof showProToast === 'function') {
+                    showProToast('⚠️ Fotka uložena lokálně, ale Firestore Rules ještě blokují __avatars_ (přidej __avatars_ do isValidPortalDocId v Rules).', 'error');
+                }
+                return { ok: false, error: err };
+            }
+        }
+
+        function compressRiderAvatarFile(file, targetSize = 260) {
+            return new Promise((resolve, reject) => {
+                if (!file || !String(file.type || '').startsWith('image/')) {
+                    reject(new Error('Neplatný soubor obrázku.'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Nepodařilo se načíst obrázek.'));
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Obrázek se nepodařilo dekódovat.'));
+                    img.onload = () => {
+                        try {
+                            const w = img.naturalWidth || img.width || targetSize;
+                            const h = img.naturalHeight || img.height || targetSize;
+                            const side = Math.min(w, h);
+                            const sx = Math.round((w - side) / 2);
+                            // Top-biased vertical crop (22%) keeps rider's helmet & face framed cleanly
+                            const sy = Math.round((h - side) * 0.22);
+                            const canvas = document.createElement('canvas');
+                            canvas.width = targetSize;
+                            canvas.height = targetSize;
+                            const ctx = canvas.getContext('2d');
+                            if (!ctx) { reject(new Error('Canvas není dostupný.')); return; }
+                            ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
+                            let out = canvas.toDataURL('image/webp', 0.80);
+                            if (!out.startsWith('data:image/webp')) {
+                                out = canvas.toDataURL('image/jpeg', 0.78);
+                            }
+                            if (out.length > 65000) {
+                                out = canvas.toDataURL('image/webp', 0.62);
+                                if (!out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', 0.62);
+                            }
+                            resolve(out);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Admin Manage Riders photo handlers
+        function updateAdminRiderPhotoPreviewUI(dataUrl) {
+            const prev = document.getElementById('new-rider-photo-preview');
+            const st = document.getElementById('new-rider-photo-status');
+            const clr = document.getElementById('btn-clear-rider-photo');
+            if (dataUrl && dataUrl.startsWith('data:image/')) {
+                if (prev) prev.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="Preview" class="w-full h-full object-cover object-top">`;
+                if (st) st.textContent = `Fotka připravena (~${Math.max(1, Math.round(dataUrl.length * 0.75 / 1024))} KB WebP). Ulož jezdce pro zápis do Firebase.`;
+                if (clr) clr.classList.remove('hidden');
+            } else {
+                if (prev) prev.innerHTML = '<i class="fa-solid fa-user-astronaut"></i>';
+                if (st) st.textContent = 'Zatím bez vlastní fotky (zobrazí se stylová PRO silueta).';
+                if (clr) clr.classList.add('hidden');
+            }
+        }
+
+        async function handleAdminRiderPhotoSelected(event) {
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressRiderAvatarFile(file, 260);
+                adminStagedRiderPhoto = compressed;
+                updateAdminRiderPhotoPreviewUI(compressed);
+            } catch (err) {
+                if (typeof showProToast === 'function') showProToast(err && err.message ? err.message : 'Chyba při zpracování fotky.', 'error');
+            }
+        }
+
+        function clearAdminRiderPhotoInput() {
+            adminStagedRiderPhoto = '';
+            const inp = document.getElementById('new-rider-photo-file');
+            if (inp) inp.value = '';
+            updateAdminRiderPhotoPreviewUI('');
+        }
+
+        function resetAdminRiderPhotoStage() {
+            adminStagedRiderPhoto = undefined;
+            const inp = document.getElementById('new-rider-photo-file');
+            if (inp) inp.value = '';
+            updateAdminRiderPhotoPreviewUI('');
+        }
+
+        function loadExistingAdminRiderPhotoPreview(riderId) {
+            ensureRiderAvatarsLoaded();
+            adminStagedRiderPhoto = undefined;
+            const inp = document.getElementById('new-rider-photo-file');
+            if (inp) inp.value = '';
+            const existingUrl = getRiderAvatarUrl(riderId);
+            updateAdminRiderPhotoPreviewUI(existingUrl);
+        }
+
+        function applyStagedAdminRiderPhotoToId(riderId) {
+            if (!riderId || adminStagedRiderPhoto === undefined) return;
+            setRiderAvatarUrl(riderId, adminStagedRiderPhoto);
+        }
+
+        // Public Census 2027 photo handlers
+        async function handleRiderCensusPhotoSelected(event) {
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                const compressed = await compressRiderAvatarFile(file, 260);
+                riderCensusStagedPhoto = compressed;
+                const prev = document.getElementById('rc-photo-preview');
+                const clr = document.getElementById('rc-photo-clear-btn');
+                if (prev) prev.innerHTML = `<img src="${escapeHtml(compressed)}" alt="Preview" class="w-full h-full object-cover object-top">`;
+                if (clr) clr.classList.remove('hidden');
+            } catch (err) {
+                if (typeof showProToast === 'function') showProToast(err && err.message ? err.message : 'Chyba fotky.', 'error');
+            }
+        }
+
+        function clearRiderCensusPhoto() {
+            riderCensusStagedPhoto = '';
+            const inp = document.getElementById('rc-input-photo');
+            const prev = document.getElementById('rc-photo-preview');
+            const clr = document.getElementById('rc-photo-clear-btn');
+            if (inp) inp.value = '';
+            if (prev) prev.innerHTML = '<i class="fa-solid fa-user-astronaut"></i>';
+            if (clr) clr.classList.add('hidden');
+        }
+
+        // View Mode / Tier Filter / Sort Controls for Teams & Riders
+        function switchPublicRidersViewMode(mode) {
+            currentPublicRidersViewMode = mode === 'list' ? 'list' : 'pro';
+            const btnPro = document.getElementById('riders-view-btn-pro');
+            const btnList = document.getElementById('riders-view-btn-list');
+            if (btnPro && btnList) {
+                btnPro.className = currentPublicRidersViewMode === 'pro'
+                    ? 'px-3 py-1.5 rounded-lg text-[11px] font-black bg-[#FACC15] text-[#090C10] transition inline-flex items-center gap-1.5 whitespace-nowrap'
+                    : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-[#94A3B8] hover:text-white transition inline-flex items-center gap-1.5 whitespace-nowrap';
+                btnList.className = currentPublicRidersViewMode === 'list'
+                    ? 'px-3 py-1.5 rounded-lg text-[11px] font-black bg-[#FACC15] text-[#090C10] transition inline-flex items-center gap-1.5 whitespace-nowrap'
+                    : 'px-3 py-1.5 rounded-lg text-[11px] font-bold text-[#94A3B8] hover:text-white transition inline-flex items-center gap-1.5 whitespace-nowrap';
+            }
+            if (typeof renderTeamsAndRidersView === 'function') renderTeamsAndRidersView();
+        }
+
+        function switchPublicRidersTierFilter(tier) {
+            currentPublicRidersTierFilter = ['all', 'gold', 'silver', 'bronze'].includes(tier) ? tier : 'all';
+            publicRidersVisibleLimit = 32;
+            const styles = {
+                all: {
+                    on: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-black bg-white/15 text-white border border-white/35 transition shrink-0',
+                    off: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-[#090C10] text-[#94A3B8] hover:text-white border border-white/10 transition shrink-0'
+                },
+                gold: {
+                    on: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-black bg-amber-400 text-[#090C10] border border-amber-300 shadow transition shrink-0',
+                    off: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-amber-400/10 text-amber-300 hover:bg-amber-400/20 border border-amber-400/35 transition shrink-0'
+                },
+                silver: {
+                    on: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-black bg-slate-200 text-[#090C10] border border-white shadow transition shrink-0',
+                    off: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-slate-300/10 text-slate-200 hover:bg-slate-300/20 border border-slate-400/35 transition shrink-0'
+                },
+                bronze: {
+                    on: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-black bg-orange-400 text-[#090C10] border border-orange-300 shadow transition shrink-0',
+                    off: 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-orange-500/10 text-orange-300 hover:bg-orange-500/20 border border-orange-500/35 transition shrink-0'
+                }
+            };
+            ['all', 'gold', 'silver', 'bronze'].forEach(tk => {
+                const el = document.getElementById(`riders-tier-filter-${tk}`);
+                if (el) el.className = tk === currentPublicRidersTierFilter ? styles[tk].on : styles[tk].off;
+            });
+            if (typeof renderTeamsAndRidersView === 'function') renderTeamsAndRidersView();
+        }
+
+        function switchPublicRidersSort(val) {
+            currentPublicRidersSort = ['ovr', 'photo', 'name'].includes(val) ? val : 'ovr';
+            if (typeof renderTeamsAndRidersView === 'function') renderTeamsAndRidersView();
+        }
+
+        function loadMorePublicRidersCards() {
+            publicRidersVisibleLimit += 32;
+            if (typeof renderTeamsAndRidersView === 'function') renderTeamsAndRidersView();
+        }
+
+        function getRiderInitials(name) {
+            const parts = String(name || 'R').trim().split(/\s+/).filter(Boolean);
+            if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+            return String(parts[0] || 'R').slice(0, 2).toUpperCase();
+        }
+
+        function buildRiderHelmetPlaceholderSvg(initials, tier) {
+            const stroke = tier === 'gold' ? '#FACC15' : (tier === 'silver' ? '#CBD5E1' : '#FB923C');
+            const visor = tier === 'gold' ? '#38BDF8' : (tier === 'silver' ? '#60A5FA' : '#F59E0B');
+            return `
+                <div class="w-full h-full flex flex-col items-center justify-end relative select-none">
+                    <svg viewBox="0 0 180 180" class="w-full h-full max-w-[148px] max-h-[148px]" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="hlm-${tier}" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="${stroke}" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="#0B0F17" stop-opacity="0.95"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Shoulders / Jersey -->
+                        <path d="M24 180 C28 140, 56 126, 90 126 C124 126, 152 140, 156 180 Z" fill="url(#hlm-${tier})" stroke="${stroke}" stroke-opacity="0.45" stroke-width="2"/>
+                        <path d="M74 126 L90 148 L106 126" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-opacity="0.65"/>
+                        <!-- MTB Enduro Helmet -->
+                        <path d="M48 82 C46 44, 66 28, 90 28 C114 28, 134 44, 132 82 C132 98, 120 116, 90 118 C60 116, 48 98, 48 82 Z" fill="#131926" stroke="${stroke}" stroke-width="2.5"/>
+                        <!-- Helmet Peak / Visor -->
+                        <path d="M52 54 Q90 42 128 54 L124 62 Q90 52 56 62 Z" fill="${stroke}" fill-opacity="0.88"/>
+                        <!-- Racing Goggles -->
+                        <rect x="58" y="65" width="64" height="22" rx="9" fill="#090C10" stroke="${visor}" stroke-width="2.2"/>
+                        <path d="M65 71 L82 81 M96 71 L113 81" stroke="${visor}" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Initials on Jersey -->
+                        <text x="90" y="168" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="900" font-size="26" letter-spacing="2" fill="${stroke}">${escapeHtml(initials)}</text>
+                    </svg>
+                </div>
+            `;
+        }
+
+        function renderRiderFutCardHtml(rider, opts = {}) {
+            if (!rider) return '';
+            const L = getFutCardLangObj();
+            const fs = getRiderFutStats(rider);
+            const avatarUrl = opts.overridePhoto || getRiderAvatarUrl(rider.id);
+            const isShowcase = opts.size === 'showcase';
+            const cc = String(rider.country || 'cz').toLowerCase();
+            const flagHtml = (typeof getFlagIcon === 'function') ? getFlagIcon(rider.country) : `<span class="text-[10px] font-black uppercase">${escapeHtml(cc)}</span>`;
+            const bikeLine = [rider.ebike, rider.ebikeModel].filter(Boolean).join(' ').trim() || (rider.motor || 'e-MTB 2027');
+            const initials = getRiderInitials(rider.name);
+            const ridEsc = escapeHtml(rider.id || '');
+
+            const lightningSvg = fs.tier === 'gold'
+                ? `<svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 260 360" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M22 0 L42 62 L24 72 L56 150" fill="none" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M242 18 L210 88 L228 96 L195 168" fill="none" stroke="#FACC15" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M128 0 L118 42 L134 48 L112 96" fill="none" stroke="#FEF08A" stroke-width="1.2" stroke-opacity="0.7"/>
+                   </svg>`
+                : '';
+
+            return `
+                <div class="fut-card-shell fut-tier-${fs.tier} ${isShowcase ? 'w-[260px] sm:w-[276px] mx-auto shrink-0' : 'w-full max-w-[295px] mx-auto'} group cursor-pointer" onclick="${isShowcase ? '' : `openRiderDetailModal('${ridEsc}')`}">
+                    <div class="fut-card-inner">
+                        <div class="fut-card-sheen"></div>
+                        ${lightningSvg}
+
+                        <!-- Top Section: Left OVR/Pos + Center Portrait + Right 2027 Spine -->
+                        <div class="relative z-10 px-3.5 pt-3.5 pb-1 flex items-stretch justify-between gap-1 min-h-[168px]">
+                            <!-- Left Rating Stack -->
+                            <div class="flex flex-col items-center justify-start w-14 shrink-0 pt-0.5 space-y-1">
+                                <div class="fut-ovr-text font-racing text-[46px] font-black leading-[0.86] tabular-nums tracking-tight">${fs.ovr}</div>
+                                <div class="fut-accent-text font-racing text-xs font-black uppercase tracking-widest leading-none">${escapeHtml(fs.posCode)}</div>
+                                <div class="w-7 h-px bg-white/20 my-0.5"></div>
+                                <div class="flex items-center justify-center [&>img]:!mr-0" title="${escapeHtml(cc.toUpperCase())}">${flagHtml}</div>
+                                <span class="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/50 border border-white/15 fut-accent-text whitespace-nowrap">${escapeHtml(fs.tierLabel)}</span>
+                            </div>
+
+                            <!-- Center Portrait Frame -->
+                            <div class="flex-1 flex items-end justify-center relative min-w-0">
+                                ${avatarUrl
+                                    ? `<div class="w-[132px] h-[152px] rounded-t-2xl rounded-b-lg overflow-hidden border border-white/20 bg-[#090C10]/60 shadow-lg relative">
+                                            <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(rider.name)}" loading="lazy" class="w-full h-full object-cover object-top">
+                                            <div class="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#0B0F17] to-transparent"></div>
+                                       </div>`
+                                    : `<div class="w-[136px] h-[152px] flex items-end justify-center relative">
+                                            ${buildRiderHelmetPlaceholderSvg(initials, fs.tier)}
+                                       </div>`}
+                            </div>
+
+                            <!-- Right Vertical 2027 Spine -->
+                            <div class="w-6 shrink-0 flex flex-col items-center justify-between py-1">
+                                <button type="button" onclick="event.stopPropagation(); downloadRiderFutCardPng('${ridEsc}')" title="${escapeHtml(L.downloadPng)}" aria-label="${escapeHtml(L.downloadPng)}" class="w-6 h-6 rounded-md bg-black/55 hover:bg-[#FACC15] text-slate-300 hover:text-[#090C10] border border-white/15 flex items-center justify-center text-[10px] transition">
+                                    <i class="fa-solid fa-download"></i>
+                                </button>
+                                <div class="fut-spine-year font-racing text-[11px] font-black fut-accent-text bg-black/55 border border-white/15 rounded px-0.5 py-1.5 leading-none select-none">2027</div>
+                            </div>
+                        </div>
+
+                        <!-- Carbon Nameplate Ribbon -->
+                        <div class="fut-ribbon relative z-10 px-3 py-1.5 text-center shadow-md">
+                            <div class="font-racing text-[21px] font-black uppercase tracking-wider text-white leading-tight truncate">${escapeHtml(rider.name)}</div>
+                            <div class="text-[10px] font-bold fut-accent-text truncate opacity-95 flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-bolt text-[9px]"></i>
+                                <span class="truncate">${escapeHtml(bikeLine)}</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom 2-Column FIFA Skills Telemetry -->
+                        <div class="relative z-10 px-4 pt-2.5 pb-4 flex-1 flex flex-col justify-between gap-2">
+                            <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs relative">
+                                <div class="hidden sm:block absolute left-1/2 top-0.5 bottom-0.5 w-px bg-white/15 -translate-x-1/2"></div>
+                                <div class="flex items-center justify-between pr-1">
+                                    <span class="font-racing text-base font-black text-white tabular-nums">${fs.stats.cond}</span>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.statCond)}</span>
+                                </div>
+                                <div class="flex items-center justify-between pl-1">
+                                    <span class="font-racing text-base font-black text-white tabular-nums">${fs.stats.sprint}</span>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.statSpr)}</span>
+                                </div>
+                                <div class="flex items-center justify-between pr-1">
+                                    <span class="font-racing text-base font-black text-white tabular-nums">${fs.stats.tech}</span>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.statTech)}</span>
+                                </div>
+                                <div class="flex items-center justify-between pl-1">
+                                    <span class="font-racing text-base font-black text-white tabular-nums">${fs.stats.kom}</span>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.statKom)}</span>
+                                </div>
+                                <div class="flex items-center justify-between pr-1">
+                                    <span class="font-racing text-base font-black text-white tabular-nums">${fs.stats.battery}</span>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.statBat)}</span>
+                                </div>
+                                <div class="flex items-center justify-between pl-1">
+                                    <span class="font-racing text-base font-black fut-accent-text tabular-nums">${fs.ovr}</span>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider fut-accent-text">OVR</span>
+                                </div>
+                            </div>
+
+                            <!-- Team + Footer Quick Action -->
+                            <div class="pt-1.5 border-t border-white/10 flex flex-col items-center gap-1.5">
+                                <div class="text-[10px] font-bold text-[#94A3B8] truncate max-w-[92%] text-center">${escapeHtml(rider.team || t('lbl_individual_rider'))}</div>
+                                ${!isShowcase ? `
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick="event.stopPropagation(); downloadRiderFutCardPng('${ridEsc}')" class="px-2.5 py-1 rounded-md bg-white/[0.06] hover:bg-[#FACC15] text-slate-200 hover:text-[#090C10] border border-white/15 text-[10px] font-black uppercase tracking-wider transition inline-flex items-center gap-1">
+                                        <i class="fa-solid fa-download text-[9px]"></i> ${escapeHtml(L.downloadShort)}
+                                    </button>
+                                    <button type="button" onclick="event.stopPropagation(); openRiderDetailModal('${ridEsc}')" class="px-2.5 py-1 rounded-md bg-white/[0.06] hover:bg-white/15 text-slate-200 border border-white/15 text-[10px] font-bold uppercase tracking-wider transition inline-flex items-center gap-1">
+                                        <i class="fa-solid fa-chart-line text-[9px]"></i> ${escapeHtml(L.detailShort)}
+                                    </button>
+                                </div>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderRiderDetailFutShowcaseHtml(rider) {
+            if (!rider) return '';
+            const L = getFutCardLangObj();
+            const ridEsc = escapeHtml(rider.id || '');
+            return `
+                <div class="rounded-2xl bg-[#090C10] border border-white/[0.08] p-4 sm:p-5 flex flex-col md:flex-row items-center gap-5">
+                    ${renderRiderFutCardHtml(rider, { size: 'showcase' })}
+                    <div class="flex-1 min-w-0 space-y-3 text-center md:text-left">
+                        <div class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#FACC15] bg-[#FACC15]/10 border border-[#FACC15]/30 px-2.5 py-0.5 rounded-full">
+                            <i class="fa-solid fa-shield-halved"></i> CE e-MTB TOUR • PRO CARD 2027
+                        </div>
+                        <h4 class="font-racing text-2xl sm:text-3xl font-black uppercase text-white leading-tight">${escapeHtml(L.showcaseTitle)}</h4>
+                        <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">${escapeHtml(L.showcaseSub)}</p>
+                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-1">
+                            <button type="button" onclick="downloadRiderFutCardPng('${ridEsc}')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 via-[#FACC15] to-amber-400 hover:from-amber-200 hover:to-amber-300 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shadow-lg">
+                                <i class="fa-solid fa-download"></i> ${escapeHtml(L.downloadPng)}
+                            </button>
+                            <button type="button" onclick="closeRiderDetailModal(); openRiderCensusModal({ mode: 'update', riderId: '${ridEsc}' })" class="px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-[#38BDF8]/15 text-slate-200 hover:text-[#38BDF8] border border-white/15 hover:border-[#38BDF8]/40 font-bold text-xs transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-camera"></i> ${escapeHtml(L.uploadPhotoBtn)}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function downloadRiderCensusFutCard() {
+            if (!lastRiderCensusSubmitted) return;
+            const sub = lastRiderCensusSubmitted;
+            const existing = sub.riderId ? (Array.isArray(riders) ? riders : []).find(r => r.id === sub.riderId) : null;
+            const tempRider = {
+                id: sub.riderId || 'census_preview',
+                name: sub.name || 'Rider 2027',
+                country: sub.country || 'cz',
+                team: sub.team || '',
+                category: sub.category || 'Elite',
+                riderType: sub.riderType || 'ebiker',
+                ebike: sub.ebike || '',
+                ebikeModel: sub.ebikeModel || '',
+                motor: sub.motor || '',
+                skills: (existing && existing.skills) ? existing.skills : { cond: 8, tech: 8, battery: 8, sprint: 8, kom: 8 },
+                cardTierOverride: (existing && existing.cardTierOverride) ? existing.cardTierOverride : ''
+            };
+            const photoOverride = sub.photoData || (existing ? getRiderAvatarUrl(existing.id) : '');
+            downloadRiderFutCardPng(tempRider, { overridePhoto: photoOverride });
+        }
+
+        // High-Resolution 1080x1350 (4:5 HD) FIFA-Style PRO Shield Card Canvas PNG Exporter
+        async function downloadRiderFutCardPng(riderOrId, opts = {}) {
+            const rider = (typeof riderOrId === 'string')
+                ? (Array.isArray(riders) ? riders : []).find(r => r.id === riderOrId)
+                : riderOrId;
+            if (!rider) return;
+
+            const L = getFutCardLangObj();
+            const fs = getRiderFutStats(rider);
+            const photoSrc = opts.overridePhoto || getRiderAvatarUrl(rider.id);
+
+            const W = 1080, H = 1350;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const palettes = {
+                gold: {
+                    bg1: '#231A08', bg2: '#090C10', aura: 'rgba(250, 204, 21, 0.36)',
+                    frame1: '#FEF9C3', frame2: '#FACC15', frame3: '#854D0E', frame4: '#EAB308',
+                    accent: '#FDE047', ribBg: '#1C1609', ribStroke: '#FACC15', bolt: '#FEF08A'
+                },
+                silver: {
+                    bg1: '#182234', bg2: '#090C10', aura: 'rgba(148, 163, 184, 0.34)',
+                    frame1: '#FFFFFF', frame2: '#CBD5E1', frame3: '#475569', frame4: '#94A3B8',
+                    accent: '#E2E8F0', ribBg: '#141D2D', ribStroke: '#CBD5E1', bolt: '#7DD3FC'
+                },
+                bronze: {
+                    bg1: '#24140B', bg2: '#090C10', aura: 'rgba(217, 119, 54, 0.34)',
+                    frame1: '#FFEDD5', frame2: '#FB923C', frame3: '#7C2D12', frame4: '#C26D2D',
+                    accent: '#FDBA74', ribBg: '#22130B', ribStroke: '#FB923C', bolt: '#FDBA74'
+                }
+            };
+            const P = palettes[fs.tier] || palettes.silver;
+
+            // 1. Atmospheric Dark Backdrop + Radial Glow
+            const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.35, 60, W * 0.5, H * 0.5, W * 0.85);
+            bgGrad.addColorStop(0, P.bg1);
+            bgGrad.addColorStop(0.65, '#090C10');
+            bgGrad.addColorStop(1, '#04060A');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Outer ambient electric glow
+            const glow = ctx.createRadialGradient(W * 0.5, H * 0.36, 40, W * 0.5, H * 0.36, 470);
+            glow.addColorStop(0, P.aura);
+            glow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, W, H);
+
+            // Dramatic outer lightning bolts for Gold (subtle energy streaks for Silver/Bronze)
+            const drawBolt = (pts, width, alpha) => {
+                ctx.save();
+                ctx.beginPath();
+                pts.forEach(([x, y], idx) => idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
+                ctx.strokeStyle = P.bolt;
+                ctx.globalAlpha = alpha;
+                ctx.lineWidth = width;
+                ctx.lineJoin = 'round';
+                ctx.shadowColor = P.bolt;
+                ctx.shadowBlur = 20;
+                ctx.stroke();
+                ctx.restore();
+            };
+            if (fs.tier === 'gold') {
+                drawBolt([[40, 260], [120, 310], [95, 340], [185, 415]], 5, 0.72);
+                drawBolt([[1035, 160], [940, 240], [965, 275], [875, 370]], 5, 0.72);
+                drawBolt([[90, 560], [170, 510], [150, 480], [230, 440]], 3, 0.45);
+                drawBolt([[995, 580], [910, 520], [930, 490], [855, 445]], 3, 0.45);
+            } else {
+                drawBolt([[60, 290], [140, 355], [120, 380], [195, 430]], 3, 0.28);
+                drawBolt([[1020, 210], [930, 290], [950, 315], [875, 390]], 3, 0.28);
+            }
+
+            // 2. Classic Pointed FUT Shield Path Helper
+            const traceShield = (inset = 0) => {
+                const l = 128 + inset, r = W - 128 - inset, t = 86 + inset, b = H - 146 - inset;
+                const mid = W / 2;
+                ctx.beginPath();
+                ctx.moveTo(mid, t);
+                ctx.quadraticCurveTo(mid + 120, t + 54, r - 84, t + 66);
+                ctx.quadraticCurveTo(r, t + 74, r, t + 148);
+                ctx.lineTo(r, b - 190);
+                ctx.quadraticCurveTo(r, b - 52, mid, b);
+                ctx.quadraticCurveTo(l, b - 52, l, b - 190);
+                ctx.lineTo(l, t + 148);
+                ctx.quadraticCurveTo(l, t + 74, l + 84, t + 66);
+                ctx.quadraticCurveTo(mid - 120, t + 54, mid, t);
+                ctx.closePath();
+            };
+
+            // Outer Metallic Shield Border
+            ctx.save();
+            traceShield(0);
+            const frameGrad = ctx.createLinearGradient(120, 80, W - 120, H - 140);
+            frameGrad.addColorStop(0, P.frame1);
+            frameGrad.addColorStop(0.28, P.frame2);
+            frameGrad.addColorStop(0.52, P.frame3);
+            frameGrad.addColorStop(0.76, P.frame4);
+            frameGrad.addColorStop(1, P.frame1);
+            ctx.fillStyle = frameGrad;
+            ctx.shadowColor = P.aura;
+            ctx.shadowBlur = 45;
+            ctx.fill();
+            ctx.restore();
+
+            // Inner Dark Carbon Shield Surface
+            ctx.save();
+            traceShield(18);
+            ctx.clip();
+            const innerGrad = ctx.createRadialGradient(W * 0.52, 410, 40, W * 0.5, 560, 620);
+            innerGrad.addColorStop(0, P.bg1);
+            innerGrad.addColorStop(0.55, '#0F141E');
+            innerGrad.addColorStop(1, '#080B10');
+            ctx.fillStyle = innerGrad;
+            ctx.fillRect(120, 80, W - 240, H - 200);
+
+            // Inner metallic pinstripe bevel
+            traceShield(28);
+            ctx.strokeStyle = P.frame2;
+            ctx.globalAlpha = 0.55;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+
+            // Inner lightning aura behind portrait
+            if (fs.tier === 'gold') {
+                drawBolt([[360, 160], [420, 290], [390, 315], [470, 460]], 4, 0.55);
+                drawBolt([[720, 170], [650, 310], [685, 330], [600, 480]], 4, 0.55);
+            }
+
+            // 3. Rider Portrait or Crisp Vector MTB Helmet Silhouette
+            const loadImg = (src) => new Promise((res) => {
+                if (!src) { res(null); return; }
+                const im = new Image();
+                im.crossOrigin = 'anonymous';
+                im.onload = () => res(im);
+                im.onerror = () => res(null);
+                im.src = src;
+            });
+            const portraitImg = await loadImg(photoSrc);
+            if (portraitImg) {
+                ctx.save();
+                const px = 376, py = 200, pw = 390, ph = 465;
+                ctx.beginPath();
+                ctx.roundRect(px, py, pw, ph, 28);
+                ctx.clip();
+                ctx.drawImage(portraitImg, px, py, pw, ph);
+                // Soft bottom fade into ribbon
+                const fadeG = ctx.createLinearGradient(0, py + ph - 120, 0, py + ph);
+                fadeG.addColorStop(0, 'rgba(9,12,16,0)');
+                fadeG.addColorStop(1, 'rgba(9,12,16,0.92)');
+                ctx.fillStyle = fadeG;
+                ctx.fillRect(px, py + ph - 120, pw, 120);
+                ctx.restore();
+            } else {
+                // Vector MTB Helmet Bust Silhouette
+                ctx.save();
+                ctx.translate(565, 425);
+                // Shoulders
+                ctx.beginPath();
+                ctx.moveTo(-175, 240);
+                ctx.bezierCurveTo(-165, 130, -90, 100, 0, 100);
+                ctx.bezierCurveTo(90, 100, 165, 130, 175, 240);
+                ctx.closePath();
+                ctx.fillStyle = '#151C28';
+                ctx.fill();
+                ctx.strokeStyle = P.frame2;
+                ctx.lineWidth = 5;
+                ctx.stroke();
+                // Helmet dome
+                ctx.beginPath();
+                ctx.ellipse(0, -45, 118, 126, 0, 0, Math.PI * 2);
+                ctx.fillStyle = '#101520';
+                ctx.fill();
+                ctx.strokeStyle = P.frame2;
+                ctx.lineWidth = 6;
+                ctx.stroke();
+                // Visor
+                ctx.beginPath();
+                ctx.moveTo(-104, -95);
+                ctx.quadraticCurveTo(0, -135, 104, -95);
+                ctx.lineTo(94, -68);
+                ctx.quadraticCurveTo(0, -100, -94, -68);
+                ctx.closePath();
+                ctx.fillStyle = P.frame2;
+                ctx.fill();
+                // Goggles
+                ctx.beginPath();
+                ctx.roundRect(-84, -60, 168, 56, 22);
+                ctx.fillStyle = '#090C10';
+                ctx.fill();
+                ctx.strokeStyle = '#38BDF8';
+                ctx.lineWidth = 5;
+                ctx.stroke();
+                // Initials
+                ctx.fillStyle = P.accent;
+                ctx.font = '900 72px "Barlow Condensed", Impact, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(getRiderInitials(rider.name), 0, 198);
+                ctx.restore();
+            }
+
+            // 4. Left Column: Giant OVR + Position + Country Code
+            ctx.save();
+            ctx.textAlign = 'center';
+            const ovrG = ctx.createLinearGradient(0, 210, 0, 360);
+            ovrG.addColorStop(0, P.frame1);
+            ovrG.addColorStop(0.55, P.frame2);
+            ovrG.addColorStop(1, P.frame4);
+            ctx.fillStyle = ovrG;
+            ctx.font = '900 156px "Barlow Condensed", Impact, sans-serif';
+            ctx.fillText(String(fs.ovr), 268, 345);
+
+            ctx.fillStyle = P.accent;
+            ctx.font = '900 44px "Barlow Condensed", Impact, sans-serif';
+            ctx.fillText(fs.posCode, 268, 405);
+
+            // Divider line
+            ctx.strokeStyle = P.frame2;
+            ctx.globalAlpha = 0.5;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(212, 428);
+            ctx.lineTo(324, 428);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+
+            // Country code pill
+            const ccUp = String(rider.country || 'CZ').toUpperCase();
+            ctx.fillStyle = 'rgba(0,0,0,0.55)';
+            ctx.beginPath();
+            ctx.roundRect(216, 448, 104, 52, 12);
+            ctx.fill();
+            ctx.strokeStyle = P.frame2;
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 32px Inter, sans-serif';
+            ctx.fillText(ccUp, 268, 486);
+
+            // Tier badge
+            ctx.fillStyle = P.accent;
+            ctx.font = '800 22px "Barlow Condensed", sans-serif';
+            ctx.fillText(fs.tierLabel, 268, 536);
+            ctx.restore();
+
+            // 5. Right Vertical 2027 Carbon Spine Badge
+            ctx.save();
+            ctx.fillStyle = 'rgba(11, 15, 23, 0.88)';
+            ctx.beginPath();
+            ctx.roundRect(816, 310, 68, 224, 14);
+            ctx.fill();
+            ctx.strokeStyle = P.frame2;
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+            ctx.translate(850, 422);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillStyle = P.accent;
+            ctx.font = '900 44px "Barlow Condensed", Impact, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('2027', 0, 15);
+            ctx.restore();
+
+            // 6. Angled Carbon Nameplate Ribbon
+            ctx.save();
+            const ry = 672, rh = 136;
+            ctx.fillStyle = P.ribBg;
+            ctx.fillRect(120, ry, W - 240, rh);
+            ctx.fillStyle = P.ribStroke;
+            ctx.fillRect(120, ry, W - 240, 5);
+            ctx.fillRect(120, ry + rh - 5, W - 240, 5);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FFFFFF';
+            const upperName = String(rider.name || 'E-MTB RIDER').toUpperCase();
+            const nameFontSize = upperName.length > 20 ? 54 : (upperName.length > 15 ? 64 : 74);
+            ctx.font = `900 ${nameFontSize}px "Barlow Condensed", Impact, sans-serif`;
+            ctx.fillText(upperName, W / 2, ry + 72, 740);
+
+            const bikeTxt = [rider.ebike, rider.ebikeModel, rider.motor].filter(Boolean).join(' • ') || 'CENTRAL EUROPE e-MTB TOUR 2027';
+            ctx.fillStyle = P.accent;
+            ctx.font = '700 26px Inter, sans-serif';
+            ctx.fillText(bikeTxt, W / 2, ry + 114, 730);
+            ctx.restore();
+
+            // 7. Bottom 2-Column 5-Skill Stats + OVR
+            ctx.save();
+            const leftStats = [
+                [fs.stats.cond, L.statCond],
+                [fs.stats.tech, L.statTech],
+                [fs.stats.battery, L.statBat]
+            ];
+            const rightStats = [
+                [fs.stats.sprint, L.statSpr],
+                [fs.stats.kom, L.statKom],
+                [fs.ovr, 'OVR']
+            ];
+            // Center vertical divider
+            ctx.strokeStyle = P.frame2;
+            ctx.globalAlpha = 0.45;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(W / 2, 845);
+            ctx.lineTo(W / 2, 1068);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+
+            const drawStatPair = (xNum, xLbl, y, num, lbl, isOvr) => {
+                ctx.textAlign = 'right';
+                ctx.fillStyle = isOvr ? P.accent : '#FFFFFF';
+                ctx.font = '900 58px "Barlow Condensed", Impact, sans-serif';
+                ctx.fillText(String(num), xNum, y);
+                ctx.textAlign = 'left';
+                ctx.fillStyle = isOvr ? P.accent : '#94A3B8';
+                ctx.font = '800 36px "Barlow Condensed", sans-serif';
+                ctx.fillText(String(lbl), xLbl, y - 5);
+            };
+            leftStats.forEach(([val, lbl], i) => drawStatPair(380, 404, 902 + i * 74, val, lbl, false));
+            rightStats.forEach(([val, lbl], i) => drawStatPair(682, 706, 902 + i * 74, val, lbl, i === 2));
+
+            // Team Name inside lower shield point
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = '700 24px Inter, sans-serif';
+            ctx.fillText(String(rider.team || 'CENTRAL EUROPE e-MTB TOUR').toUpperCase(), W / 2, 1136, 560);
+            ctx.restore();
+
+            ctx.restore(); // End shield clip
+
+            // 8. Bottom Footer Brand Bar (below shield tip)
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = P.accent;
+            ctx.font = '900 34px "Barlow Condensed", Impact, sans-serif';
+            ctx.fillText('CENTRAL EUROPE e-MTB TOUR 2027  •  CEEMTBTOUR.EU', W / 2, H - 58);
+            ctx.restore();
+
+            // Trigger PNG Download
+            const safeSlug = String(rider.name || 'rider')
+                .toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-|-$/g, '') || 'rider';
+            const link = document.createElement('a');
+            link.download = `PRO-Card-2027-${safeSlug}.png`;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            if (typeof showProToast === 'function') showProToast(L.toastPngDone, 'success');
+        }
+
+        // Apply initial PRO Card translations on load
+        if (typeof document !== 'undefined') {
+            applyFutCardTranslations();
         }
 
         // Race-free boot handoff when app.min.js (defer) finishes after <script type="module"> Firebase init
