@@ -19427,7 +19427,8 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 sameAs: [
                     'https://www.youtube.com/channel/UCRc7XGw_Ud5-9lDuabAEXrA',
                     'https://www.youtube.com/channel/UCtUrRfkMjJ7G-n_-SQPWbmw',
-                    'https://www.strava.com/clubs/ceemtbtour'
+                    'https://www.strava.com/clubs/ceemtbtour',
+                    'https://www.facebook.com/ceemtbtour/'
                 ]
             };
             if (cfg.contactEmail) orgNode.email = cfg.contactEmail;
@@ -26545,6 +26546,7 @@ Pravidla:
                 race.website ? `Oficiální web / ROUVY: ${race.website}` : '',
                 `Detail, GPX & počasí: ${detailUrl}`,
                 'Strava Club: https://www.strava.com/clubs/ceemtbtour',
+                'Facebook: https://www.facebook.com/ceemtbtour/',
                 'YouTube: https://www.youtube.com/channel/UCRc7XGw_Ud5-9lDuabAEXrA'
             ].filter(Boolean);
             return [
