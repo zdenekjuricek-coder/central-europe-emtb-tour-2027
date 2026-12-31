@@ -40140,14 +40140,19 @@ Pravidla:
                 detailShort: 'Detail',
                 addPhotoCta: 'Nahrát moji fotku',
                 showcaseTitle: 'Oficiální PRO kartička jezdce 2027',
-                showcaseSub: 'Rating OVR a kovová úroveň karty (Bronz / Stříbro / Zlato) vychází z 5 jezdeckých dovedností. Stáhni si ji v HD rozlišení na Instagram, Facebook nebo Stravu!',
+                showcaseSub: 'Rating OVR a kovová úroveň karty (Bronz / Stříbro / Zlato) kombinuje 5 jezdeckých dovedností + reálnou úspěšnost v Žebříčku 2026 (body, vítězství a pódia).',
                 uploadPhotoBtn: 'Aktualizovat e-Bike / nahrát fotku',
                 statCond: 'KON', statTech: 'TEC', statBat: 'BAT', statSpr: 'SPR', statKom: 'KOM',
                 rcLblPhoto: 'Tvoje fotka na PRO kartičku 2027 (volitelné — ideálně v helmě / na kole)',
                 rcPhotoHint: 'Automaticky zmenšíme na ostrý portrét. Fotku před zveřejněním schvaluje admin.',
                 rcPhotoClear: 'Odebrat',
                 rcRewardFutBtn: 'Stáhnout PRO kartičku (PNG)',
-                toastPngDone: '✅ PRO kartička 2027 byla vygenerována a stažena (HD PNG)!'
+                toastPngDone: '✅ PRO kartička 2027 byla vygenerována a stažena (HD PNG)!',
+                ovrBreakdownTitle: 'Výpočet síly karty (OVR)',
+                skillsBaseLbl: 'Základ dovedností',
+                rank2026Lbl: 'Žebříček 2026',
+                noRank2026Lbl: 'Nováček / bez bodů 2026',
+                ptsShort: 'b.'
             },
             sk: {
                 viewPro: 'PRO Kartičky',
@@ -40169,14 +40174,19 @@ Pravidla:
                 detailShort: 'Detail',
                 addPhotoCta: 'Nahrať moju fotku',
                 showcaseTitle: 'Oficiálna PRO kartička jazdca 2027',
-                showcaseSub: 'Rating OVR a kovová úroveň karty (Bronz / Striebro / Zlato) vychádza z 5 jazdeckých zručností. Stiahni si ju v HD rozlíšení na IG, FB alebo Stravu!',
+                showcaseSub: 'Rating OVR a kovová úroveň karty (Bronz / Striebro / Zlato) kombinuje 5 jazdeckých zručností + reálnu úspešnosť v Rebríčku 2026 (body, víťazstvá a pódiá).',
                 uploadPhotoBtn: 'Aktualizovať e-Bike / nahrať fotku',
                 statCond: 'KON', statTech: 'TEC', statBat: 'BAT', statSpr: 'SPR', statKom: 'KOM',
                 rcLblPhoto: 'Tvoja fotka na PRO kartičku 2027 (voliteľné — ideálne v prilbe / na biku)',
                 rcPhotoHint: 'Automaticky zmenšíme na ostrý portrét. Fotku pred zverejnením schvaľuje admin.',
                 rcPhotoClear: 'Odobrať',
                 rcRewardFutBtn: 'Stiahnuť PRO kartičku (PNG)',
-                toastPngDone: '✅ PRO kartička 2027 bola vygenerovaná a stiahnutá (HD PNG)!'
+                toastPngDone: '✅ PRO kartička 2027 bola vygenerovaná a stiahnutá (HD PNG)!',
+                ovrBreakdownTitle: 'Výpočet sily karty (OVR)',
+                skillsBaseLbl: 'Základ zručností',
+                rank2026Lbl: 'Rebríček 2026',
+                noRank2026Lbl: 'Nováčik / bez bodov 2026',
+                ptsShort: 'b.'
             },
             pl: {
                 viewPro: 'Karty PRO',
@@ -40198,14 +40208,19 @@ Pravidla:
                 detailShort: 'Profil',
                 addPhotoCta: 'Dodaj swoje zdjęcie',
                 showcaseTitle: 'Oficjalna karta PRO zawodnika 2027',
-                showcaseSub: 'Ocena OVR i poziom karty (Brąz / Srebro / Złoto) bazują na 5 umiejętnościach zawodnika. Pobierz kartę HD na Instagram, Facebook lub Stravę!',
+                showcaseSub: 'Ocena OVR i poziom karty (Brąz / Srebro / Złoto) łączą 5 umiejętności zawodnika z realnymi wynikami w Rankingu 2026 (punkty, zwycięstwa i podia).',
                 uploadPhotoBtn: 'Zaktualizuj e-Bike / dodaj zdjęcie',
                 statCond: 'KON', statTech: 'TEC', statBat: 'BAT', statSpr: 'SPR', statKom: 'KOM',
                 rcLblPhoto: 'Twoje zdjęcie na kartę PRO 2027 (opcjonalne — w kasku / na rowerze)',
                 rcPhotoHint: 'Automatycznie skompresujemy do ostrego portretu. Zdjęcie zatwierdza administrator.',
                 rcPhotoClear: 'Usuń',
                 rcRewardFutBtn: 'Pobierz kartę PRO (PNG)',
-                toastPngDone: '✅ Karta PRO 2027 została wygenerowana i pobrana (HD PNG)!'
+                toastPngDone: '✅ Karta PRO 2027 została wygenerowana i pobrana (HD PNG)!',
+                ovrBreakdownTitle: 'Obliczanie siły karty (OVR)',
+                skillsBaseLbl: 'Baza umiejętności',
+                rank2026Lbl: 'Ranking 2026',
+                noRank2026Lbl: 'Debiutant / 0 pkt 2026',
+                ptsShort: 'pkt'
             },
             de: {
                 viewPro: 'PRO-Karten',
@@ -40227,14 +40242,19 @@ Pravidla:
                 detailShort: 'Profil',
                 addPhotoCta: 'Foto hochladen',
                 showcaseTitle: 'Offizielle Fahrer-PRO-Karte 2027',
-                showcaseSub: 'OVR-Rating und Kartenstufe (Bronze / Silber / Gold) basieren auf 5 Fahrer-Skills. Lade deine HD-Karte für Instagram, Facebook oder Strava herunter!',
+                showcaseSub: 'OVR-Rating und Kartenstufe (Bronze / Silber / Gold) verbinden 5 Fahrer-Skills mit den echten Ergebnissen aus dem Ranking 2026 (Punkte, Siege & Podien).',
                 uploadPhotoBtn: 'E-Bike aktualisieren / Foto laden',
                 statCond: 'AUS', statTech: 'TEC', statBat: 'BAT', statSpr: 'SPR', statKom: 'KOM',
                 rcLblPhoto: 'Dein Foto für die PRO-Karte 2027 (optional — ideal mit Helm / Bike)',
                 rcPhotoHint: 'Wird automatisch als scharfes Porträt komprimiert und vom Admin freigegeben.',
                 rcPhotoClear: 'Entfernen',
                 rcRewardFutBtn: 'PRO-Karte herunterladen (PNG)',
-                toastPngDone: '✅ PRO-Karte 2027 wurde erstellt und heruntergeladen (HD PNG)!'
+                toastPngDone: '✅ PRO-Karte 2027 wurde erstellt und heruntergeladen (HD PNG)!',
+                ovrBreakdownTitle: 'Kartenstärke-Berechnung (OVR)',
+                skillsBaseLbl: 'Skill-Basis',
+                rank2026Lbl: 'Ranking 2026',
+                noRank2026Lbl: 'Rookie / 0 Pkt. 2026',
+                ptsShort: 'Pkt.'
             },
             en: {
                 viewPro: 'PRO Cards',
@@ -40256,14 +40276,19 @@ Pravidla:
                 detailShort: 'Profile',
                 addPhotoCta: 'Add my photo',
                 showcaseTitle: 'Official 2027 Rider PRO Card',
-                showcaseSub: 'OVR rating and metallic tier (Bronze / Silver / Gold) reflect 5 core e-MTB skills. Download your HD card for Instagram, Facebook or Strava!',
+                showcaseSub: 'OVR rating and metallic tier (Bronze / Silver / Gold) combine 5 core e-MTB skills with real 2026 Standings performance (points, wins & podiums).',
                 uploadPhotoBtn: 'Update e-Bike / Upload Photo',
                 statCond: 'END', statTech: 'TEC', statBat: 'BAT', statSpr: 'SPR', statKom: 'KOM',
                 rcLblPhoto: 'Your photo for the 2027 PRO Card (optional — helmet / bike portrait)',
                 rcPhotoHint: 'Auto-cropped to a sharp portrait. Approved by admin before publishing.',
                 rcPhotoClear: 'Remove',
                 rcRewardFutBtn: 'Download PRO Card (PNG)',
-                toastPngDone: '✅ Your 2027 PRO Card has been generated and downloaded (HD PNG)!'
+                toastPngDone: '✅ Your 2027 PRO Card has been generated and downloaded (HD PNG)!',
+                ovrBreakdownTitle: 'Card Power Breakdown (OVR)',
+                skillsBaseLbl: 'Skills Base',
+                rank2026Lbl: '2026 Ranking',
+                noRank2026Lbl: 'Rookie / No 2026 pts',
+                ptsShort: 'pts'
             }
         };
 
@@ -40292,21 +40317,119 @@ Pravidla:
             if (rcPhotoLbl) rcPhotoLbl.innerHTML = `<i class="fa-solid fa-camera"></i> ${escapeHtml(L.rcLblPhoto)}`;
         }
 
+        let _futPerfCache = { ts: 0, sig: '', snap2026: null, maxPtsOverall: 0, maxPtsByCat: {}, catRankByRider: {}, totals2027: null, maxPts2027: 0 };
+
+        function getFutPerformanceContext() {
+            const now = Date.now();
+            const rLen = Array.isArray(riders) ? riders.length : 0;
+            const s26ResCount = (season2026Data && season2026Data.results) ? Object.keys(season2026Data.results).length : 0;
+            const rr27Count = (typeof raceResults === 'object' && raceResults) ? Object.keys(raceResults).length : 0;
+            const sig = `${rLen}_${s26ResCount}_${rr27Count}`;
+            if (_futPerfCache.sig === sig && (now - _futPerfCache.ts) < 350) {
+                return _futPerfCache;
+            }
+            const snap2026 = (typeof calculateSeason2026Standings === 'function') ? calculateSeason2026Standings() : { list: [], byRiderId: {} };
+            const list = Array.isArray(snap2026.list) ? snap2026.list : [];
+            const maxPtsOverall = list.length > 0 ? Math.max(1, Number(list[0].totalPoints) || 0) : 0;
+            const maxPtsByCat = {};
+            const catRankByRider = {};
+            const catCounters = {};
+            list.forEach(rec => {
+                const catKey = String(rec.rider && rec.rider.category || 'default').toLowerCase();
+                if (!maxPtsByCat[catKey] || rec.totalPoints > maxPtsByCat[catKey]) {
+                    maxPtsByCat[catKey] = Math.max(1, Number(rec.totalPoints) || 0);
+                }
+                catCounters[catKey] = (catCounters[catKey] || 0) + 1;
+                if (rec.rider && rec.rider.id) {
+                    catRankByRider[rec.rider.id] = catCounters[catKey];
+                }
+            });
+
+            let totals2027 = {};
+            let maxPts2027 = 0;
+            if (typeof calculateRiderTotals === 'function') {
+                totals2027 = calculateRiderTotals() || {};
+                Object.values(totals2027).forEach(tObj => {
+                    const p = Number(tObj && (tObj.yellow || tObj.total || 0)) || 0;
+                    if (p > maxPts2027) maxPts2027 = p;
+                });
+            }
+
+            _futPerfCache = { ts: now, sig, snap2026, maxPtsOverall, maxPtsByCat, catRankByRider, totals2027, maxPts2027 };
+            return _futPerfCache;
+        }
+
         function getRiderFutStats(rider) {
             const L = getFutCardLangObj();
             const sk = (rider && rider.skills) ? rider.skills : { cond: 8, tech: 8, battery: 8, sprint: 8, kom: 8 };
-            const to99 = (v) => {
+            const nVal = (v) => {
                 const n = Number(v);
-                const base = Number.isFinite(n) && n > 0 ? n : 8;
-                return Math.min(99, Math.max(50, Math.round(base * 10)));
+                return (Number.isFinite(n) && n > 0) ? Math.min(10, Math.max(1, n)) : 8;
             };
-            const cond = to99(sk.cond);
-            const tech = to99(sk.tech);
-            const battery = to99(sk.battery);
-            const sprint = to99(sk.sprint);
-            const kom = to99(sk.kom);
-            const avgRaw = ((Number(sk.cond) || 8) + (Number(sk.tech) || 8) + (Number(sk.battery) || 8) + (Number(sk.sprint) || 8) + (Number(sk.kom) || 8)) / 5;
-            const ovr = Math.min(99, Math.max(50, Math.round(avgRaw * 10)));
+            const sCond = nVal(sk.cond);
+            const sTech = nVal(sk.tech);
+            const sBat = nVal(sk.battery);
+            const sSpr = nVal(sk.sprint);
+            const sKom = nVal(sk.kom);
+            const avgRaw = (sCond + sTech + sBat + sSpr + sKom) / 5;
+
+            // Skill baseline: default 8.0 skills -> 70 OVR (Bronze challenger until proven by 2026/2027 race results or high manual skills)
+            const baseOvr = Math.min(92, Math.max(50, Math.round(avgRaw * 8.75)));
+
+            // Season 2026 Leaderboard performance bonus (0..+26 OVR)
+            const ctx = getFutPerformanceContext();
+            const rec26 = (rider && rider.id && ctx.snap2026 && ctx.snap2026.byRiderId) ? ctx.snap2026.byRiderId[rider.id] : null;
+            let bonus2026 = 0;
+            let rank2026 = 0;
+            let catRank2026 = 0;
+            let pts2026 = 0;
+            let wins2026 = 0;
+            let podiums2026 = 0;
+            let starts2026 = 0;
+
+            if (rec26 && rec26.totalPoints > 0 && ctx.maxPtsOverall > 0) {
+                rank2026 = rec26.rank2026 || 0;
+                catRank2026 = ctx.catRankByRider[rider.id] || 0;
+                pts2026 = Number(rec26.totalPoints) || 0;
+                wins2026 = Number(rec26.wins) || 0;
+                podiums2026 = Number(rec26.podiums) || 0;
+                starts2026 = Number(rec26.starts) || 0;
+
+                const catKey = String(rider.category || 'default').toLowerCase();
+                const catMax = ctx.maxPtsByCat[catKey] || ctx.maxPtsOverall;
+                const overallRatio = Math.min(1, pts2026 / ctx.maxPtsOverall);
+                // Category leaders (Women +18, Grandmasters, Masters) earn Gold recognition ONLY when their category has real point volume (prevents 1-race 19pt outliers!)
+                const catQualified = (catMax >= ctx.maxPtsOverall * 0.35) && (starts2026 >= 2 || podiums2026 >= 1);
+                const catRatio = catQualified ? Math.min(1, pts2026 / Math.max(1, catMax)) : 0;
+                const effectiveRatio = Math.max(overallRatio, catRatio * 0.90);
+
+                const ptsBonus = effectiveRatio * 17;
+                const winBonus = Math.min(6, wins2026 * 2.5);
+                const podiumBonus = Math.min(3, Math.max(0, podiums2026 - wins2026) * 1.1 + (rec26.top5 || 0) * 0.35);
+                const expBonus = starts2026 >= 4 ? 2 : (starts2026 >= 2 ? 1 : 0);
+                bonus2026 = Math.min(26, Math.round(ptsBonus + winBonus + podiumBonus + expBonus));
+            }
+
+            // Live 2027 season form bonus (kicks in automatically once 2027 races have results)
+            let bonus2027 = 0;
+            if (rider && rider.id && ctx.maxPts2027 > 0 && ctx.totals2027 && ctx.totals2027[rider.id]) {
+                const p27 = Number(ctx.totals2027[rider.id].yellow || ctx.totals2027[rider.id].total || 0) || 0;
+                if (p27 > 0) {
+                    bonus2027 = Math.min(8, Math.round((p27 / ctx.maxPts2027) * 8));
+                }
+            }
+
+            const totalPerfBonus = Math.min(26, bonus2026 + bonus2027);
+            const ovr = Math.min(99, Math.max(50, baseOvr + totalPerfBonus));
+
+            // Calibrate individual FIFA stat numbers so card stats stay consistent with overall OVR
+            const statBoost = Math.round(totalPerfBonus * 0.88);
+            const toStat = (v) => Math.min(99, Math.max(50, Math.round(v * 8.75) + statBoost));
+            const cond = toStat(sCond);
+            const tech = toStat(sTech);
+            const battery = toStat(sBat);
+            const sprint = toStat(sSpr);
+            const kom = toStat(sKom);
 
             const autoTier = ovr >= 87 ? 'gold' : (ovr >= 75 ? 'silver' : 'bronze');
             const override = rider && ['gold', 'silver', 'bronze'].includes(rider.cardTierOverride) ? rider.cardTierOverride : '';
@@ -40341,6 +40464,15 @@ Pravidla:
 
             return {
                 ovr,
+                baseOvr,
+                bonus2026,
+                bonus2027,
+                rank2026,
+                catRank2026,
+                pts2026,
+                wins2026,
+                podiums2026,
+                starts2026,
                 tier,
                 autoTier,
                 posCode,
@@ -40714,6 +40846,7 @@ Pravidla:
                                 <div class="w-7 h-px bg-white/20 my-0.5"></div>
                                 <div class="flex items-center justify-center [&>img]:!mr-0" title="${escapeHtml(cc.toUpperCase())}">${flagHtml}</div>
                                 <span class="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/50 border border-white/15 fut-accent-text whitespace-nowrap">${escapeHtml(fs.tierLabel)}</span>
+                                ${fs.rank2026 > 0 ? `<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/40 text-amber-200 tabular-nums whitespace-nowrap" title="${escapeHtml(L.rank2026Lbl)}: #${fs.rank2026} (${fs.pts2026} ${escapeHtml(L.ptsShort)})">🏆 #${fs.rank2026}</span>` : ''}
                             </div>
 
                             <!-- Center Portrait Frame -->
@@ -40776,9 +40909,13 @@ Pravidla:
                                 </div>
                             </div>
 
-                            <!-- Team + Footer Quick Action -->
+                            <!-- Team + 2026 Form Strip + Footer Quick Action -->
                             <div class="pt-1.5 border-t border-white/10 flex flex-col items-center gap-1.5">
                                 <div class="text-[10px] font-bold text-[#94A3B8] truncate max-w-[92%] text-center">${escapeHtml(rider.team || t('lbl_individual_rider'))}</div>
+                                ${fs.rank2026 > 0 ? `
+                                <div class="text-[9.5px] font-extrabold text-amber-200/95 bg-amber-400/10 border border-amber-400/25 rounded-full px-2.5 py-0.5 tabular-nums whitespace-nowrap">
+                                    2026: #${fs.rank2026} • ${fs.pts2026} ${escapeHtml(L.ptsShort)}${fs.wins2026 > 0 ? ` • 🥇${fs.wins2026}×` : (fs.podiums2026 > 0 ? ` • 🏆${fs.podiums2026}×` : '')}
+                                </div>` : ''}
                                 ${!isShowcase ? `
                                 <div class="flex items-center justify-center gap-1.5">
                                     <button type="button" onclick="event.stopPropagation(); downloadRiderFutCardPng('${ridEsc}')" class="px-2.5 py-1 rounded-md bg-white/[0.06] hover:bg-[#FACC15] text-slate-200 hover:text-[#090C10] border border-white/15 text-[10px] font-black uppercase tracking-wider transition inline-flex items-center gap-1">
@@ -40798,7 +40935,15 @@ Pravidla:
         function renderRiderDetailFutShowcaseHtml(rider) {
             if (!rider) return '';
             const L = getFutCardLangObj();
+            const fs = getRiderFutStats(rider);
             const ridEsc = escapeHtml(rider.id || '');
+            const bonus26Pill = fs.rank2026 > 0
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-200 text-[11px] font-extrabold tabular-nums">🏆 ${escapeHtml(L.rank2026Lbl)} #${fs.rank2026} (${fs.pts2026} ${escapeHtml(L.ptsShort)}): <strong class="text-[#FACC15]">+${fs.bonus2026}</strong></span>`
+                : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/10 text-[#94A3B8] text-[11px] font-bold">${escapeHtml(L.noRank2026Lbl)} (+0)</span>`;
+            const bonus27Pill = fs.bonus2027 > 0
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[11px] font-extrabold tabular-nums">⚡ 2027: +${fs.bonus2027}</span>`
+                : '';
+
             return `
                 <div class="rounded-2xl bg-[#090C10] border border-white/[0.08] p-4 sm:p-5 flex flex-col md:flex-row items-center gap-5">
                     ${renderRiderFutCardHtml(rider, { size: 'showcase' })}
@@ -40808,6 +40953,15 @@ Pravidla:
                         </div>
                         <h4 class="font-racing text-2xl sm:text-3xl font-black uppercase text-white leading-tight">${escapeHtml(L.showcaseTitle)}</h4>
                         <p class="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">${escapeHtml(L.showcaseSub)}</p>
+                        <div class="rounded-xl bg-[#12161F] border border-white/[0.08] p-3 space-y-2">
+                            <div class="text-[10px] font-black uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.ovrBreakdownTitle)}</div>
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-slate-200 text-[11px] font-bold tabular-nums">${escapeHtml(L.skillsBaseLbl)}: <strong class="text-white">${fs.baseOvr}</strong></span>
+                                ${bonus26Pill}
+                                ${bonus27Pill}
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border ${fs.tierBadgeClass} text-[11px] font-black tabular-nums">= OVR ${fs.ovr} (${fs.tierEmoji} ${escapeHtml(fs.tierLabel)})</span>
+                            </div>
+                        </div>
                         <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-1">
                             <button type="button" onclick="downloadRiderFutCardPng('${ridEsc}')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 via-[#FACC15] to-amber-400 hover:from-amber-200 hover:to-amber-300 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shadow-lg">
                                 <i class="fa-solid fa-download"></i> ${escapeHtml(L.downloadPng)}
@@ -41089,6 +41243,20 @@ Pravidla:
             ctx.fillStyle = P.accent;
             ctx.font = '800 22px "Barlow Condensed", sans-serif';
             ctx.fillText(fs.tierLabel, 268, 536);
+
+            // Season 2026 Ranking Badge (if ranked in 2026 leaderboard)
+            if (fs.rank2026 > 0) {
+                ctx.fillStyle = 'rgba(250, 204, 21, 0.16)';
+                ctx.beginPath();
+                ctx.roundRect(198, 554, 140, 40, 10);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(250, 204, 21, 0.6)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.fillStyle = '#FEF08A';
+                ctx.font = '900 24px "Barlow Condensed", sans-serif';
+                ctx.fillText(`#${fs.rank2026} • 2026`, 268, 583);
+            }
             ctx.restore();
 
             // 5. Right Vertical 2027 Carbon Spine Badge
