@@ -3612,6 +3612,13 @@
             if (typeof applyBusinessCupModalTranslations === 'function') {
                 applyBusinessCupModalTranslations();
             }
+            if (typeof applyRiderCensusTranslations === 'function') {
+                applyRiderCensusTranslations();
+                const rcModal = document.getElementById('rider-census-modal');
+                if (rcModal && !rcModal.classList.contains('hidden') && typeof renderRiderCensusBarometer === 'function') {
+                    renderRiderCensusBarometer();
+                }
+            }
         }
 
         window.addEventListener('click', function(e) {
@@ -4730,6 +4737,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                         if (statusLabel) statusLabel.textContent = `Přihlášen jako: ${user.email}`;
                         if (window._firestoreSyncFailed) {
                             initFirebaseSync();
+                        }
+                        if (typeof loadAdminRiderCensusQueue === 'function') {
+                            loadAdminRiderCensusQueue({ silent: true });
                         }
                     } else {
                         if (_adminIdleTimer) { clearTimeout(_adminIdleTimer); _adminIdleTimer = null; }
@@ -5946,7 +5956,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
         function switchAdminSubTab(sub) {
             currentAdminSubTab = sub;
             document.querySelectorAll('.admin-sub-content').forEach(el => el.classList.add('hidden'));
-            ['results', 'virtual-lb', 'lb-2026', 'skills', 'riders', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news', 'seo', 'pdf', 'emtb'].forEach(s => {
+            ['results', 'virtual-lb', 'lb-2026', 'skills', 'riders', 'census', 'riders-db', 'categories', 'motors', 'brand-flags', 'teams', 'sponsors', 'web-partners', 'calendar', 'video', 'header', 'footer', 'background', 'news', 'seo', 'pdf', 'emtb'].forEach(s => {
                 const btn = document.getElementById(`admin-sub-btn-${s}`);
                 if (btn) {
                     if (s === sub) {
@@ -5958,6 +5968,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             });
             const targetEl = document.getElementById(`admin-sub-${sub}`);
             if (targetEl) targetEl.classList.remove('hidden');
+            if (sub === 'census' && typeof loadAdminRiderCensusQueue === 'function') {
+                loadAdminRiderCensusQueue();
+            }
             if (sub === 'results') {
                 populateAdminSelects();
                 renderAdminClassicResultsTable();
@@ -26463,6 +26476,10 @@ Pravidla:
                     currentPublicSubTab = 'leaderboards';
                     switchMainTab('public');
                     if (typeof switchLeaderboardTab === 'function') switchLeaderboardTab('business');
+                } else if (head === 'update-rider' || head === 'scitani-2027' || head === 'census') {
+                    if (typeof openRiderCensusModal === 'function') {
+                        openRiderCensusModal({ riderId: param || '', skipHashUpdate: true });
+                    }
                 }
             } finally {
                 suppressHashSync = false;
@@ -32701,6 +32718,9 @@ Pravidla:
                         <h3 class="font-racing text-xl sm:text-2xl font-black uppercase tracking-wide text-white leading-none mt-0.5">${escapeHtml(t('battle_title'))}</h3>
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
+                        <button type="button" onclick="openRiderCensusModal()" class="px-3 py-1.5 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] text-[11px] font-black transition inline-flex items-center gap-1.5 shadow">
+                            <i class="fa-solid fa-bolt"></i> ${escapeHtml(typeof getRiderCensusLangObj === 'function' ? getRiderCensusLangObj().battleCta : 'Přidat můj e-Bike 2027')}
+                        </button>
                         <button type="button" onclick="navigateProSection('emtb')" class="px-3 py-1.5 rounded-lg bg-[#090C10] hover:bg-white/[0.06] text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
                             <i class="fa-solid fa-bicycle"></i> ${escapeHtml(t('battle_btn_catalog_full'))}
                         </button>
@@ -33412,6 +33432,9 @@ Pravidla:
                         <h3 class="font-racing text-2xl sm:text-[26px] font-black uppercase tracking-wide text-white leading-none mt-0.5">${escapeHtml(t('battle_title'))}</h3>
                     </div>
                     <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+                        <button type="button" onclick="openRiderCensusModal()" class="px-2.5 py-1.5 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#090C10] text-[11px] font-black transition inline-flex items-center gap-1.5 shadow">
+                            <i class="fa-solid fa-bolt text-[10px]"></i> ${escapeHtml(typeof getRiderCensusLangObj === 'function' ? getRiderCensusLangObj().battleCtaShort : 'Přidat svůj e-Bike')}
+                        </button>
                         <button type="button" onclick="navigateProSection('emtb')" class="px-2.5 py-1.5 rounded-lg bg-[#090C10] hover:bg-white/[0.08] text-[#FACC15] border border-white/10 hover:border-[#FACC15]/40 text-[11px] font-extrabold transition inline-flex items-center gap-1.5">
                             <i class="fa-solid fa-bicycle text-[10px]"></i> ${escapeHtml(t('battle_btn_catalog_short'))}
                         </button>
@@ -38656,6 +38679,1264 @@ Pravidla:
                 syncRegistrationAccordionForViewport();
             }
         });
+
+        // ============================================================
+        // RIDER CENSUS 2027 ("Sčítání e-biků & motorů 2027")
+        // Public Shareable Self-Update / New Rider Form + Instant IG Story Reward
+        // + Admin 1-Click Approval & Inline Edit Queue (Firestore `rider_updates_2027`)
+        // ============================================================
+        const RIDER_CENSUS_COLLECTION = 'rider_updates_2027';
+        const RIDER_CENSUS_RATE_KEY = 'ce_emtb_census_last_submit_ts';
+        let riderCensusMode = 'update';
+        let lastRiderCensusSubmitted = null;
+        let adminRiderCensusItems = [];
+        let adminRiderCensusFilter = 'pending';
+
+        function getRiderCensusLangObj() {
+            const lang = String(typeof currentLang !== 'undefined' ? currentLang : 'cs').toLowerCase();
+            const dict = {
+                cs: {
+                    eyebrow: 'SČÍTÁNÍ E-BIKŮ & MOTORŮ 2027',
+                    title: 'Která značka letos ovládne Tour?',
+                    sub: 'Aktualizuj za 30 sekund svůj závodní e-bike pro sezónu 2027 (nebo se přidej jako nový jezdec), podpoř svou značku v Souboji značek a získej profi kartu na IG Stories / FB!',
+                    battleCta: 'Přidat můj e-Bike 2027',
+                    battleCtaShort: 'Přidat můj e-Bike',
+                    teamsCta: 'Aktualizovat můj e-Bike 2027',
+                    riderDetailCta: 'Můj e-Bike 2027',
+                    shareShort: 'Sdílet',
+                    modeUpdate: 'Jsem už v databázi (Aktualizovat e-Bike)',
+                    modeNew: 'Jsem nový jezdec (Přidat do 2027)',
+                    lblFindRider: '1. Najdi své jméno v databázi jezdců *',
+                    phFindRider: 'Začni psát příjmení…',
+                    selectPlaceholder: '— Vyber své jméno ze seznamu —',
+                    lblName: 'Jméno a příjmení *',
+                    phName: 'např. Jan Novák',
+                    lblBirthYear: 'Ročník narození',
+                    lblCountry: 'Země',
+                    lblRiderType: 'Typ jezdce 2027',
+                    optEbiker: 'E-Biker (Reálné závody Tours)',
+                    optVirtual: 'Virtuální jezdec (ROUVY)',
+                    optBoth: 'Obojí (Tours + ROUVY)',
+                    lblCategory: 'Kategorie',
+                    lblTeam: 'Tým / Klub (nebo bez týmu)',
+                    phTeam: 'Jednotlivec / název týmu',
+                    bikeBoxTitle: 'Tvůj závodní stroj pro sezónu 2027 (Souboj značek & motorů)',
+                    lblBrand: 'Značka e-biku *',
+                    phBrand: 'např. Amflow, Cube, Orbea, Specialized…',
+                    lblModel: 'Přesný model kola',
+                    phModel: 'např. PL Carbon Pro 800Wh',
+                    lblMotor: 'Motor / pohon *',
+                    phMotor: 'např. DJI Avinox M2S, Bosch CX Gen5…',
+                    lblRouvy: 'ROUVY přezdívka (volitelné)',
+                    phRouvy: 'např. JanNovak_CZ',
+                    lblStrava: 'Strava profil / nick (volitelné)',
+                    phStrava: 'odkaz nebo jméno na Stravě',
+                    lblEmail: 'E-mail pro info k závodům (neveřejný)',
+                    phEmail: 'tvoje@adresa.cz (nezveřejňuje se)',
+                    lblNote: 'Krátký vzkaz / cíl na sezónu 2027 (volitelné — zobrazí se i na tvé IG kartě)',
+                    phNote: 'např. Cíl 2027: TOP 10 bez extenderu & pokořit Drásala!',
+                    privacyNote: 'Údaje schvaluje administrátor před zveřejněním. E-mail se nikdy nezobrazuje veřejně.',
+                    submitBtn: 'Odeslat & Získat kartu na IG/FB',
+                    submittingBtn: 'Odesílám do sčítání 2027…',
+                    successTitle: 'Paráda! Tvůj e-Bike 2027 je přihlášen do sčítání!',
+                    successDesc: 'Administrátor tvůj profil během chvilky schválí a tvůj stroj se okamžitě započítá do Souboje značek & motorů 2027.',
+                    rewardTitle: 'Pochlub se svým strojem pro sezónu 2027!',
+                    rewardSub: 'Vygenerovali jsme ti předvyplněnou HD kartu 9:16 s tvým jménem a novým e-bikem 2027.',
+                    rewardBtn: 'Otevřít moji kartu 2027',
+                    shareFriendsBtn: 'Pozvat parťáky (zkopírovat odkaz)',
+                    anotherBtn: 'Odeslat dalšího jezdce',
+                    fallbackText: 'Pro jistotu odešli záznam jedním kliknutím na info@ceemtbtour.eu:',
+                    fallbackBtn: 'Odeslat e-mailem',
+                    barBrandsTitle: 'Aktuálně vedou značky (e-bike)',
+                    barMotorsTitle: 'Aktuálně vedou motory',
+                    ridersUnit: 'jezdců',
+                    currentSetupPrefix: 'Aktuálně v databázi:',
+                    dupHint: 'Podobné jméno už v databázi je — nechceš raději použít záložku „Jsem už v databázi“?',
+                    errPickRider: 'Vyber prosím své jméno ze seznamu (nebo přepni na „Jsem nový jezdec“).',
+                    errNeedName: 'Zadej prosím své jméno a příjmení.',
+                    errNeedBike: 'Zadej prosím alespoň značku e-biku nebo motor (u virtuálního jezdce stačí ROUVY přezdívka).',
+                    errCooldown: 'Počkej prosím chvíli před dalším odesláním.',
+                    toastCopiedUrl: 'Odkaz na Sčítání e-biků 2027 zkopírován! Pošli ho na FB, IG nebo Stravu.',
+                    toastCopiedPost: 'Hotový příspěvek pro FB / IG / Stravu byl zkopírován do schránky!',
+                    cardDefaultNote: 'Můj závodní e-Bike pro sezónu 2027!'
+                },
+                sk: {
+                    eyebrow: 'SČÍTANIE E-BIKOV & MOTOROV 2027',
+                    title: 'Ktorá značka tento rok ovládne Tour?',
+                    sub: 'Aktualizuj za 30 sekúnd svoj pretekársky e-bike na sezónu 2027 (alebo sa pridaj ako nový jazdec), podpoř svoju značku a získaj profi kartu na IG Stories / FB!',
+                    battleCta: 'Pridať môj e-Bike 2027',
+                    battleCtaShort: 'Pridať môj e-Bike',
+                    teamsCta: 'Aktualizovať môj e-Bike 2027',
+                    riderDetailCta: 'Môj e-Bike 2027',
+                    shareShort: 'Zdieľať',
+                    modeUpdate: 'Som už v databáze (Aktualizovať e-Bike)',
+                    modeNew: 'Som nový jazdec (Pridať do 2027)',
+                    lblFindRider: '1. Nájdi svoje meno v databáze jazdcov *',
+                    phFindRider: 'Začni písať priezvisko…',
+                    selectPlaceholder: '— Vyber svoje meno zo zoznamu —',
+                    lblName: 'Meno a priezvisko *',
+                    phName: 'napr. Ján Novák',
+                    lblBirthYear: 'Ročník narodenia',
+                    lblCountry: 'Krajina',
+                    lblRiderType: 'Typ jazdca 2027',
+                    optEbiker: 'E-Biker (Reálne preteky Tours)',
+                    optVirtual: 'Virtuálny jazdec (ROUVY)',
+                    optBoth: 'Oboje (Tours + ROUVY)',
+                    lblCategory: 'Kategória',
+                    lblTeam: 'Tím / Klub (alebo bez tímu)',
+                    phTeam: 'Jednotlivec / názov tímu',
+                    bikeBoxTitle: 'Tvoj pretekársky stroj na sezónu 2027 (Súboj značiek & motorov)',
+                    lblBrand: 'Značka e-biku *',
+                    phBrand: 'napr. Amflow, Cube, Orbea, Specialized…',
+                    lblModel: 'Presný model bicykla',
+                    phModel: 'napr. PL Carbon Pro 800Wh',
+                    lblMotor: 'Motor / pohon *',
+                    phMotor: 'napr. DJI Avinox M2S, Bosch CX Gen5…',
+                    lblRouvy: 'ROUVY prezývka (voliteľné)',
+                    phRouvy: 'napr. JanNovak_SK',
+                    lblStrava: 'Strava profil / nick (voliteľné)',
+                    phStrava: 'odkaz alebo meno na Strave',
+                    lblEmail: 'E-mail pre info k pretekom (neverejný)',
+                    phEmail: 'tvoja@adresa.sk (nezverejňuje sa)',
+                    lblNote: 'Krátky odkaz / cieľ na sezónu 2027 (zobrazí sa aj na IG karte)',
+                    phNote: 'napr. Cieľ 2027: TOP 10 bez extendera!',
+                    privacyNote: 'Údaje schvaľuje administrátor pred zverejnením. E-mail sa nikdy nezobrazuje verejne.',
+                    submitBtn: 'Odoslať & Získať kartu na IG/FB',
+                    submittingBtn: 'Odosielam do sčítania 2027…',
+                    successTitle: 'Paráda! Tvoj e-Bike 2027 je prihlásený do sčítania!',
+                    successDesc: 'Administrátor tvoj profil čoskoro schváli a tvoj stroj sa okamžite započíta do Súboja značiek & motorov 2027.',
+                    rewardTitle: 'Pochváľ sa svojím strojom na sezónu 2027!',
+                    rewardSub: 'Vygenerovali sme ti predvyplnenú HD kartu 9:16 s tvojím menom a novým e-bikom 2027.',
+                    rewardBtn: 'Otvoriť moju kartu 2027',
+                    shareFriendsBtn: 'Pozvať parťákov (skopírovať odkaz)',
+                    anotherBtn: 'Odoslať ďalšieho jazdca',
+                    fallbackText: 'Pre istotu odošli záznam jedným kliknutím na info@ceemtbtour.eu:',
+                    fallbackBtn: 'Odoslať e-mailom',
+                    barBrandsTitle: 'Aktuálne vedú značky (e-bike)',
+                    barMotorsTitle: 'Aktuálne vedú motory',
+                    ridersUnit: 'jazdcov',
+                    currentSetupPrefix: 'Aktuálne v databáze:',
+                    dupHint: 'Podobné meno už v databáze je — nechceš radšej použiť záložku „Som už v databáze“?',
+                    errPickRider: 'Vyber prosím svoje meno zo zoznamu (alebo prepni na „Som nový jazdec“).',
+                    errNeedName: 'Zadaj prosím svoje meno a priezvisko.',
+                    errNeedBike: 'Zadaj prosím aspoň značku e-biku alebo motor.',
+                    errCooldown: 'Počkaj prosím chvíľu pred ďalším odoslaním.',
+                    toastCopiedUrl: 'Odkaz na Sčítanie e-bikov 2027 skopírovaný!',
+                    toastCopiedPost: 'Príspevok pre FB / IG / Stravu bol skopírovaný!',
+                    cardDefaultNote: 'Môj pretekársky e-Bike na sezónu 2027!'
+                },
+                pl: {
+                    eyebrow: 'SPIS E-BIKE’ÓW & SILNIKÓW 2027',
+                    title: 'Która marka zdominuje Tour 2027?',
+                    sub: 'Zaktualizuj swój wyścigowy e-bike na sezon 2027 w 30 sekund (lub dołącz jako nowy zawodnik), wesprzyj swoją markę i odbierz kartę na IG Stories / FB!',
+                    battleCta: 'Dodaj mój e-Bike 2027',
+                    battleCtaShort: 'Dodaj mój e-Bike',
+                    teamsCta: 'Zaktualizuj mój e-Bike 2027',
+                    riderDetailCta: 'Mój e-Bike 2027',
+                    shareShort: 'Udostępnij',
+                    modeUpdate: 'Jestem już w bazie (Zaktualizuj e-Bike)',
+                    modeNew: 'Jestem nowym zawodnikiem (Dodaj 2027)',
+                    lblFindRider: '1. Znajdź swoje nazwisko w bazie zawodników *',
+                    phFindRider: 'Zacznij wpisywać nazwisko…',
+                    selectPlaceholder: '— Wybierz swoje imię i nazwisko —',
+                    lblName: 'Imię i nazwisko *',
+                    phName: 'np. Jan Kowalski',
+                    lblBirthYear: 'Rocznik',
+                    lblCountry: 'Kraj',
+                    lblRiderType: 'Typ zawodnika 2027',
+                    optEbiker: 'E-Biker (Realne maratony Tours)',
+                    optVirtual: 'Zawodnik wirtualny (ROUVY)',
+                    optBoth: 'Oba (Tours + ROUVY)',
+                    lblCategory: 'Kategoria',
+                    lblTeam: 'Zespół / Klub (lub indywidualnie)',
+                    phTeam: 'Indywidualnie / nazwa zespołu',
+                    bikeBoxTitle: 'Twoja maszyna wyścigowa na sezon 2027 (Walka marek i silników)',
+                    lblBrand: 'Marka e-bike’a *',
+                    phBrand: 'np. Amflow, Cube, Orbea, Specialized…',
+                    lblModel: 'Dokładny model roweru',
+                    phModel: 'np. PL Carbon Pro 800Wh',
+                    lblMotor: 'Silnik / napęd *',
+                    phMotor: 'np. DJI Avinox M2S, Bosch CX Gen5…',
+                    lblRouvy: 'Nick ROUVY (opcjonalnie)',
+                    phRouvy: 'np. JanKowalski_PL',
+                    lblStrava: 'Profil / nick Strava (opcjonalnie)',
+                    phStrava: 'link lub nazwa na Stravie',
+                    lblEmail: 'E-mail do info o wyścigach (prywatny)',
+                    phEmail: 'twoj@email.pl (nie jest publiczny)',
+                    lblNote: 'Krótki cel na sezon 2027 (opcjonalnie — także na karcie IG)',
+                    phNote: 'np. Cel 2027: TOP 10 bez extendera!',
+                    privacyNote: 'Dane zatwierdza administrator przed publikacją. E-mail nigdy nie jest publiczny.',
+                    submitBtn: 'Wyślij & Odbierz kartę IG/FB',
+                    submittingBtn: 'Wysyłanie do spisu 2027…',
+                    successTitle: 'Super! Twój e-Bike 2027 został zgłoszony!',
+                    successDesc: 'Administrator wkrótce zatwierdzi profil i Twój rower od razu doliczy się do Walki marek i silników 2027.',
+                    rewardTitle: 'Pochwal się swoją maszyną na sezon 2027!',
+                    rewardSub: 'Przygotowaliśmy gotową kartę HD 9:16 z Twoim nazwiskiem i nowym e-bike’iem 2027.',
+                    rewardBtn: 'Otwórz moją kartę 2027',
+                    shareFriendsBtn: 'Zaproś znajomych (kopiuj link)',
+                    anotherBtn: 'Zgłoś kolejnego zawodnika',
+                    fallbackText: 'Dla pewności wyślij zgłoszenie jednym kliknięciem na info@ceemtbtour.eu:',
+                    fallbackBtn: 'Wyślij e-mailem',
+                    barBrandsTitle: 'Aktualnie prowadzą marki',
+                    barMotorsTitle: 'Aktualnie prowadzą silniki',
+                    ridersUnit: 'zaw.',
+                    currentSetupPrefix: 'Obecnie w bazie:',
+                    dupHint: 'Podobne nazwisko jest już w bazie — może użyj zakładki „Jestem już w bazie”?',
+                    errPickRider: 'Wybierz swoje nazwisko z listy (lub przełącz na „Jestem nowym zawodnikiem”).',
+                    errNeedName: 'Wpisz imię i nazwisko.',
+                    errNeedBike: 'Podaj przynajmniej markę e-bike’a lub silnik.',
+                    errCooldown: 'Poczekaj chwilę przed kolejnym zgłoszeniem.',
+                    toastCopiedUrl: 'Link do Spisu e-bike’ów 2027 skopiowany!',
+                    toastCopiedPost: 'Gotowy post na FB / IG / Stravę skopiowany!',
+                    cardDefaultNote: 'Mój wyścigowy e-Bike na sezon 2027!'
+                },
+                de: {
+                    eyebrow: 'E-BIKE- & MOTOREN-ZÄHLUNG 2027',
+                    title: 'Welche Marke dominiert die Tour 2027?',
+                    sub: 'Aktualisiere in 30 Sekunden dein Race-e-Bike für 2027 (oder melde dich neu an), unterstütze deine Marke im Marken-Duell und hol dir deine IG/FB-Karte!',
+                    battleCta: 'Mein e-Bike 2027 melden',
+                    battleCtaShort: 'Mein e-Bike melden',
+                    teamsCta: 'Mein e-Bike 2027 aktualisieren',
+                    riderDetailCta: 'Mein e-Bike 2027',
+                    shareShort: 'Teilen',
+                    modeUpdate: 'Ich bin in der Datenbank (Bike aktualisieren)',
+                    modeNew: 'Neuer Fahrer (Für 2027 eintragen)',
+                    lblFindRider: '1. Finde deinen Namen in der Fahrerdatenbank *',
+                    phFindRider: 'Nachname eingeben…',
+                    selectPlaceholder: '— Namen aus der Liste wählen —',
+                    lblName: 'Vor- und Nachname *',
+                    phName: 'z. B. Max Müller',
+                    lblBirthYear: 'Jahrgang',
+                    lblCountry: 'Land',
+                    lblRiderType: 'Fahrertyp 2027',
+                    optEbiker: 'E-Biker (Reale Marathons Tours)',
+                    optVirtual: 'Virtueller Fahrer (ROUVY)',
+                    optBoth: 'Beides (Tours + ROUVY)',
+                    lblCategory: 'Kategorie',
+                    lblTeam: 'Team / Verein (oder Einzelfahrer)',
+                    phTeam: 'Einzelfahrer / Teamname',
+                    bikeBoxTitle: 'Dein Race-Bike für die Saison 2027 (Marken- & Motoren-Duell)',
+                    lblBrand: 'e-Bike Marke *',
+                    phBrand: 'z. B. Amflow, Cube, Orbea, Specialized…',
+                    lblModel: 'Genaues Modell',
+                    phModel: 'z. B. PL Carbon Pro 800Wh',
+                    lblMotor: 'Motor / Antrieb *',
+                    phMotor: 'z. B. DJI Avinox M2S, Bosch CX Gen5…',
+                    lblRouvy: 'ROUVY Nickname (optional)',
+                    phRouvy: 'z. B. MaxMueller_DE',
+                    lblStrava: 'Strava Profil / Name (optional)',
+                    phStrava: 'Link oder Strava-Name',
+                    lblEmail: 'E-Mail für Renninfos (nicht öffentlich)',
+                    phEmail: 'deine@adresse.de (bleibt privat)',
+                    lblNote: 'Kurzes Saisonziel 2027 (optional — auch auf deiner IG-Karte)',
+                    phNote: 'z. B. Ziel 2027: TOP 10 ohne Range Extender!',
+                    privacyNote: 'Einträge werden vor Veröffentlichung vom Admin geprüft. E-Mail bleibt privat.',
+                    submitBtn: 'Absenden & IG/FB-Karte holen',
+                    submittingBtn: 'Wird gesendet…',
+                    successTitle: 'Stark! Dein e-Bike 2027 ist dabei!',
+                    successDesc: 'Der Admin gibt dein Profil in Kürze frei und dein Bike zählt sofort im Marken- & Motoren-Duell 2027.',
+                    rewardTitle: 'Zeig dein 2027er Race-Bike!',
+                    rewardSub: 'Deine vorbefüllte HD-Karte (9:16) mit Namen und neuem e-Bike 2027 ist bereit.',
+                    rewardBtn: 'Meine 2027er Karte öffnen',
+                    shareFriendsBtn: 'Freunde einladen (Link kopieren)',
+                    anotherBtn: 'Weiteren Fahrer melden',
+                    fallbackText: 'Zur Sicherheit per 1 Klick an info@ceemtbtour.eu senden:',
+                    fallbackBtn: 'Per E-Mail senden',
+                    barBrandsTitle: 'Aktuell führende Marken',
+                    barMotorsTitle: 'Aktuell führende Motoren',
+                    ridersUnit: 'Fahrer',
+                    currentSetupPrefix: 'Aktuell in der DB:',
+                    dupHint: 'Ähnlicher Name existiert bereits — lieber „Ich bin in der Datenbank“ nutzen?',
+                    errPickRider: 'Bitte wähle deinen Namen aus der Liste (oder wechsle auf „Neuer Fahrer“).',
+                    errNeedName: 'Bitte Vor- und Nachname eingeben.',
+                    errNeedBike: 'Bitte gib mindestens Marke oder Motor an.',
+                    errCooldown: 'Bitte warte kurz vor dem nächsten Absenden.',
+                    toastCopiedUrl: 'Link zur e-Bike-Zählung 2027 kopiert!',
+                    toastCopiedPost: 'Post-Vorlage für FB / IG / Strava kopiert!',
+                    cardDefaultNote: 'Mein Race-e-Bike für die Saison 2027!'
+                },
+                en: {
+                    eyebrow: '2027 E-BIKE & MOTOR CENSUS',
+                    title: 'Which brand will dominate the 2027 Tour?',
+                    sub: 'Update your 2027 race e-bike in 30 seconds (or join as a new rider), back your brand in the Battle of Brands & Motors, and get a custom IG Stories / FB card!',
+                    battleCta: 'Add my 2027 e-Bike',
+                    battleCtaShort: 'Add my e-Bike',
+                    teamsCta: 'Update my 2027 e-Bike',
+                    riderDetailCta: 'My 2027 e-Bike',
+                    shareShort: 'Share',
+                    modeUpdate: 'I’m already listed (Update my e-Bike)',
+                    modeNew: 'New rider (Join 2027 roster)',
+                    lblFindRider: '1. Find your name in the rider database *',
+                    phFindRider: 'Start typing surname…',
+                    selectPlaceholder: '— Select your name from the roster —',
+                    lblName: 'Full name *',
+                    phName: 'e.g. John Smith',
+                    lblBirthYear: 'Birth year',
+                    lblCountry: 'Country',
+                    lblRiderType: '2027 Rider Type',
+                    optEbiker: 'E-Biker (Real Tours Marathons)',
+                    optVirtual: 'Virtual Rider (ROUVY)',
+                    optBoth: 'Both (Tours + ROUVY)',
+                    lblCategory: 'Category',
+                    lblTeam: 'Team / Club (or individual)',
+                    phTeam: 'Individual / team name',
+                    bikeBoxTitle: 'Your 2027 Race Machine (Battle of Brands & Motors)',
+                    lblBrand: 'e-Bike brand *',
+                    phBrand: 'e.g. Amflow, Cube, Orbea, Specialized…',
+                    lblModel: 'Exact bike model',
+                    phModel: 'e.g. PL Carbon Pro 800Wh',
+                    lblMotor: 'Motor / drive unit *',
+                    phMotor: 'e.g. DJI Avinox M2S, Bosch CX Gen5…',
+                    lblRouvy: 'ROUVY nickname (optional)',
+                    phRouvy: 'e.g. JohnSmith_EU',
+                    lblStrava: 'Strava profile / name (optional)',
+                    phStrava: 'Strava URL or name',
+                    lblEmail: 'Contact e-mail for race info (private)',
+                    phEmail: 'you@domain.com (never public)',
+                    lblNote: 'Short 2027 goal / note (optional — appears on your IG card)',
+                    phNote: 'e.g. 2027 Goal: TOP 10 without range extender!',
+                    privacyNote: 'Admin approves updates before publishing. Your e-mail is never displayed publicly.',
+                    submitBtn: 'Submit & Get IG/FB Card',
+                    submittingBtn: 'Submitting to 2027 census…',
+                    successTitle: 'Awesome! Your 2027 e-Bike is submitted!',
+                    successDesc: 'The admin will approve your update shortly and your bike will immediately count toward the 2027 Battle of Brands & Motors.',
+                    rewardTitle: 'Show off your 2027 race machine!',
+                    rewardSub: 'We pre-filled a 9:16 HD card with your name and new 2027 e-bike ready for IG Stories & Facebook.',
+                    rewardBtn: 'Open my 2027 Card',
+                    shareFriendsBtn: 'Invite riding buddies (copy link)',
+                    anotherBtn: 'Submit another rider',
+                    fallbackText: 'To be 100% sure, send your update in 1 click to info@ceemtbtour.eu:',
+                    fallbackBtn: 'Send via e-mail',
+                    barBrandsTitle: 'Leading Brands right now',
+                    barMotorsTitle: 'Leading Motors right now',
+                    ridersUnit: 'riders',
+                    currentSetupPrefix: 'Currently listed:',
+                    dupHint: 'A similar name is already in the database — want to use “I’m already listed” instead?',
+                    errPickRider: 'Please select your name from the list (or switch to “New rider”).',
+                    errNeedName: 'Please enter your full name.',
+                    errNeedBike: 'Please enter at least an e-bike brand or motor.',
+                    errCooldown: 'Please wait a few seconds before submitting again.',
+                    toastCopiedUrl: '2027 e-Bike Census link copied! Share it on FB, IG, or Strava.',
+                    toastCopiedPost: 'Social promo post copied to clipboard!',
+                    cardDefaultNote: 'My 2027 race e-Bike setup!'
+                }
+            };
+            return dict[lang] || dict.cs;
+        }
+
+        function applyRiderCensusTranslations() {
+            const L = getRiderCensusLangObj();
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.textContent = v; };
+            const setPh = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.setAttribute('placeholder', v); };
+
+            setTxt('teams-census-cta-label', L.teamsCta);
+            setTxt('rider-detail-census-btn-label', L.riderDetailCta);
+            const rdb = document.getElementById('rider-detail-census-btn');
+            if (rdb) rdb.setAttribute('title', L.teamsCta);
+
+            const eyebrowEl = document.getElementById('rc-modal-eyebrow');
+            if (eyebrowEl) eyebrowEl.innerHTML = `<i class="fa-solid fa-fire-flame-curved"></i> ${escapeHtml(L.eyebrow)}`;
+            setTxt('rc-modal-title', L.title);
+            setTxt('rc-modal-sub', L.sub);
+            setTxt('rc-btn-share-top-label', L.shareShort);
+            setTxt('rc-mode-update-label', L.modeUpdate);
+            setTxt('rc-mode-new-label', L.modeNew);
+            setTxt('rc-lbl-find-rider', L.lblFindRider);
+            setPh('rc-rider-search', L.phFindRider);
+            setTxt('rc-lbl-name', L.lblName);
+            setPh('rc-input-name', L.phName);
+            setTxt('rc-lbl-birthyear', L.lblBirthYear);
+            setTxt('rc-lbl-country', L.lblCountry);
+            setTxt('rc-lbl-ridertype', L.lblRiderType);
+            setTxt('rc-lbl-category', L.lblCategory);
+            setTxt('rc-lbl-team', L.lblTeam);
+            setPh('rc-input-team', L.phTeam);
+            const bikeTitleEl = document.getElementById('rc-bike-box-title');
+            if (bikeTitleEl) bikeTitleEl.innerHTML = `<i class="fa-solid fa-bicycle"></i> ${escapeHtml(L.bikeBoxTitle)}`;
+            setTxt('rc-lbl-brand', L.lblBrand);
+            setPh('rc-input-brand', L.phBrand);
+            setTxt('rc-lbl-model', L.lblModel);
+            setPh('rc-input-model', L.phModel);
+            setTxt('rc-lbl-motor', L.lblMotor);
+            setPh('rc-input-motor', L.phMotor);
+            setTxt('rc-lbl-rouvy', L.lblRouvy);
+            setPh('rc-input-rouvy', L.phRouvy);
+            setTxt('rc-lbl-strava', L.lblStrava);
+            setPh('rc-input-strava', L.phStrava);
+            setTxt('rc-lbl-email', L.lblEmail);
+            setPh('rc-input-email', L.phEmail);
+            setTxt('rc-lbl-note', L.lblNote);
+            setPh('rc-input-note', L.phNote);
+            const privEl = document.getElementById('rc-privacy-note');
+            if (privEl) privEl.innerHTML = `<i class="fa-solid fa-lock text-emerald-400 mr-1"></i> ${escapeHtml(L.privacyNote)}`;
+            setTxt('rc-submit-btn-label', L.submitBtn);
+            setTxt('rc-success-title', L.successTitle);
+            setTxt('rc-success-desc', L.successDesc);
+            setTxt('rc-reward-title', L.rewardTitle);
+            setTxt('rc-reward-sub', L.rewardSub);
+            setTxt('rc-reward-btn', L.rewardBtn);
+            setTxt('rc-success-share-btn', L.shareFriendsBtn);
+            setTxt('rc-success-another-btn', L.anotherBtn);
+            setTxt('rc-fallback-email-text', L.fallbackText);
+            setTxt('rc-fallback-email-btn', L.fallbackBtn);
+
+            const rtSel = document.getElementById('rc-input-ridertype');
+            if (rtSel && rtSel.options && rtSel.options.length >= 3) {
+                rtSel.options[0].textContent = L.optEbiker;
+                rtSel.options[1].textContent = L.optVirtual;
+                rtSel.options[2].textContent = L.optBoth;
+            }
+        }
+
+        function renderRiderCensusBarometer() {
+            const box = document.getElementById('rc-live-barometer');
+            if (!box) return;
+            const L = getRiderCensusLangObj();
+            const list = Array.isArray(riders) ? riders : [];
+            const brandCounts = {};
+            const motorCounts = {};
+            list.forEach(r => {
+                const b = String(r && r.ebike || '').trim();
+                const m = String(r && r.motor || '').trim();
+                if (b && b !== '-') brandCounts[b] = (brandCounts[b] || 0) + 1;
+                if (m && m !== '-') motorCounts[m] = (motorCounts[m] || 0) + 1;
+            });
+            const topBrands = Object.entries(brandCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+            const topMotors = Object.entries(motorCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+            const maxB = Math.max(1, ...(topBrands.map(x => x[1])));
+            const maxM = Math.max(1, ...(topMotors.map(x => x[1])));
+            const medals = ['🥇', '🥈', '🥉'];
+
+            const renderCol = (title, iconClass, items, maxVal, barColor) => `
+                <div class="space-y-1.5">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8] flex items-center gap-1.5">
+                        <i class="${iconClass}"></i> ${escapeHtml(title)}
+                    </div>
+                    <div class="space-y-1">
+                        ${items.length ? items.map(([name, cnt], idx) => `
+                            <div class="space-y-0.5">
+                                <div class="flex items-center justify-between text-[11px] font-bold">
+                                    <span class="text-white truncate">${medals[idx] || ''} ${escapeHtml(name)}</span>
+                                    <span class="text-[#FACC15] tabular-nums shrink-0 ml-2">${cnt} ${escapeHtml(L.ridersUnit)}</span>
+                                </div>
+                                <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+                                    <div class="h-full rounded-full ${barColor}" style="width:${Math.max(14, Math.round((cnt / maxVal) * 100))}%"></div>
+                                </div>
+                            </div>
+                        `).join('') : '<div class="text-[11px] text-[#64748B] italic">—</div>'}
+                    </div>
+                </div>
+            `;
+
+            box.innerHTML =
+                renderCol(L.barBrandsTitle, 'fa-solid fa-bicycle text-[#EC4899]', topBrands, maxB, 'bg-gradient-to-r from-[#FACC15] to-[#EC4899]') +
+                renderCol(L.barMotorsTitle, 'fa-solid fa-bolt text-[#38BDF8]', topMotors, maxM, 'bg-gradient-to-r from-[#38BDF8] to-emerald-400');
+        }
+
+        function populateRiderCensusDatalists() {
+            const catSel = document.getElementById('rc-input-category');
+            if (catSel) {
+                const cats = (Array.isArray(ageCategories) && ageCategories.length)
+                    ? ageCategories
+                    : [{ name: 'Elite (18-39)' }, { name: 'Masters (40-49)' }, { name: 'Grandmasters (50+)' }, { name: 'Ženy +18' }];
+                const prev = catSel.value;
+                catSel.innerHTML = cats.map(c => {
+                    const nm = String(c.name || c).trim();
+                    return `<option value="${escapeHtml(nm)}">${escapeHtml(nm)}</option>`;
+                }).join('');
+                if (prev && cats.some(c => String(c.name || c).trim() === prev)) catSel.value = prev;
+            }
+            const brandDl = document.getElementById('rc-brands-datalist');
+            if (brandDl) {
+                const brandSet = new Set([
+                    ...(Array.isArray(availableBrands) ? availableBrands : []),
+                    'Amflow', 'Specialized', 'Cube', 'Orbea', 'Canyon', 'Scott', 'Kellys', 'Trek', 'Cannondale', 'Santa Cruz', 'Focus', 'Giant', 'Merida', 'Haibike', 'Mondraker', 'Rocky Mountain', 'Ghost', 'Superior', 'Crussis', 'Lapierre', 'Bulls', 'KTM', 'Norco', 'Pivot', 'Yeti', 'Propain', 'Unno', 'Megamo'
+                ].map(x => String(x || '').trim()).filter(Boolean));
+                brandDl.innerHTML = Array.from(brandSet).sort((a, b) => a.localeCompare(b, 'cs')).map(b => `<option value="${escapeHtml(b)}"></option>`).join('');
+            }
+            const motorDl = document.getElementById('rc-motors-datalist');
+            if (motorDl) {
+                const motorSet = new Set([
+                    ...(Array.isArray(availableMotors) ? availableMotors : []),
+                    'DJI Avinox M2S (150 Nm)', 'DJI Avinox M1 (105/120 Nm)', 'Bosch Performance Line CX Gen 5 (85/100 Nm)', 'Bosch Performance Line CX-R (100 Nm)', 'Bosch Performance Line SX (55 Nm)', 'Shimano EP801 (85 Nm)', 'Shimano EP6 (85 Nm)', 'Specialized 3.1 (101/111 Nm)', 'Specialized SL 1.2 (50 Nm)', 'Brose Drive S Mag (90 Nm)', 'Panasonic GX Ultimate Pro (95 Nm)', 'TQ HPR50 (50 Nm)', 'TQ HPR60 (60 Nm)', 'Fazua Ride 60 (60 Nm)', 'Yamaha PW-X3 (85 Nm)', 'Giant SyncDrive Pro2 (85 Nm)', 'Bafang M510 / M820', 'Dyname 4.0 (108 Nm)'
+                ].map(x => String(x || '').trim()).filter(Boolean));
+                motorDl.innerHTML = Array.from(motorSet).sort((a, b) => a.localeCompare(b, 'cs')).map(m => `<option value="${escapeHtml(m)}"></option>`).join('');
+            }
+            const teamDl = document.getElementById('rc-teams-datalist');
+            if (teamDl) {
+                const teamSet = new Set([
+                    ...(Array.isArray(teams) ? teams.map(t => t && t.name) : []),
+                    ...(Array.isArray(riders) ? riders.map(r => r && r.team) : [])
+                ].map(x => String(x || '').trim()).filter(Boolean));
+                teamDl.innerHTML = Array.from(teamSet).sort((a, b) => a.localeCompare(b, 'cs')).map(tm => `<option value="${escapeHtml(tm)}"></option>`).join('');
+            }
+        }
+
+        function filterRiderCensusSelect(preselectRiderId) {
+            const sel = document.getElementById('rc-rider-select');
+            const searchEl = document.getElementById('rc-rider-search');
+            const countEl = document.getElementById('rc-rider-match-count');
+            if (!sel) return;
+            const L = getRiderCensusLangObj();
+            const q = String(searchEl ? searchEl.value : '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const prevVal = preselectRiderId || sel.value;
+            const sorted = (Array.isArray(riders) ? riders : [])
+                .slice()
+                .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'cs'));
+            const filtered = q
+                ? sorted.filter(r => {
+                    const hay = `${r.name || ''} ${r.team || ''} ${r.ebike || ''} ${r.motor || ''}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    return hay.includes(q);
+                })
+                : sorted;
+            if (countEl) countEl.textContent = `${filtered.length} / ${sorted.length}`;
+            sel.innerHTML = `<option value="">${escapeHtml(L.selectPlaceholder)}</option>` +
+                filtered.map(r => {
+                    const extra = [r.ebike, r.team].filter(Boolean).join(' • ');
+                    return `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)}${extra ? ` (${escapeHtml(extra)})` : ''}</option>`;
+                }).join('');
+            if (prevVal && filtered.some(r => r.id === prevVal)) {
+                sel.value = prevVal;
+            } else if (q && filtered.length === 1) {
+                sel.value = filtered[0].id;
+                onRiderCensusExistingSelected();
+            }
+        }
+
+        function onRiderCensusExistingSelected() {
+            const sel = document.getElementById('rc-rider-select');
+            const previewEl = document.getElementById('rc-current-setup-preview');
+            if (!sel) return;
+            const rId = sel.value;
+            const r = (Array.isArray(riders) ? riders : []).find(x => x.id === rId);
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v !== undefined && v !== null ? String(v) : ''; };
+            if (!r) {
+                if (previewEl) { previewEl.classList.add('hidden'); previewEl.innerHTML = ''; }
+                return;
+            }
+            const L = getRiderCensusLangObj();
+            setVal('rc-input-name', r.name || '');
+            setVal('rc-input-birthyear', r.birthYear || '');
+            const cc = String(r.country || 'cz').toLowerCase();
+            const ccSel = document.getElementById('rc-input-country');
+            if (ccSel) ccSel.value = ['cz', 'sk', 'pl', 'de', 'at', 'hu'].includes(cc) ? cc : 'other';
+            const rType = typeof getRiderType === 'function' ? getRiderType(r) : (r.riderType || 'ebiker');
+            setVal('rc-input-ridertype', ['ebiker', 'virtual', 'both'].includes(rType) ? rType : 'ebiker');
+            const catSel = document.getElementById('rc-input-category');
+            if (catSel && r.category) {
+                if (!Array.from(catSel.options).some(o => o.value === r.category)) {
+                    const opt = document.createElement('option');
+                    opt.value = r.category; opt.textContent = r.category;
+                    catSel.appendChild(opt);
+                }
+                catSel.value = r.category;
+            }
+            setVal('rc-input-team', r.team || '');
+            setVal('rc-input-brand', r.ebike || '');
+            setVal('rc-input-model', r.ebikeModel || '');
+            setVal('rc-input-motor', r.motor || '');
+            setVal('rc-input-rouvy', r.rouvyId || '');
+            setVal('rc-input-strava', r.stravaId || '');
+
+            if (previewEl) {
+                const parts = [
+                    r.ebike ? `<strong class="text-[#FACC15]">${escapeHtml(r.ebike)}${r.ebikeModel ? ' ' + escapeHtml(r.ebikeModel) : ''}</strong>` : '<span class="text-slate-500">bez e-biku</span>',
+                    r.motor ? `<span class="text-[#38BDF8]">${escapeHtml(r.motor)}</span>` : '',
+                    r.team ? `<span class="text-slate-300">${escapeHtml(r.team)}</span>` : ''
+                ].filter(Boolean);
+                previewEl.innerHTML = `<span class="text-[#64748B] mr-1.5">${escapeHtml(L.currentSetupPrefix)}</span> ${parts.join(' • ')}`;
+                previewEl.classList.remove('hidden');
+            }
+        }
+
+        function updateRiderCensusCategoryHint() {
+            const byEl = document.getElementById('rc-input-birthyear');
+            const catSel = document.getElementById('rc-input-category');
+            if (!byEl || !catSel) return;
+            const yr = parseInt(byEl.value, 10);
+            if (!yr || yr < 1940 || yr > 2015) return;
+            if (typeof getExpectedAgeCategoryForBirthYear === 'function') {
+                const sug = getExpectedAgeCategoryForBirthYear(yr, catSel.value || null, 2027);
+                if (sug) {
+                    const opts = Array.from(catSel.options);
+                    const match = opts.find(o => o.value === sug.name || o.value === sug.id || o.textContent.trim().startsWith(sug.name));
+                    if (match) {
+                        catSel.value = match.value;
+                    }
+                }
+            }
+        }
+
+        function checkRiderCensusDuplicateNameHint() {
+            const warnEl = document.getElementById('rc-dup-warning');
+            const nameEl = document.getElementById('rc-input-name');
+            if (!warnEl || !nameEl) return;
+            if (riderCensusMode !== 'new') {
+                warnEl.classList.add('hidden');
+                return;
+            }
+            const raw = String(nameEl.value || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            if (raw.length < 4) {
+                warnEl.classList.add('hidden');
+                return;
+            }
+            const match = (Array.isArray(riders) ? riders : []).find(r => {
+                const rn = String(r && r.name || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                return rn === raw;
+            });
+            if (match) {
+                warnEl.textContent = getRiderCensusLangObj().dupHint;
+                warnEl.classList.remove('hidden');
+            } else {
+                warnEl.classList.add('hidden');
+            }
+        }
+
+        function setRiderCensusMode(mode) {
+            riderCensusMode = mode === 'new' ? 'new' : 'update';
+            const btnUpd = document.getElementById('rc-mode-update-btn');
+            const btnNew = document.getElementById('rc-mode-new-btn');
+            const pickerBox = document.getElementById('rc-existing-picker-box');
+            const nameEl = document.getElementById('rc-input-name');
+            if (btnUpd) {
+                btnUpd.className = riderCensusMode === 'update'
+                    ? 'py-2.5 px-3 rounded-lg text-xs font-black bg-[#FACC15] text-[#090C10] transition flex items-center justify-center gap-2'
+                    : 'py-2.5 px-3 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-white transition flex items-center justify-center gap-2';
+            }
+            if (btnNew) {
+                btnNew.className = riderCensusMode === 'new'
+                    ? 'py-2.5 px-3 rounded-lg text-xs font-black bg-[#22C55E] text-[#090C10] transition flex items-center justify-center gap-2'
+                    : 'py-2.5 px-3 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-white transition flex items-center justify-center gap-2';
+            }
+            if (pickerBox) pickerBox.classList.toggle('hidden', riderCensusMode === 'new');
+            if (riderCensusMode === 'new') {
+                ['rc-input-name', 'rc-input-birthyear', 'rc-input-team', 'rc-input-brand', 'rc-input-model', 'rc-input-motor', 'rc-input-rouvy', 'rc-input-strava', 'rc-input-note'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+                const prevEl = document.getElementById('rc-current-setup-preview');
+                if (prevEl) prevEl.classList.add('hidden');
+                if (nameEl) {
+                    nameEl.readOnly = false;
+                    nameEl.oninput = checkRiderCensusDuplicateNameHint;
+                }
+            } else {
+                const warnEl = document.getElementById('rc-dup-warning');
+                if (warnEl) warnEl.classList.add('hidden');
+                filterRiderCensusSelect();
+                onRiderCensusExistingSelected();
+            }
+        }
+
+        function openRiderCensusModal(options = {}) {
+            const modal = document.getElementById('rider-census-modal');
+            if (!modal) return;
+            applyRiderCensusTranslations();
+            populateRiderCensusDatalists();
+            renderRiderCensusBarometer();
+
+            const formEl = document.getElementById('rc-form-view');
+            const succEl = document.getElementById('rc-success-view');
+            if (formEl) formEl.classList.remove('hidden');
+            if (succEl) succEl.classList.add('hidden');
+
+            const targetRiderId = String(options.riderId || '').trim();
+            const mode = options.mode === 'new' ? 'new' : 'update';
+            setRiderCensusMode(mode);
+            if (mode === 'update') {
+                const searchEl = document.getElementById('rc-rider-search');
+                if (searchEl) searchEl.value = '';
+                filterRiderCensusSelect(targetRiderId);
+                if (targetRiderId) onRiderCensusExistingSelected();
+            }
+            modal.classList.remove('hidden');
+            if (!options.skipHashUpdate && typeof setPortalHash === 'function') {
+                setPortalHash(targetRiderId ? `#/update-rider/${encodeURIComponent(targetRiderId)}` : '#/update-rider');
+            }
+        }
+
+        function closeRiderCensusModal() {
+            const modal = document.getElementById('rider-census-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function resetRiderCensusModalToForm() {
+            const formEl = document.getElementById('rc-form-view');
+            const succEl = document.getElementById('rc-success-view');
+            if (formEl) formEl.classList.remove('hidden');
+            if (succEl) succEl.classList.add('hidden');
+            setRiderCensusMode(riderCensusMode);
+        }
+
+        async function submitRiderCensusForm(e) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            const L = getRiderCensusLangObj();
+
+            // Honeypot check
+            const hp = String(document.getElementById('rc-hp-website')?.value || '').trim();
+            if (hp) return;
+
+            // Simple client cooldown (20s)
+            try {
+                const lastTs = Number(localStorage.getItem(RIDER_CENSUS_RATE_KEY) || 0);
+                if (lastTs && Date.now() - lastTs < 20000) {
+                    if (typeof showProToast === 'function') showProToast(L.errCooldown, 'info');
+                    return;
+                }
+            } catch {}
+
+            const val = (id) => String(document.getElementById(id)?.value || '').trim();
+            const riderId = riderCensusMode === 'update' ? val('rc-rider-select') : '';
+            const name = val('rc-input-name');
+            const birthYearRaw = parseInt(val('rc-input-birthyear'), 10);
+            const birthYear = (birthYearRaw >= 1940 && birthYearRaw <= 2015) ? birthYearRaw : null;
+            const country = val('rc-input-country') || 'cz';
+            const riderType = val('rc-input-ridertype') || 'ebiker';
+            const category = val('rc-input-category') || '';
+            const team = val('rc-input-team');
+            const ebike = val('rc-input-brand');
+            const ebikeModel = val('rc-input-model');
+            const motor = val('rc-input-motor');
+            const rouvyId = val('rc-input-rouvy');
+            const stravaId = val('rc-input-strava');
+            const contactEmail = val('rc-input-email');
+            const note = val('rc-input-note');
+
+            if (riderCensusMode === 'update' && !riderId) {
+                if (typeof showProToast === 'function') showProToast(L.errPickRider, 'error');
+                return;
+            }
+            if (name.length < 2) {
+                if (typeof showProToast === 'function') showProToast(L.errNeedName, 'error');
+                return;
+            }
+            if (!ebike && !motor && riderType !== 'virtual') {
+                if (typeof showProToast === 'function') showProToast(L.errNeedBike, 'error');
+                return;
+            }
+
+            const existingRider = riderId ? (Array.isArray(riders) ? riders : []).find(r => r.id === riderId) : null;
+            const payload = {
+                mode: riderCensusMode,
+                riderId: riderId || '',
+                name: name.slice(0, 80),
+                birthYear: birthYear || null,
+                country: country.slice(0, 12),
+                riderType: ['ebiker', 'virtual', 'both'].includes(riderType) ? riderType : 'ebiker',
+                category: category.slice(0, 50),
+                team: team.slice(0, 70),
+                ebike: ebike.slice(0, 45),
+                ebikeModel: ebikeModel.slice(0, 65),
+                motor: motor.slice(0, 55),
+                rouvyId: rouvyId.slice(0, 50),
+                stravaId: stravaId.slice(0, 80),
+                contactEmail: contactEmail.slice(0, 90),
+                note: note.slice(0, 100),
+                prevEbike: existingRider ? String(existingRider.ebike || '') : '',
+                prevEbikeModel: existingRider ? String(existingRider.ebikeModel || '') : '',
+                prevMotor: existingRider ? String(existingRider.motor || '') : '',
+                prevTeam: existingRider ? String(existingRider.team || '') : '',
+                lang: String(typeof currentLang !== 'undefined' ? currentLang : 'cs'),
+                status: 'pending',
+                createdAt: Date.now()
+            };
+
+            const btn = document.getElementById('rc-submit-btn');
+            const btnLbl = document.getElementById('rc-submit-btn-label');
+            if (btn) btn.disabled = true;
+            if (btnLbl) btnLbl.textContent = L.submittingBtn;
+
+            let savedToFirestore = false;
+            try {
+                if (window.db && window.firebaseModules && typeof window.firebaseModules.addDoc === 'function' && typeof window.firebaseModules.collection === 'function') {
+                    await window.firebaseModules.addDoc(window.firebaseModules.collection(window.db, RIDER_CENSUS_COLLECTION), payload);
+                    savedToFirestore = true;
+                }
+            } catch (err) {
+                console.warn('[RiderCensus] Firestore write fallback triggered:', err && err.code ? err.code : err);
+                savedToFirestore = false;
+            } finally {
+                if (btn) btn.disabled = false;
+                if (btnLbl) btnLbl.textContent = L.submitBtn;
+            }
+
+            try { localStorage.setItem(RIDER_CENSUS_RATE_KEY, String(Date.now())); } catch {}
+            lastRiderCensusSubmitted = payload;
+
+            // Show Success & Viral IG Stories Card Reward!
+            const formEl = document.getElementById('rc-form-view');
+            const succEl = document.getElementById('rc-success-view');
+            const sumEl = document.getElementById('rc-success-summary');
+            const fbBox = document.getElementById('rc-fallback-email-box');
+            if (formEl) formEl.classList.add('hidden');
+            if (succEl) succEl.classList.remove('hidden');
+            if (fbBox) fbBox.classList.toggle('hidden', savedToFirestore);
+            if (sumEl) {
+                const pills = [
+                    `<span class="px-2.5 py-1 rounded-lg bg-[#090C10] border border-white/15 text-xs font-extrabold text-white">${escapeHtml(payload.name)}</span>`,
+                    payload.ebike ? `<span class="px-2.5 py-1 rounded-lg bg-[#FACC15]/15 border border-[#FACC15]/40 text-xs font-extrabold text-[#FACC15]"><i class="fa-solid fa-bicycle mr-1"></i>${escapeHtml(payload.ebike)}${payload.ebikeModel ? ' ' + escapeHtml(payload.ebikeModel) : ''}</span>` : '',
+                    payload.motor ? `<span class="px-2.5 py-1 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/40 text-xs font-extrabold text-[#38BDF8]"><i class="fa-solid fa-bolt mr-1"></i>${escapeHtml(payload.motor)}</span>` : '',
+                    payload.team ? `<span class="px-2.5 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-xs font-bold text-slate-200">${escapeHtml(payload.team)}</span>` : ''
+                ].filter(Boolean);
+                sumEl.innerHTML = pills.join('');
+            }
+
+            if (typeof window.gtag === 'function' && window._ga4ConfiguredId) {
+                try { window.gtag('event', 'rider_census_2027_submit', { mode: payload.mode, brand: payload.ebike || 'none', motor: payload.motor || 'none' }); } catch {}
+            }
+        }
+
+        function sendRiderCensusFallbackEmail() {
+            const p = lastRiderCensusSubmitted;
+            if (!p) return;
+            const to = (typeof seoDomainConfig !== 'undefined' && seoDomainConfig && seoDomainConfig.contactEmail) ? seoDomainConfig.contactEmail : 'info@ceemtbtour.eu';
+            const subj = encodeURIComponent(`Sčítání e-biků 2027 – ${p.mode === 'new' ? 'Nový jezdec' : 'Aktualizace'}: ${p.name}`);
+            const body = encodeURIComponent([
+                `SČÍTÁNÍ E-BIKŮ & MOTORŮ 2027 (${p.mode === 'new' ? 'NOVÝ JEZDEC' : 'AKTUALIZACE'})`,
+                `Jméno: ${p.name}`,
+                `Ročník: ${p.birthYear || '—'} | Země: ${p.country.toUpperCase()} | Kategorie: ${p.category || '—'}`,
+                `Typ: ${p.riderType} | Tým: ${p.team || 'Jednotlivec'}`,
+                `e-Bike 2027: ${p.ebike} ${p.ebikeModel}`.trim(),
+                `Motor: ${p.motor || '—'}`,
+                `ROUVY: ${p.rouvyId || '—'} | Strava: ${p.stravaId || '—'}`,
+                `Kontakt (soukromý): ${p.contactEmail || '—'}`,
+                `Vzkaz: ${p.note || '—'}`
+            ].join('\n'));
+            window.location.href = `mailto:${to}?subject=${subj}&body=${body}`;
+        }
+
+        function launchRiderCensusStoryCard() {
+            const p = lastRiderCensusSubmitted;
+            closeRiderCensusModal();
+            if (typeof openViralStoryCardModal !== 'function') return;
+            openViralStoryCardModal({ riderId: p && p.riderId ? p.riderId : '' });
+            if (!p) return;
+            const L = getRiderCensusLangObj();
+            setTimeout(() => {
+                const setV = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
+                const rSel = document.getElementById('vsc-rider-select');
+                if (rSel && (!p.riderId || !Array.from(rSel.options).some(o => o.value === p.riderId))) {
+                    rSel.value = '__custom__';
+                }
+                setV('vsc-rider-name', p.name);
+                setV('vsc-rider-team', p.team || '');
+                const bikeFull = [p.ebike, p.ebikeModel, p.motor ? `(${p.motor})` : ''].filter(Boolean).join(' ');
+                setV('vsc-rider-ebike', bikeFull);
+                const cSel = document.getElementById('vsc-rider-country');
+                if (cSel && p.country) {
+                    const up = String(p.country).toUpperCase();
+                    if (Array.from(cSel.options).some(o => o.value === up)) cSel.value = up;
+                }
+                setV('vsc-custom-note', p.note || L.cardDefaultNote);
+                if (typeof setViralStoryMode === 'function') setViralStoryMode('pre');
+                if (typeof renderViralStoryCanvas === 'function') renderViralStoryCanvas();
+            }, 80);
+        }
+
+        function copyRiderCensusShareUrl(btnEl) {
+            const url = 'https://ceemtbtour.eu/#/update-rider';
+            const L = getRiderCensusLangObj();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    if (typeof showProToast === 'function') showProToast(L.toastCopiedUrl, 'success');
+                }).catch(() => {});
+            }
+            if (btnEl) {
+                const prev = btnEl.innerHTML;
+                btnEl.innerHTML = '<i class="fa-solid fa-check"></i> OK';
+                setTimeout(() => { btnEl.innerHTML = prev; }, 1600);
+            }
+        }
+
+        function copyRiderCensusSocialPost(btnEl) {
+            const post = [
+                '⚡ SČÍTÁNÍ E-BIKŮ & MOTORŮ 2027 – Která značka letos ovládne Central Europe e-MTB Tour? 🔥',
+                '',
+                'Aktualizujeme startovní listinu 250+ jezdců pro sezónu 2027 (reálné maratony Tours v CZ/SK/PL i zimní ROUVY Virtual ligu)!',
+                '👉 Na jakém e-biku a motoru letos jedeš ty? (DJI Avinox, Bosch CX Gen 5, Shimano EP801, Specialized, Brose...?)',
+                '',
+                '✅ Najdi své jméno v databázi (nebo se přidej jako nový jezdec) za 30 sekund tady:',
+                'https://ceemtbtour.eu/#/update-rider',
+                '',
+                '🎁 Hned po odeslání si jedním klikem stáhneš vlastní HD kartu „Můj závodní e-Bike 2027“ na Instagram Stories & Facebook!',
+                '',
+                '#eMTB #ebike #CentralEuropeEMTB #ROUVY #ebikemaraton #SoubojZnacek2027'
+            ].join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(post).then(() => {
+                    if (typeof showProToast === 'function') showProToast(getRiderCensusLangObj().toastCopiedPost, 'success');
+                }).catch(() => {});
+            }
+            if (btnEl) {
+                const prev = btnEl.innerHTML;
+                btnEl.innerHTML = '<i class="fa-solid fa-check"></i> Zkopírováno!';
+                setTimeout(() => { btnEl.innerHTML = prev; }, 1800);
+            }
+        }
+
+        function copyAdminCensusFirestoreRule(btnEl) {
+            const codeEl = document.getElementById('admin-census-firestore-rule-code');
+            const text = codeEl ? codeEl.textContent : '';
+            if (text && navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    if (typeof showProToast === 'function') showProToast('Firestore pravidlo zkopírováno do schránky!', 'success');
+                }).catch(() => {});
+            }
+            if (btnEl) {
+                const prev = btnEl.innerHTML;
+                btnEl.innerHTML = '<i class="fa-solid fa-check"></i> Zkopírováno';
+                setTimeout(() => { btnEl.innerHTML = prev; }, 1600);
+            }
+        }
+
+        function updateAdminCensusBadgeAndStats() {
+            const all = Array.isArray(adminRiderCensusItems) ? adminRiderCensusItems : [];
+            const pending = all.filter(x => x.status !== 'approved');
+            const approved = all.filter(x => x.status === 'approved');
+            const updatesCnt = pending.filter(x => x.mode !== 'new').length;
+            const newCnt = pending.filter(x => x.mode === 'new').length;
+
+            const badge = document.getElementById('admin-census-pending-badge');
+            if (badge) {
+                badge.textContent = String(pending.length);
+                badge.classList.toggle('hidden', pending.length === 0);
+            }
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+            setTxt('admin-census-stat-pending', pending.length);
+            setTxt('admin-census-stat-updates', updatesCnt);
+            setTxt('admin-census-stat-new', newCnt);
+            setTxt('admin-census-stat-approved', approved.length);
+        }
+
+        function switchAdminCensusFilter(filter) {
+            adminRiderCensusFilter = ['pending', 'approved', 'all'].includes(filter) ? filter : 'pending';
+            ['pending', 'approved', 'all'].forEach(f => {
+                const b = document.getElementById(`admin-census-filter-${f}`);
+                if (!b) return;
+                b.className = f === adminRiderCensusFilter
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-black bg-amber-400 text-slate-950 transition'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+            });
+            renderAdminRiderCensusQueue();
+        }
+
+        async function loadAdminRiderCensusQueue(options = {}) {
+            const statusEl = document.getElementById('admin-census-sync-status');
+            if (!window.db || !window.firebaseModules || typeof window.firebaseModules.getDocs !== 'function') {
+                if (statusEl) statusEl.textContent = 'Firebase není připojena.';
+                renderAdminRiderCensusQueue();
+                return;
+            }
+            if (statusEl && !options.silent) statusEl.textContent = 'Načítám hlášení z Firebase…';
+            try {
+                const { collection, getDocs } = window.firebaseModules;
+                const snap = await getDocs(collection(window.db, RIDER_CENSUS_COLLECTION));
+                const list = [];
+                snap.forEach(docSnap => {
+                    list.push({ _docId: docSnap.id, ...(docSnap.data() || {}) });
+                });
+                list.sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+                adminRiderCensusItems = list;
+                updateAdminCensusBadgeAndStats();
+                if (statusEl) statusEl.textContent = `Načteno ${list.length} záznamů`;
+                if (!options.silent || currentAdminSubTab === 'census') {
+                    renderAdminRiderCensusQueue();
+                }
+            } catch (err) {
+                console.warn('[AdminCensus] Load error:', err);
+                if (statusEl) {
+                    statusEl.textContent = err && err.code === 'permission-denied'
+                        ? 'Chybí Firestore pravidlo pro rider_updates_2027 (viz návod výše).'
+                        : `Chyba načtení: ${err && err.message ? err.message : 'neznámá'}`;
+                }
+                const hintDetails = document.getElementById('admin-census-rules-hint');
+                if (hintDetails && err && err.code === 'permission-denied' && !options.silent) {
+                    hintDetails.open = true;
+                }
+                updateAdminCensusBadgeAndStats();
+                if (!options.silent) renderAdminRiderCensusQueue();
+            }
+        }
+
+        function renderAdminRiderCensusQueue() {
+            const container = document.getElementById('admin-census-queue-list');
+            if (!container) return;
+            updateAdminCensusBadgeAndStats();
+
+            const filtered = (adminRiderCensusItems || []).filter(item => {
+                if (adminRiderCensusFilter === 'pending') return item.status !== 'approved';
+                if (adminRiderCensusFilter === 'approved') return item.status === 'approved';
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="rounded-2xl bg-[#0b1120] border border-slate-800 p-8 text-center space-y-2">
+                        <div class="text-2xl">📭</div>
+                        <div class="text-sm font-bold text-slate-300">${adminRiderCensusFilter === 'pending' ? 'Zatím zde nečeká žádné nové hlášení od jezdců.' : 'Žádné záznamy v tomto filtru.'}</div>
+                        <p class="text-xs text-slate-500">Zkopíruj odkaz <code>https://ceemtbtour.eu/#/update-rider</code> a nasdílej ho na Facebook, Instagram nebo Strava Club.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const catOptions = (Array.isArray(ageCategories) && ageCategories.length
+                ? ageCategories.map(c => String(c.name || c).trim())
+                : ['Elite (18-39)', 'Masters (40-49)', 'Grandmasters (50+)', 'Ženy +18']);
+
+            container.innerHTML = filtered.map(item => {
+                const did = escapeHtml(item._docId);
+                const isNew = item.mode === 'new';
+                const isApproved = item.status === 'approved';
+                const dateStr = item.createdAt ? new Date(Number(item.createdAt)).toLocaleString('cs-CZ') : '—';
+                const existing = item.riderId ? (Array.isArray(riders) ? riders : []).find(r => r.id === item.riderId) : null;
+                const dupNew = isNew ? (Array.isArray(riders) ? riders : []).find(r => String(r.name || '').trim().toLowerCase() === String(item.name || '').trim().toLowerCase()) : null;
+
+                const catOptsHtml = Array.from(new Set([...catOptions, item.category || ''].filter(Boolean)))
+                    .map(c => `<option value="${escapeHtml(c)}" ${c === item.category ? 'selected' : ''}>${escapeHtml(c)}</option>`)
+                    .join('');
+
+                const diffBanner = !isNew && existing
+                    ? `<div class="rounded-xl bg-sky-500/10 border border-sky-500/25 px-3 py-2 text-[11px] text-sky-200 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span class="font-extrabold uppercase text-[10px] text-sky-300">Původní v DB:</span>
+                        <span>e-Bike: <strong>${escapeHtml(existing.ebike || '—')} ${escapeHtml(existing.ebikeModel || '')}</strong></span>
+                        <span>Motor: <strong>${escapeHtml(existing.motor || '—')}</strong></span>
+                        <span>Tým: <strong>${escapeHtml(existing.team || '—')}</strong></span>
+                       </div>`
+                    : (dupNew ? `<div class="rounded-xl bg-amber-500/15 border border-amber-400/40 px-3 py-2 text-[11px] text-amber-200 font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Pozor: Jezdec „${escapeHtml(dupNew.name)}“ už v databázi existuje — při schválení se aktualizuje jeho stávající karta (nevznikne duplicita).</div>` : '');
+
+                return `
+                    <div id="admin-census-card-${did}" class="rounded-2xl bg-[#0b1120] border ${isApproved ? 'border-emerald-500/30 opacity-75' : (isNew ? 'border-emerald-400/40' : 'border-amber-400/40')} p-4 sm:p-5 space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isApproved ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : (isNew ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-amber-400/20 text-amber-300 border border-amber-400/40')}">
+                                    ${isApproved ? '✅ SCHVÁLENO' : (isNew ? '✨ NOVÝ JEZDEC 2027' : '🔄 AKTUALIZACE E-BIKU')}
+                                </span>
+                                <span class="text-sm font-black text-white">${escapeHtml(item.name || '—')}</span>
+                                <span class="text-[11px] text-slate-500 tabular-nums">${escapeHtml(dateStr)}</span>
+                            </div>
+                            ${item.contactEmail ? `
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-bold text-emerald-300">
+                                    <i class="fa-solid fa-envelope"></i> ${escapeHtml(item.contactEmail)}
+                                    <span class="text-[9px] text-emerald-400/70">(soukromý)</span>
+                                </span>` : ''}
+                        </div>
+
+                        ${diffBanner}
+
+                        <!-- Inline Editable Fields (Admin can fix anything before 1-click Approve) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">Jméno</label>
+                                <input type="text" id="ac-name-${did}" value="${escapeHtml(item.name || '')}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-amber-300 mb-0.5">Značka e-biku</label>
+                                <input type="text" id="ac-brand-${did}" value="${escapeHtml(item.ebike || '')}" class="w-full bg-slate-900 border border-amber-500/40 text-amber-200 rounded-lg px-2.5 py-1.5 font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-amber-300 mb-0.5">Model kola</label>
+                                <input type="text" id="ac-model-${did}" value="${escapeHtml(item.ebikeModel || '')}" class="w-full bg-slate-900 border border-amber-500/40 text-white rounded-lg px-2.5 py-1.5 font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-sky-300 mb-0.5">Motor / pohon</label>
+                                <input type="text" id="ac-motor-${did}" value="${escapeHtml(item.motor || '')}" class="w-full bg-slate-900 border border-sky-500/40 text-sky-200 rounded-lg px-2.5 py-1.5 font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">Tým / Klub</label>
+                                <input type="text" id="ac-team-${did}" value="${escapeHtml(item.team || '')}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 font-semibold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">Kategorie</label>
+                                <select id="ac-cat-${did}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 font-semibold">${catOptsHtml}</select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">Ročník</label>
+                                    <input type="number" id="ac-by-${did}" value="${escapeHtml(item.birthYear || '')}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-2 py-1.5 font-semibold tabular-nums">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">Země</label>
+                                    <input type="text" id="ac-cc-${did}" value="${escapeHtml(item.country || 'cz')}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-2 py-1.5 font-semibold uppercase">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-slate-400 mb-0.5">Typ jezdce</label>
+                                <select id="ac-type-${did}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 font-semibold">
+                                    <option value="ebiker" ${item.riderType === 'ebiker' ? 'selected' : ''}>E-Biker</option>
+                                    <option value="virtual" ${item.riderType === 'virtual' ? 'selected' : ''}>Virtuální (ROUVY)</option>
+                                    <option value="both" ${item.riderType === 'both' ? 'selected' : ''}>Obojí (Tours + ROUVY)</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] uppercase font-bold text-sky-400 mb-0.5">ROUVY ID</label>
+                                <input type="text" id="ac-rouvy-${did}" value="${escapeHtml(item.rouvyId || '')}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 font-semibold">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] uppercase font-bold text-orange-400 mb-0.5">Strava</label>
+                                <input type="text" id="ac-strava-${did}" value="${escapeHtml(item.stravaId || '')}" class="w-full bg-slate-900 border border-slate-700 text-white rounded-lg px-2.5 py-1.5 font-semibold">
+                            </div>
+                        </div>
+
+                        ${item.note ? `<div class="text-xs text-slate-300 bg-slate-900/70 border border-slate-800 rounded-lg px-3 py-2"><strong class="text-slate-400">Vzkaz jezdce:</strong> ${escapeHtml(item.note)}</div>` : ''}
+
+                        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+                            ${!isApproved ? `
+                                <button type="button" onclick="approveRiderCensusSubmission('${did}')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition inline-flex items-center gap-1.5 shadow">
+                                    <i class="fa-solid fa-check-double"></i> Schválit &amp; uložit do databáze
+                                </button>` : ''}
+                            <button type="button" onclick="deleteRiderCensusSubmission('${did}')" class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 font-bold text-xs transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-trash"></i> ${isApproved ? 'Smazat z historie' : 'Zamítnout / Smazat'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function approveRiderCensusSubmission(docId) {
+            const item = (adminRiderCensusItems || []).find(x => x._docId === docId);
+            if (!item) return;
+
+            const gv = (prefix) => String(document.getElementById(`${prefix}-${docId}`)?.value || '').trim();
+            const name = gv('ac-name') || item.name;
+            const ebike = gv('ac-brand');
+            const ebikeModel = gv('ac-model');
+            const motor = gv('ac-motor');
+            const team = gv('ac-team');
+            const category = gv('ac-cat') || 'Elite (18-39)';
+            const byRaw = parseInt(gv('ac-by'), 10);
+            const birthYear = (byRaw >= 1940 && byRaw <= 2015) ? byRaw : null;
+            const country = (gv('ac-cc') || 'cz').toLowerCase();
+            const riderType = ['ebiker', 'virtual', 'both'].includes(gv('ac-type')) ? gv('ac-type') : 'ebiker';
+            const rouvyId = gv('ac-rouvy');
+            const stravaId = gv('ac-strava');
+
+            if (!name) {
+                showModal('Chyba', 'Jméno jezdce nemůže být prázdné.');
+                return;
+            }
+
+            // Auto-register brand/motor/team in master lists if new
+            if (ebike && Array.isArray(availableBrands) && !availableBrands.some(b => String(b).toLowerCase() === ebike.toLowerCase())) {
+                availableBrands.push(ebike);
+            }
+            if (motor && Array.isArray(availableMotors) && !availableMotors.some(m => String(m).toLowerCase() === motor.toLowerCase())) {
+                availableMotors.push(motor);
+            }
+            if (team && Array.isArray(teams) && !teams.some(t => String(t && t.name || '').toLowerCase() === team.toLowerCase())) {
+                teams.push({ id: 't_' + Date.now(), name: team, country, brand: ebike || '' });
+            }
+
+            // Find target rider by ID or exact normalized name (prevents accidental duplicates!)
+            let target = item.riderId ? riders.find(r => r.id === item.riderId) : null;
+            if (!target) {
+                const normName = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                target = riders.find(r => String(r && r.name || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === normName);
+            }
+
+            if (target) {
+                target.name = name;
+                target.ebike = ebike;
+                target.ebikeModel = ebikeModel;
+                target.motor = motor;
+                target.team = team;
+                target.category = category;
+                target.country = country;
+                target.riderType = riderType;
+                target.rouvyId = rouvyId;
+                target.stravaId = stravaId;
+                if (birthYear) target.birthYear = birthYear;
+            } else {
+                const newRider = {
+                    id: 'r_' + Date.now(),
+                    name,
+                    country,
+                    team,
+                    category,
+                    riderType,
+                    ebike,
+                    ebikeModel,
+                    motor,
+                    rouvyId,
+                    stravaId,
+                    sponsors: [],
+                    showInLeaderboard: true,
+                    skills: { cond: 8, tech: 8, battery: 8, sprint: 8, kom: 8 }
+                };
+                if (birthYear) newRider.birthYear = birthYear;
+                riders.push(newRider);
+            }
+
+            // Persist main database first
+            const saveRes = await saveData();
+            if (!saveRes || !saveRes.ok) {
+                showModal('Chyba Firebase', `Nepodařilo se uložit jezdce do hlavní databáze (${saveRes?.error?.code || 'chyba'}).`);
+                return;
+            }
+
+            // Mark submission approved in rider_updates_2027
+            item.status = 'approved';
+            item.approvedAt = Date.now();
+            item.name = name; item.ebike = ebike; item.ebikeModel = ebikeModel; item.motor = motor; item.team = team;
+            try {
+                if (window.db && window.firebaseModules && typeof window.firebaseModules.setDoc === 'function') {
+                    const { doc, setDoc } = window.firebaseModules;
+                    const { _docId, ...cleanDoc } = item;
+                    await setDoc(doc(window.db, RIDER_CENSUS_COLLECTION, docId), cleanDoc, { merge: true });
+                }
+            } catch (err) {
+                console.warn('[AdminCensus] Could not mark approved in queue:', err);
+            }
+
+            // Refresh all public & admin UI views
+            if (typeof renderAdminRidersTable === 'function') renderAdminRidersTable();
+            if (typeof renderAdminRidersDbTable === 'function') renderAdminRidersDbTable();
+            if (typeof renderTeamsAndRidersView === 'function') renderTeamsAndRidersView();
+            if (typeof renderPublicLeaderboards === 'function') renderPublicLeaderboards();
+            if (typeof renderPublicVirtualLeaderboards === 'function') renderPublicVirtualLeaderboards();
+            if (typeof renderHomeBrandMotorBattle === 'function') renderHomeBrandMotorBattle();
+            if (typeof renderPublicNews === 'function') renderPublicNews();
+            renderAdminRiderCensusQueue();
+
+            if (typeof showProToast === 'function') {
+                showProToast(`✅ Jezdec „${name}“ (${ebike || 'ROUVY'}) byl schválen a zapsán do živé databáze!`, 'success');
+            }
+        }
+
+        async function deleteRiderCensusSubmission(docId) {
+            try {
+                if (window.db && window.firebaseModules && typeof window.firebaseModules.deleteDoc === 'function') {
+                    const { doc, deleteDoc } = window.firebaseModules;
+                    await deleteDoc(doc(window.db, RIDER_CENSUS_COLLECTION, docId));
+                }
+                adminRiderCensusItems = (adminRiderCensusItems || []).filter(x => x._docId !== docId);
+                renderAdminRiderCensusQueue();
+                if (typeof showProToast === 'function') showProToast('Záznam ze schvalovací fronty byl smazán.', 'info');
+            } catch (err) {
+                showModal('Chyba', `Nepodařilo se smazat záznam (${err && err.message ? err.message : 'chyba'}).`);
+            }
+        }
+
+        async function purgeApprovedRiderCensusItems() {
+            const approved = (adminRiderCensusItems || []).filter(x => x.status === 'approved');
+            if (approved.length === 0) {
+                if (typeof showProToast === 'function') showProToast('Žádné schválené záznamy k vyčištění.', 'info');
+                return;
+            }
+            if (!confirm(`Opravdu smazat ${approved.length} již schválených hlášení z fronty? (Jezdci v hlavní databázi zůstanou uloženi.)`)) return;
+            try {
+                if (window.db && window.firebaseModules && typeof window.firebaseModules.deleteDoc === 'function') {
+                    const { doc, deleteDoc } = window.firebaseModules;
+                    await Promise.all(approved.map(x => deleteDoc(doc(window.db, RIDER_CENSUS_COLLECTION, x._docId))));
+                }
+                adminRiderCensusItems = (adminRiderCensusItems || []).filter(x => x.status !== 'approved');
+                renderAdminRiderCensusQueue();
+                if (typeof showProToast === 'function') showProToast(`Vyčištěno ${approved.length} schválených hlášení.`, 'success');
+            } catch (err) {
+                showModal('Chyba', `Vyčištění selhalo (${err && err.message ? err.message : 'chyba'}).`);
+            }
+        }
 
         // Race-free boot handoff when app.min.js (defer) finishes after <script type="module"> Firebase init
         if (!window.__fbBooted) {

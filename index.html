@@ -56,7 +56,7 @@
     <link rel="dns-prefetch" href="https://api.open-meteo.com">
     <link rel="preload" as="image" href="hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" href="hero-bg.webp" media="(min-width: 768px)" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=20261225d">
+    <link rel="stylesheet" href="styles.css?v=20261231a">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
@@ -66,7 +66,7 @@
     <!-- Firebase SDKs (Modular) & Auth Binding -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, getDocs, addDoc, setDoc, deleteDoc, onSnapshot, collection, query, orderBy } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
         const firebaseConfig = {
@@ -88,7 +88,7 @@
             window.db = db;
             window.auth = auth;
             window.appId = appId;
-            window.firebaseModules = { doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, signInWithEmailAndPassword, signOut, onAuthStateChanged };
+            window.firebaseModules = { doc, getDoc, getDocs, addDoc, setDoc, deleteDoc, onSnapshot, collection, query, orderBy, signInWithEmailAndPassword, signOut, onAuthStateChanged };
             window.__fbReady = true;
 
             if (!window.__fbBooted && typeof initFirebaseSync === 'function') {
@@ -2042,6 +2042,10 @@
                             <p class="text-xs sm:text-sm text-[#94A3B8]" data-i18n="riders_profiles_subtitle">Přehled závodních týmů se soupiskami, technického vybavení e-bikerů, virtuálních jezdců a jejich dovedností</p>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
+                            <button type="button" id="teams-census-cta-btn" onclick="openRiderCensusModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#FACC15] to-amber-300 hover:from-[#fde047] hover:to-amber-200 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-1.5 shadow-lg shadow-[#FACC15]/15 whitespace-nowrap">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span id="teams-census-cta-label">Aktualizovat můj e-Bike 2027</span>
+                            </button>
                             <span id="public-riders-hover-hint" class="hidden text-[11px] font-semibold text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/25 px-2.5 py-1 rounded-lg items-center gap-1.5">
                                 <i class="fa-solid fa-arrow-pointer text-[10px]"></i> Najetím zobrazíte sponzory
                             </span>
@@ -2448,6 +2452,10 @@
                     </button>
                     <button onclick="switchAdminSubTab('riders')" id="admin-sub-btn-riders" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
                         <i class="fa-solid fa-user-plus"></i> <span data-i18n="admin_tab_riders">Správa jezdců</span>
+                    </button>
+                    <button onclick="switchAdminSubTab('census')" id="admin-sub-btn-census" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-inbox"></i> <span>Sčítání 2027</span>
+                        <span id="admin-census-pending-badge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black leading-none tabular-nums">0</span>
                     </button>
                     <button onclick="switchAdminSubTab('riders-db')" id="admin-sub-btn-riders-db" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2 whitespace-nowrap">
                         <i class="fa-solid fa-database"></i> <span data-i18n="admin_tab_riders_db">Databáze jezdců</span>
@@ -2902,6 +2910,90 @@
                             Uložit skilly jezdce
                         </button>
                     </div>
+                </div>
+
+                <!-- Admin Sub-Content: Rider Census 2027 Approval Queue -->
+                <div id="admin-sub-census" class="admin-sub-content hidden bg-[#111827] p-5 sm:p-7 rounded-3xl shadow-2xl border border-slate-800 space-y-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                        <div class="space-y-1">
+                            <div class="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-amber-400">
+                                <i class="fa-solid fa-bolt"></i> Sčítání e-biků &amp; motorů 2027 • Schvalovací fronta
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-black text-white">Hlášení jezdců ze sociálních sítí (1-klik schválení)</h3>
+                            <p class="text-xs text-slate-400">Jezdci přes sdílený odkaz aktualizují svůj e-bike 2027 nebo se přihlásí jako noví jezdci. Zde můžeš každý záznam před schválením upravit a jedním kliknutím propsat do živé databáze.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="copyRiderCensusShareUrl(this)" class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition inline-flex items-center gap-1.5 shadow">
+                                <i class="fa-solid fa-link"></i> Zkopírovat odkaz (#/update-rider)
+                            </button>
+                            <button type="button" onclick="copyRiderCensusSocialPost(this)" class="px-3.5 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/40 font-black text-xs transition inline-flex items-center gap-1.5">
+                                <i class="fa-brands fa-facebook"></i> Zkopírovat text pro FB / IG / Stravu
+                            </button>
+                            <button type="button" onclick="loadAdminRiderCensusQueue()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate"></i> Obnovit
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Strip -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="rounded-2xl bg-[#0b1120] border border-amber-400/30 p-3.5">
+                            <div class="text-[10px] uppercase font-extrabold tracking-wider text-amber-300">Čeká na schválení</div>
+                            <div id="admin-census-stat-pending" class="font-racing text-3xl font-black text-amber-400 tabular-nums mt-0.5">0</div>
+                        </div>
+                        <div class="rounded-2xl bg-[#0b1120] border border-slate-800 p-3.5">
+                            <div class="text-[10px] uppercase font-extrabold tracking-wider text-sky-300">Aktualizace stávajících</div>
+                            <div id="admin-census-stat-updates" class="font-racing text-3xl font-black text-white tabular-nums mt-0.5">0</div>
+                        </div>
+                        <div class="rounded-2xl bg-[#0b1120] border border-slate-800 p-3.5">
+                            <div class="text-[10px] uppercase font-extrabold tracking-wider text-emerald-300">Noví jezdci 2027</div>
+                            <div id="admin-census-stat-new" class="font-racing text-3xl font-black text-emerald-400 tabular-nums mt-0.5">0</div>
+                        </div>
+                        <div class="rounded-2xl bg-[#0b1120] border border-slate-800 p-3.5">
+                            <div class="text-[10px] uppercase font-extrabold tracking-wider text-slate-400">Schváleno celkem</div>
+                            <div id="admin-census-stat-approved" class="font-racing text-3xl font-black text-slate-300 tabular-nums mt-0.5">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Firestore Rules Setup Hint (Collapsible) -->
+                    <details id="admin-census-rules-hint" class="rounded-2xl bg-slate-900/80 border border-slate-700/80 p-4">
+                        <summary class="cursor-pointer text-xs font-extrabold text-sky-300 flex items-center justify-between gap-2 select-none">
+                            <span><i class="fa-solid fa-shield-halved mr-1.5"></i> Jednorázové nastavení Firestore Rules pro kolekci <code>rider_updates_2027</code> (bezpečný příjem hlášení bez přístupu k databázi)</span>
+                            <span class="text-[10px] text-slate-400">Rozbalit návod ▾</span>
+                        </summary>
+                        <div class="mt-3 space-y-2.5 text-xs text-slate-300">
+                            <p>Ve <strong>Firebase Console → Firestore Database → Rules</strong> přidej k existujícím pravidlům tento blok. Umožní jezdcům <strong>pouze odeslat</strong> formulář (nemohou nic číst ani mazat) a soukromé e-maily i schvalování uvidíš výhradně ty po přihlášení jako admin:</p>
+                            <pre id="admin-census-firestore-rule-code" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-emerald-300 overflow-x-auto select-all">match /rider_updates_2027/{docId} {
+  allow create: if request.resource.data.keys().hasAll(['mode', 'name', 'createdAt', 'status'])
+                &amp;&amp; request.resource.data.status == 'pending'
+                &amp;&amp; request.resource.data.name is string
+                &amp;&amp; request.resource.data.name.size() &gt;= 2
+                &amp;&amp; request.resource.data.name.size() &lt;= 90;
+  allow read, update, delete: if request.auth != null;
+}</pre>
+                            <button type="button" onclick="copyAdminCensusFirestoreRule(this)" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold text-[11px] transition inline-flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i> Zkopírovat Firestore pravidlo
+                            </button>
+                        </div>
+                    </details>
+
+                    <!-- Queue Status & Filter Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="inline-flex items-center gap-1.5 bg-[#0b1120] p-1 rounded-xl border border-slate-800">
+                            <button type="button" id="admin-census-filter-pending" onclick="switchAdminCensusFilter('pending')" class="px-3 py-1.5 rounded-lg text-xs font-black bg-amber-400 text-slate-950 transition">Čekající</button>
+                            <button type="button" id="admin-census-filter-approved" onclick="switchAdminCensusFilter('approved')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">Schválené</button>
+                            <button type="button" id="admin-census-filter-all" onclick="switchAdminCensusFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">Vše</button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="admin-census-sync-status" class="text-[11px] font-bold text-slate-400"></span>
+                            <button type="button" onclick="purgeApprovedRiderCensusItems()" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-bold transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-broom"></i> Vyčistit schválené
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Queue Cards Container -->
+                    <div id="admin-census-queue-list" class="space-y-4"></div>
                 </div>
 
                 <!-- Admin Sub-Content: Manage Riders -->
@@ -7684,6 +7776,9 @@
             <div class="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
                 <div id="rider-detail-header" class="min-w-0 flex-1"></div>
                 <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="rider-detail-census-btn" onclick="openRiderCensusModal({ riderId: activeRiderDetailModalId })" class="px-3 py-2 bg-[#FACC15]/15 hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/40 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5" title="Aktualizovat můj e-Bike 2027">
+                        <i class="fa-solid fa-bolt text-xs"></i> <span class="hidden md:inline" id="rider-detail-census-btn-label">Můj e-Bike 2027</span>
+                    </button>
                     <button type="button" id="rider-detail-story-btn" onclick="openViralStoryCardModal({ riderId: activeRiderDetailModalId })" class="px-3 py-2 bg-gradient-to-r from-[#FACC15]/20 to-pink-500/20 hover:from-[#FACC15]/30 hover:to-pink-500/30 text-[#FACC15] border border-[#FACC15]/45 rounded-lg text-xs font-extrabold transition inline-flex items-center gap-1.5" title="IG Stories / FB (9:16)">
                         <i class="fa-brands fa-instagram text-sm"></i> <span class="hidden sm:inline" id="rider-detail-story-btn-label">IG Story 9:16</span>
                     </button>
@@ -7870,6 +7965,210 @@
                         <span id="vsc-preview-dims" class="tabular-nums text-[#FACC15]">1080 × 1920 px (9:16)</span>
                     </div>
                     <canvas id="viral-story-canvas" width="1080" height="1920" class="max-h-[540px] w-auto max-w-full rounded-xl shadow-2xl border border-white/10 bg-[#090C10]"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Public Shareable Modal: Sčítání e-biků & motorů 2027 (#/update-rider) -->
+    <div id="rider-census-modal" onclick="if(event.target===this) closeRiderCensusModal()" class="fixed inset-0 bg-[#090C10]/90 backdrop-blur-md z-[60] flex items-center justify-center hidden p-2.5 sm:p-4">
+        <div class="bg-[#12161F] rounded-2xl p-4 sm:p-6 max-w-3xl w-full max-h-[93vh] overflow-y-auto shadow-2xl border border-[#FACC15]/40 space-y-4">
+            <!-- Header -->
+            <div class="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-3.5">
+                <div class="min-w-0 space-y-1">
+                    <span id="rc-modal-eyebrow" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#FACC15] bg-[#FACC15]/10 border border-[#FACC15]/30 px-2.5 py-0.5 rounded-full">
+                        <i class="fa-solid fa-fire-flame-curved"></i> SČÍTÁNÍ E-BIKŮ &amp; MOTORŮ 2027
+                    </span>
+                    <h3 id="rc-modal-title" class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">Která značka letos ovládne Tour?</h3>
+                    <p id="rc-modal-sub" class="text-xs text-[#94A3B8]">Aktualizuj za 30 sekund svůj závodní e-bike pro sezónu 2027 (nebo se přidej jako nový jezdec), podpoř svou značku v Souboji značek a získej profi kartu na IG Stories / FB!</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="copyRiderCensusShareUrl(this)" id="rc-btn-share-top" class="px-2.5 py-2 rounded-lg bg-white/[0.04] hover:bg-[#38BDF8]/15 text-slate-300 hover:text-[#38BDF8] border border-white/15 text-xs font-bold transition inline-flex items-center gap-1.5" title="Sdílet odkaz">
+                        <i class="fa-solid fa-share-nodes"></i> <span class="hidden sm:inline" id="rc-btn-share-top-label">Sdílet</span>
+                    </button>
+                    <button type="button" onclick="closeRiderCensusModal()" aria-label="Zavřít" class="px-3 py-2 bg-[#090C10] hover:bg-white/[0.08] text-slate-300 hover:text-white border border-white/15 rounded-lg text-xs font-black transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Brand & Motor Barometer (sparks friendly brand rivalry!) -->
+            <div id="rc-live-barometer" class="rounded-xl bg-[#090C10] border border-white/[0.08] p-3 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <!-- Form View -->
+            <form id="rc-form-view" onsubmit="submitRiderCensusForm(event)" class="space-y-4">
+                <!-- Anti-spam honeypot -->
+                <div class="hidden" aria-hidden="true">
+                    <input type="text" id="rc-hp-website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <!-- Mode Switcher: Existing Rider Update vs New Rider -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 p-1 rounded-xl bg-[#090C10] border border-white/10">
+                    <button type="button" id="rc-mode-update-btn" onclick="setRiderCensusMode('update')" class="py-2.5 px-3 rounded-lg text-xs font-black bg-[#FACC15] text-[#090C10] transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate"></i> <span id="rc-mode-update-label">Jsem už v databázi (Aktualizovat e-Bike)</span>
+                    </button>
+                    <button type="button" id="rc-mode-new-btn" onclick="setRiderCensusMode('new')" class="py-2.5 px-3 rounded-lg text-xs font-bold text-[#94A3B8] hover:text-white transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> <span id="rc-mode-new-label">Jsem nový jezdec (Přidat do 2027)</span>
+                    </button>
+                </div>
+
+                <!-- Existing Rider Picker (shown in 'update' mode) -->
+                <div id="rc-existing-picker-box" class="rounded-xl bg-[#090C10] border border-[#FACC15]/25 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="rc-rider-search" id="rc-lbl-find-rider" class="text-[10px] uppercase font-extrabold tracking-wider text-[#FACC15]">1. Najdi své jméno v databázi jezdců *</label>
+                        <span id="rc-rider-match-count" class="text-[10px] font-bold text-[#64748B] tabular-nums"></span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <div class="relative sm:col-span-5">
+                            <i class="fa-solid fa-magnifying-glass text-[#64748B] text-xs absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="text" id="rc-rider-search" oninput="filterRiderCensusSelect()" autocomplete="off" class="pro-input w-full rounded-lg pl-8 pr-3 py-2 text-xs font-semibold" placeholder="Začni psát příjmení…">
+                        </div>
+                        <select id="rc-rider-select" onchange="onRiderCensusExistingSelected()" class="pro-input sm:col-span-7 w-full rounded-lg px-3 py-2 text-xs font-bold"></select>
+                    </div>
+                    <div id="rc-current-setup-preview" class="hidden text-[11px] text-[#94A3B8] bg-[#12161F] border border-white/[0.06] rounded-lg px-3 py-2"></div>
+                </div>
+
+                <!-- Core Rider Info (shown for both; editable name in 'new' mode) -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div id="rc-name-field-wrap" class="sm:col-span-6 space-y-1">
+                        <label for="rc-input-name" id="rc-lbl-name" class="block text-[10px] uppercase font-extrabold tracking-wider text-[#94A3B8]">Jméno a příjmení *</label>
+                        <input type="text" id="rc-input-name" maxlength="80" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold" placeholder="např. Jan Novák">
+                        <div id="rc-dup-warning" class="hidden text-[11px] text-amber-300 font-bold"></div>
+                    </div>
+                    <div class="sm:col-span-3 space-y-1">
+                        <label for="rc-input-birthyear" id="rc-lbl-birthyear" class="block text-[10px] uppercase font-extrabold tracking-wider text-[#94A3B8]">Ročník narození</label>
+                        <input type="number" id="rc-input-birthyear" min="1940" max="2015" oninput="updateRiderCensusCategoryHint()" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold tabular-nums" placeholder="1985">
+                    </div>
+                    <div class="sm:col-span-3 space-y-1">
+                        <label for="rc-input-country" id="rc-lbl-country" class="block text-[10px] uppercase font-extrabold tracking-wider text-[#94A3B8]">Země</label>
+                        <select id="rc-input-country" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold">
+                            <option value="cz">🇨🇿 CZ</option>
+                            <option value="sk">🇸🇰 SK</option>
+                            <option value="pl">🇵🇱 PL</option>
+                            <option value="de">🇩🇪 DE</option>
+                            <option value="at">🇦🇹 AT</option>
+                            <option value="hu">🇭🇺 HU</option>
+                            <option value="other">🌍 Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Rider Participation Type & Team -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                    <div class="sm:col-span-4 space-y-1">
+                        <label for="rc-input-ridertype" id="rc-lbl-ridertype" class="block text-[10px] uppercase font-extrabold tracking-wider text-[#94A3B8]">Typ jezdce 2027</label>
+                        <select id="rc-input-ridertype" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold">
+                            <option value="ebiker">E-Biker (Reálné závody Tours)</option>
+                            <option value="virtual">Virtuální jezdec (ROUVY)</option>
+                            <option value="both">Obojí (Tours + ROUVY)</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-4 space-y-1">
+                        <label for="rc-input-category" id="rc-lbl-category" class="block text-[10px] uppercase font-extrabold tracking-wider text-[#94A3B8]">Kategorie</label>
+                        <select id="rc-input-category" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold"></select>
+                    </div>
+                    <div class="sm:col-span-4 space-y-1">
+                        <label for="rc-input-team" id="rc-lbl-team" class="block text-[10px] uppercase font-extrabold tracking-wider text-[#94A3B8]">Tým / Klub (nebo bez týmu)</label>
+                        <input type="text" id="rc-input-team" list="rc-teams-datalist" maxlength="70" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold" placeholder="Jednotlivec / název týmu">
+                        <datalist id="rc-teams-datalist"></datalist>
+                    </div>
+                </div>
+
+                <!-- 2027 e-Bike & Motor Highlight Box -->
+                <div class="rounded-xl bg-gradient-to-br from-[#FACC15]/[0.07] via-[#090C10] to-[#EC4899]/[0.06] border border-[#FACC15]/30 p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="rc-bike-box-title" class="text-[11px] font-black uppercase tracking-wider text-[#FACC15] inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-bicycle"></i> Tvůj závodní stroj pro sezónu 2027 (Souboj značek &amp; motorů)
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-4 space-y-1">
+                            <label for="rc-input-brand" id="rc-lbl-brand" class="block text-[10px] uppercase font-extrabold tracking-wider text-slate-300">Značka e-biku *</label>
+                            <input type="text" id="rc-input-brand" list="rc-brands-datalist" maxlength="45" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold" placeholder="např. Amflow, Cube, Orbea, Specialized…">
+                            <datalist id="rc-brands-datalist"></datalist>
+                        </div>
+                        <div class="sm:col-span-4 space-y-1">
+                            <label for="rc-input-model" id="rc-lbl-model" class="block text-[10px] uppercase font-extrabold tracking-wider text-slate-300">Přesný model kola</label>
+                            <input type="text" id="rc-input-model" maxlength="65" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold" placeholder="např. PL Carbon Pro 800Wh">
+                        </div>
+                        <div class="sm:col-span-4 space-y-1">
+                            <label for="rc-input-motor" id="rc-lbl-motor" class="block text-[10px] uppercase font-extrabold tracking-wider text-slate-300">Motor / pohon *</label>
+                            <input type="text" id="rc-input-motor" list="rc-motors-datalist" maxlength="55" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-bold" placeholder="např. DJI Avinox M2S, Bosch CX Gen5…">
+                            <datalist id="rc-motors-datalist"></datalist>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optional ROUVY / Strava / Private Contact Email -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                    <div class="sm:col-span-4 space-y-1">
+                        <label for="rc-input-rouvy" id="rc-lbl-rouvy" class="block text-[10px] uppercase font-extrabold tracking-wider text-[#38BDF8]">ROUVY přezdívka (volitelné)</label>
+                        <input type="text" id="rc-input-rouvy" maxlength="50" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-semibold" placeholder="např. JanNovak_CZ">
+                    </div>
+                    <div class="sm:col-span-4 space-y-1">
+                        <label for="rc-input-strava" id="rc-lbl-strava" class="block text-[10px] uppercase font-extrabold tracking-wider text-orange-400">Strava profil / nick (volitelné)</label>
+                        <input type="text" id="rc-input-strava" maxlength="80" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-semibold" placeholder="odkaz nebo jméno na Stravě">
+                    </div>
+                    <div class="sm:col-span-4 space-y-1">
+                        <label for="rc-input-email" id="rc-lbl-email" class="block text-[10px] uppercase font-extrabold tracking-wider text-emerald-300">E-mail pro info k závodům (neveřejný)</label>
+                        <input type="email" id="rc-input-email" maxlength="90" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-semibold" placeholder="tvoje@adresa.cz (nezveřejňuje se)">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label for="rc-input-note" id="rc-lbl-note" class="block text-[10px] uppercase font-extrabold tracking-wider text-[#94A3B8]">Krátký vzkaz / cíl na sezónu 2027 (volitelné — zobrazí se i na tvé IG kartě)</label>
+                    <input type="text" id="rc-input-note" maxlength="100" class="pro-input w-full rounded-lg px-3 py-2 text-xs font-semibold" placeholder="např. Cíl 2027: TOP 10 bez extenderu &amp; pokořit Drásala!">
+                </div>
+
+                <!-- Privacy notice + Submit -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/[0.08]">
+                    <p id="rc-privacy-note" class="text-[11px] text-[#64748B] leading-snug">
+                        <i class="fa-solid fa-lock text-emerald-400 mr-1"></i> Údaje schvaluje administrátor před zveřejněním. E-mail se nikdy nezobrazuje veřejně.
+                    </p>
+                    <button type="submit" id="rc-submit-btn" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#FACC15] to-amber-300 hover:from-[#fde047] hover:to-amber-200 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shadow-lg shrink-0 whitespace-nowrap">
+                        <i class="fa-solid fa-paper-plane"></i> <span id="rc-submit-btn-label">Odeslat &amp; Získat kartu na IG/FB</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Post-Submit Success & Instant Viral IG Stories Card Reward -->
+            <div id="rc-success-view" class="hidden space-y-4 py-2">
+                <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/35 p-5 text-center space-y-2.5">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h4 id="rc-success-title" class="font-racing text-2xl sm:text-3xl font-black uppercase text-white">Paráda! Tvůj e-Bike 2027 je přihlášen do sčítání!</h4>
+                    <p id="rc-success-desc" class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">Administrátor tvůj profil během chvilky schválí a tvůj stroj se okamžitě započítá do Souboje značek &amp; motorů 2027.</p>
+                    <div id="rc-success-summary" class="inline-flex flex-wrap items-center justify-center gap-2 pt-1"></div>
+                </div>
+
+                <!-- Fallback Email Notice (only shown if Firestore rule wasn't enabled yet) -->
+                <div id="rc-fallback-email-box" class="hidden rounded-xl bg-amber-500/10 border border-amber-400/35 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-xs text-amber-200 font-semibold" id="rc-fallback-email-text">Pro jistotu odešli záznam jedním kliknutím na info@ceemtbtour.eu:</div>
+                    <button type="button" onclick="sendRiderCensusFallbackEmail()" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#090C10] font-black text-xs whitespace-nowrap inline-flex items-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-envelope"></i> <span id="rc-fallback-email-btn">Odeslat e-mailem</span>
+                    </button>
+                </div>
+
+                <!-- Viral IG Story Reward CTA -->
+                <div class="rounded-2xl bg-gradient-to-r from-[#FACC15]/15 via-pink-500/10 to-[#38BDF8]/15 border border-[#FACC15]/40 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="space-y-1 text-center sm:text-left">
+                        <div class="text-[10px] font-black uppercase tracking-widest text-[#FACC15]">🎁 ODMĚNA PRO TEBE • INSTAGRAM STORIES / FACEBOOK</div>
+                        <div id="rc-reward-title" class="font-racing text-xl sm:text-2xl font-black uppercase text-white">Pochlub se svým strojem pro sezónu 2027!</div>
+                        <div id="rc-reward-sub" class="text-xs text-[#94A3B8]">Vygenerovali jsme ti předvyplněnou HD kartu 9:16 s tvým jménem a novým e-bikem 2027.</div>
+                    </div>
+                    <button type="button" onclick="launchRiderCensusStoryCard()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-[#FACC15] to-pink-400 hover:from-[#fde047] hover:to-pink-300 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shadow-xl shrink-0">
+                        <i class="fa-brands fa-instagram text-base"></i> <span id="rc-reward-btn">Otevřít moji kartu 2027</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button type="button" onclick="copyRiderCensusShareUrl(this)" class="px-4 py-2.5 rounded-xl bg-[#090C10] hover:bg-white/[0.08] text-[#38BDF8] border border-[#38BDF8]/35 text-xs font-extrabold transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-share-nodes"></i> <span id="rc-success-share-btn">Pozvat parťáky (zkopírovat odkaz)</span>
+                    </button>
+                    <button type="button" onclick="resetRiderCensusModalToForm()" class="px-4 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 text-xs font-bold transition">
+                        <span id="rc-success-another-btn">Odeslat dalšího jezdce</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -8092,6 +8391,6 @@
     </div>
 
     <!-- JavaScript Application Logic -->
-    <script defer src="app.min.js?v=20261225e"></script>
+    <script defer src="app.min.js?v=20261231a"></script>
 </body>
 </html>
