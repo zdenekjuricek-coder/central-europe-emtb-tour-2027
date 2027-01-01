@@ -56,7 +56,7 @@
     <link rel="dns-prefetch" href="https://api.open-meteo.com">
     <link rel="preload" as="image" href="hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" href="hero-bg.webp" media="(min-width: 768px)" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=20270101b">
+    <link rel="stylesheet" href="styles.css?v=20270101c">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
@@ -580,120 +580,142 @@
 
         /* =========================================================================
            FIFA-STYLE PRO e-MTB RIDER SHIELD CARDS (Bronze / Silver / Gold 2027)
+           Full-bleed 4:3 Portrait Hero + Metallic Bevel Frame
            ========================================================================= */
         .fut-card-shell {
             position: relative;
-            border-radius: 22px 22px 54% 54% / 22px 22px 44px 44px;
+            border-radius: 20px 20px 50% 50% / 20px 20px 28px 28px;
             padding: 3px;
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
             isolation: isolate;
         }
         .fut-card-shell:hover {
-            transform: translateY(-5px) scale(1.015);
+            transform: translateY(-5px) scale(1.012);
         }
         .fut-card-inner {
             position: relative;
-            border-radius: 19px 19px 52% 52% / 19px 19px 41px 41px;
+            border-radius: 17px 17px 49% 49% / 17px 17px 25px 25px;
             overflow: hidden;
             height: 100%;
             display: flex;
             flex-direction: column;
+            background: #0C0F14;
+        }
+        .fut-portrait-hero {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
             background: #0B0F17;
+            flex-shrink: 0;
+        }
+        .fut-portrait-hero > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
+            display: block;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .fut-card-shell:hover .fut-portrait-hero > img {
+            transform: scale(1.03);
+        }
+        .fut-portrait-scrim {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(8, 11, 16, 0.68) 0%, rgba(8, 11, 16, 0.28) 32%, rgba(8, 11, 16, 0) 60%),
+                linear-gradient(180deg, rgba(8, 11, 16, 0.12) 0%, rgba(8, 11, 16, 0) 55%, rgba(12, 15, 20, 0.95) 100%);
+            pointer-events: none;
         }
         /* Tier 1: GOLD (87–99 PRO / LEGEND) */
         .fut-tier-gold.fut-card-shell {
-            background: linear-gradient(145deg, #FEF08A 0%, #EAB308 26%, #784B08 50%, #FACC15 74%, #FEF9C3 100%);
-            box-shadow: 0 14px 36px -8px rgba(250, 204, 21, 0.35), 0 0 0 1px rgba(254, 240, 138, 0.45);
+            background: linear-gradient(155deg, #FEF08A 0%, #EAB308 26%, #854D0E 52%, #FACC15 76%, #FEF9C3 100%);
+            box-shadow: 0 14px 36px -8px rgba(250, 204, 21, 0.34), 0 0 0 1px rgba(254, 240, 138, 0.42);
         }
         .fut-tier-gold.fut-card-shell:hover {
-            box-shadow: 0 22px 46px -8px rgba(250, 204, 21, 0.52), 0 0 24px rgba(250, 204, 21, 0.25);
+            box-shadow: 0 22px 46px -8px rgba(250, 204, 21, 0.52), 0 0 24px rgba(250, 204, 21, 0.24);
         }
         .fut-tier-gold .fut-card-inner {
-            background:
-                radial-gradient(ellipse at 52% 24%, rgba(250, 204, 21, 0.26) 0%, rgba(161, 98, 7, 0.14) 36%, rgba(11, 15, 23, 0.96) 72%),
-                linear-gradient(180deg, #1E180B 0%, #0B0F17 60%, #151108 100%);
+            background: linear-gradient(180deg, #101216 0%, #0C0F14 55%, #12100B 100%);
         }
         .fut-tier-gold .fut-accent-text { color: #FDE047; }
         .fut-tier-gold .fut-ovr-text {
             background: linear-gradient(180deg, #FEF9C3 0%, #FACC15 55%, #CA8A04 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 6px rgba(250, 204, 21, 0.35));
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
         }
         .fut-tier-gold .fut-ribbon {
-            background: linear-gradient(90deg, rgba(20,16,8,0.96), rgba(34,26,10,0.98), rgba(20,16,8,0.96));
-            border-top: 1.5px solid rgba(250, 204, 21, 0.72);
-            border-bottom: 1.5px solid rgba(250, 204, 21, 0.72);
+            background: linear-gradient(90deg, rgba(16,14,9,0.98), rgba(26,21,11,0.99), rgba(16,14,9,0.98));
+            border-top: 1.5px solid rgba(250, 204, 21, 0.78);
+            border-bottom: 1.5px solid rgba(250, 204, 21, 0.52);
         }
         /* Tier 2: SILVER (75–86 EXPERIENCED) */
         .fut-tier-silver.fut-card-shell {
-            background: linear-gradient(145deg, #F8FAFC 0%, #94A3B8 28%, #334155 52%, #CBD5E1 78%, #F1F5F9 100%);
-            box-shadow: 0 12px 30px -10px rgba(148, 163, 184, 0.35), 0 0 0 1px rgba(226, 232, 240, 0.35);
+            background: linear-gradient(155deg, #F8FAFC 0%, #94A3B8 28%, #334155 52%, #CBD5E1 78%, #F1F5F9 100%);
+            box-shadow: 0 12px 30px -10px rgba(148, 163, 184, 0.34), 0 0 0 1px rgba(226, 232, 240, 0.35);
         }
         .fut-tier-silver.fut-card-shell:hover {
             box-shadow: 0 20px 40px -8px rgba(56, 189, 248, 0.32), 0 0 20px rgba(226, 232, 240, 0.22);
         }
         .fut-tier-silver .fut-card-inner {
-            background:
-                radial-gradient(ellipse at 52% 24%, rgba(148, 163, 184, 0.24) 0%, rgba(56, 189, 248, 0.11) 38%, rgba(11, 15, 23, 0.96) 72%),
-                linear-gradient(180deg, #161E2B 0%, #0B0F17 60%, #111827 100%);
+            background: linear-gradient(180deg, #10141C 0%, #0C0F14 55%, #0E141E 100%);
         }
         .fut-tier-silver .fut-accent-text { color: #E2E8F0; }
         .fut-tier-silver .fut-ovr-text {
             background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 58%, #94A3B8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 6px rgba(148, 163, 184, 0.35));
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
         }
         .fut-tier-silver .fut-ribbon {
-            background: linear-gradient(90deg, rgba(15,23,42,0.96), rgba(30,41,59,0.98), rgba(15,23,42,0.96));
-            border-top: 1.5px solid rgba(203, 213, 225, 0.65);
-            border-bottom: 1.5px solid rgba(203, 213, 225, 0.65);
+            background: linear-gradient(90deg, rgba(14,18,27,0.98), rgba(22,30,44,0.99), rgba(14,18,27,0.98));
+            border-top: 1.5px solid rgba(203, 213, 225, 0.72);
+            border-bottom: 1.5px solid rgba(203, 213, 225, 0.45);
         }
         /* Tier 3: BRONZE (50–74 CHALLENGER / HOBBY) */
         .fut-tier-bronze.fut-card-shell {
-            background: linear-gradient(145deg, #FDBA74 0%, #C26D2D 28%, #5B2C12 52%, #D97736 78%, #FED7AA 100%);
+            background: linear-gradient(155deg, #FDBA74 0%, #C26D2D 28%, #5B2C12 52%, #D97736 78%, #FED7AA 100%);
             box-shadow: 0 12px 28px -10px rgba(194, 109, 45, 0.35), 0 0 0 1px rgba(253, 186, 116, 0.3);
         }
         .fut-tier-bronze.fut-card-shell:hover {
             box-shadow: 0 18px 36px -8px rgba(217, 119, 54, 0.45);
         }
         .fut-tier-bronze .fut-card-inner {
-            background:
-                radial-gradient(ellipse at 52% 24%, rgba(217, 119, 54, 0.24) 0%, rgba(124, 45, 18, 0.14) 38%, rgba(11, 15, 23, 0.96) 72%),
-                linear-gradient(180deg, #1E130D 0%, #0B0F17 60%, #170F0A 100%);
+            background: linear-gradient(180deg, #16100D 0%, #0C0F14 55%, #140E0A 100%);
         }
         .fut-tier-bronze .fut-accent-text { color: #FDBA74; }
         .fut-tier-bronze .fut-ovr-text {
             background: linear-gradient(180deg, #FFEDD5 0%, #FB923C 58%, #B45309 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 6px rgba(217, 119, 54, 0.35));
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
         }
         .fut-tier-bronze .fut-ribbon {
-            background: linear-gradient(90deg, rgba(24,14,10,0.96), rgba(43,24,15,0.98), rgba(24,14,10,0.96));
-            border-top: 1.5px solid rgba(251, 146, 60, 0.62);
-            border-bottom: 1.5px solid rgba(251, 146, 60, 0.62);
+            background: linear-gradient(90deg, rgba(20,13,10,0.98), rgba(34,20,13,0.99), rgba(20,13,10,0.98));
+            border-top: 1.5px solid rgba(251, 146, 60, 0.72);
+            border-bottom: 1.5px solid rgba(251, 146, 60, 0.45);
         }
         .fut-spine-year {
             writing-mode: vertical-rl;
             text-orientation: mixed;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.14em;
         }
         .fut-card-sheen {
             position: absolute;
             inset: 0;
-            background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.09) 48%, transparent 66%);
+            background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.08) 48%, transparent 66%);
             transform: translateX(-120%);
             transition: transform 0.65s ease;
             pointer-events: none;
-            z-index: 4;
+            z-index: 15;
         }
         .fut-card-shell:hover .fut-card-sheen {
             transform: translateX(120%);
         }
         @media (prefers-reduced-motion: reduce) {
-            .fut-card-shell, .fut-card-sheen { transition: none; transform: none !important; }
+            .fut-card-shell, .fut-card-sheen, .fut-portrait-hero > img { transition: none; transform: none !important; }
         }
     </style>
 </head>
@@ -3263,7 +3285,7 @@
                                 </div>
                                 <div class="flex-1 min-w-[180px] space-y-1">
                                     <input type="file" id="new-rider-photo-file" accept="image/*" onchange="handleAdminRiderPhotoSelected(event)" class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-black file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300 cursor-pointer">
-                                    <div id="new-rider-photo-status" class="text-[10px] text-slate-400 font-semibold">Zatím bez vlastní fotky (zobrazí se stylová PRO silueta).</div>
+                                    <div id="new-rider-photo-status" class="text-[10px] text-slate-400 font-semibold">Zatím bez vlastní fotky (zobrazí se oficiální šablona v dresu ceemtbtour.eu).</div>
                                 </div>
                                 <button type="button" id="btn-clear-rider-photo" onclick="clearAdminRiderPhotoInput()" class="hidden px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 text-xs font-bold transition shrink-0">
                                     <i class="fa-solid fa-trash mr-1"></i> Odebrat
@@ -8637,6 +8659,6 @@
     </div>
 
     <!-- JavaScript Application Logic -->
-    <script defer src="app.min.js?v=20270101b"></script>
+    <script defer src="app.min.js?v=20270101c"></script>
 </body>
 </html>

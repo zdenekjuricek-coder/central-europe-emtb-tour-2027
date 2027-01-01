@@ -40815,7 +40815,7 @@ Pravidla:
             }
         }
 
-        function compressRiderAvatarFile(file, targetSize = 260) {
+        function compressRiderAvatarFile(file, targetW = 360, targetH = 270) {
             return new Promise((resolve, reject) => {
                 if (!file || !String(file.type || '').startsWith('image/')) {
                     reject(new Error('Neplatný soubor obrázku.'));
@@ -40828,25 +40828,36 @@ Pravidla:
                     img.onerror = () => reject(new Error('Obrázek se nepodařilo dekódovat.'));
                     img.onload = () => {
                         try {
-                            const w = img.naturalWidth || img.width || targetSize;
-                            const h = img.naturalHeight || img.height || targetSize;
-                            const side = Math.min(w, h);
-                            const sx = Math.round((w - side) / 2);
-                            // Top-biased vertical crop (22%) keeps rider's helmet & face framed cleanly
-                            const sy = Math.round((h - side) * 0.22);
+                            const w = img.naturalWidth || img.width || targetW;
+                            const h = img.naturalHeight || img.height || targetH;
+                            const targetRatio = targetW / targetH; // 4:3 full-bleed PRO card hero portrait
+                            const srcRatio = w / h;
+                            let sw, sh, sx, sy;
+                            if (srcRatio > targetRatio) {
+                                sh = h;
+                                sw = Math.round(h * targetRatio);
+                                sx = Math.round((w - sw) / 2);
+                                sy = 0;
+                            } else {
+                                sw = w;
+                                sh = Math.round(w / targetRatio);
+                                sx = 0;
+                                // Top-biased vertical crop (18%) keeps helmet, face & jersey framed cleanly
+                                sy = Math.round((h - sh) * 0.18);
+                            }
                             const canvas = document.createElement('canvas');
-                            canvas.width = targetSize;
-                            canvas.height = targetSize;
+                            canvas.width = targetW;
+                            canvas.height = targetH;
                             const ctx = canvas.getContext('2d');
                             if (!ctx) { reject(new Error('Canvas není dostupný.')); return; }
-                            ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
-                            let out = canvas.toDataURL('image/webp', 0.80);
+                            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, targetW, targetH);
+                            let out = canvas.toDataURL('image/webp', 0.82);
                             if (!out.startsWith('data:image/webp')) {
-                                out = canvas.toDataURL('image/jpeg', 0.78);
+                                out = canvas.toDataURL('image/jpeg', 0.80);
                             }
-                            if (out.length > 65000) {
-                                out = canvas.toDataURL('image/webp', 0.62);
-                                if (!out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', 0.62);
+                            if (out.length > 68000) {
+                                out = canvas.toDataURL('image/webp', 0.65);
+                                if (!out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', 0.65);
                             }
                             resolve(out);
                         } catch (e) {
@@ -40866,11 +40877,11 @@ Pravidla:
             const clr = document.getElementById('btn-clear-rider-photo');
             if (dataUrl && dataUrl.startsWith('data:image/')) {
                 if (prev) prev.innerHTML = `<img src="${escapeHtml(dataUrl)}" alt="Preview" class="w-full h-full object-cover object-top">`;
-                if (st) st.textContent = `Fotka připravena (~${Math.max(1, Math.round(dataUrl.length * 0.75 / 1024))} KB WebP). Ulož jezdce pro zápis do Firebase.`;
+                if (st) st.textContent = `Portrét 4:3 připraven (~${Math.max(1, Math.round(dataUrl.length * 0.75 / 1024))} KB WebP). Ulož jezdce pro zápis do Firebase.`;
                 if (clr) clr.classList.remove('hidden');
             } else {
                 if (prev) prev.innerHTML = '<i class="fa-solid fa-user-astronaut"></i>';
-                if (st) st.textContent = 'Zatím bez vlastní fotky (zobrazí se stylová PRO silueta).';
+                if (st) st.textContent = 'Zatím bez vlastní fotky (zobrazí se oficiální šablona v dresu ceemtbtour.eu).';
                 if (clr) clr.classList.add('hidden');
             }
         }
@@ -40879,7 +40890,7 @@ Pravidla:
             const file = event && event.target && event.target.files && event.target.files[0];
             if (!file) return;
             try {
-                const compressed = await compressRiderAvatarFile(file, 260);
+                const compressed = await compressRiderAvatarFile(file, 360, 270);
                 adminStagedRiderPhoto = compressed;
                 updateAdminRiderPhotoPreviewUI(compressed);
             } catch (err) {
@@ -40920,7 +40931,7 @@ Pravidla:
             const file = event && event.target && event.target.files && event.target.files[0];
             if (!file) return;
             try {
-                const compressed = await compressRiderAvatarFile(file, 260);
+                const compressed = await compressRiderAvatarFile(file, 360, 270);
                 riderCensusStagedPhoto = compressed;
                 const prev = document.getElementById('rc-photo-preview');
                 const clr = document.getElementById('rc-photo-clear-btn');
@@ -41001,142 +41012,156 @@ Pravidla:
             return String(parts[0] || 'R').slice(0, 2).toUpperCase();
         }
 
-        function buildRiderHelmetPlaceholderSvg(initials, tier) {
-            const stroke = tier === 'gold' ? '#FACC15' : (tier === 'silver' ? '#CBD5E1' : '#FB923C');
-            const visor = tier === 'gold' ? '#38BDF8' : (tier === 'silver' ? '#60A5FA' : '#F59E0B');
-            return `
-                <div class="w-full h-full flex flex-col items-center justify-end relative select-none">
-                    <svg viewBox="0 0 180 180" class="w-full h-full max-w-[148px] max-h-[148px]" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="hlm-${tier}" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="${stroke}" stop-opacity="0.35"/>
-                                <stop offset="100%" stop-color="#0B0F17" stop-opacity="0.95"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Shoulders / Jersey -->
-                        <path d="M24 180 C28 140, 56 126, 90 126 C124 126, 152 140, 156 180 Z" fill="url(#hlm-${tier})" stroke="${stroke}" stroke-opacity="0.45" stroke-width="2"/>
-                        <path d="M74 126 L90 148 L106 126" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-opacity="0.65"/>
-                        <!-- MTB Enduro Helmet -->
-                        <path d="M48 82 C46 44, 66 28, 90 28 C114 28, 134 44, 132 82 C132 98, 120 116, 90 118 C60 116, 48 98, 48 82 Z" fill="#131926" stroke="${stroke}" stroke-width="2.5"/>
-                        <!-- Helmet Peak / Visor -->
-                        <path d="M52 54 Q90 42 128 54 L124 62 Q90 52 56 62 Z" fill="${stroke}" fill-opacity="0.88"/>
-                        <!-- Racing Goggles -->
-                        <rect x="58" y="65" width="64" height="22" rx="9" fill="#090C10" stroke="${visor}" stroke-width="2.2"/>
-                        <path d="M65 71 L82 81 M96 71 L113 81" stroke="${visor}" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round"/>
-                        <!-- Initials on Jersey -->
-                        <text x="90" y="168" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="900" font-size="26" letter-spacing="2" fill="${stroke}">${escapeHtml(initials)}</text>
-                    </svg>
-                </div>
-            `;
+        // 6 Official Jersey Rider Portrait Templates (3 Male + 3 Female, 4:3 Retina WebP)
+        const RIDER_PORTRAIT_TEMPLATES_2027 = {
+            male: [
+                'assets/rider-templates/male-1.webp',
+                'assets/rider-templates/male-2.webp',
+                'assets/rider-templates/male-3.webp'
+            ],
+            female: [
+                'assets/rider-templates/female-1.webp',
+                'assets/rider-templates/female-2.webp',
+                'assets/rider-templates/female-3.webp'
+            ]
+        };
+
+        const FEMALE_FIRST_NAMES_2027 = new Set([
+            'petra', 'jana', 'eva', 'lucie', 'lucia', 'tereza', 'martina', 'zuzana', 'katarina', 'dusana',
+            'anna', 'katerina', 'michaela', 'barbora', 'lenka', 'marketa', 'veronika', 'nikola', 'simona',
+            'karolina', 'hana', 'monika', 'klara', 'alena', 'marie', 'maria', 'andrea', 'kristyna', 'natalie',
+            'julia', 'laura', 'sarah', 'sara', 'lisa', 'sophie', 'elena', 'magdalena', 'agnieszka', 'joanna',
+            'katarzyna', 'paulina', 'dominika', 'gabriela', 'silvia', 'ivana', 'miriam', 'daniela', 'radka',
+            'jitka', 'pavla', 'vendula', 'denisa', 'aneta', 'sabina', 'patricie', 'natalia', 'aleksandra',
+            'marta', 'karin', 'claudia', 'katharina', 'sandrine', 'melanie', 'nicole', 'stefanie', 'christina'
+        ]);
+
+        function isFemaleRiderForCard(rider) {
+            if (!rider) return false;
+            const cat = String(rider.category || '').toLowerCase();
+            if (/žen|zen|wom|wmn|kobiet|damen|female|lad(y|ies)/i.test(cat)) return true;
+            const rawName = String(rider.name || '').trim();
+            if (!rawName) return false;
+            const norm = rawName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const parts = norm.split(/\s+/).filter(Boolean);
+            if (!parts.length) return false;
+            // Check Slavic female surname endings (-ova, -ska, -cka, -na)
+            const last = parts[parts.length - 1];
+            const first = parts[0];
+            if (/(ova|ska|cka)$/.test(last)) return true;
+            if (FEMALE_FIRST_NAMES_2027.has(first) || FEMALE_FIRST_NAMES_2027.has(last)) return true;
+            return false;
+        }
+
+        function getRiderDefaultPortraitTemplate(rider) {
+            const isFemale = isFemaleRiderForCard(rider);
+            const pool = isFemale ? RIDER_PORTRAIT_TEMPLATES_2027.female : RIDER_PORTRAIT_TEMPLATES_2027.male;
+            const key = String((rider && (rider.name || rider.id)) || 'rider').trim().toLowerCase();
+            let hash = 2166136261;
+            for (let i = 0; i < key.length; i++) {
+                hash ^= key.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            return pool[(hash >>> 0) % pool.length];
+        }
+
+        function getRiderCardPhotoUrl(rider, overridePhoto) {
+            if (overridePhoto && typeof overridePhoto === 'string') return overridePhoto;
+            const custom = rider ? getRiderAvatarUrl(rider.id) : '';
+            if (custom) return custom;
+            return getRiderDefaultPortraitTemplate(rider);
         }
 
         function renderRiderFutCardHtml(rider, opts = {}) {
             if (!rider) return '';
             const L = getFutCardLangObj();
             const fs = getRiderFutStats(rider);
-            const avatarUrl = opts.overridePhoto || getRiderAvatarUrl(rider.id);
+            const photoUrl = getRiderCardPhotoUrl(rider, opts.overridePhoto);
             const isShowcase = opts.size === 'showcase';
             const cc = String(rider.country || 'cz').toLowerCase();
             const flagHtml = (typeof getFlagIcon === 'function') ? getFlagIcon(rider.country) : `<span class="text-[10px] font-black uppercase">${escapeHtml(cc)}</span>`;
             const bikeLine = [rider.ebike, rider.ebikeModel].filter(Boolean).join(' ').trim() || (rider.motor || 'e-MTB 2027');
-            const initials = getRiderInitials(rider.name);
             const ridEsc = escapeHtml(rider.id || '');
-
-            const lightningSvg = fs.tier === 'gold'
-                ? `<svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 260 360" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M22 0 L42 62 L24 72 L56 150" fill="none" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>
-                        <path d="M242 18 L210 88 L228 96 L195 168" fill="none" stroke="#FACC15" stroke-width="1.8" stroke-linecap="round"/>
-                        <path d="M128 0 L118 42 L134 48 L112 96" fill="none" stroke="#FEF08A" stroke-width="1.2" stroke-opacity="0.7"/>
-                   </svg>`
-                : '';
+            const tierPillBorder = fs.tier === 'gold'
+                ? 'border-amber-400/55 text-amber-200'
+                : (fs.tier === 'silver' ? 'border-slate-300/50 text-slate-100' : 'border-orange-400/55 text-orange-200');
 
             return `
-                <div class="fut-card-shell fut-tier-${fs.tier} ${isShowcase ? 'w-[260px] sm:w-[276px] mx-auto shrink-0' : 'w-full max-w-[295px] mx-auto'} group cursor-pointer" onclick="${isShowcase ? '' : `openRiderDetailModal('${ridEsc}')`}">
+                <div class="fut-card-shell fut-tier-${fs.tier} ${isShowcase ? 'w-[266px] sm:w-[282px] mx-auto shrink-0' : 'w-full max-w-[300px] mx-auto'} group cursor-pointer" onclick="${isShowcase ? '' : `openRiderDetailModal('${ridEsc}')`}">
                     <div class="fut-card-inner">
                         <div class="fut-card-sheen"></div>
-                        ${lightningSvg}
 
-                        <!-- Top Section: Left OVR/Pos + Center Portrait + Right 2027 Spine -->
-                        <div class="relative z-10 px-3.5 pt-3.5 pb-1 flex items-stretch justify-between gap-1 min-h-[168px]">
-                            <!-- Left Rating Stack -->
-                            <div class="flex flex-col items-center justify-start w-14 shrink-0 pt-0.5 space-y-1">
-                                <div class="fut-ovr-text font-racing text-[46px] font-black leading-[0.86] tabular-nums tracking-tight">${fs.ovr}</div>
-                                <div class="fut-accent-text font-racing text-xs font-black uppercase tracking-widest leading-none">${escapeHtml(fs.posCode)}</div>
-                                <div class="w-7 h-px bg-white/20 my-0.5"></div>
-                                <div class="flex items-center justify-center [&>img]:!mr-0" title="${escapeHtml(cc.toUpperCase())}">${flagHtml}</div>
-                                <span class="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/50 border border-white/15 fut-accent-text whitespace-nowrap">${escapeHtml(fs.tierLabel)}</span>
-                                ${fs.rank2026 > 0 ? `<span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/40 text-amber-200 tabular-nums whitespace-nowrap" title="${escapeHtml(L.rank2026Lbl)}: #${fs.rank2026} (${fs.pts2026} ${escapeHtml(L.ptsShort)})">🏆 #${fs.rank2026}</span>` : ''}
+                        <!-- Full-Bleed 4:3 Portrait Hero Top Half (Matches Reference Mockup) -->
+                        <div class="fut-portrait-hero">
+                            <img src="${escapeHtml(photoUrl)}" alt="${escapeHtml(rider.name)}" loading="lazy" decoding="async">
+                            <div class="fut-portrait-scrim"></div>
+
+                            <!-- Floating Left Rating Stack (OVR + Pos + Flag + Tier + 2026 Rank) -->
+                            <div class="absolute top-2.5 left-2.5 z-10 flex flex-col items-center gap-0.5 select-none">
+                                <div class="fut-ovr-text font-racing text-[44px] font-black leading-[0.84] tabular-nums tracking-tight">${fs.ovr}</div>
+                                <div class="fut-accent-text font-racing text-[11px] font-black uppercase tracking-widest leading-none drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">${escapeHtml(fs.posCode)}</div>
+                                <div class="flex items-center justify-center my-0.5 [&>img]:!mr-0 [&>img]:shadow-md [&>img]:rounded-[2px]" title="${escapeHtml(cc.toUpperCase())}">${flagHtml}</div>
+                                <span class="text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-black/75 border ${tierPillBorder} whitespace-nowrap shadow">${escapeHtml(fs.tierLabel)}</span>
+                                ${fs.rank2026 > 0 ? `<span class="text-[8.5px] font-black px-1.5 py-0.5 rounded bg-black/75 border border-amber-400/50 text-amber-200 tabular-nums whitespace-nowrap shadow" title="${escapeHtml(L.rank2026Lbl)}: #${fs.rank2026} (${fs.pts2026} ${escapeHtml(L.ptsShort)})">🏆 #${fs.rank2026}</span>` : ''}
                             </div>
 
-                            <!-- Center Portrait Frame -->
-                            <div class="flex-1 flex items-end justify-center relative min-w-0">
-                                ${avatarUrl
-                                    ? `<div class="w-[132px] h-[152px] rounded-t-2xl rounded-b-lg overflow-hidden border border-white/20 bg-[#090C10]/60 shadow-lg relative">
-                                            <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(rider.name)}" loading="lazy" class="w-full h-full object-cover object-top">
-                                            <div class="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#0B0F17] to-transparent"></div>
-                                       </div>`
-                                    : `<div class="w-[136px] h-[152px] flex items-end justify-center relative">
-                                            ${buildRiderHelmetPlaceholderSvg(initials, fs.tier)}
-                                       </div>`}
-                            </div>
+                            <!-- Floating Top-Right Quick PNG Download Button -->
+                            <button type="button" onclick="event.stopPropagation(); downloadRiderFutCardPng('${ridEsc}')" title="${escapeHtml(L.downloadPng)}" aria-label="${escapeHtml(L.downloadPng)}" class="absolute top-2.5 right-2.5 z-10 w-7 h-7 rounded-lg bg-black/70 hover:bg-[#FACC15] text-white hover:text-[#090C10] border border-white/25 flex items-center justify-center text-[11px] transition shadow-md">
+                                <i class="fa-solid fa-download"></i>
+                            </button>
 
-                            <!-- Right Vertical 2027 Spine -->
-                            <div class="w-6 shrink-0 flex flex-col items-center justify-between py-1">
-                                <button type="button" onclick="event.stopPropagation(); downloadRiderFutCardPng('${ridEsc}')" title="${escapeHtml(L.downloadPng)}" aria-label="${escapeHtml(L.downloadPng)}" class="w-6 h-6 rounded-md bg-black/55 hover:bg-[#FACC15] text-slate-300 hover:text-[#090C10] border border-white/15 flex items-center justify-center text-[10px] transition">
-                                    <i class="fa-solid fa-download"></i>
-                                </button>
-                                <div class="fut-spine-year font-racing text-[11px] font-black fut-accent-text bg-black/55 border border-white/15 rounded px-0.5 py-1.5 leading-none select-none">2027</div>
-                            </div>
+                            <!-- Floating Bottom-Right Vertical 2027 Badge -->
+                            <div class="fut-spine-year absolute bottom-2 right-2.5 z-10 font-racing text-[10px] font-black fut-accent-text bg-black/80 border border-white/25 rounded px-1 py-1.5 leading-none select-none shadow">2027</div>
                         </div>
 
-                        <!-- Carbon Nameplate Ribbon -->
-                        <div class="fut-ribbon relative z-10 px-3 py-1.5 text-center shadow-md">
-                            <div class="font-racing text-[21px] font-black uppercase tracking-wider text-white leading-tight truncate">${escapeHtml(rider.name)}</div>
-                            <div class="text-[10px] font-bold fut-accent-text truncate opacity-95 flex items-center justify-center gap-1">
+                        <!-- Dark Carbon Nameplate Ribbon -->
+                        <div class="fut-ribbon relative z-10 px-3 py-2 text-center shadow-md">
+                            <div class="font-racing text-[20px] sm:text-[21px] font-black uppercase tracking-wider text-white leading-tight truncate">${escapeHtml(rider.name)}</div>
+                            <div class="text-[10.5px] font-bold fut-accent-text truncate opacity-95 flex items-center justify-center gap-1 mt-0.5">
                                 <i class="fa-solid fa-bolt text-[9px]"></i>
                                 <span class="truncate">${escapeHtml(bikeLine)}</span>
                             </div>
                         </div>
 
                         <!-- Bottom 2-Column FIFA Skills Telemetry -->
-                        <div class="relative z-10 px-4 pt-2.5 pb-4 flex-1 flex flex-col justify-between gap-2">
-                            <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs relative">
-                                <div class="hidden sm:block absolute left-1/2 top-0.5 bottom-0.5 w-px bg-white/15 -translate-x-1/2"></div>
+                        <div class="relative z-10 px-4 pt-3 pb-4 flex-1 flex flex-col justify-between gap-2.5">
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs relative">
+                                <div class="absolute left-1/2 top-0.5 bottom-0.5 w-px bg-white/15 -translate-x-1/2"></div>
                                 <div class="flex items-center justify-between pr-1">
-                                    <span class="font-racing text-base font-black text-white tabular-nums">${fs.stats.cond}</span>
+                                    <span class="font-racing text-[17px] font-black text-white tabular-nums leading-tight">${fs.stats.cond}</span>
                                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.statCond)}</span>
                                 </div>
                                 <div class="flex items-center justify-between pl-1">
-                                    <span class="font-racing text-base font-black text-white tabular-nums">${fs.stats.sprint}</span>
+                                    <span class="font-racing text-[17px] font-black text-white tabular-nums leading-tight">${fs.stats.sprint}</span>
                                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.statSpr)}</span>
                                 </div>
                                 <div class="flex items-center justify-between pr-1">
-                                    <span class="font-racing text-base font-black text-white tabular-nums">${fs.stats.tech}</span>
+                                    <span class="font-racing text-[17px] font-black text-white tabular-nums leading-tight">${fs.stats.tech}</span>
                                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.statTech)}</span>
                                 </div>
                                 <div class="flex items-center justify-between pl-1">
-                                    <span class="font-racing text-base font-black text-white tabular-nums">${fs.stats.kom}</span>
+                                    <span class="font-racing text-[17px] font-black text-white tabular-nums leading-tight">${fs.stats.kom}</span>
                                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.statKom)}</span>
                                 </div>
                                 <div class="flex items-center justify-between pr-1">
-                                    <span class="font-racing text-base font-black text-white tabular-nums">${fs.stats.battery}</span>
+                                    <span class="font-racing text-[17px] font-black text-white tabular-nums leading-tight">${fs.stats.battery}</span>
                                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">${escapeHtml(L.statBat)}</span>
                                 </div>
                                 <div class="flex items-center justify-between pl-1">
-                                    <span class="font-racing text-base font-black fut-accent-text tabular-nums">${fs.ovr}</span>
+                                    <span class="font-racing text-[17px] font-black fut-accent-text tabular-nums leading-tight">${fs.ovr}</span>
                                     <span class="text-[10px] font-extrabold uppercase tracking-wider fut-accent-text">OVR</span>
                                 </div>
                             </div>
 
-                            <!-- Team + 2026 Form Strip + Footer Quick Action -->
-                            <div class="pt-1.5 border-t border-white/10 flex flex-col items-center gap-1.5">
-                                <div class="text-[10px] font-bold text-[#94A3B8] truncate max-w-[92%] text-center">${escapeHtml(rider.team || t('lbl_individual_rider'))}</div>
+                            <!-- Team + 2026 Form Strip + Compact Dual Action Buttons -->
+                            <div class="pt-2 border-t border-white/10 flex flex-col items-center gap-1.5">
+                                <div class="text-[10.5px] font-semibold text-[#94A3B8] truncate max-w-[94%] text-center">${escapeHtml(rider.team || t('lbl_individual_rider'))}</div>
                                 ${fs.rank2026 > 0 ? `
-                                <div class="text-[9.5px] font-extrabold text-amber-200/95 bg-amber-400/10 border border-amber-400/25 rounded-full px-2.5 py-0.5 tabular-nums whitespace-nowrap">
+                                <div class="text-[9.5px] font-extrabold text-amber-200/95 bg-amber-400/10 border border-amber-400/30 rounded-full px-2.5 py-0.5 tabular-nums whitespace-nowrap">
                                     2026: #${fs.rank2026} • ${fs.pts2026} ${escapeHtml(L.ptsShort)}${fs.wins2026 > 0 ? ` • 🥇${fs.wins2026}×` : (fs.podiums2026 > 0 ? ` • 🏆${fs.podiums2026}×` : '')}
                                 </div>` : ''}
                                 ${!isShowcase ? `
-                                <div class="flex items-center justify-center gap-1.5">
+                                <div class="flex items-center justify-center gap-1.5 pt-0.5">
                                     <button type="button" onclick="event.stopPropagation(); downloadRiderFutCardPng('${ridEsc}')" class="px-2.5 py-1 rounded-md bg-white/[0.06] hover:bg-[#FACC15] text-slate-200 hover:text-[#090C10] border border-white/15 text-[10px] font-black uppercase tracking-wider transition inline-flex items-center gap-1">
                                         <i class="fa-solid fa-download text-[9px]"></i> ${escapeHtml(L.downloadShort)}
                                     </button>
@@ -41216,6 +41241,7 @@ Pravidla:
         }
 
         // High-Resolution 1080x1350 (4:5 HD) FIFA-Style PRO Shield Card Canvas PNG Exporter
+        // Matches the exact Full-Bleed 4:3 Portrait Hero design from the live portal cards
         async function downloadRiderFutCardPng(riderOrId, opts = {}) {
             const rider = (typeof riderOrId === 'string')
                 ? (Array.isArray(riders) ? riders : []).find(r => r.id === riderOrId)
@@ -41224,7 +41250,7 @@ Pravidla:
 
             const L = getFutCardLangObj();
             const fs = getRiderFutStats(rider);
-            const photoSrc = opts.overridePhoto || getRiderAvatarUrl(rider.id);
+            const photoSrc = getRiderCardPhotoUrl(rider, opts.overridePhoto);
 
             const W = 1080, H = 1350;
             const canvas = document.createElement('canvas');
@@ -41237,22 +41263,22 @@ Pravidla:
                 gold: {
                     bg1: '#231A08', bg2: '#090C10', aura: 'rgba(250, 204, 21, 0.36)',
                     frame1: '#FEF9C3', frame2: '#FACC15', frame3: '#854D0E', frame4: '#EAB308',
-                    accent: '#FDE047', ribBg: '#1C1609', ribStroke: '#FACC15', bolt: '#FEF08A'
+                    accent: '#FDE047', ribBg: '#17130B', ribStroke: '#FACC15'
                 },
                 silver: {
                     bg1: '#182234', bg2: '#090C10', aura: 'rgba(148, 163, 184, 0.34)',
                     frame1: '#FFFFFF', frame2: '#CBD5E1', frame3: '#475569', frame4: '#94A3B8',
-                    accent: '#E2E8F0', ribBg: '#141D2D', ribStroke: '#CBD5E1', bolt: '#7DD3FC'
+                    accent: '#E2E8F0', ribBg: '#121824', ribStroke: '#CBD5E1'
                 },
                 bronze: {
                     bg1: '#24140B', bg2: '#090C10', aura: 'rgba(217, 119, 54, 0.34)',
                     frame1: '#FFEDD5', frame2: '#FB923C', frame3: '#7C2D12', frame4: '#C26D2D',
-                    accent: '#FDBA74', ribBg: '#22130B', ribStroke: '#FB923C', bolt: '#FDBA74'
+                    accent: '#FDBA74', ribBg: '#1C110B', ribStroke: '#FB923C'
                 }
             };
             const P = palettes[fs.tier] || palettes.silver;
 
-            // 1. Atmospheric Dark Backdrop + Radial Glow
+            // 1. Atmospheric Dark Backdrop + Ambient Radial Glow
             const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.35, 60, W * 0.5, H * 0.5, W * 0.85);
             bgGrad.addColorStop(0, P.bg1);
             bgGrad.addColorStop(0.65, '#090C10');
@@ -41260,58 +41286,35 @@ Pravidla:
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, W, H);
 
-            // Outer ambient electric glow
-            const glow = ctx.createRadialGradient(W * 0.5, H * 0.36, 40, W * 0.5, H * 0.36, 470);
+            const glow = ctx.createRadialGradient(W * 0.5, H * 0.36, 40, W * 0.5, H * 0.36, 490);
             glow.addColorStop(0, P.aura);
             glow.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = glow;
             ctx.fillRect(0, 0, W, H);
 
-            // Dramatic outer lightning bolts for Gold (subtle energy streaks for Silver/Bronze)
-            const drawBolt = (pts, width, alpha) => {
-                ctx.save();
-                ctx.beginPath();
-                pts.forEach(([x, y], idx) => idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y));
-                ctx.strokeStyle = P.bolt;
-                ctx.globalAlpha = alpha;
-                ctx.lineWidth = width;
-                ctx.lineJoin = 'round';
-                ctx.shadowColor = P.bolt;
-                ctx.shadowBlur = 20;
-                ctx.stroke();
-                ctx.restore();
-            };
-            if (fs.tier === 'gold') {
-                drawBolt([[40, 260], [120, 310], [95, 340], [185, 415]], 5, 0.72);
-                drawBolt([[1035, 160], [940, 240], [965, 275], [875, 370]], 5, 0.72);
-                drawBolt([[90, 560], [170, 510], [150, 480], [230, 440]], 3, 0.45);
-                drawBolt([[995, 580], [910, 520], [930, 490], [855, 445]], 3, 0.45);
-            } else {
-                drawBolt([[60, 290], [140, 355], [120, 380], [195, 430]], 3, 0.28);
-                drawBolt([[1020, 210], [930, 290], [950, 315], [875, 390]], 3, 0.28);
-            }
-
-            // 2. Classic Pointed FUT Shield Path Helper
-            const traceShield = (inset = 0) => {
-                const l = 128 + inset, r = W - 128 - inset, t = 86 + inset, b = H - 146 - inset;
+            // 2. Sleek Rounded-Top Curved-Bottom Shield Path (Matching Reference Card Silhouette)
+            const cardL = 136, cardR = W - 136, cardT = 76, cardB = H - 122;
+            const cardW = cardR - cardL;
+            const traceCard = (inset = 0) => {
+                const l = cardL + inset, r = cardR - inset, t = cardT + inset, b = cardB - inset;
+                const rad = Math.max(12, 48 - inset);
                 const mid = W / 2;
                 ctx.beginPath();
-                ctx.moveTo(mid, t);
-                ctx.quadraticCurveTo(mid + 120, t + 54, r - 84, t + 66);
-                ctx.quadraticCurveTo(r, t + 74, r, t + 148);
-                ctx.lineTo(r, b - 190);
-                ctx.quadraticCurveTo(r, b - 52, mid, b);
-                ctx.quadraticCurveTo(l, b - 52, l, b - 190);
-                ctx.lineTo(l, t + 148);
-                ctx.quadraticCurveTo(l, t + 74, l + 84, t + 66);
-                ctx.quadraticCurveTo(mid - 120, t + 54, mid, t);
+                ctx.moveTo(l + rad, t);
+                ctx.lineTo(r - rad, t);
+                ctx.quadraticCurveTo(r, t, r, t + rad);
+                ctx.lineTo(r, b - 78);
+                ctx.quadraticCurveTo(r, b - 24, mid, b);
+                ctx.quadraticCurveTo(l, b - 24, l, b - 78);
+                ctx.lineTo(l, t + rad);
+                ctx.quadraticCurveTo(l, t, l + rad, t);
                 ctx.closePath();
             };
 
-            // Outer Metallic Shield Border
+            // Outer Metallic Bevel Frame
             ctx.save();
-            traceShield(0);
-            const frameGrad = ctx.createLinearGradient(120, 80, W - 120, H - 140);
+            traceCard(0);
+            const frameGrad = ctx.createLinearGradient(cardL, cardT, cardR, cardB);
             frameGrad.addColorStop(0, P.frame1);
             frameGrad.addColorStop(0.28, P.frame2);
             frameGrad.addColorStop(0.52, P.frame3);
@@ -41319,36 +41322,22 @@ Pravidla:
             frameGrad.addColorStop(1, P.frame1);
             ctx.fillStyle = frameGrad;
             ctx.shadowColor = P.aura;
-            ctx.shadowBlur = 45;
+            ctx.shadowBlur = 42;
             ctx.fill();
             ctx.restore();
 
-            // Inner Dark Carbon Shield Surface
+            // Inner Card Clipping Region
             ctx.save();
-            traceShield(18);
+            traceCard(12);
             ctx.clip();
-            const innerGrad = ctx.createRadialGradient(W * 0.52, 410, 40, W * 0.5, 560, 620);
-            innerGrad.addColorStop(0, P.bg1);
-            innerGrad.addColorStop(0.55, '#0F141E');
-            innerGrad.addColorStop(1, '#080B10');
-            ctx.fillStyle = innerGrad;
-            ctx.fillRect(120, 80, W - 240, H - 200);
 
-            // Inner metallic pinstripe bevel
-            traceShield(28);
-            ctx.strokeStyle = P.frame2;
-            ctx.globalAlpha = 0.55;
-            ctx.lineWidth = 3;
-            ctx.stroke();
-            ctx.globalAlpha = 1;
+            // Dark Carbon Card Background
+            ctx.fillStyle = '#0C0F14';
+            ctx.fillRect(cardL, cardT, cardW, cardB - cardT);
 
-            // Inner lightning aura behind portrait
-            if (fs.tier === 'gold') {
-                drawBolt([[360, 160], [420, 290], [390, 315], [470, 460]], 4, 0.55);
-                drawBolt([[720, 170], [650, 310], [685, 330], [600, 480]], 4, 0.55);
-            }
-
-            // 3. Rider Portrait or Crisp Vector MTB Helmet Silhouette
+            // 3. Full-Bleed 4:3 Portrait Hero Top Half
+            const heroY = cardT + 10;
+            const heroH = Math.round(cardW * 0.74); // Exact 4:3 full-bleed hero proportion
             const loadImg = (src) => new Promise((res) => {
                 if (!src) { res(null); return; }
                 const im = new Image();
@@ -41359,166 +41348,139 @@ Pravidla:
             });
             const portraitImg = await loadImg(photoSrc);
             if (portraitImg) {
-                ctx.save();
-                const px = 376, py = 200, pw = 390, ph = 465;
-                ctx.beginPath();
-                ctx.roundRect(px, py, pw, ph, 28);
-                ctx.clip();
-                ctx.drawImage(portraitImg, px, py, pw, ph);
-                // Soft bottom fade into ribbon
-                const fadeG = ctx.createLinearGradient(0, py + ph - 120, 0, py + ph);
-                fadeG.addColorStop(0, 'rgba(9,12,16,0)');
-                fadeG.addColorStop(1, 'rgba(9,12,16,0.92)');
-                ctx.fillStyle = fadeG;
-                ctx.fillRect(px, py + ph - 120, pw, 120);
-                ctx.restore();
-            } else {
-                // Vector MTB Helmet Bust Silhouette
-                ctx.save();
-                ctx.translate(565, 425);
-                // Shoulders
-                ctx.beginPath();
-                ctx.moveTo(-175, 240);
-                ctx.bezierCurveTo(-165, 130, -90, 100, 0, 100);
-                ctx.bezierCurveTo(90, 100, 165, 130, 175, 240);
-                ctx.closePath();
-                ctx.fillStyle = '#151C28';
-                ctx.fill();
-                ctx.strokeStyle = P.frame2;
-                ctx.lineWidth = 5;
-                ctx.stroke();
-                // Helmet dome
-                ctx.beginPath();
-                ctx.ellipse(0, -45, 118, 126, 0, 0, Math.PI * 2);
-                ctx.fillStyle = '#101520';
-                ctx.fill();
-                ctx.strokeStyle = P.frame2;
-                ctx.lineWidth = 6;
-                ctx.stroke();
-                // Visor
-                ctx.beginPath();
-                ctx.moveTo(-104, -95);
-                ctx.quadraticCurveTo(0, -135, 104, -95);
-                ctx.lineTo(94, -68);
-                ctx.quadraticCurveTo(0, -100, -94, -68);
-                ctx.closePath();
-                ctx.fillStyle = P.frame2;
-                ctx.fill();
-                // Goggles
-                ctx.beginPath();
-                ctx.roundRect(-84, -60, 168, 56, 22);
-                ctx.fillStyle = '#090C10';
-                ctx.fill();
-                ctx.strokeStyle = '#38BDF8';
-                ctx.lineWidth = 5;
-                ctx.stroke();
-                // Initials
-                ctx.fillStyle = P.accent;
-                ctx.font = '900 72px "Barlow Condensed", Impact, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText(getRiderInitials(rider.name), 0, 198);
-                ctx.restore();
+                const iw = portraitImg.naturalWidth || portraitImg.width;
+                const ih = portraitImg.naturalHeight || portraitImg.height;
+                const targetRatio = cardW / heroH;
+                const srcRatio = iw / ih;
+                let sx = 0, sy = 0, sw = iw, sh = ih;
+                if (srcRatio > targetRatio) {
+                    sw = ih * targetRatio;
+                    sx = (iw - sw) / 2;
+                } else {
+                    sh = iw / targetRatio;
+                    sy = (ih - sh) * 0.18; // Top-biased so helmet is never clipped
+                }
+                ctx.drawImage(portraitImg, sx, sy, sw, sh, cardL, heroY, cardW, heroH);
             }
 
-            // 4. Left Column: Giant OVR + Position + Country Code
+            // Left + Bottom Portrait Legibility Scrims
+            const leftScrim = ctx.createLinearGradient(cardL, 0, cardL + cardW * 0.58, 0);
+            leftScrim.addColorStop(0, 'rgba(8, 11, 16, 0.74)');
+            leftScrim.addColorStop(0.48, 'rgba(8, 11, 16, 0.30)');
+            leftScrim.addColorStop(1, 'rgba(8, 11, 16, 0)');
+            ctx.fillStyle = leftScrim;
+            ctx.fillRect(cardL, heroY, cardW, heroH);
+
+            const bottomScrim = ctx.createLinearGradient(0, heroY + heroH - 135, 0, heroY + heroH + 6);
+            bottomScrim.addColorStop(0, 'rgba(12, 15, 20, 0)');
+            bottomScrim.addColorStop(1, 'rgba(12, 15, 20, 0.96)');
+            ctx.fillStyle = bottomScrim;
+            ctx.fillRect(cardL, heroY + heroH - 135, cardW, 142);
+
+            // 4. Floating Top-Left Rating Stack (OVR + Pos + Country + Tier + 2026 Rank)
             ctx.save();
+            const lx = cardL + 98;
             ctx.textAlign = 'center';
-            const ovrG = ctx.createLinearGradient(0, 210, 0, 360);
+            ctx.shadowColor = 'rgba(0,0,0,0.9)';
+            ctx.shadowBlur = 16;
+            const ovrG = ctx.createLinearGradient(0, heroY + 28, 0, heroY + 158);
             ovrG.addColorStop(0, P.frame1);
             ovrG.addColorStop(0.55, P.frame2);
             ovrG.addColorStop(1, P.frame4);
             ctx.fillStyle = ovrG;
-            ctx.font = '900 156px "Barlow Condensed", Impact, sans-serif';
-            ctx.fillText(String(fs.ovr), 268, 345);
+            ctx.font = '900 138px "Barlow Condensed", Impact, sans-serif';
+            ctx.fillText(String(fs.ovr), lx, heroY + 148);
 
             ctx.fillStyle = P.accent;
-            ctx.font = '900 44px "Barlow Condensed", Impact, sans-serif';
-            ctx.fillText(fs.posCode, 268, 405);
-
-            // Divider line
-            ctx.strokeStyle = P.frame2;
-            ctx.globalAlpha = 0.5;
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(212, 428);
-            ctx.lineTo(324, 428);
-            ctx.stroke();
-            ctx.globalAlpha = 1;
+            ctx.font = '900 38px "Barlow Condensed", Impact, sans-serif';
+            ctx.fillText(fs.posCode, lx, heroY + 194);
+            ctx.shadowBlur = 0;
 
             // Country code pill
             const ccUp = String(rider.country || 'CZ').toUpperCase();
-            ctx.fillStyle = 'rgba(0,0,0,0.55)';
+            ctx.fillStyle = 'rgba(0,0,0,0.72)';
             ctx.beginPath();
-            ctx.roundRect(216, 448, 104, 52, 12);
+            ctx.roundRect(lx - 44, heroY + 212, 88, 42, 10);
             ctx.fill();
-            ctx.strokeStyle = P.frame2;
-            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+            ctx.lineWidth = 2;
             ctx.stroke();
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = '800 32px Inter, sans-serif';
-            ctx.fillText(ccUp, 268, 486);
+            ctx.font = '800 26px Inter, sans-serif';
+            ctx.fillText(ccUp, lx, heroY + 243);
 
-            // Tier badge
+            // Tier pill
+            ctx.fillStyle = 'rgba(0,0,0,0.78)';
+            ctx.beginPath();
+            ctx.roundRect(lx - 70, heroY + 266, 140, 36, 10);
+            ctx.fill();
+            ctx.strokeStyle = P.frame2;
+            ctx.lineWidth = 2;
+            ctx.stroke();
             ctx.fillStyle = P.accent;
-            ctx.font = '800 22px "Barlow Condensed", sans-serif';
-            ctx.fillText(fs.tierLabel, 268, 536);
+            ctx.font = '900 21px "Barlow Condensed", sans-serif';
+            ctx.fillText(fs.tierLabel, lx, heroY + 292);
 
-            // Season 2026 Ranking Badge (if ranked in 2026 leaderboard)
+            // Season 2026 Ranking Badge
             if (fs.rank2026 > 0) {
-                ctx.fillStyle = 'rgba(250, 204, 21, 0.16)';
+                ctx.fillStyle = 'rgba(0,0,0,0.78)';
                 ctx.beginPath();
-                ctx.roundRect(198, 554, 140, 40, 10);
+                ctx.roundRect(lx - 66, heroY + 312, 132, 36, 10);
                 ctx.fill();
-                ctx.strokeStyle = 'rgba(250, 204, 21, 0.6)';
+                ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
                 ctx.lineWidth = 2;
                 ctx.stroke();
                 ctx.fillStyle = '#FEF08A';
-                ctx.font = '900 24px "Barlow Condensed", sans-serif';
-                ctx.fillText(`#${fs.rank2026} • 2026`, 268, 583);
+                ctx.font = '900 22px "Barlow Condensed", sans-serif';
+                ctx.fillText(`#${fs.rank2026} • 2026`, lx, heroY + 338);
             }
             ctx.restore();
 
-            // 5. Right Vertical 2027 Carbon Spine Badge
+            // 5. Floating Bottom-Right Vertical 2027 Badge
             ctx.save();
-            ctx.fillStyle = 'rgba(11, 15, 23, 0.88)';
+            const bx = cardR - 74, by = heroY + heroH - 168;
+            ctx.fillStyle = 'rgba(9, 12, 16, 0.85)';
             ctx.beginPath();
-            ctx.roundRect(816, 310, 68, 224, 14);
+            ctx.roundRect(bx, by, 48, 142, 10);
             ctx.fill();
-            ctx.strokeStyle = P.frame2;
-            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+            ctx.lineWidth = 2.5;
             ctx.stroke();
-            ctx.translate(850, 422);
-            ctx.rotate(-Math.PI / 2);
+            ctx.translate(bx + 24, by + 71);
+            ctx.rotate(Math.PI / 2);
             ctx.fillStyle = P.accent;
-            ctx.font = '900 44px "Barlow Condensed", Impact, sans-serif';
+            ctx.font = '900 32px "Barlow Condensed", Impact, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText('2027', 0, 15);
+            ctx.fillText('2027', 0, 11);
             ctx.restore();
 
-            // 6. Angled Carbon Nameplate Ribbon
+            // 6. Dark Carbon Nameplate Ribbon
             ctx.save();
-            const ry = 672, rh = 136;
+            const ry = heroY + heroH;
+            const rh = 132;
             ctx.fillStyle = P.ribBg;
-            ctx.fillRect(120, ry, W - 240, rh);
+            ctx.fillRect(cardL, ry, cardW, rh);
             ctx.fillStyle = P.ribStroke;
-            ctx.fillRect(120, ry, W - 240, 5);
-            ctx.fillRect(120, ry + rh - 5, W - 240, 5);
+            ctx.fillRect(cardL, ry, cardW, 4);
+            ctx.fillStyle = 'rgba(255,255,255,0.16)';
+            ctx.fillRect(cardL, ry + rh - 2, cardW, 2);
 
             ctx.textAlign = 'center';
             ctx.fillStyle = '#FFFFFF';
             const upperName = String(rider.name || 'E-MTB RIDER').toUpperCase();
-            const nameFontSize = upperName.length > 20 ? 54 : (upperName.length > 15 ? 64 : 74);
+            const nameFontSize = upperName.length > 20 ? 52 : (upperName.length > 15 ? 62 : 70);
             ctx.font = `900 ${nameFontSize}px "Barlow Condensed", Impact, sans-serif`;
-            ctx.fillText(upperName, W / 2, ry + 72, 740);
+            ctx.fillText(upperName, W / 2, ry + 70, cardW - 60);
 
-            const bikeTxt = [rider.ebike, rider.ebikeModel, rider.motor].filter(Boolean).join(' • ') || 'CENTRAL EUROPE e-MTB TOUR 2027';
+            const bikeTxt = [rider.ebike, rider.ebikeModel].filter(Boolean).join(' ').trim() || rider.motor || 'CENTRAL EUROPE e-MTB TOUR 2027';
             ctx.fillStyle = P.accent;
             ctx.font = '700 26px Inter, sans-serif';
-            ctx.fillText(bikeTxt, W / 2, ry + 114, 730);
+            ctx.fillText(`⚡ ${bikeTxt}`, W / 2, ry + 110, cardW - 70);
             ctx.restore();
 
             // 7. Bottom 2-Column 5-Skill Stats + OVR
             ctx.save();
+            const statsTop = ry + rh + 32;
             const leftStats = [
                 [fs.stats.cond, L.statCond],
                 [fs.stats.tech, L.statTech],
@@ -41529,44 +41491,63 @@ Pravidla:
                 [fs.stats.kom, L.statKom],
                 [fs.ovr, 'OVR']
             ];
-            // Center vertical divider
-            ctx.strokeStyle = P.frame2;
-            ctx.globalAlpha = 0.45;
-            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+            ctx.lineWidth = 2.5;
             ctx.beginPath();
-            ctx.moveTo(W / 2, 845);
-            ctx.lineTo(W / 2, 1068);
+            ctx.moveTo(W / 2, statsTop + 4);
+            ctx.lineTo(W / 2, statsTop + 216);
             ctx.stroke();
-            ctx.globalAlpha = 1;
 
-            const drawStatPair = (xNum, xLbl, y, num, lbl, isOvr) => {
-                ctx.textAlign = 'right';
-                ctx.fillStyle = isOvr ? P.accent : '#FFFFFF';
-                ctx.font = '900 58px "Barlow Condensed", Impact, sans-serif';
-                ctx.fillText(String(num), xNum, y);
+            const drawStatRow = (xLeft, xRight, y, num, lbl, isOvr) => {
                 ctx.textAlign = 'left';
+                ctx.fillStyle = isOvr ? P.accent : '#FFFFFF';
+                ctx.font = '900 54px "Barlow Condensed", Impact, sans-serif';
+                ctx.fillText(String(num), xLeft, y);
+                ctx.textAlign = 'right';
                 ctx.fillStyle = isOvr ? P.accent : '#94A3B8';
-                ctx.font = '800 36px "Barlow Condensed", sans-serif';
-                ctx.fillText(String(lbl), xLbl, y - 5);
+                ctx.font = '800 32px "Barlow Condensed", sans-serif';
+                ctx.fillText(String(lbl), xRight, y - 4);
             };
-            leftStats.forEach(([val, lbl], i) => drawStatPair(380, 404, 902 + i * 74, val, lbl, false));
-            rightStats.forEach(([val, lbl], i) => drawStatPair(682, 706, 902 + i * 74, val, lbl, i === 2));
+            leftStats.forEach(([val, lbl], i) => drawStatRow(cardL + 64, W / 2 - 42, statsTop + 52 + i * 72, val, lbl, false));
+            rightStats.forEach(([val, lbl], i) => drawStatRow(W / 2 + 42, cardR - 64, statsTop + 52 + i * 72, val, lbl, i === 2));
 
-            // Team Name inside lower shield point
+            // Divider + Team Name + 2026 Season Pill
+            const footY = statsTop + 244;
+            ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cardL + 56, footY);
+            ctx.lineTo(cardR - 56, footY);
+            ctx.stroke();
+
             ctx.textAlign = 'center';
-            ctx.fillStyle = '#CBD5E1';
+            ctx.fillStyle = '#94A3B8';
             ctx.font = '700 24px Inter, sans-serif';
-            ctx.fillText(String(rider.team || 'CENTRAL EUROPE e-MTB TOUR').toUpperCase(), W / 2, 1136, 560);
+            ctx.fillText(String(rider.team || 'CENTRAL EUROPE e-MTB TOUR'), W / 2, footY + 42, cardW - 100);
+
+            if (fs.rank2026 > 0) {
+                const pillTxt = `2026: #${fs.rank2026} • ${fs.pts2026} ${L.ptsShort}${fs.wins2026 > 0 ? ` • ${fs.wins2026}× WIN` : ''}`;
+                ctx.fillStyle = 'rgba(250, 204, 21, 0.12)';
+                ctx.beginPath();
+                ctx.roundRect(W / 2 - 190, footY + 62, 380, 44, 22);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.fillStyle = '#FEF08A';
+                ctx.font = '800 22px Inter, sans-serif';
+                ctx.fillText(pillTxt, W / 2, footY + 91, 356);
+            }
             ctx.restore();
 
-            ctx.restore(); // End shield clip
+            ctx.restore(); // End card clip
 
-            // 8. Bottom Footer Brand Bar (below shield tip)
+            // 8. Bottom Footer Brand Bar (below card bottom)
             ctx.save();
             ctx.textAlign = 'center';
             ctx.fillStyle = P.accent;
-            ctx.font = '900 34px "Barlow Condensed", Impact, sans-serif';
-            ctx.fillText('CENTRAL EUROPE e-MTB TOUR 2027  •  CEEMTBTOUR.EU', W / 2, H - 58);
+            ctx.font = '900 32px "Barlow Condensed", Impact, sans-serif';
+            ctx.fillText('CENTRAL EUROPE e-MTB TOUR 2027  •  CEEMTBTOUR.EU', W / 2, H - 52);
             ctx.restore();
 
             // Trigger PNG Download
