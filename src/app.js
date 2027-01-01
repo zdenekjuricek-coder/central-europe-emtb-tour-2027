@@ -9384,6 +9384,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
 
             const cardTierEl = document.getElementById('new-rider-card-tier');
             const cardTierOverride = cardTierEl && ['gold', 'silver', 'bronze'].includes(cardTierEl.value) ? cardTierEl.value : '';
+            const cardTplEl = document.getElementById('new-rider-card-template');
+            const validCardTpls = ['male-1', 'male-2', 'male-3', 'female-1', 'female-2', 'female-3'];
+            const cardTemplate = cardTplEl && validCardTpls.includes(cardTplEl.value) ? cardTplEl.value : '';
 
             if (editId) {
                 const existing = riders.find(r => r.id === editId);
@@ -9401,6 +9404,8 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     existing.sponsors = sponsors;
                     if (cardTierOverride) existing.cardTierOverride = cardTierOverride;
                     else delete existing.cardTierOverride;
+                    if (cardTemplate) existing.cardTemplate = cardTemplate;
+                    else delete existing.cardTemplate;
                     if (birthYear && !isNaN(birthYear)) {
                         existing.birthYear = birthYear;
                     } else {
@@ -9449,6 +9454,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 skills: { cond: 8, tech: 8, battery: 8, sprint: 8, kom: 8 }
             };
             if (cardTierOverride) riderObj.cardTierOverride = cardTierOverride;
+            if (cardTemplate) riderObj.cardTemplate = cardTemplate;
             if (birthYear && !isNaN(birthYear)) {
                 riderObj.birthYear = birthYear;
             }
@@ -9467,6 +9473,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (sponsorsEl) sponsorsEl.value = '';
             if (sponsorsPreviewEl) sponsorsPreviewEl.innerHTML = '';
             if (cardTierEl) cardTierEl.value = '';
+            if (typeof selectAdminRiderCardTemplate === 'function') selectAdminRiderCardTemplate('');
             if (typeof resetAdminRiderPhotoStage === 'function') resetAdminRiderPhotoStage();
             const dupAlertEl = document.getElementById('new-rider-duplicate-alert');
             if (dupAlertEl) { dupAlertEl.classList.add('hidden'); dupAlertEl.innerHTML = ''; }
@@ -9539,6 +9546,9 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (typeof loadExistingAdminRiderPhotoPreview === 'function') {
                 loadExistingAdminRiderPhotoPreview(r.id);
             }
+            if (typeof selectAdminRiderCardTemplate === 'function') {
+                selectAdminRiderCardTemplate(r.cardTemplate || '');
+            }
 
             document.getElementById('btn-save-rider').textContent = 'Uložit změny jezdce';
             document.getElementById('btn-cancel-edit-rider').classList.remove('hidden');
@@ -9576,6 +9586,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             if (sponsorsPreviewEl) sponsorsPreviewEl.innerHTML = '';
             if (cardTierEl) cardTierEl.value = '';
             if (typeof resetAdminRiderPhotoStage === 'function') resetAdminRiderPhotoStage();
+            if (typeof selectAdminRiderCardTemplate === 'function') selectAdminRiderCardTemplate('');
             if (btnSave) btnSave.textContent = 'Vytvořit a uložit jezdce';
             if (btnCancel) btnCancel.classList.add('hidden');
             if (badge) badge.classList.add('hidden');
@@ -40903,6 +40914,10 @@ Pravidla:
             const inp = document.getElementById('new-rider-photo-file');
             if (inp) inp.value = '';
             updateAdminRiderPhotoPreviewUI('');
+            const tplVal = document.getElementById('new-rider-card-template')?.value || '';
+            if (tplVal && typeof selectAdminRiderCardTemplate === 'function') {
+                selectAdminRiderCardTemplate(tplVal);
+            }
         }
 
         function resetAdminRiderPhotoStage() {
@@ -41026,6 +41041,60 @@ Pravidla:
             ]
         };
 
+        const RIDER_PORTRAIT_TEMPLATE_BY_ID = {
+            'male-1': 'assets/rider-templates/male-1.webp',
+            'male-2': 'assets/rider-templates/male-2.webp',
+            'male-3': 'assets/rider-templates/male-3.webp',
+            'female-1': 'assets/rider-templates/female-1.webp',
+            'female-2': 'assets/rider-templates/female-2.webp',
+            'female-3': 'assets/rider-templates/female-3.webp'
+        };
+
+        const RIDER_PORTRAIT_TEMPLATE_LABELS = {
+            '': '⚡ Automaticky dle kategorie',
+            'male-1': 'Muž 1 (brýle)',
+            'male-2': 'Muž 2 (klasický)',
+            'male-3': 'Muž 3 (veterán)',
+            'female-1': 'Žena 1 (cop)',
+            'female-2': 'Žena 2 (brýle)',
+            'female-3': 'Žena 3 (blond)'
+        };
+
+        function selectAdminRiderCardTemplate(tplKey) {
+            const valid = Object.prototype.hasOwnProperty.call(RIDER_PORTRAIT_TEMPLATE_BY_ID, tplKey) ? tplKey : '';
+            const inp = document.getElementById('new-rider-card-template');
+            if (inp) inp.value = valid;
+            const lbl = document.getElementById('new-rider-template-active-label');
+            if (lbl) lbl.textContent = `Aktivní: ${RIDER_PORTRAIT_TEMPLATE_LABELS[valid] || RIDER_PORTRAIT_TEMPLATE_LABELS['']}`;
+
+            document.querySelectorAll('#admin-rider-template-picker .admin-rider-tpl-btn').forEach(btn => {
+                const k = btn.getAttribute('data-tpl') || '';
+                const active = k === valid;
+                const isFemaleBtn = k.startsWith('female-');
+                if (active) {
+                    btn.className = `admin-rider-tpl-btn flex flex-col items-center ${k ? 'gap-1 p-1.5' : 'justify-center gap-1 p-2'} rounded-xl border-2 ${isFemaleBtn ? 'border-pink-400 bg-pink-500/20 shadow-md shadow-pink-500/20' : 'border-amber-400 bg-amber-400/15 shadow-md shadow-amber-400/20'} text-center transition`;
+                } else {
+                    btn.className = `admin-rider-tpl-btn flex flex-col items-center ${k ? 'gap-1 p-1.5' : 'justify-center gap-1 p-2'} rounded-xl border-2 border-slate-700 bg-slate-800/70 text-center transition ${isFemaleBtn ? 'hover:border-pink-400/60' : 'hover:border-amber-400/60'}`;
+                }
+            });
+
+            // Live preview selected template inside the photo box if no custom photo is staged/active
+            const editId = document.getElementById('edit-rider-id')?.value || '';
+            const hasCustomPhoto = (typeof adminStagedRiderPhoto === 'string' && adminStagedRiderPhoto.startsWith('data:image/'))
+                || (adminStagedRiderPhoto === undefined && editId && !!getRiderAvatarUrl(editId));
+            if (!hasCustomPhoto) {
+                const prev = document.getElementById('new-rider-photo-preview');
+                const st = document.getElementById('new-rider-photo-status');
+                if (valid && RIDER_PORTRAIT_TEMPLATE_BY_ID[valid]) {
+                    if (prev) prev.innerHTML = `<img src="${escapeHtml(RIDER_PORTRAIT_TEMPLATE_BY_ID[valid])}" alt="Šablona" class="w-full h-full object-cover object-top">`;
+                    if (st) st.textContent = `Vybraná šablona: ${RIDER_PORTRAIT_TEMPLATE_LABELS[valid]} (přepíše se při nahrání vlastní fotky).`;
+                } else {
+                    if (prev) prev.innerHTML = '<i class="fa-solid fa-user-astronaut"></i>';
+                    if (st) st.textContent = 'Zatím bez vlastní fotky (zobrazí se oficiální šablona v dresu ceemtbtour.eu).';
+                }
+            }
+        }
+
         const FEMALE_FIRST_NAMES_2027 = new Set([
             'petra', 'jana', 'eva', 'lucie', 'lucia', 'tereza', 'martina', 'zuzana', 'katarina', 'dusana',
             'anna', 'katerina', 'michaela', 'barbora', 'lenka', 'marketa', 'veronika', 'nikola', 'simona',
@@ -41038,22 +41107,41 @@ Pravidla:
 
         function isFemaleRiderForCard(rider) {
             if (!rider) return false;
-            const cat = String(rider.category || '').toLowerCase();
-            if (/žen|zen|wom|wmn|kobiet|damen|female|lad(y|ies)/i.test(cat)) return true;
+            const rawCat = String(rider.category || '').trim();
+            const catObj = (typeof getCategoryByIdOrName === 'function') ? getCategoryByIdOrName(rawCat) : null;
+            if (catObj && typeof isWomenCategoryObj === 'function' && isWomenCategoryObj(catObj)) {
+                return true;
+            }
+            const catText = ((catObj && catObj.name ? catObj.name + ' ' : '') + rawCat)
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+            if (/(women|woman|zeny|zena|wmn|kobiet|damen|frauen|female|ladies|damy)/i.test(catText)) {
+                return true;
+            }
+            // Strict rule: in Elite, Masters, Grandmasters, or ANY non-women category, NEVER assign a female portrait!
+            if (catObj || rawCat) {
+                return false;
+            }
+            // Only when rider has NO category assigned at all, fall back strictly to Slavic -ová or female first name
             const rawName = String(rider.name || '').trim();
             if (!rawName) return false;
             const norm = rawName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
             const parts = norm.split(/\s+/).filter(Boolean);
             if (!parts.length) return false;
-            // Check Slavic female surname endings (-ova, -ska, -cka, -na)
             const last = parts[parts.length - 1];
             const first = parts[0];
-            if (/(ova|ska|cka)$/.test(last)) return true;
-            if (FEMALE_FIRST_NAMES_2027.has(first) || FEMALE_FIRST_NAMES_2027.has(last)) return true;
+            if (/ova$/.test(last)) return true;
+            if (FEMALE_FIRST_NAMES_2027.has(first)) return true;
             return false;
         }
 
         function getRiderDefaultPortraitTemplate(rider) {
+            // Admin explicit template choice always takes priority over auto-detection
+            const manualKey = rider && typeof rider.cardTemplate === 'string' ? rider.cardTemplate.trim() : '';
+            if (manualKey && RIDER_PORTRAIT_TEMPLATE_BY_ID[manualKey]) {
+                return RIDER_PORTRAIT_TEMPLATE_BY_ID[manualKey];
+            }
             const isFemale = isFemaleRiderForCard(rider);
             const pool = isFemale ? RIDER_PORTRAIT_TEMPLATES_2027.female : RIDER_PORTRAIT_TEMPLATES_2027.male;
             const key = String((rider && (rider.name || rider.id)) || 'rider').trim().toLowerCase();
@@ -41234,7 +41322,8 @@ Pravidla:
                 ebikeModel: sub.ebikeModel || '',
                 motor: sub.motor || '',
                 skills: (existing && existing.skills) ? existing.skills : { cond: 8, tech: 8, battery: 8, sprint: 8, kom: 8 },
-                cardTierOverride: (existing && existing.cardTierOverride) ? existing.cardTierOverride : ''
+                cardTierOverride: (existing && existing.cardTierOverride) ? existing.cardTierOverride : '',
+                cardTemplate: (existing && existing.cardTemplate) ? existing.cardTemplate : ''
             };
             const photoOverride = sub.photoData || (existing ? getRiderAvatarUrl(existing.id) : '');
             downloadRiderFutCardPng(tempRider, { overridePhoto: photoOverride });

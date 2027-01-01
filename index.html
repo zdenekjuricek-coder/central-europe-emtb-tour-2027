@@ -56,7 +56,7 @@
     <link rel="dns-prefetch" href="https://api.open-meteo.com">
     <link rel="preload" as="image" href="hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" href="hero-bg.webp" media="(min-width: 768px)" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=20270101c">
+    <link rel="stylesheet" href="styles.css?v=20270101d">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
@@ -3289,6 +3289,46 @@
                                 </div>
                                 <button type="button" id="btn-clear-rider-photo" onclick="clearAdminRiderPhotoInput()" class="hidden px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 text-xs font-bold transition shrink-0">
                                     <i class="fa-solid fa-trash mr-1"></i> Odebrat
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Admin PRO Card Default Portrait Template Picker (Auto / 3 Male / 3 Female) -->
+                        <div class="sm:col-span-2 lg:col-span-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                                <label for="new-rider-card-template" class="block text-xs uppercase font-black text-amber-300">
+                                    <i class="fa-solid fa-id-badge mr-1"></i> Šablona portrétu kartičky <span class="text-slate-400 font-semibold normal-case">(pokud jezdec nemá vlastní nahranou fotku)</span>
+                                </label>
+                                <span id="new-rider-template-active-label" class="text-[11px] font-bold text-slate-300">Aktivní: ⚡ Automaticky dle kategorie</span>
+                            </div>
+                            <input type="hidden" id="new-rider-card-template" value="">
+                            <div id="admin-rider-template-picker" class="grid grid-cols-4 sm:grid-cols-7 gap-2 bg-slate-900/80 border border-slate-700/80 rounded-xl p-2.5">
+                                <button type="button" data-tpl="" onclick="selectAdminRiderCardTemplate('')" class="admin-rider-tpl-btn flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-amber-400 bg-amber-400/15 p-2 text-center transition hover:border-amber-300">
+                                    <span class="w-9 h-9 rounded-lg bg-slate-800 border border-amber-400/40 flex items-center justify-center text-amber-300 text-sm"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                                    <span class="text-[10px] font-black text-amber-200 leading-tight">Auto</span>
+                                </button>
+                                <button type="button" data-tpl="male-1" onclick="selectAdminRiderCardTemplate('male-1')" class="admin-rider-tpl-btn flex flex-col items-center gap-1 rounded-xl border-2 border-slate-700 bg-slate-800/70 p-1.5 text-center transition hover:border-amber-400/60">
+                                    <img src="assets/rider-templates/male-1.webp" alt="Muž 1" loading="lazy" class="w-full aspect-[4/3] object-cover object-top rounded-lg">
+                                    <span class="text-[10px] font-bold text-slate-200 leading-tight">Muž 1</span>
+                                </button>
+                                <button type="button" data-tpl="male-2" onclick="selectAdminRiderCardTemplate('male-2')" class="admin-rider-tpl-btn flex flex-col items-center gap-1 rounded-xl border-2 border-slate-700 bg-slate-800/70 p-1.5 text-center transition hover:border-amber-400/60">
+                                    <img src="assets/rider-templates/male-2.webp" alt="Muž 2" loading="lazy" class="w-full aspect-[4/3] object-cover object-top rounded-lg">
+                                    <span class="text-[10px] font-bold text-slate-200 leading-tight">Muž 2</span>
+                                </button>
+                                <button type="button" data-tpl="male-3" onclick="selectAdminRiderCardTemplate('male-3')" class="admin-rider-tpl-btn flex flex-col items-center gap-1 rounded-xl border-2 border-slate-700 bg-slate-800/70 p-1.5 text-center transition hover:border-amber-400/60">
+                                    <img src="assets/rider-templates/male-3.webp" alt="Muž 3" loading="lazy" class="w-full aspect-[4/3] object-cover object-top rounded-lg">
+                                    <span class="text-[10px] font-bold text-slate-200 leading-tight">Muž 3</span>
+                                </button>
+                                <button type="button" data-tpl="female-1" onclick="selectAdminRiderCardTemplate('female-1')" class="admin-rider-tpl-btn flex flex-col items-center gap-1 rounded-xl border-2 border-slate-700 bg-slate-800/70 p-1.5 text-center transition hover:border-pink-400/60">
+                                    <img src="assets/rider-templates/female-1.webp" alt="Žena 1" loading="lazy" class="w-full aspect-[4/3] object-cover object-top rounded-lg">
+                                    <span class="text-[10px] font-bold text-pink-200 leading-tight">Žena 1</span>
+                                </button>
+                                <button type="button" data-tpl="female-2" onclick="selectAdminRiderCardTemplate('female-2')" class="admin-rider-tpl-btn flex flex-col items-center gap-1 rounded-xl border-2 border-slate-700 bg-slate-800/70 p-1.5 text-center transition hover:border-pink-400/60">
+                                    <img src="assets/rider-templates/female-2.webp" alt="Žena 2" loading="lazy" class="w-full aspect-[4/3] object-cover object-top rounded-lg">
+                                    <span class="text-[10px] font-bold text-pink-200 leading-tight">Žena 2</span>
+                                </button>
+                                <button type="button" data-tpl="female-3" onclick="selectAdminRiderCardTemplate('female-3')" class="admin-rider-tpl-btn flex flex-col items-center gap-1 rounded-xl border-2 border-slate-700 bg-slate-800/70 p-1.5 text-center transition hover:border-pink-400/60">
+                                    <img src="assets/rider-templates/female-3.webp" alt="Žena 3" loading="lazy" class="w-full aspect-[4/3] object-cover object-top rounded-lg">
+                                    <span class="text-[10px] font-bold text-pink-200 leading-tight">Žena 3</span>
                                 </button>
                             </div>
                         </div>
@@ -8659,6 +8699,6 @@
     </div>
 
     <!-- JavaScript Application Logic -->
-    <script defer src="app.min.js?v=20270101c"></script>
+    <script defer src="app.min.js?v=20270101d"></script>
 </body>
 </html>
