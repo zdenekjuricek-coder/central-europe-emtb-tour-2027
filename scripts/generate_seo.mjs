@@ -1354,7 +1354,7 @@ function renderPageShell({ lang, title, description, canonicalPath, pathSuffix, 
     .join('\n');
 
   const gaSnippet = /^G-[A-Z0-9]{4,}$/i.test(GA_ID)
-    ? `  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var _gaG=false;try{var _cc=JSON.parse(localStorage.getItem('ce_emtb_cookie_consent_v1')||'null');_gaG=!!(_cc&&_cc.analytics);}catch(e){}gtag('consent','default',{analytics_storage:_gaG?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','${escapeHtml(GA_ID)}',{anonymize_ip:true});</script>\n  <script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}"></script>\n`
+    ? `  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var _gaG=false;try{var _cc=JSON.parse(localStorage.getItem('ce_emtb_cookie_consent_v1')||'null');_gaG=!!(_cc&&_cc.analytics);}catch(e){}gtag('consent','default',{functionality_storage:'granted',security_storage:'granted',analytics_storage:_gaG?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config','${escapeHtml(GA_ID)}',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});</script>\n  <script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}"></script>\n`
     : '';
 
   return `<!DOCTYPE html>

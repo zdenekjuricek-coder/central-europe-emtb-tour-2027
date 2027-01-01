@@ -56,7 +56,7 @@
     <link rel="dns-prefetch" href="https://api.open-meteo.com">
     <link rel="preload" as="image" href="hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" href="hero-bg.webp" media="(min-width: 768px)" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=20270101a">
+    <link rel="stylesheet" href="styles.css?v=20270101b">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
@@ -1304,11 +1304,12 @@
                         </div>
                     </div>
 
-                    <!-- GDPR & Rules Consent -->
-                    <label class="flex items-start gap-3 p-3.5 rounded-xl bg-[#090C10] border border-white/[0.08] hover:border-white/20 cursor-pointer transition select-none">
-                        <input type="checkbox" id="pub-reg-gdpr-consent" checked class="mt-0.5 w-4 h-4 accent-[#FACC15] rounded shrink-0">
-                        <span id="pub-reg-lbl-gdpr" class="text-xs text-[#94A3B8] leading-relaxed">
-                            Souhlasím s podmínkami registrace, pravidly seriálu a zveřejněním sportovních údajů ve výsledcích (GDPR).
+                    <!-- GDPR & Rules Consent (Active Opt-In — EU GDPR / Planet49 compliant) -->
+                    <label id="pub-reg-gdpr-wrap" class="flex items-start gap-3 p-3.5 rounded-xl bg-[#090C10] border border-white/[0.08] hover:border-[#FACC15]/40 cursor-pointer transition select-none">
+                        <input type="checkbox" id="pub-reg-gdpr-consent" required class="mt-0.5 w-4 h-4 accent-[#FACC15] rounded shrink-0">
+                        <span class="text-xs text-[#94A3B8] leading-relaxed">
+                            <span id="pub-reg-lbl-gdpr">Souhlasím s podmínkami registrace, pravidly seriálu a zpracováním údajů (včetně neveřejného kontaktního e-mailu a zveřejnění sportovních údajů ve výsledcích) dle</span>
+                            <a href="#" id="pub-reg-inline-gdpr-link" onclick="event.preventDefault(); event.stopPropagation(); openGdprPolicyModal();" class="text-[#FACC15] hover:text-amber-200 underline font-bold ml-1">Zásad ochrany osobních údajů (GDPR)</a>.
                         </span>
                     </label>
 
@@ -7771,7 +7772,7 @@
     </div>
 
     <!-- Public Cookie Preferences Modal -->
-    <div id="cookie-settings-modal" onclick="if(event.target===this) closeCookiePreferencesModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-3 sm:p-4">
+    <div id="cookie-settings-modal" onclick="if(event.target===this) closeCookiePreferencesModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[70] flex items-center justify-center hidden p-3 sm:p-4">
         <div class="bg-[#111827] rounded-2xl sm:rounded-3xl p-5 sm:p-6 max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-700 space-y-4">
             <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-2.5">
@@ -7792,28 +7793,28 @@
                 <div class="rounded-2xl border border-emerald-500/35 bg-emerald-500/5 p-3.5 flex items-start justify-between gap-3">
                     <div class="space-y-1">
                         <div class="text-xs font-black text-white flex items-center gap-2 flex-wrap">
-                            <span id="cookie-modal-necessary-title">Nezbytné (technické) cookies</span>
+                            <span id="cookie-modal-necessary-title">Nezbytné (technické) cookies &amp; úložiště</span>
                             <span id="cookie-modal-necessary-badge" class="text-[10px] uppercase px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">Vždy aktivní</span>
                         </div>
-                        <p id="cookie-modal-necessary-desc" class="text-[11px] text-slate-400 leading-relaxed">Zajišťují základní chod webu, uložení jazyka, synchronizaci výsledků a zapamatování vaší volby souhlasu.</p>
+                        <p id="cookie-modal-necessary-desc" class="text-[11px] text-slate-400 leading-relaxed">Zajišťují základní chod webu, uložení jazyka, synchronizaci výsledků, ochranu formulářů proti spamu (localStorage) a zapamatování vaší volby souhlasu.</p>
                     </div>
                     <input type="checkbox" checked disabled class="w-4 h-4 mt-1 accent-emerald-400 shrink-0">
                 </div>
 
                 <label class="rounded-2xl border border-slate-800 hover:border-slate-700 bg-slate-900/70 p-3.5 flex items-start justify-between gap-3 cursor-pointer transition">
                     <div class="space-y-1">
-                        <div id="cookie-modal-analytics-title" class="text-xs font-black text-white">Analytické cookies (Google Analytics 4)</div>
-                        <p id="cookie-modal-analytics-desc" class="text-[11px] text-slate-400 leading-relaxed">Pomáhají anonymně měřit návštěvnost webu a zjišťovat, které sekce a články zajímají fanoušky e-MTB nejvíce.</p>
+                        <div id="cookie-modal-analytics-title" class="text-xs font-black text-white">Analytické cookies (Google Analytics 4 – Consent Mode v2)</div>
+                        <p id="cookie-modal-analytics-desc" class="text-[11px] text-slate-400 leading-relaxed">Pomáhají anonymně měřit návštěvnost webu bez reklamního profilování. Analytické cookies se ukládají výhradně až po vašem souhlasu; při odmítnutí se žádné cookies neukládají.</p>
                     </div>
                     <input type="checkbox" id="cookie-pref-analytics" class="w-4 h-4 mt-1 accent-amber-400 shrink-0">
                 </label>
 
                 <label class="rounded-2xl border border-slate-800 hover:border-slate-700 bg-slate-900/70 p-3.5 flex items-start justify-between gap-3 cursor-pointer transition">
                     <div class="space-y-1">
-                        <div id="cookie-modal-media-title" class="text-xs font-black text-white">Externí média &amp; obsah (YouTube, překlady)</div>
-                        <p id="cookie-modal-media-desc" class="text-[11px] text-slate-400 leading-relaxed">Umožňují pohodlné přehrávání vložených YouTube videí ze závodů a bezplatný automatický překlad novinek.</p>
+                        <div id="cookie-modal-media-title" class="text-xs font-black text-white">Externí média &amp; obsah (YouTube, mapy, překlady)</div>
+                        <p id="cookie-modal-media-desc" class="text-[11px] text-slate-400 leading-relaxed">Umožňují přehrávání vložených YouTube videí ze závodů (youtube-nocookie.com), externích tras (Komoot/Mapy.cz/Strava) a automatický překlad novinek.</p>
                     </div>
-                    <input type="checkbox" id="cookie-pref-media" checked class="w-4 h-4 mt-1 accent-amber-400 shrink-0">
+                    <input type="checkbox" id="cookie-pref-media" class="w-4 h-4 mt-1 accent-amber-400 shrink-0">
                 </label>
             </div>
 
@@ -7829,7 +7830,7 @@
     </div>
 
     <!-- Public GDPR Privacy Policy Modal -->
-    <div id="gdpr-policy-modal" onclick="if(event.target===this) closeGdprPolicyModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-3 sm:p-4">
+    <div id="gdpr-policy-modal" onclick="if(event.target===this) closeGdprPolicyModal()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[70] flex items-center justify-center hidden p-3 sm:p-4">
         <div class="bg-[#111827] rounded-2xl sm:rounded-3xl p-5 sm:p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-700 space-y-4">
             <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-2.5">
@@ -8342,6 +8343,15 @@
                     </div>
                 </div>
 
+                <!-- Required Active GDPR Consent Checkbox (EU GDPR compliant) -->
+                <label id="rc-gdpr-consent-wrap" class="flex items-start gap-2.5 p-3 rounded-xl bg-[#090C10] border border-emerald-500/25 hover:border-emerald-400/50 cursor-pointer transition select-none">
+                    <input type="checkbox" id="rc-consent-gdpr" class="mt-0.5 w-4 h-4 accent-[#FACC15] rounded shrink-0">
+                    <span class="text-[11px] text-slate-300 leading-relaxed">
+                        <span id="rc-lbl-gdpr-consent">Souhlasím se zpracováním údajů ze sčítání (včetně neveřejného e-mailu a případné dobrovolně nahrané fotky na PRO kartičku 2027) a zveřejněním sportovního profilu po schválení adminem dle</span>
+                        <a href="#" id="rc-gdpr-link" onclick="event.preventDefault(); event.stopPropagation(); openGdprPolicyModal();" class="text-[#FACC15] hover:text-amber-200 underline font-bold ml-1">Zásad GDPR</a>.
+                    </span>
+                </label>
+
                 <!-- Privacy notice + Submit -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/[0.08]">
                     <p id="rc-privacy-note" class="text-[11px] text-[#64748B] leading-snug">
@@ -8460,6 +8470,15 @@
                 <label id="bc-lbl-riders" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8] mb-1">Jména jezdců / kolegů v týmu (2–4 osoby)</label>
                 <textarea id="bc-form-riders" rows="2" placeholder="1. Jan Novák (Orbea Rise), 2. Petr Svoboda (Cube), 3. Eva Dvořáková (ROUVY)..." class="pro-input w-full rounded-xl px-3 py-2 text-xs font-medium"></textarea>
             </div>
+
+            <!-- Required Active GDPR Consent Checkbox for Corporate Registration -->
+            <label id="bc-gdpr-consent-wrap" class="flex items-start gap-2.5 p-3 rounded-xl bg-[#090C10] border border-emerald-500/25 hover:border-emerald-400/50 cursor-pointer transition select-none">
+                <input type="checkbox" id="bc-consent-gdpr" class="mt-0.5 w-4 h-4 accent-emerald-400 rounded shrink-0">
+                <span class="text-[11px] text-slate-300 leading-relaxed">
+                    <span id="bc-lbl-gdpr-consent">Souhlasím se zpracováním kontaktních a fakturačních údajů firmy a údajů uvedených členů týmu pro vyřízení přihlášky do Firemního poháru 2027 dle</span>
+                    <a href="#" id="bc-gdpr-link" onclick="event.preventDefault(); event.stopPropagation(); openGdprPolicyModal();" class="text-emerald-300 hover:text-emerald-200 underline font-bold ml-1">Zásad GDPR</a>.
+                </span>
+            </label>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 <button type="button" onclick="sendBusinessCupEmail()" class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shadow-lg">
@@ -8618,6 +8637,6 @@
     </div>
 
     <!-- JavaScript Application Logic -->
-    <script defer src="app.min.js?v=20270101a"></script>
+    <script defer src="app.min.js?v=20270101b"></script>
 </body>
 </html>

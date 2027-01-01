@@ -27,10 +27,10 @@ service cloud.firestore {
     }
 
     function isValidPortalDocId(docId) {
-      return docId.matches('^central-europe-emtb-tour-2027(__emtb_[0-9]{1,3})?$');
+      return docId.matches('^central-europe-emtb-tour-2027(__(emtb|avatars)_[0-9]{1,3})?$');
     }
 
-    // Veřejná data portálu a shardovaný katalog e-MTB
+    // Veřejná data portálu, shardovaný katalog e-MTB a portrétní avatary PRO kartiček
     match /artifacts/{docId} {
       // Diváci mohou data pouze číst (pouze povolené dokumenty portálu)
       allow get: if isValidPortalDocId(docId);
@@ -42,7 +42,23 @@ service cloud.firestore {
         && request.resource.data.keys().size() <= 100;
 
       allow delete: if isAdmin()
-        && docId.matches('^central-europe-emtb-tour-2027__emtb_[0-9]{1,3}$');
+        && docId.matches('^central-europe-emtb-tour-2027__(emtb|avatars)_[0-9]{1,3}$');
+    }
+
+    // Sčítání e-biků & motorů 2027 — veřejná schvalovací fronta (Varianta A)
+    // Kdokoliv může pouze ODESLAT nové hlášení se souhlasem GDPR (status = pending),
+    // číst (vč. soukromých e-mailů), schvalovat, upravovat a mazat může POUZE admin.
+    match /rider_updates_2027/{docId} {
+      allow create: if request.resource.data.keys().hasAll(['mode', 'name', 'createdAt', 'status'])
+        && request.resource.data.keys().size() <= 25
+        && request.resource.data.mode in ['update', 'new']
+        && request.resource.data.status == 'pending'
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 90
+        && request.resource.data.createdAt is int;
+
+      allow read, update, delete: if isAdmin();
     }
 
     // Výchozí zákaz pro všechny ostatní kolekce (Deny-by-default)

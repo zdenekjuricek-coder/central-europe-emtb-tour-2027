@@ -4057,7 +4057,7 @@
             preferWww: false,
             forceHttps: true,
             autoRedirectToCustomDomain: false,
-            contactEmail: '',
+            contactEmail: 'info@ceemtbtour.eu',
             syncEmailToFooter: true,
             domainRegistrar: 'wedos',
             emailProvider: 'wedos',
@@ -4065,7 +4065,7 @@
             cookiesEnabled: true,
             cookiesBannerPosition: 'bottom-bar',
             cookiesTitle: 'Používáme soubory cookies',
-            cookiesDescription: 'Tento web používá nezbytné cookies pro správné fungování a volitelné analytické a mediální cookies (Google Analytics, YouTube) pro vylepšení vašeho zážitku.',
+            cookiesDescription: 'Tento web používá nezbytné technické cookies a úložiště pro správný chod webu a volitelné analytické a mediální cookies (Google Analytics 4 v režimu Consent Mode v2, YouTube, mapy). Nepoužíváme žádné reklamní cookies.',
             cookiesAcceptAllLabel: 'Přijmout vše',
             cookiesRejectLabel: 'Pouze nezbytné',
             cookiesSettingsLabel: 'Nastavení cookies',
@@ -4074,7 +4074,7 @@
             gdprControllerName: 'Central Europe e-MTB Tour',
             gdprControllerId: '',
             gdprControllerAddress: '',
-            gdprContactEmail: '',
+            gdprContactEmail: 'info@ceemtbtour.eu',
             gdprPolicyText: ''
         };
         let seoDomainConfig = JSON.parse(JSON.stringify(defaultSeoDomainConfig));
@@ -5630,7 +5630,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const langDict = translations[currentLang] || translations.cs;
             if (titleEl) titleEl.textContent = langDict.video_section_title || 'Oficiální prezentační video';
             if (ytLink) ytLink.href = watchUrl;
-            if (iframe) iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            if (iframe) iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
             if (modal) modal.classList.remove('hidden');
         }
 
@@ -6943,7 +6943,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
             const ytLink = document.getElementById('race-video-modal-yt-link');
             if (titleEl) titleEl.textContent = `${race.name} – ${t('modal_race_video')}`;
             if (ytLink) ytLink.href = watchUrl;
-            if (iframe) iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            if (iframe) iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
             if (modal) modal.classList.remove('hidden');
         }
 
@@ -19634,6 +19634,9 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             // Optional Google Analytics 4 (gtag.js) with Google Consent Mode v2 (EU/GDPR compliant)
             const gaId = String(cfg.googleAnalyticsId || '').trim();
             const analyticsAllowed = cfg.cookiesEnabled === false || hasCookieConsentFor('analytics');
+            if (!analyticsAllowed && typeof clearOptionalAnalyticsCookies === 'function') {
+                clearOptionalAnalyticsCookies();
+            }
             if (/^G-[A-Z0-9]{4,}$/i.test(gaId)) {
                 window[`ga-disable-${gaId}`] = false;
                 window.dataLayer = window.dataLayer || [];
@@ -19641,6 +19644,8 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                     window.gtag = function() { window.dataLayer.push(arguments); };
                 }
                 const consentState = {
+                    functionality_storage: 'granted',
+                    security_storage: 'granted',
                     analytics_storage: analyticsAllowed ? 'granted' : 'denied',
                     ad_storage: 'denied',
                     ad_user_data: 'denied',
@@ -19661,7 +19666,7 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
                     if (typeof document.head.appendChild === 'function') document.head.appendChild(s);
                     window.gtag('js', new Date());
-                    window.gtag('config', gaId, { anonymize_ip: true, send_page_view: true });
+                    window.gtag('config', gaId, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false, send_page_view: true });
                     window._ga4ConfiguredId = gaId;
                 };
 
@@ -19853,20 +19858,20 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             const dict = {
                 cs: {
                     title: 'Používáme soubory cookies',
-                    desc: 'Tento web používá nezbytné cookies pro správné fungování a volitelné analytické a mediální cookies (Google Analytics, YouTube) pro vylepšení vašeho zážitku.',
+                    desc: 'Tento web používá nezbytné technické cookies a úložiště pro správný chod webu a volitelné analytické a mediální cookies (Google Analytics 4 v režimu Consent Mode v2, YouTube, mapy). Nepoužíváme žádné reklamní cookies.',
                     gdprLink: 'Zásady GDPR',
                     btnAccept: 'Přijmout vše',
                     btnReject: 'Pouze nezbytné',
                     btnSettings: 'Nastavení cookies',
                     modalTitle: 'Nastavení cookies & soukromí',
-                    modalSubtitle: 'Vyberte, které kategorie souborů cookies povolíte.',
-                    necessaryTitle: 'Nezbytné (technické) cookies',
+                    modalSubtitle: 'Vyberte, které kategorie souborů cookies povolíte. Nepoužíváme žádné reklamní ani marketingové cookies.',
+                    necessaryTitle: 'Nezbytné (technické) cookies & úložiště',
                     necessaryBadge: 'Vždy aktivní',
-                    necessaryDesc: 'Zajišťují základní chod webu, uložení jazyka, synchronizaci výsledků a zapamatování vaší volby souhlasu.',
-                    analyticsTitle: 'Analytické cookies (Google Analytics 4)',
-                    analyticsDesc: 'Pomáhají anonymně měřit návštěvnost webu a zjišťovat, které sekce a články zajímají fanoušky e-MTB nejvíce.',
-                    mediaTitle: 'Externí média & obsah (YouTube, překlady)',
-                    mediaDesc: 'Umožňují pohodlné přehrávání vložených YouTube videí ze závodů a bezplatný automatický překlad novinek.',
+                    necessaryDesc: 'Zajišťují základní chod webu, uložení jazyka, synchronizaci výsledků, ochranu formulářů proti spamu (localStorage) a zapamatování vaší volby souhlasu.',
+                    analyticsTitle: 'Analytické cookies (Google Analytics 4 – Consent Mode v2)',
+                    analyticsDesc: 'Pomáhají anonymně měřit návštěvnost webu bez reklamního profilování. Analytické cookies se ukládají výhradně až po vašem souhlasu; při odmítnutí se žádné cookies neukládají.',
+                    mediaTitle: 'Externí média & obsah (YouTube, mapy, překlady)',
+                    mediaDesc: 'Umožňují přehrávání vložených YouTube videí ze závodů (youtube-nocookie.com), externích tras (Komoot/Mapy.cz/Strava) a automatický překlad novinek.',
                     viewGdpr: 'Zobrazit zásady GDPR',
                     btnSaveChoices: 'Uložit moje volby',
                     gdprModalTitle: 'Zásady ochrany osobních údajů (GDPR)',
@@ -19881,20 +19886,20 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 },
                 sk: {
                     title: 'Používame súbory cookies',
-                    desc: 'Tento web používa nevyhnutné cookies pre správne fungovanie a voliteľné analytické a mediálne cookies (Google Analytics, YouTube) na vylepšenie vášho zážitku.',
+                    desc: 'Tento web používa nevyhnutné technické cookies a úložisko pre správny chod webu a voliteľné analytické a mediálne cookies (Google Analytics 4 v režime Consent Mode v2, YouTube, mapy). Nepoužívame žiadne reklamné cookies.',
                     gdprLink: 'Zásady GDPR',
                     btnAccept: 'Prijať všetko',
                     btnReject: 'Iba nevyhnutné',
                     btnSettings: 'Nastavenie cookies',
                     modalTitle: 'Nastavenie cookies & súkromia',
-                    modalSubtitle: 'Vyberte, ktoré kategórie súborov cookies povolíte.',
-                    necessaryTitle: 'Nevyhnutné (technické) cookies',
+                    modalSubtitle: 'Vyberte, ktoré kategórie súborov cookies povolíte. Nepoužívame žiadne reklamné cookies.',
+                    necessaryTitle: 'Nevyhnutné (technické) cookies & úložisko',
                     necessaryBadge: 'Vždy aktívne',
-                    necessaryDesc: 'Zaisťujú základný chod webu, uloženie jazyka, synchronizáciu výsledkov a zapamätanie vašej voľby súhlasu.',
-                    analyticsTitle: 'Analytické cookies (Google Analytics 4)',
-                    analyticsDesc: 'Pomáhajú anonymne merať návštevnosť webu a zisťovať, ktoré sekcie a články zaujímajú fanúšikov e-MTB najviac.',
-                    mediaTitle: 'Externé médiá & obsah (YouTube, preklady)',
-                    mediaDesc: 'Umožňujú pohodlné prehrávanie vložených YouTube videí z pretekov a bezplatný automatický preklad noviniek.',
+                    necessaryDesc: 'Zaisťujú základný chod webu, uloženie jazyka, synchronizáciu výsledkov, ochranu formulárov proti spamu (localStorage) a zapamätanie vašej voľby súhlasu.',
+                    analyticsTitle: 'Analytické cookies (Google Analytics 4 – Consent Mode v2)',
+                    analyticsDesc: 'Pomáhajú anonymne merať návštevnosť webu bez reklamného profilovania. Analytické cookies sa ukladajú výlučne až po vašom súhlase; pri odmietnutí sa žiadne cookies neukladajú.',
+                    mediaTitle: 'Externé médiá & obsah (YouTube, mapy, preklady)',
+                    mediaDesc: 'Umožňujú prehrávanie vložených YouTube videí z pretekov (youtube-nocookie.com), externých trás (Komoot/Mapy.cz/Strava) a automatický preklad noviniek.',
                     viewGdpr: 'Zobraziť zásady GDPR',
                     btnSaveChoices: 'Uložiť moje voľby',
                     gdprModalTitle: 'Zásady ochrany osobných údajov (GDPR)',
@@ -19909,20 +19914,20 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 },
                 pl: {
                     title: 'Używamy plików cookies',
-                    desc: 'Ta strona korzysta z niezbędnych plików cookies do prawidłowego działania oraz opcjonalnych plików analitycznych i multimedialnych (Google Analytics, YouTube), aby poprawić komfort korzystania z serwisu.',
+                    desc: 'Ta strona korzysta z niezbędnych technicznych plików cookies i pamięci lokalnej oraz opcjonalnych plików analitycznych i multimedialnych (Google Analytics 4 z Consent Mode v2, YouTube, mapy). Nie używamy plików reklamowych.',
                     gdprLink: 'Polityka RODO / GDPR',
                     btnAccept: 'Akceptuj wszystko',
                     btnReject: 'Tylko niezbędne',
                     btnSettings: 'Ustawienia cookies',
                     modalTitle: 'Ustawienia cookies i prywatności',
-                    modalSubtitle: 'Wybierz kategorie plików cookies, na które wyrażasz zgodę.',
-                    necessaryTitle: 'Niezbędne (techniczne) pliki cookies',
+                    modalSubtitle: 'Wybierz kategorie plików cookies, na które wyrażasz zgodę. Nie stosujemy cookies reklamowych.',
+                    necessaryTitle: 'Niezbędne (techniczne) cookies i pamięć lokalna',
                     necessaryBadge: 'Zawsze aktywne',
-                    necessaryDesc: 'Zapewniają podstawowe działanie strony, zapis wybranego języka, synchronizację wyników i zapamiętanie Twojej decyzji.',
-                    analyticsTitle: 'Analityczne pliki cookies (Google Analytics 4)',
-                    analyticsDesc: 'Pomagają anonimowo mierzyć ruch na stronie i sprawdzać, które sekcje i artykuły najbardziej interesują fanów e-MTB.',
-                    mediaTitle: 'Zewnętrzne media i treści (YouTube, tłumaczenia)',
-                    mediaDesc: 'Umożliwiają wygodne odtwarzanie osadzonych filmów YouTube z wyścigów oraz automatyczne tłumaczenie artykułów.',
+                    necessaryDesc: 'Zapewniają podstawowe działanie strony, zapis języka, synchronizację wyników, ochronę antyspamową formularzy (localStorage) i zapamiętanie Twojej decyzji.',
+                    analyticsTitle: 'Analityczne cookies (Google Analytics 4 – Consent Mode v2)',
+                    analyticsDesc: 'Pomagają anonimowo mierzyć ruch bez profilowania reklamowego. Pliki cookies zapisywane są wyłącznie po wyrażeniu zgody; przy odmowie żadne cookies nie są zapisywane.',
+                    mediaTitle: 'Zewnętrzne media i treści (YouTube, mapy, tłumaczenia)',
+                    mediaDesc: 'Umożliwiają odtwarzanie osadzonych filmów YouTube (youtube-nocookie.com), zewnętrznych tras (Komoot/Mapy.cz/Strava) oraz automatyczne tłumaczenie artykułów.',
                     viewGdpr: 'Zobacz politykę RODO',
                     btnSaveChoices: 'Zapisz moje wybory',
                     gdprModalTitle: 'Polityka prywatności (RODO / GDPR)',
@@ -19937,20 +19942,20 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 },
                 de: {
                     title: 'Wir verwenden Cookies',
-                    desc: 'Diese Website verwendet notwendige Cookies für den technischen Betrieb sowie optionale Analyse- und Medien-Cookies (Google Analytics, YouTube), um Ihr Erlebnis zu verbessern.',
+                    desc: 'Diese Website nutzt technisch notwendige Cookies/Speicher für den Betrieb sowie optionale Analyse- und Medien-Cookies (Google Analytics 4 im Consent Mode v2, YouTube, Karten). Wir verwenden keine Werbe-Cookies.',
                     gdprLink: 'Datenschutz (DSGVO)',
                     btnAccept: 'Alle akzeptieren',
                     btnReject: 'Nur notwendige',
                     btnSettings: 'Cookie-Einstellungen',
                     modalTitle: 'Cookie- & Datenschutzeinstellungen',
-                    modalSubtitle: 'Wählen Sie aus, welche Cookie-Kategorien Sie zulassen möchten.',
-                    necessaryTitle: 'Notwendige (technische) Cookies',
+                    modalSubtitle: 'Wählen Sie aus, welche Cookie-Kategorien Sie zulassen möchten. Es werden keine Werbe-Cookies gesetzt.',
+                    necessaryTitle: 'Notwendige (technische) Cookies & Speicher',
                     necessaryBadge: 'Immer aktiv',
-                    necessaryDesc: 'Gewährleisten die Grundfunktionen der Website, die Sprachauswahl, die Ergebnissynchronisierung und das Speichern Ihrer Einwilligung.',
-                    analyticsTitle: 'Analyse-Cookies (Google Analytics 4)',
-                    analyticsDesc: 'Helfen uns anonym die Besucherzahlen zu messen und zu verstehen, welche Bereiche und Artikel e-MTB-Fans am meisten interessieren.',
-                    mediaTitle: 'Externe Medien & Inhalte (YouTube, Übersetzungen)',
-                    mediaDesc: 'Ermöglichen die Wiedergabe eingebetteter YouTube-Rennvideos sowie die automatische Übersetzung von News-Artikeln.',
+                    necessaryDesc: 'Gewährleisten Grundfunktionen, Sprachauswahl, Ergebnissynchronisierung, Spam-Schutz in Formularen (localStorage) und das Speichern Ihrer Einwilligung.',
+                    analyticsTitle: 'Analyse-Cookies (Google Analytics 4 – Consent Mode v2)',
+                    analyticsDesc: 'Helfen anonym Besucherzahlen ohne Werbe-Profiling zu messen. Analyse-Cookies werden erst nach Ihrer aktiven Einwilligung gesetzt; bei Ablehnung werden keine Cookies gespeichert.',
+                    mediaTitle: 'Externe Medien & Inhalte (YouTube, Karten, Übersetzungen)',
+                    mediaDesc: 'Ermöglichen die Wiedergabe eingebetteter YouTube-Videos (youtube-nocookie.com), externer Strecken (Komoot/Mapy.cz/Strava) und automatischer Übersetzungen.',
                     viewGdpr: 'Datenschutzerklärung (DSGVO)',
                     btnSaveChoices: 'Meine Auswahl speichern',
                     gdprModalTitle: 'Datenschutzerklärung (DSGVO / GDPR)',
@@ -19965,20 +19970,20 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
                 },
                 en: {
                     title: 'We use cookies',
-                    desc: 'This website uses essential cookies for proper operation and optional analytics & media cookies (Google Analytics, YouTube) to improve your experience.',
+                    desc: 'This website uses essential technical cookies/storage for core operation and optional analytics & media cookies (Google Analytics 4 with Consent Mode v2, YouTube, maps). We do not use advertising cookies.',
                     gdprLink: 'Privacy Policy (GDPR)',
                     btnAccept: 'Accept all',
                     btnReject: 'Essential only',
                     btnSettings: 'Cookie settings',
                     modalTitle: 'Cookie & Privacy Settings',
-                    modalSubtitle: 'Choose which categories of cookies you would like to allow.',
-                    necessaryTitle: 'Essential (technical) cookies',
+                    modalSubtitle: 'Choose which categories of cookies you would like to allow. No advertising or tracking cookies are used.',
+                    necessaryTitle: 'Essential (technical) cookies & storage',
                     necessaryBadge: 'Always active',
-                    necessaryDesc: 'Ensure core site functionality, language preference, live results sync, and storing your consent choice.',
-                    analyticsTitle: 'Analytics cookies (Google Analytics 4)',
-                    analyticsDesc: 'Help us anonymously measure website traffic and learn which sections and articles e-MTB fans enjoy most.',
-                    mediaTitle: 'External media & content (YouTube, translations)',
-                    mediaDesc: 'Enable playback of embedded YouTube race videos and free automatic news translation.',
+                    necessaryDesc: 'Ensure core site operation, language preference, live results sync, form anti-spam protection (localStorage), and storing your consent choice.',
+                    analyticsTitle: 'Analytics cookies (Google Analytics 4 – Consent Mode v2)',
+                    analyticsDesc: 'Help us anonymously measure traffic without ad profiling. Analytics cookies are stored strictly after your active consent; if declined, no analytics cookies are set.',
+                    mediaTitle: 'External media & content (YouTube, maps, translations)',
+                    mediaDesc: 'Enable playback of privacy-enhanced YouTube videos (youtube-nocookie.com), external route links (Komoot/Mapy.cz/Strava), and automatic news translation.',
                     viewGdpr: 'View Privacy Policy (GDPR)',
                     btnSaveChoices: 'Save my choices',
                     gdprModalTitle: 'Privacy Policy (GDPR)',
@@ -20015,6 +20020,32 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             setTxt('gdpr-modal-title', ui.gdprModalTitle);
             setTxt('gdpr-modal-btn-cookies-text', ui.btnEditCookies);
             setTxt('gdpr-modal-btn-close', ui.btnClose);
+        }
+
+        function clearOptionalAnalyticsCookies() {
+            if (typeof document === 'undefined' || !document.cookie) return;
+            try {
+                const names = document.cookie
+                    .split(';')
+                    .map(c => c.trim().split('=')[0])
+                    .filter(n => /^(_ga|_gid|_gat)/i.test(n));
+                if (!names.length) return;
+                const host = (window.location && window.location.hostname) ? window.location.hostname : '';
+                const hostParts = host.split('.').filter(Boolean);
+                const domains = [''];
+                if (host) domains.push(host, `.${host}`);
+                if (hostParts.length >= 2) {
+                    const apex = hostParts.slice(-2).join('.');
+                    domains.push(apex, `.${apex}`);
+                }
+                const expired = 'Thu, 01 Jan 1970 00:00:00 GMT';
+                names.forEach(name => {
+                    domains.forEach(dom => {
+                        const domPart = dom ? `; domain=${dom}` : '';
+                        document.cookie = `${name}=; expires=${expired}; path=/${domPart}; SameSite=Lax`;
+                    });
+                });
+            } catch (e) { /* ignore cookie clearing errors */ }
         }
 
         function getStoredCookieConsent() {
@@ -20063,8 +20094,8 @@ Vrať VÝHRADNĚ JSON pole s 1 objektem:
             const cfg = cfgInput || getNormalizedSeoDomainConfig();
             const l = String(langInput || 'cs').toLowerCase();
             const controller = String(cfg.gdprControllerName || cfg.author || 'Central Europe e-MTB Tour').trim();
-            const email = String(cfg.gdprContactEmail || cfg.contactEmail || 'info@vasedomena.cz').trim();
-            const webUrl = cfg._canonicalUrl || 'https://vasedomena.cz/';
+            const email = String(cfg.gdprContactEmail || cfg.contactEmail || 'info@ceemtbtour.eu').trim();
+            const webUrl = cfg._canonicalUrl || 'https://ceemtbtour.eu/';
 
             if (l === 'sk') {
                 const icoLine = cfg.gdprControllerId ? `\nIČO: ${cfg.gdprControllerId}` : '';
@@ -20075,22 +20106,32 @@ ${controller}${icoLine}${addrLine}
 Webové stránky: ${webUrl}
 Kontaktný e-mail pre záležitosti GDPR: ${email}
 
-2. AKÉ OSOBNÉ ÚDAJE SPRACÚVAME A NA AKÝ ÚČEL
-• Športové a pretekárske údaje (meno, priezvisko, ročník narodenia, štátna príslušnosť, tím, výsledky pretekov a rebríčky) – na vedenie verejných športových výsledkov a štatistík seriálu na základe oprávneného záujmu a účasti v súťaži.
-• Technické údaje a nevyhnutné cookies (uloženie vybraného jazyka webu, technický chod aplikácie a databázy Firebase) – nevyhnutné pre riadne fungovanie webu.
-• Analytické a mediálne cookies (Google Analytics 4, vložené YouTube videá) – spracúvané výlučne na základe vášho dobrovoľného súhlasu udeleného v cookie lište.
+2. AKÉ OSOBNÉ ÚDAJE SPRACÚVAME, PREČO A NA AKOM PRÁVNOM ZÁKLADE
+• Športové a pretekárske údaje (meno, priezvisko, ročník narodenia, štátna príslušnosť, tím, značka a model e-biku, typ motora, výsledky pretekov, body a rebríčky) – spracúvané na vedenie verejných športových výsledkov, profilov jazdcov a štatistík seriálu na základe plnenia účasti v súťaži (čl. 6 ods. 1 písm. b) GDPR) a oprávneného záujmu prevádzkovateľa (čl. 6 ods. 1 písm. f) GDPR).
+• Kontaktná e-mailová adresa (zadaná pri registrácii jazdca, v Sčítaní e-bikov 2027 alebo v prihláške do Firemného pohára 2027) – spracúvaná výlučne na organizačnú komunikáciu k pretekom, schválenie registrácie, zaslanie pokynov či faktúr a vybavenie vašich GDPR žiadostí (čl. 6 ods. 1 písm. b) a a) GDPR). E-mailová adresa sa NIKDY nezverejňuje verejne na webe ani v rebríčkoch a neposkytuje sa tretím stranám na marketing.
+• Sčítanie e-bikov & motorov 2027 a portrétna fotografia na PRO kartičke – pri odoslaní formulára Sčítania 2027 sú údaje uložené v schvaľovacej fronte prístupnej len administrátorovi. Dobrovoľne nahraná fotografia jazdca sa zverejňuje na PRO kartičke výlučne na základe vášho výslovného súhlasu (čl. 6 ods. 1 písm. a) GDPR), ktorý môžete kedykoľvek odvolať a požiadať o okamžité zmazanie fotografie.
+• Externé športové profily (ROUVY ID, Strava) – dobrovolne zadané na párovanie virtuálnych etáp a prepojenie športového profilu.
+• Firemný pohár 2027 (Business e-MTB Cup) – kontaktná osoba, e-mail, fakturačné údaje firmy (IČO/DIČ) a zoznam členov tímu (2–4 kolegovia) na evidenciu firemného tímu a vystavenie faktúry (plnenie zmluvy a zákonná povinnosť podľa čl. 6 ods. 1 písm. b) a c) GDPR).
 
-3. SÚBORY COOKIES
-• Nevyhnutné cookies: vždy aktívne, bez nich nie je možné zaistiť správne fungovanie stránky a uloženie vašej voľby súhlasu.
-• Analytické cookies: pomáhajú anonymne merať návštevnosť a zlepšovať obsah webu (aktivujú sa až po vašom súhlase).
-• Externé médiá: umožňujú prehrávanie vložených videí (napr. YouTube) a externých prvkov.
-Svoj súhlas s cookies môžete kedykoľvek zmeniť alebo odvolať kliknutím na odkaz „Nastavenie cookies“ v pätičke webu.
+3. SÚBORY COOKIES, LOCALSTORAGE A GOOGLE CONSENT MODE V2
+• Nevyhnutné technické cookies a úložisko (localStorage): vždy aktívne – zaisťujú chod webu, uloženie jazyka, voľby cookies a ochranu formulárov proti spamu.
+• Analytické cookies (Google Analytics 4 – Google Consent Mode v2): vo východiskovom stave sú všetky analytické aj reklamné cookies ZABLOKOVANÉ (analytics_storage: denied, ad_storage: denied, ad_user_data: denied, ad_personalization: denied). Analytické cookies sa ukladajú výlučne až po vašom aktívnom súhlase. Nepoužívame žiadne reklamné ani remarketingové cookies.
+• Externé médiá & obsah: vložené videá YouTube bežia v režime zvýšeného súkromia (youtube-nocookie.com); interaktívne mapy a predpoveď počasia využívajú OpenStreetMap / OpenTopoMap a Open-Meteo bez reklamných cookies.
+Svoj súhlas s cookies môžete kedykoľvek zmeniť alebo odvolať kliknutím na odkaz „Nastavenie cookies“ v pätičke webu (pri odvolaní sa prípadné analytické cookies vymažú).
 
-4. PRÍJEMCOVIA ÚDAJOV A DOBA UCHOVÁVANIA
-Pre prevádzku webu využívame zabezpečené cloudové služby Google Firebase a GitHub Pages. Údaje uchovávame len po dobu nevyhnutnú na splnenie účelu (športové archívy sezóny, prípadne do odvolania súhlasu).
+4. PRÍJEMCOVIA A SPRACOVATELIA ÚDAJOV
+Na prevádzku webu využívame zabezpečené služby: Google Firebase (databáza Firestore a administrácia), GitHub Pages (statický hosting), Google Analytics 4 (anonymná analytika po súhlase), YouTube (youtube-nocookie.com), OpenStreetMap / Open-Meteo. Prípadný prenos údajov mimo EÚ je zabezpečený štandardnými zmluvnými doložkami EÚ (SCC) a rámcom EU-US Data Privacy Framework.
 
-5. VAŠE PRÁVA PODĽA GDPR
-Máte právo požadovať prístup k svojim osobným údajom, ich opravu alebo vymazanie, obmedzenie spracúvania, právo namietať proti spracúvaniu, právo na prenosnosť údajov a právo kedykoľvek odvolať udelený súhlas na e-maile ${email}. Máte tiež právo podať sťažnosť na Úrad na ochranu osobných údajov SR (dataprotection.gov.sk).`;
+5. DOBA UCHOVÁVANIA OSOBNÝCH ÚDAJOV
+• Verejné športové výsledky, rebríčky a štatistiky: po dobu existencie športového archívu seriálu (oprávnený záujem na historickej dokumentácii pretekov).
+• Súkromné kontaktné e-maily a schvaľovacia fronta Sčítania 2027: po dobu aktívnej účasti v seriáli, najdlhšie 3 roky od poslednej aktivity alebo do odvolania súhlasu.
+• Dobrovoľná portrétna fotografia na PRO kartičke: do odvolania súhlasu jazdcom (okamžité zmazanie na požiadanie).
+• Fakturačné a účtovné doklady (Firemný pohár): 10 rokov podľa príslušných účtovných a daňových predpisov.
+
+6. VAŠE PRÁVA PODĽA GDPR
+Máte právo požadovať prístup k svojim osobným údajom, ich opravu alebo vymazanie, obmedzenie spracúvania, právo namietať proti spracúvaniu, právo na prenosnosť údajov a právo kedykoľvek odvolať udelený súhlas na e-maile ${email}. Máte tiež právo podať sťažnosť na Úrad na ochranu osobných údajov SR (dataprotection.gov.sk).
+
+Aktualizácia zásad: 2027`;
             }
 
             if (l === 'pl') {
@@ -20102,22 +20143,32 @@ ${controller}${icoLine}${addrLine}
 Strona internetowa: ${webUrl}
 E-mail kontaktowy w sprawach RODO: ${email}
 
-2. JAKIE DANE PRZETWARZAMY I W JAKIM CELU
-• Dane sportowe i wyścigowe (imię, nazwisko, rocznik, narodowość, zespół, wyniki wyścigów i rankingi) – w celu prowadzenia publicznych klasyfikacji i statystyk serii na podstawie prawnie uzasadnionego interesu oraz udziału w zawodach.
-• Dane techniczne i niezbędne pliki cookies (zapis wybranego języka, działanie aplikacji i bazy Firebase) – niezbędne do prawidłowego funkcjonowania serwisu.
-• Analityczne i multimedialne pliki cookies (Google Analytics 4, osadzone filmy YouTube) – przetwarzane wyłącznie na podstawie Twojej dobrowolnej zgody wyrażonej w banerze cookies.
+2. JAKIE DANE PRZETWARZAMY, W JAKIM CELU I NA JAKIEJ PODSTAWIE
+• Dane sportowe i wyścigowe (imię, nazwisko, rocznik, narodowość, zespół, marka i model e-bike’a, silnik, wyniki, punkty i rankingi) – w celu prowadzenia publicznych klasyfikacji, profili zawodników i statystyk serii na podstawie realizacji udziału w zawodach (art. 6 ust. 1 lit. b RODO) oraz prawnie uzasadnionego interesu administratora (art. 6 ust. 1 lit. f RODO).
+• Kontaktowy adres e-mail (podany przy rejestracji zawodnika, w Spisie e-bike’ów 2027 lub zgłoszeniu do Pucharu Firm 2027) – wykorzystywany wyłącznie do komunikacji organizacyjnej o wyścigach, zatwierdzenia rejestracji, wystawienia faktur oraz obsługi wniosków RODO (art. 6 ust. 1 lit. b i a RODO). Adres e-mail NIGDY nie jest publikowany na stronie ani w rankingach i nie jest udostępniany podmiotom trzecim w celach marketingowych.
+• Spis e-bike’ów i silników 2027 oraz zdjęcie portretowe na karcie PRO – zgłoszenia trafiają do kolejki moderacji dostępnej wyłącznie dla administratora. Dobrowolnie przesłane zdjęcie na kartę PRO publikowane jest wyłącznie na podstawie Twojej wyraźnej zgody (art. 6 ust. 1 lit. a RODO), którą możesz w każdej chwili wycofać i zażądać natychmiastowego usunięcia zdjęcia.
+• Zewnętrzne profile sportowe (ROUVY ID, Strava) – podawane dobrowolnie w celu parowania etapów wirtualnych i statystyk sportowych.
+• Puchar Firm 2027 (Business e-MTB Cup) – osoba kontaktowa, e-mail, dane do faktury (NIP) oraz lista zawodników zespołu (2–4 osoby) w celu rejestracji drużyny i rozliczenia faktury (art. 6 ust. 1 lit. b i c RODO).
 
-3. PLIKI COOKIES
-• Niezbędne pliki cookies: zawsze aktywne, zapewniają prawidłowe działanie strony i zapamiętanie wyboru zgody.
-• Analityczne pliki cookies: pomagają anonimowo mierzyć ruch i ulepszać treści (aktywowane wyłącznie po wyrażeniu zgody).
-• Zewnętrzne media: umożliwiają odtwarzanie osadzonych filmów (np. YouTube) oraz tłumaczeń.
-Swoją zgodę możesz w każdej chwili zmienić lub wycofać, klikając link „Ustawienia cookies“ w stopce strony.
+3. PLIKI COOKIES, LOCALSTORAGE I GOOGLE CONSENT MODE V2
+• Niezbędne techniczne pliki cookies i pamięć lokalna (localStorage): zawsze aktywne – zapewniają działanie strony, zapis języka, wyborów zgody oraz ochronę antyspamową formularzy.
+• Analityczne cookies (Google Analytics 4 – Google Consent Mode v2): domyślnie wszystkie pliki analityczne i reklamowe są ZABLOKOWANE (analytics_storage: denied, ad_storage: denied, ad_user_data: denied, ad_personalization: denied). Cookies analityczne zapisywane są wyłącznie po Twojej aktywnej zgodzie. Nie stosujemy żadnych cookies reklamowych ani remarketingu.
+• Zewnętrzne media i treści: filmy YouTube ładowane są w trybie rozszerzonej prywatności (youtube-nocookie.com); mapy i prognoza pogody korzystają z OpenStreetMap / OpenTopoMap i Open-Meteo bez cookies reklamowych.
+Zgodę na cookies możesz zmienić lub wycofać w każdej chwili w stopce strony („Ustawienia cookies“) – po wycofaniu zgody pliki analityczne są usuwane.
 
-4. ODBIORCY DANYCH I OKRES PRZECHOWYWANIA
-Do działania strony wykorzystujemy zabezpieczone usługi chmurowe Google Firebase oraz GitHub Pages. Dane przechowujemy wyłącznie przez okres niezbędny do realizacji celu (archiwum sportowe sezonu lub do wycofania zgody).
+4. ODBIORCY I PODMIOTY PRZETWARZAJĄCE
+Do działania portalu wykorzystujemy zabezpieczone usługi: Google Firebase (baza Firestore i panel admina), GitHub Pages (hosting), Google Analytics 4 (anonimowa analityka po zgodzie), YouTube (youtube-nocookie.com), OpenStreetMap / Open-Meteo. Ewentualny transfer danych poza EOG zabezpieczony jest standardowymi klauzulami umownymi UE (SCC) oraz ramami EU-US Data Privacy Framework.
 
-5. TWOJE PRAWA ZGODNIE Z RODO
-Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, prawo do wniesienia sprzeciwu, przenoszenia danych oraz wycofania zgody w dowolnym momencie pod adresem ${email}. Przysługuje Ci również prawo wniesienia skargi do organu nadzorczego (UODO).`;
+5. OKRES PRZECHOWYWANIA DANYCH
+• Publiczne wyniki sportowe, rankingi i statystyki: przez okres istnienia archiwum sportowego serii.
+• Prywatne adresy e-mail oraz zgłoszenia w Spisie 2027: przez okres aktywnego udziału, maksymalnie 3 lata od ostatniej aktywności lub do wycofania zgody.
+• Dobrowolne zdjęcie portretowe na karcie PRO: do czasu wycofania zgody (natychmiastowe usunięcie na żądanie).
+• Dokumenty księgowe i faktury (Puchar Firm): zgodnie z przepisami podatkowymi i rachunkowymi (do 10 lat).
+
+6. TWOJE PRAWA ZGODNIE Z RODO
+Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, prawo do sprzeciwu, przenoszenia danych oraz wycofania zgody w dowolnym momencie pod adresem ${email}. Przysługuje Ci również prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (uodo.gov.pl).
+
+Ostatnia aktualizacja: 2027`;
             }
 
             if (l === 'de') {
@@ -20129,22 +20180,32 @@ ${controller}${icoLine}${addrLine}
 Website: ${webUrl}
 Kontakt-E-Mail für Datenschutzanfragen: ${email}
 
-2. WELCHE DATEN WIR VERARBEITEN UND ZU WELCHEM ZWECK
-• Sport- und Renn-Daten (Vorname, Nachname, Jahrgang, Nationalität, Team, Rennergebnisse und Ranglisten) – zur Veröffentlichung von Ranglisten und Statistiken der Rennserie aufgrund berechtigten Interesses und der Wettbewerbsteilnahme.
-• Technische Daten und notwendige Cookies (Speicherung der Sprachauswahl, technischer Betrieb der Web-App und Firebase-Datenbank) – erforderlich für den ordnungsgemäßen Betrieb der Website.
-• Analyse- und Medien-Cookies (Google Analytics 4, eingebettete YouTube-Videos) – werden ausschließlich auf Grundlage Ihrer freiwilligen Einwilligung über das Cookie-Banner verarbeitet.
+2. WELCHE DATEN WIR VERARBEITEN, ZU WELCHEM ZWECK UND RECHTSGRUNDLAGE
+• Sport- und Renn-Daten (Vorname, Nachname, Jahrgang, Nationalität, Team, e-Bike-Marke & -Modell, Motor, Rennergebnisse, Punkte und Ranglisten) – zur Veröffentlichung von Ranglisten, Fahrerprofilen und Statistiken der Rennserie zur Durchführung der Teilnahme (Art. 6 Abs. 1 lit. b DSGVO) sowie aufgrund berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO).
+• Kontakt-E-Mail-Adresse (bei Fahrer-Registrierung, e-Bike-Zählung 2027 oder Firmen-Cup 2027 angegeben) – ausschließlich für organisatorische Renn-Informationen, Freischaltung der Anmeldung, Rechnungsstellung und Bearbeitung von DSGVO-Anfragen (Art. 6 Abs. 1 lit. b und a DSGVO). Ihre E-Mail-Adresse wird NIEMALS öffentlich auf der Website oder in Ranglisten angezeigt und nicht für fremdes Marketing weitergegeben.
+• e-Bike- & Motoren-Zählung 2027 sowie Porträtfoto auf der PRO-Karte – Meldungen gelangen in eine nur für den Administrator sichtbare Prüfliste. Ein freiwillig hochgeladenes Porträtfoto wird ausschließlich auf Grundlage Ihrer ausdrücklichen Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) auf Ihrer PRO-Karte angezeigt und kann jederzeit widerrufen und sofort gelöscht werden.
+• Externe Sportprofile (ROUVY ID, Strava) – freiwillige Angaben zur Zuordnung virtueller Etappen und Sportstatistiken.
+• Business e-MTB Cup 2027 (Firmen-Cup) – Ansprechpartner, E-Mail, Rechnungsdaten (USt-IdNr./Reg.-Nr.) und Teammitglieder (2–4 Kollegen) zur Teamverwaltung und Rechnungsstellung (Art. 6 Abs. 1 lit. b und c DSGVO).
 
-3. COOKIES
-• Notwendige Cookies: immer aktiv, erforderlich für die Grundfunktionen der Website und zur Speicherung Ihrer Einwilligung.
-• Analyse-Cookies: helfen, Besucherzahlen anonym zu erfassen und die Inhalte zu verbessern (erst nach Ihrer Einwilligung aktiv).
-• Externe Medien: ermöglichen die Wiedergabe eingebetteter Videos (z. B. YouTube) und automatischer Übersetzungen.
-Sie können Ihre Cookie-Einwilligung jederzeit über den Link „Cookie-Einstellungen“ in der Fußzeile ändern oder widerrufen.
+3. COOKIES, LOCALSTORAGE UND GOOGLE CONSENT MODE V2
+• Technisch notwendige Cookies & lokaler Speicher (localStorage): immer aktiv – sichern den Betrieb, Sprachauswahl, Einwilligungsstatus und Spam-Schutz in Formularen.
+• Analyse-Cookies (Google Analytics 4 – Google Consent Mode v2): standardmäßig sind alle Analyse- und Werbe-Cookies DEAKTIVIERT (analytics_storage: denied, ad_storage: denied, ad_user_data: denied, ad_personalization: denied). Analyse-Cookies werden erst nach Ihrer aktiven Einwilligung gesetzt. Es werden keinerlei Werbe- oder Remarketing-Cookies eingesetzt.
+• Externe Medien & Inhalte: YouTube-Videos werden im erweiterten Datenschutzmodus (youtube-nocookie.com) eingebunden; Karten und Wetter nutzen OpenStreetMap / OpenTopoMap und Open-Meteo ohne Werbe-Cookies.
+Sie können Ihre Cookie-Einwilligung jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern oder widerrufen (bei Widerruf werden gesetzte Analyse-Cookies gelöscht).
 
-4. EMPFÄNGER UND SPEICHERDAUER
-Für den Betrieb der Website nutzen wir die sicheren Cloud-Dienste Google Firebase und GitHub Pages. Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck erforderlich ist (Saisonarchiv oder bis zum Widerruf Ihrer Einwilligung).
+4. EMPFÄNGER UND AUFTRAGSVERARBEITER
+Für den sicheren Betrieb nutzen wir Google Firebase (Firestore-Datenbank & Admin-Login), GitHub Pages (Hosting), Google Analytics 4 (anonyme Statistik nach Einwilligung), YouTube (youtube-nocookie.com) sowie OpenStreetMap / Open-Meteo. Etwaige Drittlandübermittlungen erfolgen auf Basis von EU-Standardvertragsklauseln (SCC) und dem EU-US Data Privacy Framework.
 
-5. IHRE RECHTE NACH DER DSGVO
-Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch, Datenübertragbarkeit sowie jederzeitigen Widerruf Ihrer Einwilligung per E-Mail an ${email}. Zudem besteht ein Beschwerderecht bei der zuständigen Datenschutzaufsichtsbehörde.`;
+5. SPEICHERDAUER
+• Öffentliche Sportergebnisse, Ranglisten und Statistiken: für die Dauer des Sportarchivs der Rennserie.
+• Private Kontakt-E-Mails und Prüfliste der Zählung 2027: für die Dauer der aktiven Teilnahme, längstens 3 Jahre ab letzter Aktivität oder bis zum Widerruf.
+• Freiwilliges Porträtfoto auf der PRO-Karte: bis zum Widerruf Ihrer Einwilligung (sofortige Löschung auf Anfrage).
+• Rechnungs- und Buchhaltungsunterlagen (Firmen-Cup): gemäß gesetzlicher Aufbewahrungspflichten (bis zu 10 Jahre).
+
+6. IHRE RECHTE NACH DER DSGVO
+Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch, Datenübertragbarkeit sowie jederzeitigen Widerruf Ihrer Einwilligung per E-Mail an ${email}. Zudem besteht ein Beschwerderecht bei der zuständigen Datenschutzaufsichtsbehörde.
+
+Stand: 2027`;
             }
 
             if (l === 'en') {
@@ -20156,22 +20217,32 @@ ${controller}${icoLine}${addrLine}
 Website: ${webUrl}
 Privacy / GDPR contact email: ${email}
 
-2. WHAT DATA WE PROCESS AND WHY
-• Sports & race data (name, birth year, nationality, team, race results, and standings) – used to publish public race standings and series statistics based on legitimate interest and competition participation.
-• Technical data & essential cookies (selected site language, core web application functionality, and Firebase synchronization) – strictly necessary for the website to operate properly.
-• Analytics & media cookies (Google Analytics 4, embedded YouTube videos) – processed strictly based on your voluntary consent given in the cookie banner.
+2. WHAT PERSONAL DATA WE PROCESS, PURPOSE & LEGAL BASIS
+• Sports & race data (name, birth year, nationality, team, e-bike brand & model, motor, race results, points, and leaderboards) – processed to maintain public race standings, rider profiles, and series statistics based on competition participation (Art. 6(1)(b) GDPR) and legitimate interest (Art. 6(1)(f) GDPR).
+• Contact e-mail address (submitted during Rider Registration, 2027 e-Bike Census, or Business e-MTB Cup 2027 registration) – used strictly for race organization communication, registration approval, invoicing, and handling GDPR requests (Art. 6(1)(b) and (a) GDPR). Your e-mail address is NEVER published publicly on the website or leaderboards and is never sold or shared for third-party marketing.
+• 2027 e-Bike & Motor Census and voluntary PRO Card portrait photo – submissions enter an admin-only moderation queue. Any voluntarily uploaded rider portrait photo is displayed on the 2027 PRO Card strictly based on your explicit consent (Art. 6(1)(a) GDPR), which you may withdraw at any time for immediate removal.
+• External sports profiles (ROUVY ID, Strava) – optionally provided to match virtual stages and sports statistics.
+• Business e-MTB Cup 2027 – corporate contact person, e-mail, billing/tax ID, and team roster (2–4 colleagues) for corporate team registration and invoicing (Art. 6(1)(b) and (c) GDPR).
 
-3. COOKIES
-• Essential cookies: always active, required for core site functionality and remembering your consent choice.
-• Analytics cookies: help us anonymously measure traffic and improve content (activated only after your consent).
-• External media: allow playback of embedded videos (e.g. YouTube) and external content.
-You may change or withdraw your cookie consent at any time by clicking “Cookie settings” in the website footer.
+3. COOKIES, LOCALSTORAGE & GOOGLE CONSENT MODE V2
+• Essential technical cookies & browser storage (localStorage): always active – required for core site functionality, language preference, saving your consent choice, and form anti-spam rate limiting.
+• Analytics cookies (Google Analytics 4 – Google Consent Mode v2): by default, all analytics and advertising storage is DENIED (analytics_storage: denied, ad_storage: denied, ad_user_data: denied, ad_personalization: denied). Analytics cookies are stored strictly after your active opt-in consent. No advertising or remarketing cookies are used.
+• External media & content: embedded YouTube videos use privacy-enhanced mode (youtube-nocookie.com); interactive maps and weather forecasts use OpenStreetMap / OpenTopoMap and Open-Meteo without advertising cookies.
+You may change or withdraw your cookie consent at any time via “Cookie settings” in the footer (revoking analytics consent clears any analytics cookies).
 
-4. RECIPIENTS & RETENTION PERIOD
-We use secure cloud infrastructure from Google Firebase and GitHub Pages to operate the website. Data is retained only for as long as necessary to fulfill its purpose (season sports archives or until consent is withdrawn).
+4. DATA RECIPIENTS & PROCESSORS
+We operate on secure infrastructure provided by Google Firebase (Firestore database & admin authentication), GitHub Pages (static hosting), Google Analytics 4 (anonymous analytics upon consent), YouTube (youtube-nocookie.com), and OpenStreetMap / Open-Meteo. Any transfers outside the EEA are safeguarded by EU Standard Contractual Clauses (SCC) and the EU-US Data Privacy Framework.
 
-5. YOUR RIGHTS UNDER GDPR
-You have the right to request access to your personal data, rectification or erasure, restriction of processing, objection, data portability, and the right to withdraw consent at any time via ${email}. You also have the right to lodge a complaint with a supervisory data protection authority.`;
+5. DATA RETENTION PERIODS
+• Public sports results, leaderboards & statistics: for the duration of the series sports archive.
+• Private contact e-mails & 2027 Census moderation queue: for the duration of active participation, maximum 3 years from last activity, or until consent is withdrawn.
+• Voluntary PRO Card portrait photo: until consent is withdrawn (immediate deletion upon request).
+• Corporate billing & accounting records (Business Cup): up to 10 years as required by statutory accounting laws.
+
+6. YOUR RIGHTS UNDER GDPR
+You have the right to request access, rectification, erasure, restriction of processing, objection, data portability, and withdrawal of consent at any time via ${email}. You also have the right to lodge a complaint with your supervisory data protection authority.
+
+Last updated: 2027`;
             }
 
             const icoLine = cfg.gdprControllerId ? `\nIČO: ${cfg.gdprControllerId}` : '';
@@ -20182,22 +20253,32 @@ ${controller}${icoLine}${addrLine}
 Webové stránky: ${webUrl}
 Kontaktní e-mail pro záležitosti GDPR: ${email}
 
-2. JAKÉ OSOBNÍ ÚDAJE ZPRACOVÁVÁME A ZA JAKÝM ÚČELEM
-• Závodní a sportovní údaje (jméno, příjmení, ročník narození, státní příslušnost, tým, výsledky závodů a žebříčky) – pro vedení veřejných sportovních výsledků a statistik seriálu na základě oprávněného zájmu a účasti v soutěži.
-• Technické údaje a nezbytné cookies (uložení vybraného jazyka webu, technický chod aplikace a databáze Firebase) – nezbytné pro řádné fungování webu.
-• Analytické a mediální cookies (Google Analytics 4, vložená YouTube videa) – zpracovávány pouze na základě vašeho dobrovolného souhlasu uděleného v cookie liště.
+2. JAKÉ OSOBNÍ ÚDAJE ZPRACOVÁVÁME, PROČ A NA JAKÉM PRÁVNÍM ZÁKLADĚ
+• Závodní a sportovní údaje (jméno, příjmení, ročník narození, státní příslušnost, tým, značka a model e-biku, typ motoru, výsledky závodů, body a žebříčky) – zpracováváme pro vedení veřejných sportovních výsledků, profilů jezdců a statistik seriálu na základě plnění účasti v soutěži (čl. 6 odst. 1 písm. b) GDPR) a oprávněného zájmu správce (čl. 6 odst. 1 písm. f) GDPR).
+• Kontaktní e-mailová adresa (zadaná při registraci jezdce, ve Sčítání e-biků 2027 nebo v přihlášce do Firemního poháru 2027) – zpracováváme výhradně pro organizační komunikaci k závodům, schválení registrace, zaslání pokynů či faktur a vyřízení vašich GDPR požadavků (čl. 6 odst. 1 písm. b) a a) GDPR). E-mailová adresa se NIKDY nezveřejňuje veřejně na webu ani v žebříčcích a neposkytuje se třetím stranám k marketingu.
+• Sčítání e-biků & motorů 2027 a portrétní fotografie na PRO kartičce – odeslané záznamy se ukládají do schvalovací fronty přístupné pouze administrátorovi. Dobrovolně nahranou portrétní fotografii jezdce zobrazujeme na PRO kartičce výhradně na základě vašeho výslovného souhlasu (čl. 6 odst. 1 písm. a) GDPR), který můžete kdykoli odvolat a požádat o okamžité smazání fotografie.
+• Externí sportovní profily (ROUVY ID, Strava) – dobrovolně uvedené pro párování virtuálních etap a sportovní statistiky.
+• Firemní pohár 2027 (Business e-MTB Cup) – kontaktní osoba, e-mail, fakturační údaje firmy (IČO/DIČ) a seznam členů týmu (2–4 kolegové) za účelem evidence firemního týmu a vystavení faktury (plnění smlouvy a zákonná povinnost dle čl. 6 odst. 1 písm. b) a c) GDPR).
 
-3. SOUBORY COOKIES
-• Nezbytné cookies: vždy aktivní, bez nich nelze zajistit správné fungování stránky a uložení vaší volby souhlasu.
-• Analytické cookies: pomáhají anonymně měřit návštěvnost a zlepšovat obsah webu (aktivují se až po vašem souhlasu).
-• Externí média: umožňují přehrávání vložených videí (např. YouTube) a externích prvků.
-Svůj souhlas s cookies můžete kdykoli změnit nebo odvolat kliknutím na odkaz „Nastavení cookies“ v patičce webu.
+3. SOUBORY COOKIES, LOCALSTORAGE A GOOGLE CONSENT MODE V2
+• Nezbytné technické cookies a úložiště (localStorage): vždy aktivní – zajišťují chod webu, uložení jazyka, zapamatování volby souhlasu a antispamovou ochranu formulářů.
+• Analytické cookies (Google Analytics 4 – Google Consent Mode v2): ve výchozím nastavení jsou všechny analytické i reklamní cookies ZABLOKOVÁNY (analytics_storage: denied, ad_storage: denied, ad_user_data: denied, ad_personalization: denied). Analytické cookies se ukládají výhradně až po vašem aktivním souhlasu. Nepoužíváme žádné reklamní ani remarketingové cookies.
+• Externí média & obsah: vložená YouTube videa běží v režimu zvýšeného soukromí (youtube-nocookie.com); interaktivní mapy a předpověď počasí využívají OpenStreetMap / OpenTopoMap a Open-Meteo bez reklamních cookies.
+Svůj souhlas s cookies můžete kdykoli změnit nebo odvolat kliknutím na odkaz „Nastavení cookies“ v patičce webu (při odvolání souhlasu se případné analytické cookies okamžitě vymažou).
 
-4. PŘÍJEMCI ÚDAJŮ A DOBA UCHOVÁNÍ
-Pro provoz webu využíváme zabezpečené cloudové služby Google Firebase (hosting/databáze) a GitHub Pages. Údaje uchováváme pouze po dobu nezbytnou k naplnění účelu (sportovní archivy sezóny, případně do odvolání souhlasu).
+4. PŘÍJEMCI A ZPRACOVATELÉ ÚDAJŮ
+Pro provoz portálu využíváme zabezpečené služby: Google Firebase (databáze Firestore a administrace), GitHub Pages (statický hosting), Google Analytics 4 (anonymní statistika po souhlasu), YouTube (youtube-nocookie.com) a OpenStreetMap / Open-Meteo. Případný přenos údajů mimo EU je zabezpečen standardními smluvními doložkami EU (SCC) a rámcem EU-US Data Privacy Framework.
 
-5. VAŠE PRÁVA PODLE GDPR
-Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo výmaz, omezení zpracování, právo vznést námitku proti zpracování, právo na přenositelnost údajů a právo kdykoli odvolat udělený souhlas na e-mailu ${email}. Máte rovněž právo podat stížnost u Úřadu pro ochranu osobních údajů (www.uoou.cz).`;
+5. DOBA UCHOVÁNÍ OSOBNÍCH ÚDAJŮ
+• Veřejné sportovní výsledky, žebříčky a statistiky: po dobu existence sportovního archivu seriálu (oprávněný zájem na historické dokumentaci závodů).
+• Soukromé kontaktní e-maily a schvalovací fronta Sčítání 2027: po dobu aktivní účasti v seriálu, nejdéle 3 roky od poslední aktivity, případně do odvolání souhlasu.
+• Dobrovolná portrétní fotografie na PRO kartičce: do odvolání souhlasu jezdcem (okamžité smazání na vyžádání).
+• Fakturační a účetní doklady (Firemní pohár): 10 let dle zákona o účetnictví a daňových předpisů.
+
+6. VAŠE PRÁVA PODLE GDPR
+Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo výmaz, omezení zpracování, právo vznést námitku proti zpracování, právo na přenositelnost údajů a právo kdykoli odvolat udělený souhlas na e-mailu ${email}. Máte rovněž právo podat stížnost u Úřadu pro ochranu osobních údajů (uoou.gov.cz).
+
+Poslední aktualizace zásad: 2027`;
         }
 
         function generateDefaultGdprPolicyTextToForm() {
@@ -20230,8 +20311,12 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
         function resolveLocalizedCookieField(rawValue, defaultCsValue, localizedDefault, targetLang, onAsyncTranslated) {
             const val = String(rawValue || '').trim();
             const tl = String(targetLang || 'cs').toLowerCase();
-            if (tl === 'cs') return val || defaultCsValue;
-            if (!val || val === defaultCsValue) return localizedDefault;
+            const legacyCookieDesc = 'Tento web používá nezbytné cookies pro správné fungování a volitelné analytické a mediální cookies (Google Analytics, YouTube) pro vylepšení vašeho zážitku.';
+            if (tl === 'cs') {
+                if (!val || val === legacyCookieDesc) return defaultCsValue;
+                return val;
+            }
+            if (!val || val === defaultCsValue || val === legacyCookieDesc) return localizedDefault;
             const cacheKey = `${tl}|${val}`;
             if (cookiesGdprTranslationCache.has(cacheKey)) {
                 return cookiesGdprTranslationCache.get(cacheKey);
@@ -20319,6 +20404,7 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
 
         function rejectOptionalCookies() {
             saveStoredCookieConsent({ analytics: false, media: false });
+            clearOptionalAnalyticsCookies();
             closeCookiePreferencesModal();
             applySeoAndDomainConfig();
         }
@@ -20330,8 +20416,9 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
             const stored = getStoredCookieConsent();
             const analyticsEl = document.getElementById('cookie-pref-analytics');
             const mediaEl = document.getElementById('cookie-pref-media');
+            // EU ePrivacy / Czech Act 127/2005 strict opt-in: all optional categories MUST default to unchecked (false)
             if (analyticsEl) analyticsEl.checked = stored ? !!stored.analytics : false;
-            if (mediaEl) mediaEl.checked = stored ? !!stored.media : true;
+            if (mediaEl) mediaEl.checked = stored ? !!stored.media : false;
             modal.classList.remove('hidden');
         }
 
@@ -20343,10 +20430,12 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
         function saveCookiePreferencesFromModal() {
             const analyticsEl = document.getElementById('cookie-pref-analytics');
             const mediaEl = document.getElementById('cookie-pref-media');
+            const analyticsOn = !!(analyticsEl && analyticsEl.checked);
             saveStoredCookieConsent({
-                analytics: !!(analyticsEl && analyticsEl.checked),
+                analytics: analyticsOn,
                 media: !!(mediaEl && mediaEl.checked)
             });
+            if (!analyticsOn) clearOptionalAnalyticsCookies();
             closeCookiePreferencesModal();
             applySeoAndDomainConfig();
         }
@@ -20372,7 +20461,7 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
                 : getNormalizedSeoDomainConfig();
 
             const controller = String(cfg.gdprControllerName || cfg.author || 'Central Europe e-MTB Tour').trim();
-            const gdprEmail = String(cfg.gdprContactEmail || cfg.contactEmail || '').trim();
+            const gdprEmail = String(cfg.gdprContactEmail || cfg.contactEmail || 'info@ceemtbtour.eu').trim();
             const metaItems = [];
             metaItems.push(`<span><strong class="text-slate-200">${escapeHtml(ui.controllerLabel)}</strong> ${escapeHtml(controller)}</span>`);
             if (cfg.gdprControllerId) metaItems.push(`<span><strong class="text-slate-200">${escapeHtml(ui.icoLabel)}</strong> ${escapeHtml(cfg.gdprControllerId)}</span>`);
@@ -20382,7 +20471,9 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
 
             const rawCustomText = String(cfg.gdprPolicyText || '').trim();
             const defaultCsText = buildDefaultGdprPolicyText(cfg, 'cs').trim();
-            const isDefaultOrEmpty = !rawCustomText || rawCustomText === defaultCsText;
+            // Auto-upgrade verbatim legacy generated policy (pre-2027 short template) so live visitors see full updated 2027 policy
+            const isLegacyDefaultTemplate = !useFormDraft && rawCustomText.includes('Pro provoz webu využíváme zabezpečené cloudové služby Google Firebase (hosting/databáze) a GitHub Pages.') && !rawCustomText.includes('PRO kartičce');
+            const isDefaultOrEmpty = !rawCustomText || rawCustomText === defaultCsText || isLegacyDefaultTemplate;
 
             if (activeLang === 'cs' || isDefaultOrEmpty) {
                 if (bodyEl) bodyEl.textContent = isDefaultOrEmpty ? buildDefaultGdprPolicyText(cfg, activeLang) : rawCustomText;
@@ -20867,11 +20958,14 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
                     phEbikeModel: 'např. e-Full 11.11, Turbo Levo Pro, PL Carbon...',
                     lblMotorType: 'Typ motoru *',
                     phMotorType: 'např. DJI Avinox, Bosch CX Race, Shimano EP801...',
-                    lblRiderEmail: 'Váš kontaktní e-mail (volitelné)',
-                    phRiderEmail: 'vas@email.cz',
+                    lblRiderEmail: 'Váš kontaktní e-mail (neveřejný, volitelné)',
+                    phRiderEmail: 'vas@email.cz (nezveřejňuje se)',
                     lblNotes: 'Poznámka / odkaz na profil (volitelné)',
                     phNotes: 'Doplňující informace pro pořadatele...',
-                    gdprConsent: 'Souhlasím s podmínkami registrace, pravidly seriálu a zveřejněním sportovních údajů ve výsledcích (GDPR).',
+                    gdprConsent: 'Souhlasím s podmínkami registrace, pravidly seriálu a zpracováním údajů (včetně neveřejného kontaktního e-mailu a zveřejnění sportovních údajů ve výsledcích) dle',
+                    gdprLinkLabel: 'Zásad ochrany osobních údajů (GDPR)',
+                    gdprRequiredTitle: 'Potvrďte souhlas s GDPR',
+                    gdprRequiredMsg: 'Před odesláním registrace nebo stažením vyplněného PDF prosím zaškrtněte souhlas s podmínkami registrace a Zásadami ochrany osobních údajů (GDPR).',
                     emailTip: 'Tip: Po stažení vyplněného PDF jej jednoduše přiložte k e-mailu odeslanému na'
                 },
                 sk: {
@@ -20916,11 +21010,14 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
                     phEbikeModel: 'napr. Switch Pro, e-Full 11.11, Turbo Levo...',
                     lblMotorType: 'Typ motora *',
                     phMotorType: 'napr. DJI Avinox, Bosch CX Race, Shimano EP801...',
-                    lblRiderEmail: 'Váš kontaktný e-mail (voliteľné)',
-                    phRiderEmail: 'vas@email.sk',
+                    lblRiderEmail: 'Váš kontaktný e-mail (neverejný, voliteľné)',
+                    phRiderEmail: 'vas@email.sk (nezverejňuje sa)',
                     lblNotes: 'Poznámka / odkaz na profil (voliteľné)',
                     phNotes: 'Doplňujúce informácie pre organizátora...',
-                    gdprConsent: 'Súhlasím s podmienkami registrácie, pravidlami seriálu a zverejnením športových údajov vo výsledkoch (GDPR).',
+                    gdprConsent: 'Súhlasím s podmienkami registrácie, pravidlami seriálu a spracúvaním údajov (vrátane neverejného kontaktného e-mailu a zverejnenia športových údajov vo výsledkoch) podľa',
+                    gdprLinkLabel: 'Zásad ochrany osobných údajov (GDPR)',
+                    gdprRequiredTitle: 'Potvrďte súhlas s GDPR',
+                    gdprRequiredMsg: 'Pred odoslaním registrácie alebo stiahnutím vyplneného PDF prosím zaškrtnite súhlas s podmienkami registrácie a Zásadami GDPR.',
                     emailTip: 'Tip: Po stiahnutí vyplneného PDF ho jednoducho priložte k e-mailu na adresu'
                 },
                 pl: {
@@ -20965,11 +21062,14 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
                     phEbikeModel: 'np. Theos F90, Turbo Levo Pro...',
                     lblMotorType: 'Typ silnika *',
                     phMotorType: 'np. DJI Avinox, Bosch CX Race, Shimano EP801...',
-                    lblRiderEmail: 'Twój e-mail kontaktowy (opcjonalnie)',
-                    phRiderEmail: 'twoj@email.pl',
+                    lblRiderEmail: 'Twój e-mail kontaktowy (prywatny, opcjonalnie)',
+                    phRiderEmail: 'twoj@email.pl (nie jest publiczny)',
                     lblNotes: 'Uwagi / link do profilu (opcjonalnie)',
                     phNotes: 'Dodatkowe informacje dla organizatora...',
-                    gdprConsent: 'Akceptuję warunki rejestracji, regulamin serii oraz publikację wyników sportowych (RODO / GDPR).',
+                    gdprConsent: 'Akceptuję warunki rejestracji, regulamin serii oraz przetwarzanie danych (w tym prywatnego e-maila i publikację wyników sportowych) zgodnie z',
+                    gdprLinkLabel: 'Polityką prywatności (RODO / GDPR)',
+                    gdprRequiredTitle: 'Potwierdź zgodę RODO / GDPR',
+                    gdprRequiredMsg: 'Przed wysłaniem rejestracji lub pobraniem wypełnionego pliku PDF zaznacz zgodę na warunki rejestracji oraz Politykę prywatności (RODO).',
                     emailTip: 'Wskazówka: Po pobraniu wypełnionego PDF dołącz go do wiadomości wysłanej na'
                 },
                 de: {
@@ -21014,11 +21114,14 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
                     phEbikeModel: 'z. B. Stereo Hybrid, Turbo Levo Pro...',
                     lblMotorType: 'Motortyp *',
                     phMotorType: 'z. B. DJI Avinox, Bosch CX Race, Shimano EP801...',
-                    lblRiderEmail: 'Ihre Kontakt-E-Mail (optional)',
-                    phRiderEmail: 'ihre@email.de',
+                    lblRiderEmail: 'Ihre Kontakt-E-Mail (privat, optional)',
+                    phRiderEmail: 'ihre@email.de (bleibt privat)',
                     lblNotes: 'Bemerkung / Profil-Link (optional)',
                     phNotes: 'Zusätzliche Informationen für den Veranstalter...',
-                    gdprConsent: 'Ich stimme den Registrierungsbedingungen, den Serienregeln und der Veröffentlichung von Sportergebnissen (DSGVO) zu.',
+                    gdprConsent: 'Ich stimme den Registrierungsbedingungen, den Serienregeln und der Datenverarbeitung (inkl. privater Kontakt-E-Mail und Veröffentlichung von Sportergebnissen) gemäß',
+                    gdprLinkLabel: 'Datenschutzerklärung (DSGVO)',
+                    gdprRequiredTitle: 'DSGVO-Einwilligung erforderlich',
+                    gdprRequiredMsg: 'Bitte aktivieren Sie vor dem Senden der Registrierung oder Herunterladen des ausgefüllten PDFs die Zustimmung zu den Bedingungen und der Datenschutzerklärung (DSGVO).',
                     emailTip: 'Tipp: Hängen Sie das heruntergeladene PDF einfach an Ihre E-Mail an'
                 },
                 en: {
@@ -21063,11 +21166,14 @@ Máte právo požadovat přístup ke svým osobním údajům, jejich opravu nebo
                     phEbikeModel: 'e.g. Turbo Levo Pro, e-Full 11.11...',
                     lblMotorType: 'Motor type *',
                     phMotorType: 'e.g. DJI Avinox, Bosch CX Race, Shimano EP801...',
-                    lblRiderEmail: 'Your contact email (optional)',
-                    phRiderEmail: 'you@email.com',
+                    lblRiderEmail: 'Your contact email (private, optional)',
+                    phRiderEmail: 'you@email.com (never public)',
                     lblNotes: 'Notes / profile link (optional)',
                     phNotes: 'Additional info for the race organizer...',
-                    gdprConsent: 'I agree to the registration terms, series rules, and publication of sports results (GDPR).',
+                    gdprConsent: 'I agree to the registration terms, series rules, and processing of my data (including private contact e-mail and publication of sports results) under the',
+                    gdprLinkLabel: 'Privacy Policy (GDPR)',
+                    gdprRequiredTitle: 'GDPR consent required',
+                    gdprRequiredMsg: 'Before sending your registration or downloading the filled PDF, please tick the checkbox confirming your consent to the registration terms and Privacy Policy (GDPR).',
                     emailTip: 'Tip: Attach the downloaded interactive PDF to your email sent to'
                 }
             };
@@ -21407,6 +21513,7 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
             setTxt('pub-reg-lbl-notes', ui.lblNotes);
             setPh('pub-reg-notes', ui.phNotes);
             setTxt('pub-reg-lbl-gdpr', ui.gdprConsent);
+            setTxt('pub-reg-inline-gdpr-link', ui.gdprLinkLabel || ui.btnViewGdpr);
 
             setTxt('pub-reg-btn-download-filled-text', ui.btnDownloadFilled);
             setTxt('pub-reg-btn-send-email-text', `${ui.btnSendEmail} (${cfg.registrationEmail})`);
@@ -21471,10 +21578,10 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
                 `Výrobce e-biku: ${d.ebikeBrand || '[vyplňte]'}`,
                 `Typ / model e-biku: ${d.ebikeModel || '[vyplňte]'}`,
                 `Typ motoru: ${d.motorType || '[vyplňte]'}`,
-                d.riderEmail ? `Kontaktní e-mail: ${d.riderEmail}` : null,
+                d.riderEmail ? `Kontaktní e-mail (neveřejný): ${d.riderEmail}` : null,
                 d.notes ? `Poznámka: ${d.notes}` : null,
                 ``,
-                `Souhlas s podmínkami registrace a GDPR: ${d.gdprConsent ? 'ANO' : 'Potvrzuji odesláním e-mailu'}`,
+                `Souhlas s podmínkami registrace a GDPR: ${d.gdprConsent ? 'ANO' : 'NE'}`,
                 `Datum: ${d.signatureDate || new Date().toISOString().slice(0, 10)}`,
                 ``,
                 `(K tomuto e-mailu můžete přiložit také stažený interaktivní PDF formulář.)`
@@ -21494,9 +21601,16 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
 
         function sendRegistrationByEmail() {
             const cfg = getNormalizedPdfRegistrationConfig();
+            const ui = getPdfRegistrationI18n(typeof currentLang !== 'undefined' ? currentLang : 'cs');
             const data = readPublicRegistrationFormValues();
             if (!data.fullName) {
                 showModal("Doplňte jméno a příjmení", "Před odesláním registrace e-mailem prosím vyplňte alespoň své jméno a příjmení.");
+                return;
+            }
+            if (!data.gdprConsent) {
+                const cb = document.getElementById('pub-reg-gdpr-consent');
+                if (cb && typeof cb.focus === 'function') cb.focus();
+                showModal(ui.gdprRequiredTitle || "Potvrďte souhlas s GDPR", ui.gdprRequiredMsg || "Před odesláním registrace prosím zaškrtněte souhlas s GDPR.");
                 return;
             }
             const subject = `${cfg.emailSubjectTemplate} – ${data.fullName}`;
@@ -21866,12 +21980,19 @@ To register as a new e-biker or virtual rider, send an e-mail to info@ceemtbtour
 
         async function downloadRegistrationPdf(useFormData = false) {
             const cfg = getNormalizedPdfRegistrationConfig();
+            const ui = getPdfRegistrationI18n(typeof currentLang !== 'undefined' ? currentLang : 'cs');
             let prefill = {};
             let safeSlug = 'prazdny';
             if (useFormData) {
                 prefill = readPublicRegistrationFormValues();
                 if (!prefill.fullName) {
                     showModal("Doplňte jméno a příjmení", "Pro stažení předvyplněného PDF formuláře zadejte alespoň své jméno a příjmení (nebo klikněte na „Stáhnout prázdný interaktivní PDF formulář“).");
+                    return;
+                }
+                if (!prefill.gdprConsent) {
+                    const cb = document.getElementById('pub-reg-gdpr-consent');
+                    if (cb && typeof cb.focus === 'function') cb.focus();
+                    showModal(ui.gdprRequiredTitle || "Potvrďte souhlas s GDPR", ui.gdprRequiredMsg || "Před stažením vyplněného PDF prosím zaškrtněte souhlas s GDPR.");
                     return;
                 }
                 safeSlug = stripDiacriticsForPdfFallback(prefill.fullName)
@@ -32309,7 +32430,7 @@ Pravidla:
                     mode: 'channel',
                     channelId: parsed.channelId,
                     videoId: '',
-                    embedUrl: `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(parsed.channelId)}&rel=0&modestbranding=1${autoplayQs}`,
+                    embedUrl: `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(parsed.channelId)}&rel=0&modestbranding=1${autoplayQs}`,
                     watchUrl: `https://www.youtube.com/channel/${encodeURIComponent(parsed.channelId)}/live`,
                     chatUrl: ''
                 };
@@ -32324,7 +32445,7 @@ Pravidla:
                 mode: 'direct',
                 channelId: '',
                 videoId,
-                embedUrl: `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?rel=0&modestbranding=1${autoplayQs}`,
+                embedUrl: `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0&modestbranding=1${autoplayQs}`,
                 watchUrl: `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`,
                 chatUrl: host ? `https://www.youtube.com/live_chat?v=${encodeURIComponent(videoId)}&embed_domain=${encodeURIComponent(host)}` : ''
             };
@@ -38655,11 +38776,48 @@ Pravidla:
             }
             setTxt('bc-btn-send', L.bcBtnSend);
             setTxt('bc-btn-copy', L.bcBtnCopy);
+            const bcGdpr = getBusinessCupGdprI18n();
+            setTxt('bc-lbl-gdpr-consent', bcGdpr.consent);
+            setTxt('bc-gdpr-link', bcGdpr.link);
+        }
+
+        function getBusinessCupGdprI18n(langInput) {
+            const l = String(langInput || (typeof currentLang !== 'undefined' ? currentLang : 'cs') || 'cs').toLowerCase();
+            const map = {
+                cs: {
+                    consent: 'Souhlasím se zpracováním kontaktních a fakturačních údajů firmy a údajů uvedených členů týmu pro vyřízení přihlášky do Firemního poháru 2027 dle',
+                    link: 'Zásad GDPR',
+                    needGdpr: 'Před odesláním přihlášky prosím zaškrtněte souhlas se zpracováním údajů dle Zásad GDPR.'
+                },
+                sk: {
+                    consent: 'Súhlasím so spracúvaním kontaktných a fakturačných údajov firmy a údajov uvedených členov tímu na vybavenie prihlášky do Firemného pohára 2027 podľa',
+                    link: 'Zásad GDPR',
+                    needGdpr: 'Pred odoslaním prihlášky prosím zaškrtnite súhlas so spracúvaním údajov podľa Zásad GDPR.'
+                },
+                pl: {
+                    consent: 'Wyrażam zgodę na przetwarzanie danych kontaktowych i fakturowych firmy oraz danych zgłoszonych członków zespołu w celu obsługi zgłoszenia do Pucharu Firm 2027 zgodnie z',
+                    link: 'Polityką RODO / GDPR',
+                    needGdpr: 'Przed wysłaniem zgłoszenia zaznacz zgodę na przetwarzanie danych zgodnie z Polityką RODO.'
+                },
+                de: {
+                    consent: 'Ich stimme der Verarbeitung der Firmenkontakt- und Rechnungsdaten sowie der Angaben der Teammitglieder zur Bearbeitung der Anmeldung zum Firmen-Cup 2027 gemäß',
+                    link: 'Datenschutzerklärung (DSGVO)',
+                    needGdpr: 'Bitte aktivieren Sie vor dem Senden die Zustimmung zur Datenverarbeitung gemäß DSGVO.'
+                },
+                en: {
+                    consent: 'I agree to the processing of corporate contact & billing details and listed team members’ information for handling our Business e-MTB Cup 2027 registration under the',
+                    link: 'Privacy Policy (GDPR)',
+                    needGdpr: 'Please tick the GDPR consent checkbox before sending your registration inquiry.'
+                }
+            };
+            return map[l] || map.cs;
         }
 
         function openBusinessCupModal() {
             const modal = document.getElementById('business-cup-register-modal');
             if (!modal) return;
+            const cb = document.getElementById('bc-consent-gdpr');
+            if (cb) cb.checked = false;
             applyBusinessCupModalTranslations();
             modal.classList.remove('hidden');
         }
@@ -38677,6 +38835,7 @@ Pravidla:
             const series = (document.getElementById('bc-form-series')?.value || 'Tours + ROUVY Virtual').trim();
             const web = (document.getElementById('bc-form-web')?.value || '').trim();
             const ridersTxt = (document.getElementById('bc-form-riders')?.value || '').trim();
+            const gdprOk = !!(document.getElementById('bc-consent-gdpr')?.checked);
             return [
                 'PŘIHLÁŠKA FIREMNÍHO TÝMU – BUSINESS E-MTB CUP 2027',
                 '===================================================',
@@ -38687,6 +38846,7 @@ Pravidla:
                 `Účast v sérii: ${series}`,
                 `Web firmy: ${web || '—'}`,
                 `Kolegové v týmu (2–4): ${ridersTxt || '—'}`,
+                `Souhlas GDPR: ${gdprOk ? 'ANO' : 'NE'}`,
                 '',
                 'Prosíme o zaslání zálohové faktury a pokynů k zaslání loga firmy.'
             ].join('\n');
@@ -38694,10 +38854,17 @@ Pravidla:
 
         function sendBusinessCupEmail() {
             const L = getGrowthLangObj();
+            const bcGdpr = getBusinessCupGdprI18n();
             const comp = (document.getElementById('bc-form-company')?.value || '').trim();
             const contact = (document.getElementById('bc-form-contact')?.value || '').trim();
             if (!comp || !contact) {
                 if (typeof showProToast === 'function') showProToast(L.bcToastNeedFields, 'error');
+                return;
+            }
+            const gdprEl = document.getElementById('bc-consent-gdpr');
+            if (!gdprEl || !gdprEl.checked) {
+                if (gdprEl && typeof gdprEl.focus === 'function') gdprEl.focus();
+                if (typeof showProToast === 'function') showProToast(bcGdpr.needGdpr, 'error');
                 return;
             }
             const cfg = getNormalizedGrowthModulesConfig();
@@ -39213,6 +39380,9 @@ Pravidla:
             setPh('rc-input-note', L.phNote);
             const privEl = document.getElementById('rc-privacy-note');
             if (privEl) privEl.innerHTML = `<i class="fa-solid fa-lock text-emerald-400 mr-1"></i> ${escapeHtml(L.privacyNote)}`;
+            const rcGdpr = getRiderCensusGdprI18n();
+            setTxt('rc-lbl-gdpr-consent', rcGdpr.consent);
+            setTxt('rc-gdpr-link', rcGdpr.link);
             setTxt('rc-submit-btn-label', L.submitBtn);
             setTxt('rc-success-title', L.successTitle);
             setTxt('rc-success-desc', L.successDesc);
@@ -39472,9 +39642,43 @@ Pravidla:
             }
         }
 
+        function getRiderCensusGdprI18n(langInput) {
+            const l = String(langInput || (typeof currentLang !== 'undefined' ? currentLang : 'cs') || 'cs').toLowerCase();
+            const map = {
+                cs: {
+                    consent: 'Souhlasím se zpracováním údajů ze sčítání (včetně neveřejného e-mailu a případné dobrovolně nahrané fotky na PRO kartičku 2027) a zveřejněním sportovního profilu po schválení adminem dle',
+                    link: 'Zásad GDPR',
+                    needGdpr: 'Před odesláním prosím zaškrtněte souhlas se zpracováním údajů dle Zásad GDPR.'
+                },
+                sk: {
+                    consent: 'Súhlasím so spracúvaním údajov zo sčítania (vrátane neverejného e-mailu a prípadnej dobrovoľne nahranej fotky na PRO kartičku 2027) a zverejnením športového profilu po schválení adminom podľa',
+                    link: 'Zásad GDPR',
+                    needGdpr: 'Pred odoslaním prosím zaškrtnite súhlas so spracúvaním údajov podľa Zásad GDPR.'
+                },
+                pl: {
+                    consent: 'Wyrażam zgodę na przetwarzanie danych ze spisu (w tym prywatnego e-maila oraz ewentualnie dobrowolnie przesłanego zdjęcia na kartę PRO 2027) i publikację profilu sportowego po akceptacji admina zgodnie z',
+                    link: 'Polityką RODO / GDPR',
+                    needGdpr: 'Przed wysłaniem zaznacz zgodę na przetwarzanie danych zgodnie z Polityką RODO.'
+                },
+                de: {
+                    consent: 'Ich stimme der Verarbeitung der Zählungsdaten (inkl. privater E-Mail und ggf. freiwillig hochgeladenem Foto für die PRO-Karte 2027) sowie der Veröffentlichung des Sportprofils nach Admin-Freigabe gemäß',
+                    link: 'Datenschutzerklärung (DSGVO)',
+                    needGdpr: 'Bitte aktiviere vor dem Absenden die Zustimmung zur Datenverarbeitung gemäß DSGVO.'
+                },
+                en: {
+                    consent: 'I agree to the processing of my census data (including private e-mail and any voluntarily uploaded portrait photo for my 2027 PRO Card) and publication of my sports profile after admin approval under the',
+                    link: 'Privacy Policy (GDPR)',
+                    needGdpr: 'Please tick the GDPR consent checkbox before submitting.'
+                }
+            };
+            return map[l] || map.cs;
+        }
+
         function openRiderCensusModal(options = {}) {
             const modal = document.getElementById('rider-census-modal');
             if (!modal) return;
+            const gdprCb = document.getElementById('rc-consent-gdpr');
+            if (gdprCb) gdprCb.checked = false;
             applyRiderCensusTranslations();
             populateRiderCensusDatalists();
             renderRiderCensusBarometer();
@@ -39509,12 +39713,15 @@ Pravidla:
             const succEl = document.getElementById('rc-success-view');
             if (formEl) formEl.classList.remove('hidden');
             if (succEl) succEl.classList.add('hidden');
+            const gdprCb = document.getElementById('rc-consent-gdpr');
+            if (gdprCb) gdprCb.checked = false;
             setRiderCensusMode(riderCensusMode);
         }
 
         async function submitRiderCensusForm(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
             const L = getRiderCensusLangObj();
+            const rcGdpr = getRiderCensusGdprI18n();
 
             // Honeypot check
             const hp = String(document.getElementById('rc-hp-website')?.value || '').trim();
@@ -39558,6 +39765,12 @@ Pravidla:
                 if (typeof showProToast === 'function') showProToast(L.errNeedBike, 'error');
                 return;
             }
+            const gdprCb = document.getElementById('rc-consent-gdpr');
+            if (!gdprCb || !gdprCb.checked) {
+                if (gdprCb && typeof gdprCb.focus === 'function') gdprCb.focus();
+                if (typeof showProToast === 'function') showProToast(rcGdpr.needGdpr, 'error');
+                return;
+            }
 
             const existingRider = riderId ? (Array.isArray(riders) ? riders : []).find(r => r.id === riderId) : null;
             const payload = {
@@ -39581,6 +39794,7 @@ Pravidla:
                 prevMotor: existingRider ? String(existingRider.motor || '') : '',
                 prevTeam: existingRider ? String(existingRider.team || '') : '',
                 lang: String(typeof currentLang !== 'undefined' ? currentLang : 'cs'),
+                gdprConsent: true,
                 status: 'pending',
                 createdAt: Date.now()
             };
