@@ -41435,7 +41435,9 @@ Pravidla:
                 im.onerror = () => res(null);
                 im.src = src;
             });
-            const portraitImg = await loadImg(photoSrc);
+            const flagIso = String(rider.country || 'cz').trim().toLowerCase().replace(/[^a-z]/g, '').slice(0, 2) || 'cz';
+            const flagUrl = `https://flagcdn.com/w160/${encodeURIComponent(flagIso)}.png`;
+            const [portraitImg, flagImg] = await Promise.all([loadImg(photoSrc), loadImg(flagUrl)]);
             if (portraitImg) {
                 const iw = portraitImg.naturalWidth || portraitImg.width;
                 const ih = portraitImg.naturalHeight || portraitImg.height;
@@ -41466,7 +41468,7 @@ Pravidla:
             ctx.fillStyle = bottomScrim;
             ctx.fillRect(cardL, heroY + heroH - 135, cardW, 142);
 
-            // 4. Floating Top-Left Rating Stack (OVR + Pos + Country + Tier + 2026 Rank)
+            // 4. Floating Top-Left Rating Stack (OVR + Pos + Country Flag + Tier + 2026 Rank)
             ctx.save();
             const lx = cardL + 98;
             ctx.textAlign = 'center';
@@ -41485,43 +41487,134 @@ Pravidla:
             ctx.fillText(fs.posCode, lx, heroY + 194);
             ctx.shadowBlur = 0;
 
-            // Country code pill
-            const ccUp = String(rider.country || 'CZ').toUpperCase();
-            ctx.fillStyle = 'rgba(0,0,0,0.72)';
+            // Country Flag Image (78x52 crisp 3:2 flag, with vector fallback if offline)
+            const fw = 78, fh = 52;
+            const fx = lx - fw / 2, fy = heroY + 210;
+            const drawVectorFlag = (code) => {
+                const h3 = fh / 3;
+                if (code === 'cz') {
+                    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(fx, fy, fw, fh / 2);
+                    ctx.fillStyle = '#D7141A'; ctx.fillRect(fx, fy + fh / 2, fw, fh / 2);
+                    ctx.fillStyle = '#11457E';
+                    ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + fw * 0.5, fy + fh / 2); ctx.lineTo(fx, fy + fh); ctx.closePath(); ctx.fill();
+                    return true;
+                }
+                if (code === 'sk') {
+                    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(fx, fy, fw, h3);
+                    ctx.fillStyle = '#0B4EA2'; ctx.fillRect(fx, fy + h3, fw, h3);
+                    ctx.fillStyle = '#EE1C25'; ctx.fillRect(fx, fy + 2 * h3, fw, h3);
+                    // Simplified Slovak coat-of-arms shield + double cross
+                    const sx = fx + fw * 0.28, sy = fy + fh * 0.5;
+                    ctx.fillStyle = '#EE1C25'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.roundRect(sx - 11, sy - 13, 22, 26, [3, 3, 11, 11]); ctx.fill(); ctx.stroke();
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(sx - 1.5, sy - 9, 3, 16);
+                    ctx.fillRect(sx - 5.5, sy - 6, 11, 2.5);
+                    ctx.fillRect(sx - 7, sy - 1.5, 14, 2.5);
+                    return true;
+                }
+                if (code === 'pl') {
+                    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(fx, fy, fw, fh / 2);
+                    ctx.fillStyle = '#DC143C'; ctx.fillRect(fx, fy + fh / 2, fw, fh / 2);
+                    return true;
+                }
+                if (code === 'de') {
+                    ctx.fillStyle = '#000000'; ctx.fillRect(fx, fy, fw, h3);
+                    ctx.fillStyle = '#DD0000'; ctx.fillRect(fx, fy + h3, fw, h3);
+                    ctx.fillStyle = '#FFCE00'; ctx.fillRect(fx, fy + 2 * h3, fw, h3);
+                    return true;
+                }
+                if (code === 'at') {
+                    ctx.fillStyle = '#ED2939'; ctx.fillRect(fx, fy, fw, h3);
+                    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(fx, fy + h3, fw, h3);
+                    ctx.fillStyle = '#ED2939'; ctx.fillRect(fx, fy + 2 * h3, fw, h3);
+                    return true;
+                }
+                if (code === 'hu') {
+                    ctx.fillStyle = '#CD2A3E'; ctx.fillRect(fx, fy, fw, h3);
+                    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(fx, fy + h3, fw, h3);
+                    ctx.fillStyle = '#436F4D'; ctx.fillRect(fx, fy + 2 * h3, fw, h3);
+                    return true;
+                }
+                if (code === 'it') {
+                    const w3 = fw / 3;
+                    ctx.fillStyle = '#009246'; ctx.fillRect(fx, fy, w3, fh);
+                    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(fx + w3, fy, w3, fh);
+                    ctx.fillStyle = '#CE2B37'; ctx.fillRect(fx + 2 * w3, fy, w3, fh);
+                    return true;
+                }
+                if (code === 'fr') {
+                    const w3 = fw / 3;
+                    ctx.fillStyle = '#002395'; ctx.fillRect(fx, fy, w3, fh);
+                    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(fx + w3, fy, w3, fh);
+                    ctx.fillStyle = '#ED2939'; ctx.fillRect(fx + 2 * w3, fy, w3, fh);
+                    return true;
+                }
+                if (code === 'ch') {
+                    ctx.fillStyle = '#D52B1E'; ctx.fillRect(fx, fy, fw, fh);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(lx - 5, fy + 11, 10, 30);
+                    ctx.fillRect(lx - 15, fy + 21, 30, 10);
+                    return true;
+                }
+                return false;
+            };
+
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.75)';
+            ctx.shadowBlur = 12;
             ctx.beginPath();
-            ctx.roundRect(lx - 44, heroY + 212, 88, 42, 10);
+            ctx.roundRect(fx, fy, fw, fh, 8);
+            ctx.fillStyle = 'rgba(0,0,0,0.65)';
             ctx.fill();
-            ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+            ctx.shadowBlur = 0;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(fx, fy, fw, fh, 8);
+            ctx.clip();
+            if (flagImg) {
+                ctx.drawImage(flagImg, fx, fy, fw, fh);
+            } else if (!drawVectorFlag(flagIso)) {
+                ctx.fillStyle = '#111827';
+                ctx.fillRect(fx, fy, fw, fh);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '800 26px Inter, sans-serif';
+                ctx.fillText(flagIso.toUpperCase(), lx, fy + 36);
+            }
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.roundRect(fx, fy, fw, fh, 8);
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)';
             ctx.lineWidth = 2;
             ctx.stroke();
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = '800 26px Inter, sans-serif';
-            ctx.fillText(ccUp, lx, heroY + 243);
+            ctx.restore();
 
             // Tier pill
             ctx.fillStyle = 'rgba(0,0,0,0.78)';
             ctx.beginPath();
-            ctx.roundRect(lx - 70, heroY + 266, 140, 36, 10);
+            ctx.roundRect(lx - 70, heroY + 274, 140, 36, 10);
             ctx.fill();
             ctx.strokeStyle = P.frame2;
             ctx.lineWidth = 2;
             ctx.stroke();
             ctx.fillStyle = P.accent;
             ctx.font = '900 21px "Barlow Condensed", sans-serif';
-            ctx.fillText(fs.tierLabel, lx, heroY + 292);
+            ctx.fillText(fs.tierLabel, lx, heroY + 300);
 
             // Season 2026 Ranking Badge
             if (fs.rank2026 > 0) {
                 ctx.fillStyle = 'rgba(0,0,0,0.78)';
                 ctx.beginPath();
-                ctx.roundRect(lx - 66, heroY + 312, 132, 36, 10);
+                ctx.roundRect(lx - 66, heroY + 320, 132, 36, 10);
                 ctx.fill();
                 ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)';
                 ctx.lineWidth = 2;
                 ctx.stroke();
                 ctx.fillStyle = '#FEF08A';
                 ctx.font = '900 22px "Barlow Condensed", sans-serif';
-                ctx.fillText(`#${fs.rank2026} • 2026`, lx, heroY + 338);
+                ctx.fillText(`#${fs.rank2026} • 2026`, lx, heroY + 346);
             }
             ctx.restore();
 
