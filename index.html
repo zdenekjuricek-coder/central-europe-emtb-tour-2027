@@ -56,7 +56,7 @@
     <link rel="dns-prefetch" href="https://api.open-meteo.com">
     <link rel="preload" as="image" href="hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
     <link rel="preload" as="image" href="hero-bg.webp" media="(min-width: 768px)" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css?v=20261231c">
+    <link rel="stylesheet" href="styles.css?v=20270101a">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
@@ -510,10 +510,14 @@
         /* Mobile Drawer Animation */
         #mobile-nav-drawer {
             transform: translateX(100%);
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            visibility: hidden;
+            pointer-events: none;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease;
         }
         #mobile-nav-drawer.is-open {
             transform: translateX(0);
+            visibility: visible;
+            pointer-events: auto;
         }
 
         /* Active Nav Link Indicator */
@@ -1351,8 +1355,8 @@
                                     <i class="fa-solid fa-bicycle"></i>
                                     <span data-i18n="emtb_badge">Maratonské e-MTB speciály 2027</span>
                                 </span>
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#EF4444]/10 border border-[#EF4444]/25 text-red-300 text-[10px] font-extrabold uppercase tracking-wider">
-                                    <i class="fa-solid fa-ban text-[#EF4444]"></i>
+                                <span class="inline-flex items-start sm:items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#EF4444]/10 border border-[#EF4444]/25 text-red-300 text-[10px] font-extrabold uppercase tracking-wider leading-snug">
+                                    <i class="fa-solid fa-ban text-[#EF4444] mt-0.5 sm:mt-0 shrink-0"></i>
                                     <span data-i18n="emtb_no_extender_rule">Hodnocení bez extenderu • na závodech zakázány</span>
                                 </span>
                             </div>
@@ -1397,9 +1401,9 @@
 
                 <!-- Filters & Technical Selectors Bar -->
                 <div class="pro-panel p-4 sm:p-5 space-y-3.5">
-                    <!-- Row 1: Category Pills (Horizontal scroll on mobile) + Stock/Tuned Segmented Switch -->
+                    <!-- Row 1: Category Pills + Stock/Tuned Segmented Switch -->
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-hide pb-0.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" id="emtb-filter-all" onclick="switchEmtbCategoryFilter('all')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-extrabold bg-[#FACC15] text-[#090C10] transition whitespace-nowrap shrink-0">
                                 <i class="fa-solid fa-border-all text-[#090C10]"></i>
                                 <span data-i18n="emtb_filter_all">Vše</span>
@@ -1737,15 +1741,15 @@
                             <div class="flex items-start justify-between gap-2 mb-3">
                                 <div class="min-w-0">
                                     <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-[#FACC15]" data-i18n="jersey_yellow_badge">Žlutý dres</span>
-                                    <div class="text-[11px] font-medium text-[#38BDF8]/80 truncate" data-i18n="jersey_yellow_sub_virtual">Celkové pořadí (ROUVY)</div>
+                                    <div class="text-[11px] font-medium text-[#38BDF8]/80 leading-snug" data-i18n="jersey_yellow_sub_virtual">Celkové pořadí (ROUVY)</div>
                                 </div>
-                                <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-label="Žlutý dres Virtual">
+                                <svg viewBox="0 0 64 64" class="w-8 h-8 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-label="Žlutý dres Virtual">
                                     <defs><linearGradient id="v-jersey-yellow-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#eab308"/></linearGradient></defs>
                                     <path d="M22 8 L26 13 C29 15 35 15 38 13 L42 8 L54 14 L60 28 L50 32 L46 24 L46 56 L18 56 L18 24 L14 32 L4 28 L10 14 Z" fill="url(#v-jersey-yellow-grad)" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/>
                                 </svg>
                             </div>
                             <div id="virtual-hero-yellow-name" class="min-h-[38px] flex items-center gap-2 text-white">--</div>
-                            <div id="virtual-hero-yellow-team" class="text-[11px] text-[#94A3B8] font-medium truncate min-h-[16px] mt-1">--</div>
+                            <div id="virtual-hero-yellow-team" class="text-[11px] text-[#94A3B8] font-medium leading-snug break-words min-h-[16px] mt-1">--</div>
                         </div>
                         <div class="mt-3.5 pt-2.5 border-t border-white/[0.08] flex justify-between items-baseline gap-2">
                             <span class="text-[10px] text-[#64748B] uppercase font-bold tracking-wider truncate" data-i18n="jersey_yellow_pts_label">Celkem bodů</span>
@@ -1759,15 +1763,15 @@
                             <div class="flex items-start justify-between gap-2 mb-3">
                                 <div class="min-w-0">
                                     <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-[#22C55E]" data-i18n="jersey_green_badge">Zelený dres</span>
-                                    <div class="text-[11px] font-medium text-[#38BDF8]/80 truncate" data-i18n="jersey_green_sub_virtual">Sprinty (ROUVY)</div>
+                                    <div class="text-[11px] font-medium text-[#38BDF8]/80 leading-snug" data-i18n="jersey_green_sub_virtual">Sprinty (ROUVY)</div>
                                 </div>
-                                <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-label="Zelený dres Virtual">
+                                <svg viewBox="0 0 64 64" class="w-8 h-8 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-label="Zelený dres Virtual">
                                     <defs><linearGradient id="v-jersey-green-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs>
                                     <path d="M22 8 L26 13 C29 15 35 15 38 13 L42 8 L54 14 L60 28 L50 32 L46 24 L46 56 L18 56 L18 24 L14 32 L4 28 L10 14 Z" fill="url(#v-jersey-green-grad)" stroke="#bbf7d0" stroke-width="1.5" stroke-linejoin="round"/>
                                 </svg>
                             </div>
                             <div id="virtual-hero-green-name" class="min-h-[38px] flex items-center gap-2 text-white">--</div>
-                            <div id="virtual-hero-green-team" class="text-[11px] text-[#94A3B8] font-medium truncate min-h-[16px] mt-1">--</div>
+                            <div id="virtual-hero-green-team" class="text-[11px] text-[#94A3B8] font-medium leading-snug break-words min-h-[16px] mt-1">--</div>
                         </div>
                         <div class="mt-3.5 pt-2.5 border-t border-white/[0.08] flex justify-between items-baseline gap-2">
                             <span class="text-[10px] text-[#64748B] uppercase font-bold tracking-wider truncate" data-i18n="jersey_green_pts_label">Sprint body</span>
@@ -1781,9 +1785,9 @@
                             <div class="flex items-start justify-between gap-2 mb-3">
                                 <div class="min-w-0">
                                     <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-[#EF4444]" data-i18n="jersey_polka_badge">Horský dres</span>
-                                    <div class="text-[11px] font-medium text-[#38BDF8]/80 truncate" data-i18n="jersey_polka_sub_virtual">Král hor / KOM (ROUVY)</div>
+                                    <div class="text-[11px] font-medium text-[#38BDF8]/80 leading-snug" data-i18n="jersey_polka_sub_virtual">Král hor / KOM (ROUVY)</div>
                                 </div>
-                                <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-label="Horský dres Virtual">
+                                <svg viewBox="0 0 64 64" class="w-8 h-8 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-label="Horský dres Virtual">
                                     <defs><clipPath id="v-jersey-polka-clip"><path d="M22 8 L26 13 C29 15 35 15 38 13 L42 8 L54 14 L60 28 L50 32 L46 24 L46 56 L18 56 L18 24 L14 32 L4 28 L10 14 Z"/></clipPath></defs>
                                     <path d="M22 8 L26 13 C29 15 35 15 38 13 L42 8 L54 14 L60 28 L50 32 L46 24 L46 56 L18 56 L18 24 L14 32 L4 28 L10 14 Z" fill="#f8fafc"/>
                                     <g clip-path="url(#v-jersey-polka-clip)" fill="#ef4444"><circle cx="14" cy="20" r="3.4"/><circle cx="25" cy="21" r="3.4"/><circle cx="39" cy="21" r="3.4"/><circle cx="51" cy="21" r="3.4"/><circle cx="20" cy="31" r="3.4"/><circle cx="32" cy="31" r="3.4"/><circle cx="44" cy="31" r="3.4"/><circle cx="25" cy="42" r="3.4"/><circle cx="39" cy="42" r="3.4"/><circle cx="20" cy="52" r="3.4"/><circle cx="32" cy="52" r="3.4"/><circle cx="44" cy="52" r="3.4"/></g>
@@ -1791,7 +1795,7 @@
                                 </svg>
                             </div>
                             <div id="virtual-hero-polka-name" class="min-h-[38px] flex items-center gap-2 text-white">--</div>
-                            <div id="virtual-hero-polka-team" class="text-[11px] text-[#94A3B8] font-medium truncate min-h-[16px] mt-1">--</div>
+                            <div id="virtual-hero-polka-team" class="text-[11px] text-[#94A3B8] font-medium leading-snug break-words min-h-[16px] mt-1">--</div>
                         </div>
                         <div class="mt-3.5 pt-2.5 border-t border-white/[0.08] flex justify-between items-baseline gap-2">
                             <span class="text-[10px] text-[#64748B] uppercase font-bold tracking-wider truncate" data-i18n="jersey_polka_pts_label">KOM body</span>
@@ -1805,15 +1809,15 @@
                             <div class="flex items-start justify-between gap-2 mb-3">
                                 <div class="min-w-0">
                                     <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-[#EC4899]" data-i18n="jersey_pink_badge">Růžový dres</span>
-                                    <div class="text-[11px] font-medium text-[#38BDF8]/80 truncate" data-i18n="jersey_pink_sub_virtual">Konstruktéři (ROUVY)</div>
+                                    <div class="text-[11px] font-medium text-[#38BDF8]/80 leading-snug" data-i18n="jersey_pink_sub_virtual">Konstruktéři (ROUVY)</div>
                                 </div>
-                                <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-label="Růžový dres Virtual">
+                                <svg viewBox="0 0 64 64" class="w-8 h-8 sm:w-11 sm:h-11 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-label="Růžový dres Virtual">
                                     <defs><linearGradient id="v-jersey-pink-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs>
                                     <path d="M22 8 L26 13 C29 15 35 15 38 13 L42 8 L54 14 L60 28 L50 32 L46 24 L46 56 L18 56 L18 24 L14 32 L4 28 L10 14 Z" fill="url(#v-jersey-pink-grad)" stroke="#fbcfe8" stroke-width="1.5" stroke-linejoin="round"/>
                                 </svg>
                             </div>
                             <div id="virtual-hero-pink-name" class="min-h-[38px] flex items-center gap-2 text-white">--</div>
-                            <div id="virtual-hero-pink-brand" class="text-[11px] text-[#94A3B8] font-medium truncate min-h-[16px] mt-1">--</div>
+                            <div id="virtual-hero-pink-brand" class="text-[11px] text-[#94A3B8] font-medium leading-snug break-words min-h-[16px] mt-1">--</div>
                         </div>
                         <div class="mt-3.5 pt-2.5 border-t border-white/[0.08] flex justify-between items-baseline gap-2">
                             <span class="text-[10px] text-[#64748B] uppercase font-bold tracking-wider truncate" data-i18n="jersey_pink_pts_label">Tovární body</span>
@@ -2174,9 +2178,9 @@
                         </div>
                     </div>
 
-                    <!-- Filters (Horizontal scroll on mobile) + Search -->
+                    <!-- Filters + Search -->
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-hide pb-0.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" id="public-riders-filter-all" onclick="switchPublicRidersTypeFilter('all')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-extrabold bg-[#FACC15] text-[#090C10] transition whitespace-nowrap shrink-0">
                                 <span data-i18n="filter_tr_all">Vše</span>
                                 <span id="public-riders-count-all" class="px-1.5 py-0.5 rounded bg-[#090C10]/20 text-[10px] font-black tabular-nums">0</span>
@@ -2255,7 +2259,7 @@
 
                         <!-- Tier Filter Pills (All / Gold / Silver / Bronze) + Sort -->
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 bg-[#090C10]/70 border border-white/[0.06] rounded-xl p-2.5">
-                            <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-hide">
+                            <div class="flex flex-wrap items-center gap-1.5">
                                 <button type="button" id="riders-tier-filter-all" onclick="switchPublicRidersTierFilter('all')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-black bg-white/15 text-white border border-white/25 transition shrink-0">
                                     <span id="riders-tier-lbl-all">Všechny úrovně</span>
                                     <span id="riders-tier-cnt-all" class="px-1.5 py-0.5 rounded bg-black/30 text-[10px] tabular-nums">0</span>
@@ -7699,7 +7703,7 @@
                     <button type="button" id="footer-mediakit-btn" onclick="openMediaKitModal()" class="hidden px-3 py-1.5 rounded-lg bg-[#FACC15]/10 hover:bg-[#FACC15] text-[#FACC15] hover:text-[#090C10] border border-[#FACC15]/35 text-[11px] font-extrabold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                         <i class="fa-solid fa-handshake"></i> <span data-i18n="footer_mediakit_btn">Pro partnery &amp; Media Kit 2027</span>
                     </button>
-                    <div id="site-footer-copyright" class="text-[11px] text-[#64748B] font-medium whitespace-nowrap">
+                    <div id="site-footer-copyright" class="text-[11px] text-[#64748B] font-medium text-center xl:text-right leading-relaxed break-words max-w-full">
                         &copy; 2027 Central Europe e-MTB Tour. Všechna práva vyhrazena.
                     </div>
                 </div>
@@ -8614,6 +8618,6 @@
     </div>
 
     <!-- JavaScript Application Logic -->
-    <script defer src="app.min.js?v=20261231d"></script>
+    <script defer src="app.min.js?v=20270101a"></script>
 </body>
 </html>

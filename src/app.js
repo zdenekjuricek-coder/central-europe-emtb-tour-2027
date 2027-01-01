@@ -14455,12 +14455,17 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                 const accentPart = escapeHtml(cfg.brandAccent || '');
                 const badgePart = escapeHtml(cfg.brandBadge || '');
                 const hasAnyBrandText = !!(String(cfg.brandTitle || '').trim() || String(cfg.brandAccent || '').trim() || String(cfg.brandBadge || '').trim());
-                brandEl.innerHTML = `${mainPart}${mainPart && accentPart ? ' ' : ''}${accentPart ? `<span class="text-[#FACC15]">${accentPart}</span>` : ''}${badgePart ? ` <span class="hidden sm:inline lg:hidden xl:inline text-[10px] bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 px-1.5 py-0.5 rounded font-extrabold ml-0.5 align-middle">${badgePart}</span>` : ''}`;
+                const mobileShortMain = String(cfg.brandTitle || '').trim().length > 10 ? 'CE' : mainPart;
+                const mobileShortAccent = String(cfg.brandAccent || '').trim().replace(/\s*Tour$/i, '') || accentPart;
+                brandEl.innerHTML = `<span class="sm:hidden">${escapeHtml(mobileShortMain)}${mobileShortMain && mobileShortAccent ? ' ' : ''}${mobileShortAccent ? `<span class="text-[#FACC15]">${escapeHtml(mobileShortAccent)}</span>` : ''}</span><span class="hidden sm:inline">${mainPart}${mainPart && accentPart ? ' ' : ''}${accentPart ? `<span class="text-[#FACC15]">${accentPart}</span>` : ''}${badgePart ? ` <span class="hidden sm:inline lg:hidden xl:inline text-[10px] bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 px-1.5 py-0.5 rounded font-extrabold ml-0.5 align-middle">${badgePart}</span>` : ''}</span>`;
                 brandEl.classList.toggle('hidden', !hasAnyBrandText);
             }
             if (subEl) {
+                const hasSub = !!String(cfg.subtitle || '').trim();
                 subEl.textContent = cfg.subtitle || '';
-                subEl.classList.toggle('hidden', !String(cfg.subtitle || '').trim());
+                subEl.className = hasSub
+                    ? 'hidden sm:block lg:hidden 2xl:block text-[10px] sm:text-[11px] text-[#94A3B8] font-medium tracking-wide truncate mt-0.5'
+                    : 'hidden';
             }
             applyHeaderNavVisibility(cfg);
             renderHeaderMainMenu(cfg);
@@ -16592,7 +16597,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     if (s26BarEl) {
                         s26BarEl.classList.remove('hidden');
                         s26BarEl.innerHTML = `
-                            <div class="grid grid-cols-4 gap-1 bg-[#090C10] border border-white/10 p-1 rounded-lg">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-[#090C10] border border-white/10 p-1 rounded-lg">
                                 ${slides.map((sl, i) => {
                                     const isActive = i === homeTop5Season2026CatIndex;
                                     const cls = isActive
@@ -16600,7 +16605,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                                         : (sl.riders.length > 0
                                             ? 'text-[#94A3B8] hover:text-white hover:bg-white/[0.05] font-bold'
                                             : 'text-[#475569] hover:text-[#94A3B8] font-semibold');
-                                    return `<button type="button" onclick="selectHomeTop5Season2026Category(${i})" title="${escapeHtml(sl.fullLabel)}" class="px-1.5 py-1 rounded-md text-[10px] tracking-tight truncate transition ${cls}">${escapeHtml(sl.shortLabel)}</button>`;
+                                    return `<button type="button" onclick="selectHomeTop5Season2026Category(${i})" title="${escapeHtml(sl.fullLabel)}" class="px-2 py-1.5 sm:py-1 rounded-md text-[11px] sm:text-[10px] tracking-tight truncate transition ${cls}">${escapeHtml(sl.shortLabel)}</button>`;
                                 }).join('')}
                             </div>
                         `;
@@ -16647,7 +16652,7 @@ Pro registraci nového e-bikera nebo virtuálního jezdce je potřeba napsat e-m
                     ? (isVirtual ? 'bg-[#38BDF8]/[0.06]' : 'bg-[#FACC15]/[0.06]')
                     : '';
                 return `
-                    <div onclick="openRiderDetailModal('${escapeHtml(item.rider.id)}')" class="flex items-center justify-between gap-2.5 py-2.5 px-2 -mx-2 rounded-lg ${stripeBg} hover:bg-white/[0.05] transition cursor-pointer group" title="Detail jezdce &amp; Head-to-Head">
+                    <div onclick="openRiderDetailModal('${escapeHtml(item.rider.id)}')" class="flex items-center justify-between gap-2.5 py-2.5 px-2.5 rounded-lg ${stripeBg} hover:bg-white/[0.05] transition cursor-pointer group" title="Detail jezdce &amp; Head-to-Head">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <span class="font-racing text-lg font-black w-5 text-center tabular-nums shrink-0 ${rankColor}">${idx + 1}.</span>
                             <span class="shrink-0">${getFlagIcon(item.rider.country)}</span>
@@ -38424,18 +38429,18 @@ Pravidla:
                 <section class="pro-panel border-t-2 border-t-[#38BDF8] p-5 sm:p-6 space-y-5">
                     <div class="space-y-3.5 border-b border-white/[0.08] pb-4">
                         <div class="space-y-1 max-w-4xl">
-                            <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/30 px-2.5 py-0.5 rounded-full">
-                                <i class="fa-solid fa-vr-cardboard"></i> ${escapeHtml(L.raEyebrow)}
+                            <span class="inline-flex items-start sm:items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-[#38BDF8] bg-[#38BDF8]/10 border border-[#38BDF8]/30 px-2.5 py-1 rounded-full leading-snug">
+                                <i class="fa-solid fa-vr-cardboard mt-0.5 sm:mt-0 shrink-0"></i> <span>${escapeHtml(L.raEyebrow)}</span>
                             </span>
                             <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(L.raTitle)}</h3>
                             <p class="text-xs sm:text-sm text-[#94A3B8]">${escapeHtml(L.raSub.replace('{min}', String(minReq)))}</p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="triggerRouvyTrialSignup()" class="px-4 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-2 shadow-lg">
-                                <i class="fa-solid fa-play"></i> ${escapeHtml(L.raBtnTrial)}
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+                            <button type="button" onclick="triggerRouvyTrialSignup()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-sky-300 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center justify-center text-center gap-2 leading-snug shadow-lg">
+                                <i class="fa-solid fa-play shrink-0"></i> <span>${escapeHtml(L.raBtnTrial)}</span>
                             </button>
-                            <button type="button" onclick="downloadFinisherDiplomaPng('')" class="px-4 py-2.5 rounded-xl bg-[#FACC15]/15 hover:bg-[#FACC15]/25 text-[#FACC15] border border-[#FACC15]/40 font-extrabold text-xs uppercase tracking-wider transition inline-flex items-center gap-2">
-                                <i class="fa-solid fa-certificate"></i> ${escapeHtml(L.raBtnDiploma)}
+                            <button type="button" onclick="downloadFinisherDiplomaPng('')" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#FACC15]/15 hover:bg-[#FACC15]/25 text-[#FACC15] border border-[#FACC15]/40 font-extrabold text-xs uppercase tracking-wider transition inline-flex items-center justify-center text-center gap-2 leading-snug">
+                                <i class="fa-solid fa-certificate shrink-0"></i> <span>${escapeHtml(L.raBtnDiploma)}</span>
                             </button>
                         </div>
                     </div>
@@ -38590,17 +38595,17 @@ Pravidla:
                 <div class="rounded-2xl bg-gradient-to-r from-emerald-500/10 via-[#090C10] to-[#38BDF8]/10 border border-emerald-500/35 p-4 sm:p-5 space-y-3.5">
                     <div class="space-y-3">
                         <div class="space-y-1 max-w-4xl">
-                            <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-2.5 py-0.5 rounded-full">
-                                <i class="fa-solid fa-building"></i> ${escapeHtml(L.bcEyebrow)}
+                            <span class="inline-flex items-start sm:items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-emerald-300 bg-emerald-500/15 border border-emerald-500/35 px-2.5 py-1 rounded-full leading-snug">
+                                <i class="fa-solid fa-building mt-0.5 sm:mt-0 shrink-0"></i> <span>${escapeHtml(L.bcEyebrow)}</span>
                             </span>
                             <h3 class="font-racing text-2xl sm:text-3xl font-black uppercase tracking-wide text-white leading-tight">${escapeHtml(L.bcTitle)}</h3>
                             <p class="text-xs text-[#94A3B8]">${escapeHtml(L.bcSub)}</p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" onclick="openBusinessCupModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center gap-1.5 shadow-lg">
-                                <i class="fa-solid fa-file-invoice"></i> ${escapeHtml(L.bcBtnRegister)}
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
+                            <button type="button" onclick="openBusinessCupModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#090C10] font-black text-xs uppercase tracking-wider transition inline-flex items-center justify-center text-center gap-2 leading-snug shadow-lg">
+                                <i class="fa-solid fa-file-invoice shrink-0"></i> <span>${escapeHtml(L.bcBtnRegister)}</span>
                             </button>
-                            <button type="button" onclick="switchPublicSubTab('leaderboards'); switchLeaderboardTab('business');" class="px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-emerald-300 border border-emerald-500/35 font-extrabold text-xs transition inline-flex items-center gap-1.5">
+                            <button type="button" onclick="switchPublicSubTab('leaderboards'); switchLeaderboardTab('business');" class="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-emerald-300 border border-emerald-500/35 font-extrabold text-xs transition inline-flex items-center justify-center text-center gap-1.5 leading-snug">
                                 ${escapeHtml(L.bcBtnLeaderboard)}
                             </button>
                         </div>
